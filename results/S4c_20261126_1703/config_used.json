@@ -1,0 +1,101 @@
+{
+  "experiment": "S4c",
+  "name": "S4c_cell_system_offset_clipping",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4c",
+  "plan_version": "1.0",
+  "title": "Cell-level co-design of the 6T2M cell with the shared-data-line offset in the programmability model: selection, system evaluation of the new cells, and a measured-programmability criterion",
+  "why": [
+    "S4b (results/S4b_20261126_1430) gave CONFIRMED_TIGHT: area ratios M/U of 0.30 (0.1 LSB) and 0.70 (0.2 LSB) at no more energy. An independent audit found that its programmability model leaves out the shared-data-line offset of the upper branch: E4 programs both bounds at the target voltage of the lower nominal curve, the upper divider sits at V_DS = V_Y* instead of V_sw, and its programmed conductance is higher by I_up,0(V_t) / (G D). As measured, the 0.2 LSB cell M_r020 clips 9.7 % of its top-level upper bounds against the 5 % limit it was selected under.",
+    "A post hoc model with the offset (experiments/S4b_posthoc_clip_offset.py, results/S4b_posthoc_clipoff_20261126_1634) matched the measured upper-branch clipping of all 11 S4b cells (33 of 33 comparisons at levels 13-15). With it the 0.1 LSB selection is unchanged (M_r010) and the 0.2 and 0.3 LSB selections change to cells with different lower and upper dividers that have not been evaluated in the system. S4c freezes the corrected model, evaluates the new cells, tests the corrected model on them (the only independent test, since the model was written after seeing the S4b counts) and adds a criterion on measured clipping."
+  ],
+  "reuse": {
+    "s4b_script": "experiments/S4b_cell_system.py",
+    "s4b_config": "experiments/S4b_config.json",
+    "s4b_run": "results/S4b_20261126_1430",
+    "s4b_cells": "results/S4b_20261126_1430/cells.json",
+    "s4b_cell_space": "results/S4b_20261126_1430/cell_space.csv",
+    "s4b_u_sweep": "results/S4b_20261126_1430/u_sweep.csv",
+    "s4b_clip_levels": "results/S4b_20261126_1430/clip_levels.csv",
+    "s4b_units": "results/S4b_20261126_1430/system/units.json",
+    "s4b_curves": "results/S4b_20261126_1430/system/e54_curves_all.csv",
+    "posthoc_script": "experiments/S4b_posthoc_clip_offset.py",
+    "posthoc_upper_clip": "results/S4b_posthoc_clipoff_20261126_1634/upper_clip_cells.csv",
+    "posthoc_selections": "results/S4b_posthoc_clipoff_20261126_1634/selections.csv",
+    "s4_script": "experiments/S4_cell_system.py",
+    "s4_config": "experiments/S4_config.json",
+    "e4_config": "experiments/E4_config.json",
+    "e4_script": "experiments/E4_forest_system.py",
+    "e5_config": "experiments/E5_config.json",
+    "e5_script": "experiments/E5_reliability_cost.py",
+    "e3b_config": "experiments/E3b_config.json",
+    "p0_config": "experiments/P0_config.json",
+    "note": "the S4b cell space and U sweep (error, residual, area, E', lower-branch clipping) are used as stored; only the upper-branch clipping and the residual-aware B4 error are computed here. The S4 instrument builder and checks and the S4b system procedure (job_e54, job_levels, per-unit accumulators) are used unchanged. Cells already evaluated in S4b are not rerun: their S4b system results are used, with the same units and bootstrap weights"
+  },
+  "cost_model": {
+    "error_area_energy": "S4b unchanged (stored cell space)",
+    "programmability_lower": "S4b unchanged (no offset: the input map is the lower nominal curve)",
+    "programmability_upper": "P_clip,up(theta) = E_delta[1 - Phi((ln(g_max / G(theta)) - off(theta) + lambda delta + ln(1 - delta / D)) / sqrt(sum_p s_p^2))], off(theta) = ln(I_up,0(M0(theta)) / (G(theta) D)), M0 the lower nominal curve at G(theta) D, s_p and lambda of the upper divider at the current I_up,0(M0(theta)); delta ~ N(0, sigma_delta_Y^2), delta >= D counted as clipped, quadrature over +-6 sigma (2001 points); identical to the post hoc script",
+    "limit": "P_clip at the top level (theta = 1) <= 0.05 for both branches",
+    "b4_error": "residual-aware re-exposure-unaware designer: input remap max(k_L6T proxy_L6T, sqrt((k_UINV proxy_UINV)^2 + residual_rms^2)); supply max(k_L6T proxy_L6T, k_UINV proxy_UINV); proxies and k from S4b unchanged (P1 calibration in results/S4b_20261126_1430/cells.json)"
+  },
+  "targets_lsb": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "designs": {
+    "U": "S4b rule unchanged (the S4b U cells; no programmability limit). The corrected clipping of U is reported, and the smallest U meeting the limit is searched up to k = 256",
+    "M": "smallest area with error <= guard r*, corrected P_clip(top) <= 0.05 for both branches, E' <= E'(U(r*)); ties by E'",
+    "N": "as M without the residual term (report only)",
+    "B4": "as M with the residual-aware B4 error",
+    "duplicates": "a design equal to an S4b cell (node, D, pull-down, inverter, lower and upper divider) reuses the S4b system results under its S4b id; a design selected twice is evaluated once; only new designs get instruments and system runs",
+    "no_solution": "reported; the criteria that need the missing design count as failed"
+  },
+  "instrument": "as S4b (S4 build_group: E4 build_instrument, 2000 instances, E4 pool draws, one build per (pull-down, inverter) group; checks C1-C4, C6)",
+  "system": {
+    "procedure": "as S4b phase_system (E5.4 job_e54 and post_e54 unchanged, 300 single-seed units, memoized forest bounds, per-level counts under condition unif)",
+    "workers": 2
+  },
+  "bootstrap": {
+    "method": "as S4b (paired, stratified by dataset and split, the same draws for every cell, S4b and S4c cells together); two-sided 95 % interval, the upper end is used as the bound",
+    "replicates": 2000,
+    "seed": 20261126
+  },
+  "regression": {
+    "R1c": "the design phase reproduces the post hoc analysis: corrected upper P_clip of the 11 S4b cells at levels 13-15 within 1e-9 absolute of posthoc_upper_clip; the post hoc M selections (frozen-rule U cap) at the three targets; and the recomputed S4b B4 error max(k proxy) equals e_b4 of every S4b cell-space row within 1e-9 relative",
+    "R0c": "for every new instrument group that S4b also built, the pools and chains of the geometries both contain are equal to the S4b instrument (<= 1e-9; dln <= 1e-6)",
+    "R2": "the design-phase residual equals the E4 C2 shared-data-line residual of every new cell within 0.002 LSB",
+    "units": "the S4c system units equal the S4b units (same order), so that the bootstrap pairs S4c and S4b cells"
+  },
+  "criteria": {
+    "C_clip_c": "consistency check, not an independent test (the model was written after seeing these counts): corrected model against the S4b measured clipping, 11 cells x 2 branches x levels 13-15 = 66 comparisons; >= 90 % within max(0.03, 0.25 x measured) and >= 90 % of the 22 level-15 comparisons",
+    "K1_laws": "as S4b, on the new cells: condition unif, unclipped bounds, 1 y, both types, nodes dac_remap and supply: |system - prediction| <= max(0.15 x prediction, 0.02 LSB) for >= 90 % of the rows and for every row of a new cell at its chosen node; ideal node <= 1e-9 LSB",
+    "K2_targets": "M(0.1) and M(0.2) at their node: system rms on all bounds (unif, 1 y) <= 1.10 r* for both types (M cells from S4b use their S4b results); M(0.3) reported",
+    "K3_payoff": "per target 0.1 and 0.2 LSB: A(M) <= 0.80 A(U), E'(M) <= E'(U), and with PCM noise (condition all, 1 y) the upper end of the bootstrap 95 % interval of rms(M) - rms(U) <= 0.02 LSB for both types; 0.3 LSB report only",
+    "K5_measured_programmability": "M(0.1) and M(0.2) (M(0.3) reported): at the top level (15) of both branches the measured clipped share is consistent with <= 5 %: the Wilson 95 % lower bound of (clipped / all bounds at level 15, condition unif) <= 0.05. Note: M_r010 (S4b) was measured before this plan (lower 184 of 3620 = 5.08 %, upper 4.66 %)",
+    "K6_model_on_new_cells": "the corrected model on the cells not evaluated in S4b (the independent test): levels 13-15, both branches, >= 90 % of the comparisons within max(0.03, 0.25 x measured), and every level-15 comparison of an M cell within it",
+    "K4_vs_B4": "at 0.1 and 0.2 LSB: B4 is worse than M at one target or more (misses 1.10 r* for a type on all bounds, unif, 1 y, or needs >= 20 % more area), and at neither target does B4 meet 1.10 r* for both types with >= 10 % less area than M",
+    "decision": "CONFIRMED if R1c, R0c, R2, units, C_clip_c, the instrument checks, E5 C5, K1, K2, K3 (0.1 and 0.2), K4, K5 and K6 pass: the area gain at 0.1 and 0.2 LSB holds with measured programmability. CONFIRMED_0.1 if R1c, R0c, R2, units, C_clip_c, the instrument checks and E5 C5 pass and every criterion that concerns 0.1 LSB passes (K2, K3, K5 for M at 0.1; K4 at 0.1 counts as passed if B4 at 0.1 misses or needs >= 20 % more area) but a criterion on the new cells (K1, K6) or at 0.2 LSB fails: the claim is restricted to 0.1 LSB. Otherwise NOT CONFIRMED",
+    "report_only": "0.3 LSB (area, energy, K2, K5 of its M); N versus M; corrected clipping of U and the smallest U meeting the limit; per-level clipping predicted (S4b model and corrected) versus measured; intervals at 1.25/1.5/1.75 LSB with bootstrap 95 % intervals at 1.5 LSB; unif-only comparison rms(M) - rms(U) with bootstrap intervals"
+  },
+  "smoke": {
+    "n_instances": 40,
+    "datasets": [
+      "iris",
+      "wine"
+    ],
+    "split_seeds": [
+      0
+    ],
+    "device_seeds": 2,
+    "note": "program check only; outcomes not interpreted"
+  },
+  "not_modelled": [
+    "match-line crosstalk and accuracy",
+    "process corners and temperature (tt, 27 C only)",
+    "replica-cell mismatch and DAC quantization",
+    "settling, dynamic and match-line energy; the inverter energy assumes inputs uniform on [0, 1]"
+  ],
+  "freeze": "this file, experiments/S4c_cell_system.py and experiments/S4c_protocol.md are hashed in run_info of every phase (including decide); nothing above is changed after the design phase starts; changes before any result are recorded in the protocol"
+}

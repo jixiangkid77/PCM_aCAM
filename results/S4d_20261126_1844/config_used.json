@@ -1,0 +1,100 @@
+{
+  "experiment": "S4d",
+  "name": "S4d_cell_system_programmable_baseline",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4d",
+  "plan_version": "1.0",
+  "title": "Cell-level co-design of the 6T2M cell against a programmable uniform-upsizing baseline, with equal lower and upper dividers, evaluated with the E4/E5 machinery",
+  "why": [
+    "S4c (results/S4c_20261126_1703) gave NOT CONFIRMED. Cells with different lower and upper dividers avoid top-level clipping only by programming the upper PCM at about 0.55 of the target conductance, which raises the input-referred PCM noise by about 1.4 (post hoc: ratio ~ scale^-0.64, matching the read-noise exponent of the PCM model) and moves the upper-branch law off its operating point. Equal dividers are therefore required.",
+    "The S4b/S4c baseline U is not programmable by the experiment's own standard: its measured top-level clipping is 8.7-18.3 %, and no U up to k = 256 meets 5 %, because the inverter INV_S keeps sigma_delta_Y at about 10.9 mV whatever k. The energy cap of every M came from that baseline. S4d builds the smallest programmable uniform design (U*) and compares the co-design (M*) with it."
+  ],
+  "reuse": {
+    "s4c_script": "experiments/S4c_cell_system.py",
+    "s4c_config": "experiments/S4c_config.json",
+    "s4c_run": "results/S4c_20261126_1703",
+    "s4c_cell_space": "results/S4c_20261126_1703/cell_space_c.csv",
+    "s4c_cells": "results/S4c_20261126_1703/cells.json",
+    "s4b_script": "experiments/S4b_cell_system.py",
+    "s4b_run": "results/S4b_20261126_1430",
+    "s4b_cells": "results/S4b_20261126_1430/cells.json",
+    "s4b_u_sweep": "results/S4b_20261126_1430/u_sweep.csv",
+    "s4b_units": "results/S4b_20261126_1430/system/units.json",
+    "s4_script": "experiments/S4_cell_system.py",
+    "s4_config": "experiments/S4_config.json",
+    "e4_config": "experiments/E4_config.json",
+    "e4_script": "experiments/E4_forest_system.py",
+    "e5_config": "experiments/E5_config.json",
+    "e5_script": "experiments/E5_reliability_cost.py",
+    "e3b_config": "experiments/E3b_config.json",
+    "p0_config": "experiments/P0_config.json",
+    "note": "cost model: S4c (S4b error, area, E' with the inverter static energy; programmability with the shared-data-line offset). Instrument builder and checks (S4), system procedure and bootstrap (S4b), unchanged. Cells already evaluated in S4b or S4c are not rerun"
+  },
+  "inverters": {
+    "scaled": "INV_Sx<m>: both INV_S devices scaled by sqrt(m) in W and L (W/L and the switching point unchanged, mismatch sigma about 1/sqrt(m)); m in {2, 4, 8, 12}. m = 12 is the largest scale within the nfet_01v8 model bins of the pinned subset (W <= 7 um): nMOS 6.93/0.52 um, pMOS 1.45/13.86 um",
+    "set": [
+      "INV_S",
+      "INV_Sx2",
+      "INV_Sx4",
+      "INV_Sx8",
+      "INV_Sx12",
+      "INV_M"
+    ]
+  },
+  "targets_lsb": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "designs": {
+    "U_star": "smallest programmable uniform design: dividers and pull-down of U(k) (W = 0.42 sqrt(k), L = 0.15 sqrt(k); k on the S4b grid 1-256, 29 values), inverter INV_S or INV_Sx<m>, D in {0.15, 0.2, 0.3} V, node input remap or supply. U*(r*) = smallest area with error <= guard r* and corrected P_clip(top) <= 0.05 for both branches; ties by E'",
+    "M_star": "smallest area among cells with equal lower and upper dividers (18 geometries x pull-down {1, 2, 4, 8, 16} x D {0.15, 0.2, 0.3} x inverter set x both nodes) with error <= guard r*, corrected P_clip(top) <= 0.05 for both branches and E' <= E'(U*(r*)); ties by E'",
+    "reuse": "a design equal to an S4b or S4c cell (node, D, pull-down, inverter, dividers) reuses its system results; only new designs get instruments and system runs",
+    "no_solution": "reported; the criteria that need the missing design count as failed for that target"
+  },
+  "instrument": "as S4b/S4c (S4 build_group, E4 build_instrument, 2000 instances, E4 pool draws, one build per (pull-down, inverter) group; checks C1-C4, C6). Scaled inverters are resolved by name in the instrument and system phases",
+  "system": {
+    "procedure": "as S4b/S4c (E5.4 job_e54 and post_e54, 300 single-seed units, memoized forest bounds, per-level counts under condition unif)",
+    "workers": 2
+  },
+  "bootstrap": {
+    "method": "as S4c (paired, stratified by dataset and split, the same weights for S4b, S4c and S4d cells); two-sided 95 % interval, the upper end is the bound",
+    "replicates": 2000,
+    "seed": 20261126
+  },
+  "regression": {
+    "R1d": "with INV_S and INV_M the S4d model reproduces stored values: the S4b U sweep at D = 0.2 V (e_cell, area, E', lower P_clip; both nodes; all k) within 1e-9 relative, the S4c corrected upper P_clip of those U rows and of 30 equal-divider S4c cell-space rows (seeded choice, seed 20261126; e_cell, area, E', both clipping values) within 1e-9",
+    "R0d": "for every new instrument group that S4b or S4c also built, the pools and chains of the geometries both contain are identical (<= 1e-9; dln <= 1e-6)",
+    "R2": "design-phase residual equals the E4 C2 residual of every new cell within 0.002 LSB",
+    "units": "the system units equal the S4b units (same order)"
+  },
+  "criteria": {
+    "K1_laws": "as S4c, on the new cells: >= 90 % of rows and every chosen-node row within max(0.15 x prediction, 0.02 LSB); ideal node <= 1e-9 LSB",
+    "K2_targets": "per target: M*(r*) and U*(r*) at their nodes reach system rms on all bounds (unif, 1 y) <= 1.10 r* for both types",
+    "K5_programmability": "per target: M*(r*) and U*(r*): at level 15 of both branches the Wilson 95 % lower bound of the measured clipped share (unif) <= 0.05",
+    "K3_payoff": "per target: A(M*) <= 0.80 A(U*), E'(M*) <= E'(U*), and with PCM noise (condition all, 1 y) the upper end of the bootstrap 95 % interval of rms(M*) - rms(U*) <= 0.02 LSB for both types",
+    "K7_model_new_cells": "corrected programmability model on the new cells, levels 13-15, both branches: >= 90 % within max(0.03, 0.25 x measured), and every level-15 row of an M* or U* cell within it",
+    "decision": "a target is CONFIRMED if the checks (R1d, R0d, R2, units, instrument checks, E5 C5), K1 and K7 pass and K2, K5 and K3 pass at that target. The run is labelled CONFIRMED_<targets> with the confirmed targets (for example CONFIRMED_0.1_0.2), or NOT CONFIRMED if no target is confirmed",
+    "report_only": "law and static-proxy predictions against the system for the new cells; per-level clipping; intervals at 1.25/1.5/1.75 LSB with bootstrap 95 % intervals at 1.5 LSB; unif-only comparison rms(M*) - rms(U*); the S4b U cells for reference"
+  },
+  "smoke": {
+    "n_instances": 40,
+    "datasets": [
+      "iris",
+      "wine"
+    ],
+    "split_seeds": [
+      0
+    ],
+    "device_seeds": 2,
+    "note": "program check only; outcomes not interpreted"
+  },
+  "not_modelled": [
+    "match-line crosstalk and accuracy",
+    "process corners and temperature (tt, 27 C only)",
+    "replica-cell mismatch and DAC quantization",
+    "settling, dynamic and match-line energy; the inverter energy assumes inputs uniform on [0, 1]",
+    "inverter scaling beyond m = 12 (model bins)"
+  ],
+  "freeze": "this file, experiments/S4d_cell_system.py and experiments/S4d_protocol.md are hashed in run_info of every phase; nothing above is changed after the design phase starts; changes before any result are recorded in the protocol"
+}
