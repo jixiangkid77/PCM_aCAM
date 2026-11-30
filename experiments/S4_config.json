@@ -1,0 +1,93 @@
+{
+ "experiment": "S4",
+ "name": "S4_cell_system",
+ "project": "PCM_aCAM",
+ "run_prefix": "S4",
+ "plan_version": "1.0",
+ "title": "Cell-level re-exposure-aware co-design of the 6T2M cell (shared data line) and its system-level evaluation with the E4/E5 machinery: forests, PDK mismatch pools, AIHWKit PCM noise, time to an error budget",
+ "why": [
+  "P0-P0d designed one branch at a time. In the 6T2M cell one data line drives both dividers, so the input remap uses one map (from the lower branch's nominal curve) for both bounds; the upper bound then carries a systematic residual whenever its divider curve has a different shape (other V_DS, other geometry). E4 reported this residual (P1 0.103, P3 0.225 LSB max at INV_S); with the small inverter INV_M chosen in P0b part B it reaches 0.2-0.7 LSB rms for some geometries. A cell-level co-design must include it, and must use one node, one D and one pull-down size for the cell.",
+  "A design method only matters if it survives the system: forest thresholds instead of a uniform threshold grid, conductance clipping at g_max, AIHWKit programming, drift and read noise, replica estimate of the drift factor."
+ ],
+ "reuse": {
+  "e4_config": "experiments/E4_config.json",
+  "e4_script": "experiments/E4_forest_system.py",
+  "e5_config": "experiments/E5_config.json",
+  "e5_script": "experiments/E5_reliability_cost.py",
+  "e3b_config": "experiments/E3b_config.json",
+  "p0_config": "experiments/P0_config.json",
+  "p0_script": "experiments/P0_codesign_probe.py",
+  "stored_e4_instrument": "results/E4_spice_20261017_0602/instrument.npz",
+  "stored_e4_instrument_sha256": "22699dcc0a52c4c4135b47dae3dbae741aadcedced6eb6f3c919f4068168057f",
+  "stored_e5_curves": "results/E5_20261024_0210/e54_curves.csv",
+  "p0_design_table": "results/P0_20261125_0024/design_table.csv",
+  "note": "E4 build_instrument, check_c1_c3, check_c2, check_c6, CellModel, forest_state, theta_effs, pcm_states and E5 job_e54, post_e54, time_to_budget are imported unchanged; S4 only supplies per-design copies of the E4 configuration (pull-down, inverter, D, cell set 6T2M) and composes cells from divider pools"
+ },
+ "models": {"lib": "third_party/sky130_fd_pr_subset_e3b/sky130_subset_tt.lib.spice", "corner": "tt", "temp_c": 27,
+            "note": "the E4 library; the system models (E4/E5) are tt, 27 C only"},
+ "drift_factor": "a(t) = ((t + t0)/t0)^-0.049, t0 = 20 s (E4 a_uniform); predictions at 1 y unless stated",
+ "cell_space": {
+  "node": ["dac_remap", "supply"],
+  "d_v": [0.15, 0.2, 0.3],
+  "pulldown_area_factor": [1, 2, 4, 8, 16],
+  "pulldown_rule": "W = 0.42 sqrt(k), L = 0.15 sqrt(k) um, nfet_01v8_lvt, the same size for the lower and the upper pull-down",
+  "inverter": ["INV_S", "INV_M"],
+  "inverter_note": "E3b definitions: INV_S nMOS 2/0.15, pMOS 0.42/4 (E4 cell); INV_M nMOS 0.42/0.15, pMOS 0.42/0.15",
+  "lower_divider": "W {0.42, 0.84, 1.68} x L {0.15, 0.5, 1, 2, 4, 8} um (P0 grid)",
+  "upper_divider": "the same 18 geometries, chosen independently of the lower divider",
+  "size": "2 x 3 x 5 x 2 x 18 x 18 = 19440 cells"
+ },
+ "cell_model": {
+  "lower": "P0 laws (law_predict.predict, setting pdk) at V_DS = V_sw,nom(k), sigma_delta of the pull-down of size k; feasibility: E2 rule (nominal bound at 30 uS <= 1.75 V, input map finite on x in [-0.12, 1]); supply node also V_sw,nom + D/a(1 y) <= 1.75 V",
+  "upper": "E3b laws (predict_upper, setting pdk) at V_DS = V_Y*,nom(inverter, k), sigma_delta_Y of inverter and pull-down k; feasibility: E3b rule (nominal bound at 30 uS <= 1.75 V); supply node also V_Y*,nom + D/a(1 y) <= 1.75 V",
+  "shared_data_line_residual": "input remap only: the map is M_a(x) = I_lo^-1(a G(x) D) from the lower nominal curve; an upper bound programmed at theta (G_up = I_up(M_0(theta))/D) switches at V* = I_up^-1(a I_up(M_0(theta))), so x_eff = (I_lo(V*)/(a D) - g_lo)/(g_hi - g_lo) and the residual is 15 (x_eff - theta) on the 16 threshold levels; it combines with the upper mismatch term in quadrature (both are means over the same thresholds); a non-finite residual makes the cell infeasible for the input remap",
+  "guards": {"dac_remap": 1.0, "supply": 0.91, "source": "P0d (2000 instances)"},
+  "area": "P0 footprint (L + 0.58)(W + 0.26) um^2 summed over the six transistors: lower divider, lower pull-down, upper divider, inverter nMOS and pMOS, upper pull-down",
+  "energy": "per cell and search after 1 y: lower and upper static energy as in P0 (remap I = a G D at V_SL = V_sp + D; supply I = G D at V_SL = V_sp + D/a; mean G over the 16 levels; 331.1 ns) plus the data line C_ox (W_lo L_lo + W_up L_up)(1 V)^2, C_ox = 8.3 fF/um^2"
+ },
+ "targets_lsb": [0.1, 0.2, 0.3],
+ "designs": {
+  "U": "uniform upsizing of the E4 cell: both dividers and both pull-downs W = 0.42 sqrt(k), L = 0.15 sqrt(k), k in {1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64}; INV_S; D 0.2 V; U(r*) = smallest k for which at least one node has max(lower, upper total) <= guard(node) r*; if both nodes do, the one with the smaller max",
+  "M": "cell-level co-design: smallest area with max(lower, upper total incl. residual) <= guard r*, feasible, and energy <= E(U(r*)); ties by energy",
+  "N": "naive cell-level co-design (ablation): as M but the upper total without the residual; evaluated in the system only where it differs from M",
+  "anchors": "P1 (0.42/0.15) and P3 (0.42/4), pull-down x1, INV_S, D 0.2 V: the E4 cells",
+  "no_solution": "if a target has no U or no M, it is reported and the criteria that need it count as failed"
+ },
+ "instrument": {
+  "procedure": "E4 build_instrument (2000 instances, E4 pool draws, so every design sees the same mismatch draws) once per circuit group (pull-down size, inverter) for all divider geometries of the group; a cell takes its L6T pool from the lower geometry and its UINV pool from the upper geometry of the same group; P1 and P3 are built in the (x1, INV_S) group with their E4 ids",
+  "checks": {
+   "C1": "E4 C1 (nominal full-branch SPICE DC versus pool inversion within 0.05 mV) for L6T and UINV of every geometry at every D used with it",
+   "C2": "E4 C2 for every cell (supply, ideal, t0 and the lower input remap exact within 0.001 LSB; the upper shared-data-line residual reported)",
+   "C3": "E4 C3 (I-V surface versus SPICE node voltage within 20 uV) for L6T and UINV of every geometry",
+   "C4": "sigma of V_sp of the 2000 instances within 15 % of the S4 design-phase prediction: L6T sigma_delta of the pull-down, UINV sigma_delta_Y of inverter and pull-down",
+   "C6": "E4 C6 (stored pools and chains versus raw SPICE) for every geometry",
+   "note": "LBUF pools are built by the unchanged E4 code but not used; their checks are reported only"
+  }
+ },
+ "system": {
+  "procedure": "E5.4 (job_e54 and post_e54 of experiments/E5_reliability_cost.py, unchanged) per cell with a copy of the E4 configuration (pull-down, inverter, D of the cell; cell set 6T2M) and the cell's instrument; full set: 5 datasets x 3 splits x 20 device seeds; conditions all and unif; nodes none, dac_remap, supply, ideal; the 13 E5 times",
+  "unclipped": "in addition, condition unif: per cell, type and node at 1 d, 30 d, 1 y, the rms of the bound errors of the bounds that were not clipped at programming, the clipped fraction, and the histogram of the threshold levels of the unclipped bounds",
+  "budgets": "time to an rms budget (rms without bound failures, E5 interpolation in log t) on the grid 1.00-2.00 LSB in steps of 0.05; array interval = the earlier of the two branch types for a node",
+  "workers": 2
+ },
+ "regression": {
+  "R0": "the rebuilt P1 and P3 pools equal the stored E4 instrument (v_sp, vg_c, nominal ln I: max abs difference <= 1e-9; dln (float32): <= 1e-6)",
+  "R0b": "the S4 system run reproduces the stored E5.4 curves of P1 and P3 (6T2M, both conditions, all nodes and times): n and bound failures equal, rms relative difference <= 1e-6",
+  "R1": "the design-phase lower-branch predictions of the three P0 co-design points equal the P0 design table within 1e-4 relative",
+  "R2": "the design-phase residual (maximum over the 16 levels and over 1 d, 30 d, 1 y) equals the E4 C2 shared-data-line residual of every cell within 0.002 LSB"
+ },
+ "criteria": {
+  "K1_laws_in_system": "condition unif, unclipped bounds, 1 y: for every evaluated cell, both types and the nodes dac_remap and supply, the system rms is within max(15 %, 0.02 LSB) of the prediction weighted with the cell's own histogram of threshold levels (laws, plus the residual for the upper bound with the input remap); passes if at least 90 % of these comparisons pass and every comparison of an M cell at its chosen node passes; the ideal node must be exact (<= 1e-9 LSB) on unclipped bounds",
+  "K2_targets_in_system": "every M(r*): system rms (unif, unclipped, 1 y, chosen node) <= 1.10 r* for both types",
+  "K3_payoff": "for every r*: A(M) <= 0.80 A(U) and E(M) <= E(U); and, with PCM noise (condition all, rms without bound failures, 1 y, each cell at its chosen node), M is within 0.02 LSB of U or better for both types",
+  "report_only": "N(r*) versus M(r*) (is the residual term needed); array intervals at 1.25, 1.5 and 1.75 LSB of every cell and node versus cell area; clipped fractions; P1 and P3",
+  "decision": "CONFIRMED if R0, R0b, R1, R2, the instrument checks (C1-C4, C6 for L6T and UINV), E5 C5, K1, K2 and K3 pass; otherwise the failures are reported and the claims are restricted to what passed"
+ },
+ "smoke": {"n_instances": 40, "datasets": ["iris", "wine"], "split_seeds": [0], "device_seeds": 1,
+           "note": "program check only; outcomes not interpreted; R0, R0b and K criteria need the full run"},
+ "not_modelled": ["match-line crosstalk and accuracy (E4 arms): the cells are compared by their bound errors only (E5.4)",
+                  "process corners and temperature (the system models are tt, 27 C; P0b covers PVT for the branches)",
+                  "replica-cell transistor mismatch, DAC and supply-DAC quantization (E5.2, E5.3)",
+                  "settling time and the pull-down capacitance on the divider node"],
+ "freeze": "this file, experiments/S4_cell_system.py and experiments/S4_protocol.md are hashed in run_info.json of every phase; nothing above is changed after the design phase starts"
+}

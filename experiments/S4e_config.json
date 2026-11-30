@@ -1,0 +1,74 @@
+{
+ "experiment": "S4e",
+ "name": "S4e_cell_system_fair_baseline",
+ "project": "PCM_aCAM",
+ "run_prefix": "S4e",
+ "plan_version": "1.0",
+ "title": "Cell-level co-design of the 6T2M cell against a programmable uniform-upsizing baseline that may scale only the inverter nMOS, compared at equal specification, evaluated with the E4/E5 machinery",
+ "why": [
+  "S4d (results/S4d_20261126_1844) gave CONFIRMED_0.1_0.2_0.3 with area ratios M*/U* of 0.35 (0.1 LSB) and 0.66 (0.2 and 0.3 LSB, the same cells). An independent audit found two ways in which the baseline was weaker than it needed to be: (1) its inverter scaling enlarged both devices, but sigma_delta_Y of INV_S comes almost entirely from the inverter nMOS (10.8 of 10.9 mV), so the pMOS (the larger footprint) was enlarged for nothing; (2) at 0.1 LSB U* was more accurate than M* (0.074 / 0.057 against 0.093 / 0.095 LSB), because U* was selected against the design error with the 0.91 supply guard while the system criterion allows 1.10 r*.",
+  "A post hoc design-phase analysis (experiments/S4d_posthoc_baseline_variants.py, results/S4d_posthoc_baseline_20261126_1958) added inverters with only the nMOS scaled to both search spaces and relaxed the U* error limit to 1.10 guard r* (variant C): area ratios 0.67 / 0.55 / 0.68. S4e freezes variant C and evaluates its new cells in the system, so that the area figure that goes into the paper is the one with the fairest baseline and is confirmed in the system."
+ ],
+ "reuse": {
+  "s4d_script": "experiments/S4d_cell_system.py",
+  "s4d_config": "experiments/S4d_config.json",
+  "s4d_run": "results/S4d_20261126_1844",
+  "s4d_cells": "results/S4d_20261126_1844/cells.json",
+  "posthoc_variants": "results/S4d_posthoc_baseline_20261126_1958/summary.json",
+  "posthoc_script": "experiments/S4d_posthoc_baseline_variants.py",
+  "s4c_script": "experiments/S4c_cell_system.py",
+  "s4c_run": "results/S4c_20261126_1703",
+  "s4c_cell_space": "results/S4c_20261126_1703/cell_space_c.csv",
+  "s4c_cells": "results/S4c_20261126_1703/cells.json",
+  "s4b_script": "experiments/S4b_cell_system.py",
+  "s4b_run": "results/S4b_20261126_1430",
+  "s4b_cells": "results/S4b_20261126_1430/cells.json",
+  "s4b_u_sweep": "results/S4b_20261126_1430/u_sweep.csv",
+  "s4b_units": "results/S4b_20261126_1430/system/units.json",
+  "s4_script": "experiments/S4_cell_system.py",
+  "s4_config": "experiments/S4_config.json",
+  "p0_script": "experiments/P0_codesign_probe.py",
+  "e4_config": "experiments/E4_config.json",
+  "e4_script": "experiments/E4_forest_system.py",
+  "e5_config": "experiments/E5_config.json",
+  "e5_script": "experiments/E5_reliability_cost.py",
+  "e3b_config": "experiments/E3b_config.json",
+  "p0_config": "experiments/P0_config.json",
+  "note": "cost model as S4c/S4d; instrument builder, checks, system procedure and bootstrap as S4d. Cells already evaluated in S4b, S4c or S4d are not rerun"
+ },
+ "inverters": {
+  "scaled_both": "INV_Sx<m>: both INV_S devices scaled by sqrt(m) in W and L (as S4d)",
+  "scaled_nmos": "INV_Sn<m>: only the INV_S nMOS scaled by sqrt(m) in W and L, pMOS 0.42/4 um kept; m in {2, 4, 8, 12} (nMOS W <= 7 um within the model bins)",
+  "set_u": ["INV_S", "INV_Sx2", "INV_Sx4", "INV_Sx8", "INV_Sx12", "INV_Sn2", "INV_Sn4", "INV_Sn8", "INV_Sn12"],
+  "set_m": ["INV_S", "INV_Sx2", "INV_Sx4", "INV_Sx8", "INV_Sx12", "INV_Sn2", "INV_Sn4", "INV_Sn8", "INV_Sn12", "INV_M"]
+ },
+ "targets_lsb": [0.1, 0.2, 0.3],
+ "designs": {
+  "U_star": "as S4d (dividers and pull-down of U(k), k on the S4b grid 1-256; D in {0.15, 0.2, 0.3} V; both nodes) with inverters set_u, and the error limit relaxed to 1.10 guard r* (equal specification: the system criterion K2 is 1.10 r*); corrected P_clip(top) <= 0.05 for both branches; smallest area, ties by E'",
+  "M_star": "as S4d (equal lower and upper dividers, 18 geometries, pull-down {1, 2, 4, 8, 16}, D {0.15, 0.2, 0.3}, both nodes) with inverters set_m; error <= guard r* (not relaxed), corrected P_clip(top) <= 0.05 for both branches, E' <= E'(U*(r*)); smallest area, ties by E'",
+  "reuse": "a design equal to an S4b, S4c or S4d cell (node, D, pull-down, inverter, dividers) reuses its system results; only new designs get instruments and system runs",
+  "no_solution": "reported; the criteria that need the missing design count as failed for that target"
+ },
+ "instrument": "as S4d; INV_Sx and INV_Sn inverters resolved by name in every phase",
+ "system": {"procedure": "as S4d (E5.4 job_e54 and post_e54, 300 single-seed units, memoized forest bounds, per-level counts under condition unif, level jobs sorted before summing)", "workers": 2},
+ "bootstrap": {"method": "as S4d (paired, stratified by dataset and split, the same weights for every cell); two-sided 95 % interval, the upper end is the bound", "replicates": 2000, "seed": 20261126},
+ "regression": {
+  "R1e": "(a) the S4d checks R1d (S4b U sweep at D = 0.2 V; 30 seeded equal-divider S4c rows) within 1e-9; (b) the S4d selections are reproduced when the S4d rules are applied to the S4e spaces restricted to the S4d inverters (same designs); (c) the post hoc variant C selections are reproduced (U* and M* areas within 1e-9 relative at every target)",
+  "R0e": "for every new instrument group that S4b, S4c or S4d also built, the pools and chains of the geometries both contain are identical (<= 1e-9; dln <= 1e-6); reported as not applicable if there is no such group",
+  "R2": "design-phase residual equals the E4 C2 residual of every new cell within 0.002 LSB",
+  "units": "the system units equal the S4b units (same order)"
+ },
+ "criteria": {
+  "K1_laws": "as S4d, on the new cells",
+  "K2_targets": "per target: M*(r*) and U*(r*) at their nodes reach system rms on all bounds (unif, 1 y) <= 1.10 r* for both types",
+  "K5_programmability": "per target: M*(r*) and U*(r*): at level 15 of both branches the Wilson 95 % lower bound of the measured clipped share (unif) <= 0.05; the point estimates are reported, and a point estimate above 0.05 is flagged",
+  "K3_payoff": "per target: A(M*) <= 0.80 A(U*), E'(M*) <= E'(U*), and with PCM noise (condition all, 1 y) the upper end of the bootstrap 95 % interval of rms(M*) - rms(U*) <= 0.02 LSB for both types",
+  "K7_model_new_cells": "as S4d, on the new cells",
+  "decision": "a target is CONFIRMED if the checks (R1e, R0e, R2, units, instrument checks, E5 C5), K1 and K7 pass and K2, K5 and K3 pass at that target. The run is labelled CONFIRMED_<targets>, or NOT CONFIRMED if no target is confirmed. Targets whose (M*, U*) pair equals that of another target are reported as not independent",
+  "report_only": "area split by device family; the unif-only comparison rms(M*) - rms(U*); law and static-proxy predictions against the system for the new cells; per-level clipping; intervals at 1.25/1.5/1.75 LSB with bootstrap 95 % intervals at 1.5 LSB"
+ },
+ "smoke": {"n_instances": 40, "datasets": ["iris", "wine"], "split_seeds": [0], "device_seeds": 2,
+           "note": "program check only; outcomes not interpreted"},
+ "not_modelled": ["match-line crosstalk and accuracy", "process corners and temperature (tt, 27 C only)", "replica-cell mismatch and DAC quantization", "settling, dynamic and match-line energy; the inverter energy assumes inputs uniform on [0, 1]; the capacitive energy term counts divider gates only", "inverter scaling beyond m = 12 (model bins)", "layout: area is a footprint proxy"],
+ "freeze": "this file, experiments/S4e_cell_system.py and experiments/S4e_protocol.md are hashed in run_info of every phase; nothing above is changed after the design phase starts; changes before any result are recorded in the protocol"
+}

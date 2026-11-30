@@ -1,0 +1,29 @@
+M_r010    equal True  measured 0.073 | laws -0% | proxy -61% | proxy + residual -54%
+B4_r010   equal True  measured 0.153 | laws -0% | proxy -62% | proxy + residual -59%
+M_r020    equal True  measured 0.153 | laws +1% | proxy -62% | proxy + residual -56%
+N_r020    equal False measured 0.902 | laws +18% | proxy -89% | proxy + residual +17%
+B4_r020   equal False measured 0.775 | laws +10% | proxy -84% | proxy + residual +9%
+B4_r030   equal False measured 0.773 | laws +10% | proxy -84% | proxy + residual +8%
+P1        equal True  measured 0.898 | laws +0% | proxy -20% | proxy + residual -20%
+P3        equal True  measured 0.129 | laws +5% | proxy -61% | proxy + residual -22%
+Mc_r020   equal False measured 0.231 | laws -16% | proxy -76% | proxy + residual -25%
+Nc_r020   equal False measured 0.421 | laws +9% | proxy -84% | proxy + residual +1%
+B4c_r020  equal False measured 0.380 | laws +5% | proxy -60% | proxy + residual -50%
+Mc_r030   equal False measured 0.293 | laws -9% | proxy -78% | proxy + residual -16%
+{
+ "laws": {
+  "equal_dividers_excl_P1_max_abs_rel": 0.046286150414799776,
+  "equal_dividers_excl_P1_mean_rel": 0.01278420917595463,
+  "all_max_abs_rel": 0.1822195009342753
+ },
+ "proxy": {
+  "equal_dividers_excl_P1_max_abs_rel": 0.620787789704486,
+  "equal_dividers_excl_P1_mean_rel": -0.616123970151961,
+  "all_max_abs_rel": 0.8880355377307667
+ },
+ "proxy_residual": {
+  "equal_dividers_excl_P1_max_abs_rel": 0.5924299574879962,
+  "equal_dividers_excl_P1_mean_rel": -0.47675811311814265,
+  "all_max_abs_rel": 0.5924299574879962
+ }
+}

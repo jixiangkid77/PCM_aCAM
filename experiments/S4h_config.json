@@ -1,0 +1,90 @@
+{
+ "experiment": "S4h",
+ "name": "S4h_cell_pvt_pcm_nonlinearity",
+ "project": "PCM_aCAM",
+ "run_prefix": "S4h",
+ "plan_version": "1.0",
+ "title": "Robustness of the equal-divider cell design: transistor process corners and temperature (both branches) and PCM read nonlinearity at the supply node (design model)",
+ "why": "S4b-S4g designed and confirmed the cells at tt, 27 C, with a linear PCM. (1) A reliability design method must hold over process corners and temperature; P0b covered the lower branch only, because the pMOS of the inverter was available at tt only. (2) At the supply node the PCM is read at D / a, i.e. about 0.6 V for D = 0.3 V after one year, while the PCM statistics were measured at 0.3 V; E3a showed that a nonlinear PCM degrades the supply node and leaves the input remap unchanged. The S4e headline baseline U* uses the supply node at 0.1 and 0.2 LSB.",
+ "reuse": {
+  "s4g_script": "experiments/S4g_cell_system.py",
+  "s4g_config": "experiments/S4g_config.json",
+  "s4g_run": "results/S4g_20261127_0130",
+  "s4g_cells": "results/S4g_20261127_0130/cells.json",
+  "s4g_ustar_space": "results/S4g_20261127_0130/ustar_space.csv",
+  "s4g_mstar_space": "results/S4g_20261127_0130/mstar_space.csv",
+  "s4e_script": "experiments/S4e_cell_system.py",
+  "s4c_script": "experiments/S4c_cell_system.py",
+  "s4b_script": "experiments/S4b_cell_system.py",
+  "s4b_run": "results/S4b_20261126_1430",
+  "s4b_cells": "results/S4b_20261126_1430/cells.json",
+  "s4_script": "experiments/S4_cell_system.py",
+  "s4_config": "experiments/S4_config.json",
+  "p0_script": "experiments/P0_codesign_probe.py",
+  "e4_config": "experiments/E4_config.json",
+  "e5_config": "experiments/E5_config.json",
+  "e3b_config": "experiments/E3b_config.json",
+  "e3b_script": "experiments/E3b_upper_branch.py",
+  "p0_config": "experiments/P0_config.json",
+  "e3a_config": "experiments/E3a_config.json",
+  "p0b_table": "results/P0b_20261125_1614/partA_table.csv",
+  "models_tt": "third_party/sky130_fd_pr_subset_e3b",
+  "note": "cost model (laws, residual, clipping with the shared-data-line offset, inverter static energy), spaces and the U*, M*, Mw* rules as S4g for D <= 0.3 V; occupancy as S4g"
+ },
+ "models": {
+  "subset_dir": "third_party/sky130_fd_pr_subset_pvt",
+  "lib_pattern": "sky130_subset_{corner}.lib.spice",
+  "built_with": "python -m pcm_acam.sky130_models <fd_pr checkout at f62031a1be9aefe902d6d54cddd6f59b57627436> third_party/sky130_fd_pr_subset_pvt tt ss ff --devices nfet_01v8,nfet_01v8_lvt,pfet_01v8",
+  "corner_meaning": "ss and ff are the correlated slow-slow and fast-fast corners of all three devices (nMOS and pMOS together)"
+ },
+ "pvt": {"corners": ["tt", "ss", "ff"], "temps_c": [-40, 27, 85],
+         "note": "all 9 points, as P0b (in P0b the worst point of 32 % of the feasible lower-branch designs was tt/-40 C or ff/27 C, not one of the four corner-temperature extremes)"},
+ "space": {"d_v": [0.15, 0.2, 0.3], "u": "as S4g U (k from the S4b U grid, pull-down by p0.pd_size(k) for both dividers, inverters set_u, both nodes)",
+           "m": "as S4g M (equal dividers from the P0 grid, pull-down factors of S4, inverters set_m, both nodes)"},
+ "inverters": {"set_u": ["INV_S", "INV_Sx2", "INV_Sx4", "INV_Sx8", "INV_Sx12", "INV_Sn2", "INV_Sn4", "INV_Sn8", "INV_Sn12"],
+               "set_m": ["INV_S", "INV_Sx2", "INV_Sx4", "INV_Sx8", "INV_Sx12", "INV_Sn2", "INV_Sn4", "INV_Sn8", "INV_Sn12", "INV_M"]},
+ "targets_lsb": [0.05, 0.1, 0.2, 0.3],
+ "occupancy_source": "S4g_config.json occupancy.hist_all (normalised per bound type)",
+ "pcm_nonlinearity": {
+  "model": "E3a (src/pcm_acam/pcm_iv.py): I(V) = A V0 sinh(V / V0), V0(G) = V0_ref (G / 12.5 uS)^beta, drift a uniform factor on the characteristic, programming by threshold verify at the PCM voltage D",
+  "node": "supply, linear rule V_SL(t) = V_sp,nom + D / a (the rule of the designed cells); the input remap does not depend on the nonlinearity (E3a)",
+  "branches": "both: lower branch with the pull-down switching point (sigma_delta of the pull-down), upper branch with the inverter switching point V_Y* (sigma of V_Y*); the same law (predict_supply) with each branch's divider curves",
+  "per_level": "e_nl(level)^2 = e_lin(level)^2 + LSB^2 [ms_supply(V0) - ms_supply(linear)], floored at 0, where ms_supply is predict_supply's mean square per level; the linear S4 law is kept exactly at V0 = inf",
+  "grid": {"v0_ref_v": [2.0, 1.0, 0.6, 0.4, 0.3, 0.2, 0.15], "beta": [-0.5, 0.0, 0.5], "note": "E3a grid; 21 points plus the linear PCM"},
+  "pvt": "tt, 27 C only"
+ },
+ "designs": {
+  "tt": "U*, M*, Mw* of S4g (D <= 0.3 V) at tt, 27 C; reproduced from the tt, 27 C space of this run (check R1h)",
+  "U_wc": "smallest area U cell that is feasible (bounds and supply headroom) at all 9 PVT points, with max over PVT of e_cell / guard <= 1.10 r* and max over PVT of the top-level clipping p_clip_top_c <= 0.05; ties by E' at tt, 27 C",
+  "M_wc": "smallest area M cell feasible at all 9 points with max over PVT of e_cell / guard <= r*, max clipping <= 0.05 and E' at tt, 27 C <= that of U_wc(r*) (no cap if U_wc does not exist); ties by E' at tt, 27 C (as P0b; E' at the other points is not computed)",
+  "Mw_wc": "as M_wc with the occupancy-weighted error e_w in place of e_cell",
+  "U_nl, M_nl, Mw_nl": "per point of the nonlinearity grid, as U*, M*, Mw* at tt, 27 C with the supply-node errors replaced by the nonlinear ones (remap rows unchanged); the energy cap of M_nl is E'(U_nl)",
+  "guards": "S4 guards (remap 1.00, supply 0.91), the tt bias of P0d, kept at every PVT point"
+ },
+ "regression": {
+  "R0h": "the tt, ss and ff files of the new model subset that also exist in third_party/sky130_fd_pr_subset_e3b or third_party/sky130_fd_pr_subset_corners are byte-identical to them, and sky130_subset_tt.lib.spice is identical to the E3b one",
+  "R1h": "(a) the tt, 27 C space of this run (explicit .temp 27) reproduces the S4g space rows (D <= 0.3 V) for e_cell, e_w, p_clip_top_c and energy2_fJ within 1e-9 (relative for the energy); (b) U*, M*, Mw* at tt, 27 C equal the S4g selections at all four targets",
+  "R2h": "at V0_ref = inf the nonlinear per-level correction is exactly zero, and predict_supply at V0 = inf reproduces the linear upper-branch supply law of E3b (e_rm1_sq) per level within 1e-9 relative"
+ },
+ "criteria": {
+  "checks": "R0h, R1h, R2h",
+  "H1_tt_signoff": "the tt designs U*(r*) and M*(r*) at the four targets (U* where it exists) keep max over PVT of e_cell / guard <= 1.10 r* and top-level clipping <= 0.05 at every PVT point. Decision TT_SIGNOFF_ROBUST if all hold, else TT_SIGNOFF_NOT_ROBUST (the failing cells and points are listed)",
+  "H2_pvt_payoff": "per target r* in {0.1, 0.2, 0.3}: U_wc and M_wc exist, A(M_wc) <= 0.80 A(U_wc) and E'(M_wc) <= E'(U_wc), both at tt, 27 C. Decision PVT_ADVANTAGE_<targets that pass> or PVT_ADVANTAGE_NONE. 0.05 LSB is reported",
+  "H3_pcm_nonlinearity": "per grid point and per target r* in {0.1, 0.2, 0.3}: U_nl and M_nl exist, A(M_nl) <= 0.80 A(U_nl) and E'(M_nl) <= E'(U_nl). Decision NL_ADVANTAGE_HOLDS if every grid point passes at every target; otherwise NL_ADVANTAGE_FAILS with the failing (grid point, target) pairs",
+  "reported": "for every tt design: e_cell / (guard r*), e_w / (guard r*) and clipping at each PVT point and the worst point; area cost A(X_wc) / A(X*); the nonlinear error of the tt U* cells per grid point and the largest V0_ref at which a supply-node tt U* misses 1.10 r*; Mw_wc and Mw_nl against M_wc and M_nl"
+ },
+ "known_before": [
+  "P0b: lower-branch errors at the input remap grow at ff and high temperature, and supply-node errors hardly change with PVT; the tt co-design points missed r* at ff/85 C. H1 is therefore likely to fail.",
+  "S4e Record: at 0.2 LSB the area ratio 0.55 relies on U* moving to the supply node, which relaxes the energy cap; with the same device at the remap node the ratio is about 0.68. If the nonlinearity pushes U* to the remap node, the energy cap of M* falls and H3 is not decided in advance.",
+  "No space at a PVT point other than tt, 27 C and no nonlinear selection has been computed before this plan."
+ ],
+ "not_modelled": [
+  "PCM temperature dependence (drift exponent, conductance and read noise versus temperature): the PCM statistics are from room temperature; only the transistors see the PVT point",
+  "system (forest) evaluation and Monte Carlo at PVT points or with a nonlinear PCM: S4h is a design-model study. The laws were checked by Monte Carlo at the 9 PVT points on the lower branch in P0b (52 of 54), and with a nonlinear PCM on the lower branch in E3a; the upper branch is checked by Monte Carlo at tt, 27 C only (E3b)",
+  "the guards are the tt biases (P0d)",
+  "the replica supply rule of E3a (only the linear rule of the designed cells is evaluated)",
+  "PCM read disturb; supply-node read voltages above 0.3 V remain extrapolations of the PCM statistics",
+  "as S4g: bound errors only; replica mismatch and DAC quantization; static energy with the capacitive term counting divider gates only; area is a footprint proxy"
+ ],
+ "freeze": "config, code and protocol are frozen before any space is computed; hashes in run_info.json of every phase"
+}

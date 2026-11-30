@@ -1,0 +1,78 @@
+{
+ "experiment": "S4b",
+ "name": "S4b_cell_system_corrected",
+ "project": "PCM_aCAM",
+ "run_prefix": "S4b",
+ "plan_version": "1.0",
+ "title": "Cell-level co-design of the 6T2M cell with a completed cost model (inverter static current, programmability), stronger baselines and paired confidence bounds, evaluated with the E4/E5 machinery",
+ "why": [
+  "S4 (results/S4_20261125_2338) confirmed the re-exposure laws in the system (K1) but its cost model missed two terms. (1) The upper-branch inverter draws static current from 1.8 V while its input sits between the rails; the co-design picked the minimum-size inverter INV_M, which draws up to 6.6 uA against 0.45 uA for INV_S (results/S4_posthoc_inv_20261126_0152), so the selected cells use 3-5 times the energy of uniform upsizing. (2) Threshold verify needs G = I_div / (D - delta); with D = 0.15 V and the minimum pull-down, 25 % of the top-level bounds exceeded g_max and were clipped, and the error on all bounds (0.229 / 0.234 LSB) missed 1.10 x 0.2 LSB.",
+  "A post hoc selection with both terms (results/S4_posthoc_cost_20261126_0155, pull-down offset only in the clipping term) gave area ratios M/U of 0.24 (0.1 LSB, against an extrapolated U), 0.56 (0.2 LSB) and 1.04 (0.3 LSB) at equal energy. S4b freezes the completed model, adds the divider-current term to the clipping model, checks that model against the clipping S4 measured, adds a re-exposure-unaware baseline, and evaluates every selected cell in the system on all bounds with paired confidence bounds."
+ ],
+ "reuse": {
+  "s4_script": "experiments/S4_cell_system.py",
+  "s4_config": "experiments/S4_config.json",
+  "s4_run": "results/S4_20261125_2338",
+  "s4_cells": "results/S4_20261125_2338/cells.json",
+  "s4_cell_space": "results/S4_20261125_2338/cell_space.csv",
+  "s4_u_sweep": "results/S4_20261125_2338/u_sweep.csv",
+  "s4_p1_unclipped": "results/S4_20261125_2338/system/P1/unclipped.json",
+  "e4_config": "experiments/E4_config.json",
+  "e4_script": "experiments/E4_forest_system.py",
+  "e5_config": "experiments/E5_config.json",
+  "e5_script": "experiments/E5_reliability_cost.py",
+  "e3b_config": "experiments/E3b_config.json",
+  "p0_config": "experiments/P0_config.json",
+  "p0_script": "experiments/P0_codesign_probe.py",
+  "p0_design_table": "results/P0_20261125_0024/design_table.csv",
+  "stored_e4_instrument": "results/E4_spice_20261017_0602/instrument.npz",
+  "stored_e5_curves": "results/E5_20261024_0210/e54_curves.csv",
+  "note": "the S4 cost model (CellModelLaws), the instrument builder and checks (build_group, instrument_pass), E4 build_instrument and checks, and E5 job_e54, post_e54, time_to_budget are used unchanged; S4b adds the two cost terms, the B4 proxy, per-seed jobs and per-level clipping counts"
+ },
+ "models": {"lib": "third_party/sky130_fd_pr_subset_e3b/sky130_subset_tt.lib.spice", "corner": "tt", "temp_c": 27},
+ "drift_factor": "a(t) = ((t + t0)/t0)^-0.049, t0 = 20 s; design quantities at 1 y",
+ "cell_space": "as S4: node {dac_remap, supply} x D {0.15, 0.2, 0.3} V x pull-down {1, 2, 4, 8, 16} x inverter {INV_S, INV_M} x lower divider (18) x upper divider (18) = 19440 cells",
+ "cost_model": {
+  "error": "S4 unchanged: P0 laws (lower), E3b laws (upper), shared-data-line residual for the upper bound with the input remap (quadrature); guards dac_remap 1.00, supply 0.91",
+  "area": "S4 unchanged (six-transistor footprint proxy)",
+  "energy": "E' = E_S4 + E_inv. E_S4: the S4 energy (static energy of both branches at the switching point after 1 y, plus data line). E_inv: static energy of the upper-branch inverter per search, I_DD x 1.8 V x 331.1 ns, averaged over the 16 threshold levels and over inputs x uniform on [0, 1] (101 points), from one ngspice DC run per (inverter, pull-down, upper divider, D, node): 16 upper branches (PCM as a resistor of conductance a(1 y) G(theta) from V_SL_hi to Y, divider nfet_01v8 with gate DL, unloaded inverter on Y from 1.8 V) and a probe divider at V_DS = V_Y*,nom that sets the data-line voltage of each input (input remap: I_probe = a G(x) D; supply: I_probe = G(x) D); V_SL_hi = V_Y*,nom + D (input remap) or V_Y*,nom + D / a(1 y) (supply)",
+  "programmability": "threshold verify programs G_k = I_div,k(V_target) / (V_SL,nom - V_sp,k), clipped above g_max = 25 uS. ln(G_k / G) = -sum_p s_p(I) z_p - lambda(I) delta - ln(1 - delta / D), with s_p and lambda from the divider sensitivities at I = G(theta) D and delta ~ N(0, sigma^2) (sigma_delta of the pull-down for the lower branch, sigma_delta_Y for the upper branch). P_clip(theta) = E_delta[1 - Phi((ln(g_max / G(theta)) + lambda delta + ln(1 - delta / D)) / sqrt(sum_p s_p^2))], delta >= D counted as clipped; quadrature over delta in +-6 sigma (2001 points). Constraint: P_clip at the top level (theta = 1) <= 0.05 for both branches",
+  "b4_proxy": "re-exposure-unaware designer (P0c B4 extended to the cell): error per branch = k x proxy; input remap proxy = 15 sqrt(mean_theta (G/dG)^2 sum_p s_p(G D)^2) (the absorbed divider mismatch at programming), supply proxy = sigma / D; k_r and k_s calibrated per branch type on the E4 minimum cell P1 from its S4 system values (unclipped bounds, uniform drift, 1 y); cell error = max of the two branches"
+ },
+ "targets_lsb": [0.1, 0.2, 0.3],
+ "designs": {
+  "U": "uniform upsizing of the E4 cell (both dividers and pull-downs W = 0.42 sqrt(k), L = 0.15 sqrt(k), INV_S, D 0.2 V), k in {1, 1.5, 2, 3, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 256}; U(r*) = smallest k for which at least one node has error <= guard r* (the smaller error if both); no programmability constraint (the baseline rule); its P_clip is reported",
+  "M": "smallest area in the cell space with error <= guard r*, P_clip(top) <= 0.05 for both branches, E' <= E'(U(r*)); ties by E'",
+  "N": "as M without the residual term; evaluated in the system only where it differs from M",
+  "B4": "as M with the B4 proxy error instead of the laws (same guards, programmability constraint and energy cap)",
+  "anchors": "P1 (0.42/0.15) and P3 (0.42/4), pull-down x1, INV_S, D 0.2 V",
+  "duplicates": "a design selected for several targets or roles is evaluated once; the criteria refer to it through the selection map",
+  "no_solution": "if a target has no U, M or B4, it is reported; M is then selected without the energy cap, and the criteria that need the missing design count as failed"
+ },
+ "instrument": "as S4 (E4 build_instrument, 2000 instances, E4 pool draws, one build per (pull-down, inverter) group; checks C1-C4, C6; LBUF reported only)",
+ "system": {
+  "procedure": "E5.4 (job_e54, post_e54 unchanged) per cell, 5 datasets x 3 splits x 20 device seeds, conditions all and unif, nodes none, dac_remap, supply, ideal, the 13 E5 times; jobs are single (dataset, split, seed) units so that per-seed accumulators are kept (E5.forest_bounds is memoized in the workers; it is deterministic); the curves are the sums over the jobs",
+  "per_level": "condition unif: unclipped statistics as in S4, plus per threshold level the number of all bounds and of clipped bounds",
+  "workers": 2
+ },
+ "bootstrap": {"method": "paired, stratified by (dataset, split): the 20 device seeds of each stratum resampled with replacement, the same draw for every cell", "replicates": 2000, "seed": 20261126, "level": 0.95},
+ "regression": {
+  "R0": "P1 and P3 pools rebuilt in the (x1, INV_S) group equal the stored E4 instrument (as S4)",
+  "R0b": "P1 and P3 system curves reproduce the stored E5.4 curves: n and bound failures equal, rms relative difference <= 1e-6",
+  "R1": "with the two added terms ignored, the S4b design phase reproduces S4: every row of the S4 cell space (error, residual, area, energy) and of the S4 U sweep within 1e-9 relative, and the S4 selections of M, U and N",
+  "R2": "the design-phase residual equals the E4 C2 shared-data-line residual of every cell within 0.002 LSB (as S4)",
+  "C_clip": "check of the programmability model against S4 before it is used: for the six distinct S4 cells (M_r010, M_r020, U_r020, U_r030, P1, P3), both branch types and threshold levels 13, 14, 15, the predicted clipped share versus the share measured in S4 (lower bound: 1 - unclipped count of the cell / largest unclipped count among the S4 cells at that level); a comparison passes if the difference is <= max(0.03, 0.25 x measured); C_clip passes if >= 80 % of the 36 comparisons pass"
+ },
+ "criteria": {
+  "K1_laws_in_system": "as S4: condition unif, unclipped bounds, 1 y, every cell, both types, nodes dac_remap and supply: |system - prediction| <= max(0.15 x prediction, 0.02 LSB) for >= 90 % of the distinct comparisons and for every M cell at its node; ideal node <= 1e-9 LSB on unclipped bounds",
+  "K2_targets_on_all_bounds": "every M(r*) at its node: system rms on all bounds (condition unif, rms without bound failures, 1 y) <= 1.10 r* for both types",
+  "K3_payoff": "per target: A(M) <= 0.80 A(U), E'(M) <= E'(U), and with PCM noise (condition all, rms without bound failures, 1 y, each cell at its node) the 95 % bootstrap upper bound of rms(M) - rms(U) <= 0.02 LSB for both types",
+  "K4_vs_B4": "B4 is worse than M at one target or more (in the system, condition unif, all bounds, 1 y: misses 1.10 r* for a type, or needs >= 20 % more area than M), and at no target does B4 meet 1.10 r* for both types with >= 10 % less area than M",
+  "decision": "CONFIRMED if R0, R0b, R1, R2, C_clip, the instrument checks, E5 C5, K1, K2, K3 at all three targets and K4 pass. CONFIRMED_TIGHT if everything passes except K3 at 0.3 LSB (the S4 post hoc selection predicted no area gain there): the gain is claimed for 0.1 and 0.2 LSB only. Otherwise NOT CONFIRMED, with the failures reported and the claims restricted",
+  "report_only": "N versus M; energy split (S4 terms, inverter); predicted versus measured clipping per level for every S4b cell; array intervals at 1.25/1.5/1.75 LSB with bootstrap 95 % intervals at 1.5 LSB; P1 and P3"
+ },
+ "smoke": {"n_instances": 40, "datasets": ["iris", "wine"], "split_seeds": [0], "device_seeds": 2,
+           "note": "program check only; outcomes not interpreted"},
+ "not_modelled": ["match-line crosstalk and accuracy", "process corners and temperature (tt, 27 C only)", "replica-cell mismatch and DAC quantization", "settling, dynamic and match-line energy; the inverter energy assumes inputs uniform on [0, 1]"],
+ "freeze": "this file, experiments/S4b_cell_system.py and experiments/S4b_protocol.md are hashed in run_info of every phase; nothing above is changed after the design phase starts; changes before any result are recorded in the protocol"
+}

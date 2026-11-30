@@ -1,0 +1,57 @@
+{
+ "experiment": "S4mc",
+ "name": "S4mc_s4m_checks",
+ "project": "PCM_aCAM",
+ "run_prefix": "S4mc",
+ "plan_version": "1.0",
+ "title": "Completion of the S4m checks: exhaustive minimality of the 25-point selections and Monte Carlo of the level-14 clipping at the deciding points",
+ "why": "The S4m audits left two checks unfinished. (1) Minimality: the 25-point selections were found by lazy evaluation (a row is evaluated point by point until it fails); the level-14 values of the smaller rows at the PVT points were not stored, so no one could verify from the records that no smaller row meets the rules. (2) Programmability at the PVT points: the clipping model (c14) decides the baseline and, partly, the co-design, but it was checked by Monte Carlo only at tt and only for level 15 in earlier runs; at the deciding PVT points neither clipping nor the per-level ordering of clipping was checked.",
+ "reuse": {
+  "s4m_script": "experiments/S4m_level15.py",
+  "s4m_config": "experiments/S4m_config.json",
+  "s4m_run": "results/S4m_20261130_0437",
+  "s4l_script": "experiments/S4l_window.py",
+  "s4j_script": "experiments/S4j_pvt_extended.py",
+  "s4j_config": "experiments/S4j_config.json",
+  "s4h_script": "experiments/S4h_pvt_pcm.py",
+  "s4_config": "experiments/S4_config.json",
+  "note": "cost model, W14 rules (e14, c14 <= 0.05, guards, 1.10 r* for U, energy cap and ties on the largest E' over the 25 points), the 25 PVT points and the nonlinear correction (V0_ref 1 V, beta 0) exactly as S4m"
+ },
+ "candidates": {
+  "definition": "for each variant (linear: e14; nonlinear: e14_nl), target (0.1, 0.2, 0.3 LSB) and family (U, M): every row of the S4m tt space that meets the W14 rule at tt (error limit and c14 <= 0.05) and whose area is at most that of the S4m selection (1e-12); tt27 is one of the 25 points, so a row that fails at tt cannot be selected",
+  "sets": {"main": [0.2, 0.3], "low": [0.1]},
+  "known_size": "118 rows for the main set and 279 for the low set, 387 distinct rows (counted from the S4m tt space while writing this plan)"
+ },
+ "evaluation": "every candidate row at every one of the 25 points (no early stop): feasibility, e14, e14_nl, e_cell, c13, c14, c15, the level with the largest model clipping among levels 0-14 (both branches), and E' (static energy with the inverter energy at the point); one CSV per point; points can be split between processes",
+ "monte_carlo": {
+  "procedure": "S4j procedure (PDK mismatch of divider, pull-down and inverter; per-instance divider I-V at the instance's own switching point) at the point's corner, temperature and VDD; programming by threshold verify at t0 (V_SL = V_sp,nom + D, both nodes): lower branch G_i = I_i(M0(theta); V_DS = V_sw,i) / (V_SL - V_sw,i) with M0 from the nominal lower divider at V_sw,nom; upper branch with the same data-line voltages M0(theta) (shared data line), its own divider at V_DS = V*_Y,i and V_SL,hi = V*_Y,nom + D; a bound is clipped if G_i > G_MAX = 25 uS; measured share per level",
+  "n_instances": 2000,
+  "smoke_n": 20,
+  "base_seed": 20261201,
+  "cells_selected": "every distinct hardware cell (node-independent: D, pull-down, inverter, divider) of the S4m 25-point selections at 0.2 and 0.3 LSB (linear and nonlinear), at its worst-clipping point (largest c14 over the 25 points, as reported by S4m) and at tt27",
+  "cells_rejected": "for each variant, target (0.2, 0.3 LSB) and family: among the candidates smaller than the selection that meet the error limit at all 25 points (and, for M, the energy cap) but exceed c14 = 0.05 at some point, the one with the largest area (ties: lowest E'); at its worst-clipping point; distinct hardware and point only once",
+  "tolerance": "|c14_model - c14_MC| <= max(0.015, 0.25 c14_MC) per branch; c14 of a cell is the larger of the two branches"
+ },
+ "checks": {
+  "R1c": "at tt27 every candidate row reproduces the S4m tt space (area, energy_fJ, e_cell, p_clip_top_c, e14, c14, e_cell_nl, e14_nl) within 1e-12",
+  "R2c": "Monte Carlo: nominal switching point equal to the design model within 1e-6 V; non-finite programmed conductances <= 1 % per branch and point",
+  "R3c": "the recomputed selections reproduce the S4m-reported worst-case quantities of the selected rows (e_max_over_limit, clip_max, energy2_wc, worst points) within 1e-9 where the rows are the same"
+ },
+ "criteria": {
+  "N1_minimality": "selections recomputed from the stored per-point values by a separate routine (rules as S4m) equal the S4m selections for linear and nonlinear at 0.2 and 0.3 LSB. Decision MINIMALITY_CONFIRMED or MINIMALITY_FAILS_<variant>_<target> (with the corrected selections and ratios)",
+  "N1_low_reported": "the same for 0.1 LSB, reported only",
+  "N2_top_level": "for every selected row at every point the model clipping of levels 0-14 is largest at level 14 (within 1e-12). Decision TOP_LEVEL_BINDS or TOP_LEVEL_FAILS (count of rows and points where another level is larger is reported for all candidates)",
+  "N3_clip_model": "every Monte Carlo comparison within tolerance. Decision CLIP_MODEL_HOLDS_AT_PVT or CLIP_MODEL_FAILS_AT_PVT_<n>",
+  "N4_clip_decisions": "selected cells: Wilson 95 % lower bound of the measured c14 <= 0.05; rejected cells: Wilson 95 % upper bound >= 0.05 (decision not contradicted by the Monte Carlo). Decision CLIP_DECISIONS_CONSISTENT or CLIP_DECISIONS_INCONSISTENT_<cells>",
+  "gate": "decisions only if R1c, R2c and (for N1) R3c pass; a failing R3c is reported with the differing quantities"
+ },
+ "known_before": [
+  "S4m selections, worst points and audit findings (S4m_protocol.md Record); the candidate counts above.",
+  "The S4j Monte Carlo of the error laws at the worst points took about 50 s (lower) and 105 s (upper) per 1000 instances."
+ ],
+ "not_modelled": [
+  "as S4m: design model, isothermal, no PCM temperature dependence, static energy, footprint area, no forest-system evaluation",
+  "the Monte Carlo checks programmability (clipping) only, not the drift errors"
+ ],
+ "freeze": "config, code and protocol are frozen before init; hashes in run_info of every phase"
+}

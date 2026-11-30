@@ -1,0 +1,74 @@
+{
+ "experiment": "P0d",
+ "name": "P0d_predictor_bias",
+ "project": "PCM_aCAM",
+ "run_prefix": "P0d",
+ "plan_version": "1.0",
+ "title": "Bias of the re-exposure laws against a large Monte Carlo sample, to set the guard band of the co-design",
+ "why": "In P0 (draw stream 1) the laws read 2-11 % below the 300-instance Monte Carlo; in P0c (stream 2) 1-11 % above. The sign follows the draw (all conditions share the same instances), so the 0.95 guard band of P0c was set from sampling noise. A 2000-instance sample with bootstrap intervals separates bias from noise.",
+ "conditions": [
+  {
+   "id": "D1",
+   "w_div_um": 0.84,
+   "l_div_um": 2.0,
+   "pd_k": 1,
+   "d_v": 0.3,
+   "role": "O and P0 M point at 0.1 LSB"
+  },
+  {
+   "id": "D2",
+   "w_div_um": 0.84,
+   "l_div_um": 1.0,
+   "pd_k": 1,
+   "d_v": 0.15,
+   "role": "O and P0 M point at 0.2 LSB"
+  },
+  {
+   "id": "D3",
+   "w_div_um": 0.42,
+   "l_div_um": 1.0,
+   "pd_k": 1,
+   "d_v": 0.3,
+   "role": "O and P0 M point at 0.3 LSB"
+  },
+  {
+   "id": "D4",
+   "w_div_um": 0.84,
+   "l_div_um": 4.0,
+   "pd_k": 1,
+   "d_v": 0.15,
+   "role": "P0c Mg point at 0.1 LSB"
+  },
+  {
+   "id": "D5",
+   "w_div_um": 0.42,
+   "l_div_um": 0.15,
+   "pd_k": 8,
+   "d_v": 0.3,
+   "role": "supply-node design (unconstrained M point at 0.2 LSB)"
+  },
+  {
+   "id": "D6",
+   "w_div_um": 0.42,
+   "l_div_um": 0.15,
+   "pd_k": 1,
+   "d_v": 0.2,
+   "role": "minimum size B1"
+  }
+ ],
+ "monte_carlo": {
+  "procedure": "experiments/E2_law_validation.py predict + mc on a generated configuration",
+  "n_instances": 2000,
+  "base_seed": 20261125,
+  "rng_stream": 3
+ },
+ "metric": "one-year rms, PDK mismatch in both devices, both nodes; 95 % bootstrap interval of the Monte Carlo rms (2000 resamples of instances, seed 20261125)",
+ "bias": "relative bias b = pred/MC - 1 per condition and node (12 values); pooled bias = mean of b; 95 % interval by bootstrap over instances (the same resample applied to all conditions, since they share instances)",
+ "rule": {
+  "G0": "if the 95 % interval of the pooled remap bias contains a value >= -0.03 (the laws do not read low by more than 3 %), no guard band: the co-design uses the laws directly (guard 1.00)",
+  "G1": "otherwise guard = 1 + lower end of the interval of the pooled remap bias (e.g. a bias interval [-0.08, -0.05] gives guard 0.92)",
+  "targets": "additionally reported: whether D1-D3 meet 0.1, 0.2, 0.3 LSB at the upper end of their 95 % interval",
+  "then": "the P0c decision is re-evaluated with the guard from this rule (Mg recomputed, O unchanged); reported as a second, explicitly labelled evaluation next to the frozen P0c verdict, which stays WEAK"
+ },
+ "freeze": "this file, experiments/P0d_predictor_bias.py and experiments/P0d_protocol.md are hashed in run_info.json before the Monte Carlo run"
+}

@@ -1,0 +1,130 @@
+{
+ "experiment": "S4f",
+ "name": "S4f_cell_system_attribution",
+ "project": "PCM_aCAM",
+ "run_prefix": "S4f",
+ "plan_version": "1.0",
+ "title": "Does modelling re-exposed mismatch change the cell that a designer signs off? Law-based and proxy-based selection under the same programmability limit and energy cap, evaluated with the E4/E5 machinery",
+ "why": [
+  "S4e (results/S4e_20261126_2055) confirmed that an equal-divider co-design M* needs about two thirds of the area of the smallest programmable uniform-upsizing cell U*, but both designs are sized by the programmability limit, and the attribution of the gain to modelling re-exposed mismatch was not tested (S4c: a proxy designer chose the same cell at 0.1 LSB in a smaller space).",
+  "A design-model exploration before this plan (experiments/S4f_explore_design.py -> results/S4f_explore_20261126_2231; no instrument or system result) found that in the S4e space (D <= 0.3 V) a designer B* who signs off with the static-mismatch proxy calibrated on P1 (with the shared-data-line residual), under the same clipping limit and energy cap, selects cells whose law-predicted error exceeds the target by 1.11 (0.1 LSB), 1.35 (0.2 LSB), 1.13 (0.3 LSB) and 1.95 (0.05 LSB). Two of those cells were already evaluated in the system (B*(0.05) = Mstar_r010, B*(0.1) = Mstare_r020); B*(0.2), B*(0.3) and M*(0.05) are new. S4f evaluates the new cells and tests whether the sign-off of each designer holds in the system."
+ ],
+ "reuse": {
+  "s4e_script": "experiments/S4e_cell_system.py",
+  "s4e_config": "experiments/S4e_config.json",
+  "s4e_run": "results/S4e_20261126_2055",
+  "s4e_cells": "results/S4e_20261126_2055/cells.json",
+  "exploration": "results/S4f_explore_20261126_2231/summary.json",
+  "exploration_script": "experiments/S4f_explore_design.py",
+  "s4d_script": "experiments/S4d_cell_system.py",
+  "s4d_config": "experiments/S4d_config.json",
+  "s4d_run": "results/S4d_20261126_1844",
+  "s4d_cells": "results/S4d_20261126_1844/cells.json",
+  "s4c_script": "experiments/S4c_cell_system.py",
+  "s4c_run": "results/S4c_20261126_1703",
+  "s4c_cell_space": "results/S4c_20261126_1703/cell_space_c.csv",
+  "s4c_cells": "results/S4c_20261126_1703/cells.json",
+  "s4b_script": "experiments/S4b_cell_system.py",
+  "s4b_run": "results/S4b_20261126_1430",
+  "s4b_cells": "results/S4b_20261126_1430/cells.json",
+  "s4b_u_sweep": "results/S4b_20261126_1430/u_sweep.csv",
+  "s4b_units": "results/S4b_20261126_1430/system/units.json",
+  "s4_script": "experiments/S4_cell_system.py",
+  "s4_config": "experiments/S4_config.json",
+  "p0_script": "experiments/P0_codesign_probe.py",
+  "e4_config": "experiments/E4_config.json",
+  "e4_script": "experiments/E4_forest_system.py",
+  "e5_config": "experiments/E5_config.json",
+  "e5_script": "experiments/E5_reliability_cost.py",
+  "e3b_config": "experiments/E3b_config.json",
+  "p0_config": "experiments/P0_config.json",
+  "note": "cost model, spaces and U*/M* rules as S4e; instrument builder, checks, system procedure and bootstrap as S4e. Cells already evaluated in S4b-S4e are not rerun"
+ },
+ "inverters": {
+  "scaled_both": "INV_Sx<m>: both INV_S devices scaled by sqrt(m) in W and L (as S4d)",
+  "scaled_nmos": "INV_Sn<m>: only the INV_S nMOS scaled by sqrt(m) in W and L, pMOS 0.42/4 um kept; m in {2, 4, 8, 12} (nMOS W <= 7 um within the model bins)",
+  "set_u": [
+   "INV_S",
+   "INV_Sx2",
+   "INV_Sx4",
+   "INV_Sx8",
+   "INV_Sx12",
+   "INV_Sn2",
+   "INV_Sn4",
+   "INV_Sn8",
+   "INV_Sn12"
+  ],
+  "set_m": [
+   "INV_S",
+   "INV_Sx2",
+   "INV_Sx4",
+   "INV_Sx8",
+   "INV_Sx12",
+   "INV_Sn2",
+   "INV_Sn4",
+   "INV_Sn8",
+   "INV_Sn12",
+   "INV_M"
+  ]
+ },
+ "targets_lsb": [
+  0.05,
+  0.1,
+  0.2,
+  0.3
+ ],
+ "designs": {
+  "U_star": "as S4d (dividers and pull-down of U(k), k on the S4b grid 1-256; D in {0.15, 0.2, 0.3} V; both nodes) with inverters set_u, and the error limit relaxed to 1.10 guard r* (equal specification: the system criterion K2 is 1.10 r*); corrected P_clip(top) <= 0.05 for both branches; smallest area, ties by E'",
+  "M_star": "as S4d (equal lower and upper dividers, 18 geometries, pull-down {1, 2, 4, 8, 16}, D {0.15, 0.2, 0.3}, both nodes) with inverters set_m; error <= guard r* (not relaxed), corrected P_clip(top) <= 0.05 for both branches, E' <= E'(U*(r*)); smallest area, ties by E'",
+  "B_star": "designer who does not model re-exposure: the same space as M*, error = residual-aware static proxy (input remap: max(k_L6T proxy_L6T, sqrt((k_UINV proxy_UINV)^2 + residual_rms^2)); supply: max of the two scaled proxies; proxies and k from S4b, calibrated once on P1) <= guard r*, the same clipping limit and energy cap E'(U*(r*)); smallest area, ties by E'",
+  "no_U": "where no U* exists (expected at 0.05 LSB) the energy cap is not applied; the M*-versus-U* criteria count as failed there (report only)",
+  "reuse": "a design equal to an S4b-S4e cell reuses its system results; only new designs get instruments and system runs"
+ },
+ "instrument": "as S4d; INV_Sx and INV_Sn inverters resolved by name in every phase",
+ "system": {
+  "procedure": "as S4d (E5.4 job_e54 and post_e54, 300 single-seed units, memoized forest bounds, per-level counts under condition unif, level jobs sorted before summing)",
+  "workers": 2
+ },
+ "bootstrap": {
+  "method": "as S4d (paired, stratified by dataset and split, the same weights for every cell); two-sided 95 % interval, the upper end is the bound",
+  "replicates": 2000,
+  "seed": 20261126
+ },
+ "regression": {
+  "R1f": "(a) the S4d checks R1d within 1e-9; (b) the S4e selections of U* and M* at 0.1-0.3 LSB are reproduced (same designs); (c) the exploration (D <= 0.3 V, divider-gate energy) is reproduced: U*, M* and B* areas within 1e-4 relative at all four targets",
+  "R0f": "for every new instrument group that S4b-S4e also built, the shared pools and chains are identical (<= 1e-9; dln <= 1e-6)",
+  "R2": "design-phase residual equals the E4 C2 residual of every new cell within 0.002 LSB",
+  "units": "the system units equal the S4b units (same order)"
+ },
+ "criteria": {
+  "K1_laws": "as S4e, on the new cells",
+  "K7_model_new_cells": "as S4e, on the new cells",
+  "K9_signoff_accuracy": "for every selected M* and B* cell (all four targets; reused and new): system error (all bounds, unif, 1 y, worse type, at the cell's node) within 15 % of the law-based design error; and for every B* cell the system error is at least 1.30 times the proxy-based design error",
+  "K10_consequence_new_cells": "B*(0.2) misses 1.10 x 0.2 LSB in the system and M*(0.05) meets 1.10 x 0.05 LSB (both cells are new); B*(0.3) against 0.3 LSB is reported",
+  "M_vs_U": "K2, K5, K3 per target as S4e (reported; 0.1-0.3 LSB reuse the S4e cells, 0.05 LSB has no U*)",
+  "decision": "ATTRIBUTION_CONFIRMED if R1f, R0f, R2, units, the instrument checks, E5 C5, K1, K7, K9 and K10 pass; otherwise ATTRIBUTION_NOT_CONFIRMED",
+  "known_before_freeze": "system results of B*(0.05) = Mstar_r010 (0.093 / 0.095 LSB) and B*(0.1) = Mstare_r020 (0.106 / 0.109 LSB) and of M*(0.1-0.3) were known; K10 uses only new cells",
+  "report_only": "exploration with D up to 0.5 V and with gate energy (design model only); per-level clipping; intervals"
+ },
+ "smoke": {
+  "n_instances": 40,
+  "datasets": [
+   "iris",
+   "wine"
+  ],
+  "split_seeds": [
+   0
+  ],
+  "device_seeds": 2,
+  "note": "program check only; outcomes not interpreted"
+ },
+ "not_modelled": [
+  "match-line crosstalk and accuracy",
+  "process corners and temperature (tt, 27 C only)",
+  "replica-cell mismatch and DAC quantization",
+  "settling, dynamic and match-line energy; the inverter energy assumes inputs uniform on [0, 1]; the capacitive energy term counts divider gates only",
+  "inverter scaling beyond m = 12 (model bins)",
+  "layout: area is a footprint proxy"
+ ],
+ "freeze": "this file, experiments/S4f_cell_system.py and experiments/S4f_protocol.md are hashed in run_info of every phase; nothing above is changed after the design phase starts; changes before any result are recorded in the protocol"
+}

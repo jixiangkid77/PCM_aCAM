@@ -1,0 +1,37 @@
+{
+ "experiment": "P0c",
+ "name": "P0c_strong_baselines",
+ "project": "PCM_aCAM",
+ "run_prefix": "P0c",
+ "plan_version": "1.0",
+ "title": "Is the law-based co-design (M) better than the strongest baselines a designer could use without the re-exposure laws, and how far is it from the Monte Carlo optimum?",
+ "inputs": {
+  "p0_run": "results/P0_20261125_0024",
+  "p0_files": ["design_table.csv", "decision_area.json"],
+  "note": "same design space, feasibility, area and energy models as P0 (P0_config.json); the P0 tables are read and their SHA-256 recorded"
+ },
+ "targets_lsb": [0.1, 0.2, 0.3],
+ "energy_cap": "for each target, the energy of the P0 B2 point (705, 721, 734 fJ for 0.1, 0.2, 0.3 LSB); every design compared below must not exceed it",
+ "guard_band": "a design chosen from a prediction or a proxy must have predicted (or proxy) rms <= 0.95 r*; set from the P0 observation that the laws read 2-11 % low",
+ "contenders": {
+  "Mg": "law-based co-design with the guard band: smallest-area design of the P0 space with predicted rms <= 0.95 r* and energy <= cap",
+  "B4": "static-proxy designer (knows that mismatch matters after compensation, does not know which part returns): same space, same search, same guard band, but the error model is a calibrated static-mismatch proxy: input remap  e = k_r * 15 sqrt(mean_theta (G/dG)^2 sum_p s_p(I)^2) (the absorbed input-referred mismatch at programming); supply  e = k_s * sigma_delta / D; k_r and k_s calibrated once on the minimum-size design B1 (0.42/0.15, pull-down x1, D 0.2 V) from its Monte Carlo rms in stage 1",
+  "B5": "Monte Carlo-in-the-loop heuristic designer (the usual practice without a predictor): two sub-spaces simulated in full with Monte Carlo: input remap with minimum-width divider W 0.42 um, L in {0.15, 0.5, 1, 2, 4, 8} um, minimum pull-down, D in {0.15, 0.2, 0.3}; supply with minimum divider 0.42/0.15, pull-down x{1, 2, 4, 8, 16}, D in {0.15, 0.2, 0.3}; picks the smallest-area design whose Monte Carlo rms <= r* and energy <= cap",
+  "O": "Monte Carlo reference optimum: the smallest-area design with Monte Carlo rms <= r* and energy <= cap among every design simulated in P0c (Mg, B4, B5 sub-spaces) plus all designs of the P0 space with area < A(Mg) and predicted rms <= 1.25 r* (the laws read low in every case so far, so a design predicted above 1.25 r* is not expected to meet r*)"
+ },
+ "monte_carlo": {
+  "procedure": "experiments/E2_law_validation.py predict + mc phases on generated configurations, as in P0 (300 instances, E2 checks C1-C7, the same instance draws for every condition)",
+  "base_seed": 20261125,
+  "rng_stream": 2,
+  "stage1": "B5 sub-spaces (contains B1) and the three Mg designs",
+  "stage2": "B4 picks and the O candidates not yet simulated"
+ },
+ "criteria": {
+  "K1_accuracy": "Mg meets r* in Monte Carlo at all three targets",
+  "K2_regret": "A(Mg) <= 1.10 A(O) at all three targets",
+  "K3_vs_proxy": "B4 is worse than Mg at one target or more: its pick misses r* by more than 10 % in Monte Carlo, or needs >= 20 % more area; and at no target does B4 meet r* with >= 10 % less area than Mg",
+  "K4_vs_MC_heuristic": "A(Mg) <= A(B5) at all three targets (savings reported); the number of Monte Carlo simulations B5 needs is reported against the 3 confirmations of Mg",
+  "decision": "STRONG if K1-K4 all pass: the laws are the reason for the gain (the co-design is claimed against the strongest baselines). PARTIAL if K1 and K2 pass but K3 or K4 fails: the co-design is claimed as a cost reduction (same designs as Monte Carlo search, without the Monte Carlo loop), not as an area gain. WEAK if K1 or K2 fails: the predictor is not good enough for sizing; the guard band or the claim is revised before any further experiment."
+ },
+ "freeze": "this file, experiments/P0c_strong_baselines.py and experiments/P0c_protocol.md are hashed in run_info.json; nothing above is changed after stage 1 starts"
+}

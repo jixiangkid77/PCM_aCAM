@@ -74,6 +74,24 @@ Classes and gates are those of the frozen plans; the full records are in each ru
 | E5 | Without PCM noise, one year after programming, the input remap leaves 15.3 % of the lower bounds of the short divider more than 1 LSB off and the supply node 6.4 % of those of the long divider, against 1.5 % and 0.2 % from clipping alone. With the PCM noise model, an rms error budget of 1.5 LSB is exceeded for the short divider after 23 days (input remap), 90 days (supply node) and 240 days (ideal scaling). 256 replica cells and an 8-bit supply converter each add less than 0.1 LSB rms. |
 | E6 | After one year, the upper-bound branch of the 6T2M cell settles within 0.01 LSB in up to 141 ns (input remap) or 126 ns (supply node), against up to 77 ns at t0 and a sense time of 331 ns for 16 cells; the gain-stage lower branch needs 271-310 ns at any time. In the 6T2M cell the supply node needs 1.86-2.05 times the static search energy of the input remap after one year. The input remap rewrites a table of 2^8 entries of 10 or 9 bits per cell type (6T2M or gain stage) at each of the 61-64 updates of the first year; the supply node changes two 8-bit supply codes. |
 
+## Co-design experiments (P0-S1)
+
+The co-design and sign-off experiments of the revised manuscript use the E-series laws as a cost model. Each has a plan (`experiments/<step>_config.json`), a written protocol in the repository (`experiments/<step>_protocol.md`; a "Record" section with the run, corrections, decisions, audit findings and post hoc analyses was appended after each run, nothing above it was changed) and a main script; the hashes of plan, protocol and code are recorded in the `run_info*.json` of every phase. Post hoc scripts (`*_posthoc_*.py`) and design-model explorations (`*_explore_*.py`) are not part of any plan.
+
+| step | question | main script | run of record |
+|---|---|---|---|
+| P0, P0b-P0d | co-design probe, robustness, strong baselines, bias of the laws (guards) | `P0_codesign_probe.py`, `P0b_codesign_robustness.py`, `P0c_strong_baselines.py`, `P0d_predictor_bias.py` | `P0_20261125_0024`, `P0b_20261125_1614`, `P0c_20261125_0046`, `P0d_20261125_0116` |
+| S4-S4c | cell-level co-design with the full cost model (inverter energy, programmability, shared-data-line offset) and forest systems | `S4_cell_system.py`, `S4b_cell_system.py`, `S4c_cell_system.py` | `S4_20261125_2338`, `S4b_20261126_1430`, `S4c_20261126_1703` |
+| S4d, S4e | comparison with programmable uniform-upsizing baselines, system confirmation | `S4d_cell_system.py`, `S4e_cell_system.py` | `S4d_20261126_1844`, `S4e_20261126_2055` |
+| S4f, S4g | attribution, recalibrated proxy, occupancy-weighted sign-off, D range | `S4f_cell_system.py`, `S4g_cell_system.py` | `S4f_20261126_2308`, `S4g_20261127_0130` |
+| S4h, S4j | sign-off over 9 and 25 PVT points, PCM nonlinearity | `S4h_pvt_pcm.py`, `S4j_pvt_extended.py` | `S4h_20261128_1154`, `S4j_20261129_1033` |
+| S4i, S4k | workload sign-off, largest-level and held-out sign-off, clipped law, baseline clipping trim | `S4i_workload.py`, `S4k_signoff.py` | `S4i_20261128_1426`, `S4k_20261129_1702` |
+| S4l, S4m | window shift; level 15 not programmed | `S4l_window.py`, `S4m_level15.py` | `S4l_20261129_1833`, `S4m_20261130_0437` |
+| S4mc | completion of the S4m checks: exhaustive minimality over the 25 points, top-level ordering, Monte Carlo of the level-14 clipping at the deciding points; post hoc selection with the measured clipping | `S4mc_check.py`, `S4mc_posthoc_measured_clip.py` | `S4mc_20261201_0019` |
+| S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
+
+The decisions of every step are in its `decision.json` and in the Record of its protocol. All eight figures of the manuscript are drawn from the stored records only by `python experiments/paper_figures.py` (output `figures/paper/`; `python experiments/paper_figures.py 2 3` draws selected figures): figure 1 is a drawing (its schematic panel needs `schemdraw`, `pip install schemdraw`; the runs used 0.23), figures 2-3 read the E1/E2/E3a/E3b records and figures 4-8 the S-series records.
+
 ## Frozen plans and records
 
 - Every step has a plan, `experiments/E*_config.json`, with its settings, checks and decision rules, fixed before the main run. Every main run records the SHA-256 of its plan and of the code it ran in `run_info.json` (E0.1 and E0.2: plan and main script; from E1 on also the library modules) and keeps the plan as `config_used.json` (re-serialized up to E3c, so its bytes differ from the plan file; identical for E4). `logs/*_freeze_sha256.txt` record the files frozen for E2-E6 and E4.1.

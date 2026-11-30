@@ -1,0 +1,41 @@
+{
+ "experiment": "P0b",
+ "name": "P0b_codesign_robustness",
+ "project": "PCM_aCAM",
+ "run_prefix": "P0b",
+ "plan_version": "1.0",
+ "title": "Robustness of the re-exposure-aware co-design: (A) lower-bound branch over process corners and temperature, worst-case co-design; (B) upper-bound branch with the inverter at tt",
+ "why": "P0, P0c and P0d were run at tt, 27 C and on the lower-bound branch only. A design method has to hold over corners and temperature, and on the other branch of the cell, which has its own switching point (V_Y*), an inverter and a pull-down seen through the inverter gain.",
+ "targets_lsb": [0.1, 0.2, 0.3],
+ "energy_cap": "the P0 B2 energies read from results/P0_20261125_0024/decision_area.json (705.4, 720.5, 733.6 fJ for 0.1, 0.2, 0.3 LSB), used as fixed caps in both parts",
+ "guard": {"dac_remap": 1.0, "supply": 0.91, "source": "P0d (2000 instances): pooled remap bias +2.0 % [-1.2, +5.4] -> no guard; supply -5.5 % [-9.3, -1.8] -> 1 + lower end"},
+ "meets_rule": "a design meets r* in Monte Carlo if its 1000-instance rms <= 1.05 r* (the 5 % allows for the sampling error of 1000 instances, about 2 % one sigma)",
+ "part_A": {
+  "space": "the P0 co-design space (P0_config.json, co_design_space_M), lower-bound branch, P0 area and energy models",
+  "pvt": {"corners": ["tt", "ss", "ff"], "temps_c": [-40, 27, 85]},
+  "feasibility": "the P0 rule at every one of the 9 PVT points",
+  "M_tt": "the P0 choice: smallest area with the tt prediction (divided by the guard) <= r* and tt energy <= cap",
+  "M_wc": "worst-case co-design: smallest area with the maximum over the 9 PVT points of the prediction (divided by the guard) <= r* and tt energy <= cap",
+  "monte_carlo": "E2 procedure (experiments/E2_law_validation.py), 1000 instances, base seed 20261125, stream 4; conditions: the M_wc designs at all 9 PVT points, and each M_tt design (if different from M_wc) at the PVT point where its prediction is largest"
+ },
+ "part_B": {
+  "circuit": "E3b upper-bound branch (experiments/E3b_config.json): PCM from SL_hi to Y, divider nfet_01v8, inverter, minimum pull-down; tt, 27 C (the model subset with pfet_01v8 is tt only)",
+  "space": "divider W {0.42, 0.84, 1.68} um x L {0.15, 0.5, 1, 2, 4, 8} um; D {0.15, 0.2, 0.3} V; inverter {INV_S, INV_M}; node {input remap, supply}",
+  "feasibility": "E3b rule (nominal bound at 30 uS <= 1.75 V); supply node also V_Y*,nom + D/a(1y) <= 1.75 V",
+  "laws": "E3b predict_upper (input remap: divider sensitivities at V_DS = V_Y*,nom plus lambda sigma_delta_Y; supply: exact r form with sigma_delta_Y)",
+  "area": "P0 footprint (L + 0.58)(W + 0.26) um^2 summed over divider, inverter nMOS and pMOS, and the pull-down",
+  "energy": "P0 model with V_Y*,nom in place of V_sw,nom",
+  "M_up": "smallest area with prediction (divided by the guard) <= r* and energy <= cap",
+  "O_up": "Monte Carlo reference optimum: smallest area with Monte Carlo rms meeting r* among M_up and every design with area < A(M_up), prediction <= 1.25 r* and energy <= cap",
+  "monte_carlo": "E3b procedure (experiments/E3b_upper_branch.py), 1000 instances, base seed 20261125, stream 5"
+ },
+ "criteria": {
+  "A1_accuracy": "M_wc designs, 9 PVT points, both nodes, pdk, 1 year: |pred - MC| <= max(10 % MC, 0.02 LSB) for at least 90 % of the pairs",
+  "A2_meets": "every M_wc design meets r* (Monte Carlo, chosen node) at all 9 PVT points",
+  "A3_reported": "whether the M_tt designs miss r* at their worst PVT point (prediction and Monte Carlo), and the area cost A(M_wc)/A(M_tt)",
+  "B1_accuracy_meets": "every M_up design meets r* in Monte Carlo, and |pred - MC| <= max(10 %, 0.02 LSB) for its chosen node",
+  "B2_regret": "A(M_up) <= 1.10 A(O_up) at all three targets",
+  "decision": "ROBUST if A1, A2, B1 and B2 pass; otherwise the failing part is reported and the paper restricts its claim to what passed"
+ },
+ "freeze": "this file, experiments/P0b_codesign_robustness.py and experiments/P0b_protocol.md are hashed in run_info.json before any Monte Carlo run"
+}
