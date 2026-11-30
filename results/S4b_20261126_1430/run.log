@@ -1,0 +1,52 @@
+[2026-11-26 14:31:02] B4 calibration on P1: {'dac_remap': {'L6T': 0.2231186573133165, 'UINV': 0.23174031439454607}, 'supply': {'L6T': 4.385515766404407, 'UINV': 4.410088910023496}}
+[2026-11-26 14:35:55] cell space, node dac_remap, D 0.15: 3204 feasible so far (301 s, 180 inverter runs)
+[2026-11-26 14:37:00] cell space, node dac_remap, D 0.2: 6179 feasible so far (366 s, 355 inverter runs)
+[2026-11-26 14:38:02] cell space, node dac_remap, D 0.3: 9001 feasible so far (428 s, 525 inverter runs)
+[2026-11-26 14:39:06] cell space, node supply, D 0.15: 12205 feasible so far (491 s, 705 inverter runs)
+[2026-11-26 14:40:08] cell space, node supply, D 0.2: 15180 feasible so far (554 s, 880 inverter runs)
+[2026-11-26 14:41:08] cell space, node supply, D 0.3: 18002 feasible so far (614 s, 1050 inverter runs)
+[2026-11-26 14:41:09] R1 cell space: {'compared': 18002, 'missing': 0, 'extra': 0, 'max_rel': 0.0, 'pass': True}
+[2026-11-26 14:41:09] U sweep k 1 done
+[2026-11-26 14:41:15] U sweep k 1.5 done
+[2026-11-26 14:41:18] U sweep k 2 done
+[2026-11-26 14:41:24] U sweep k 3 done
+[2026-11-26 14:41:27] U sweep k 4 done
+[2026-11-26 14:41:33] U sweep k 6 done
+[2026-11-26 14:41:35] U sweep k 8 done
+[2026-11-26 14:41:41] U sweep k 10 done
+[2026-11-26 14:41:48] U sweep k 12 done
+[2026-11-26 14:41:54] U sweep k 14 done
+[2026-11-26 14:41:56] U sweep k 16 done
+[2026-11-26 14:42:03] U sweep k 20 done
+[2026-11-26 14:42:09] U sweep k 24 done
+[2026-11-26 14:42:15] U sweep k 28 done
+[2026-11-26 14:42:22] U sweep k 32 done
+[2026-11-26 14:42:29] U sweep k 40 done
+[2026-11-26 14:42:35] U sweep k 48 done
+[2026-11-26 14:42:41] U sweep k 56 done
+[2026-11-26 14:42:47] U sweep k 64 done
+[2026-11-26 14:42:54] U sweep k 80 done
+[2026-11-26 14:43:00] U sweep k 96 done
+[2026-11-26 14:43:06] U sweep k 112 done
+[2026-11-26 14:43:13] U sweep k 128 done
+[2026-11-26 14:43:19] U sweep k 144 done
+[2026-11-26 14:43:25] U sweep k 160 done
+[2026-11-26 14:43:31] U sweep k 176 done
+[2026-11-26 14:43:38] U sweep k 192 done
+[2026-11-26 14:43:44] U sweep k 224 done
+[2026-11-26 14:43:50] U sweep k 256 done
+[2026-11-26 14:43:50] R1: pass (u {'compared': 26, 'mismatch': 0, 'max_rel': 0.0, 'pass': True}; selections [True, True, True, True, True, True, True, True, True])
+[2026-11-26 14:43:50] C_clip: 0.833 of 36 comparisons pass -> pass
+[2026-11-26 14:43:50] r* 0.1 U -> U_r010: dac_remap D 0.2 pd x144 INV_S lower [5.04, 1.8] upper [5.04, 1.8]: error 0.100 LSB (B4 proxy 0.084), 55.22 um2, 831 fJ (inverter 112), clip 0.000/0.053
+[2026-11-26 14:43:50] r* 0.1 M -> M_r010: dac_remap D 0.2 pd x4 INV_S lower [0.84, 4.0] upper [0.84, 4.0]: error 0.073 LSB (B4 proxy 0.028), 16.78 um2, 772 fJ (inverter 112), clip 0.047/0.037
+[2026-11-26 14:43:50] r* 0.1 N -> M_r010: dac_remap D 0.2 pd x4 INV_S lower [0.84, 4.0] upper [0.84, 4.0]: error 0.073 LSB (B4 proxy 0.028), 16.78 um2, 772 fJ (inverter 112), clip 0.047/0.037
+[2026-11-26 14:43:50] r* 0.1 B4 -> B4_r010: dac_remap D 0.2 pd x8 INV_S lower [0.42, 2.0] upper [0.42, 2.0]: error 0.152 LSB (B4 proxy 0.058), 11.18 um2, 722 fJ (inverter 114), clip 0.014/0.045
+[2026-11-26 14:43:50] r* 0.2 U -> U_r020: dac_remap D 0.2 pd x28 INV_S lower [2.2224, 0.7937] upper [2.2224, 0.7937]: error 0.193 LSB (B4 proxy 0.146), 18.40 um2, 721 fJ (inverter 113), clip 0.031/0.089
+[2026-11-26 14:43:50] r* 0.2 M -> M_r020: dac_remap D 0.2 pd x16 INV_S lower [0.42, 2.0] upper [0.42, 2.0]: error 0.154 LSB (B4 proxy 0.058), 12.85 um2, 713 fJ (inverter 113), clip 0.002/0.044
+[2026-11-26 14:43:50] r* 0.2 N -> N_r020: dac_remap D 0.2 pd x16 INV_S lower [0.84, 1.0] upper [0.42, 2.0]: error 1.066 LSB (B4 proxy 0.101), 12.83 um2, 713 fJ (inverter 113), clip 0.013/0.044
+[2026-11-26 14:43:50] r* 0.2 B4 -> B4_r020: dac_remap D 0.2 pd x8 INV_S lower [0.42, 1.0] upper [0.42, 2.0]: error 0.853 LSB (B4 proxy 0.122), 10.50 um2, 718 fJ (inverter 114), clip 0.037/0.045
+[2026-11-26 14:43:50] r* 0.3 U -> U_r030: dac_remap D 0.2 pd x12 INV_S lower [1.4549, 0.5196] upper [1.4549, 0.5196]: error 0.293 LSB (B4 proxy 0.225), 12.31 um2, 716 fJ (inverter 113), clip 0.115/0.146
+[2026-11-26 14:43:50] r* 0.3 M -> M_r020: dac_remap D 0.2 pd x16 INV_S lower [0.42, 2.0] upper [0.42, 2.0]: error 0.154 LSB (B4 proxy 0.058), 12.85 um2, 713 fJ (inverter 113), clip 0.002/0.044
+[2026-11-26 14:43:50] r* 0.3 N -> N_r020: dac_remap D 0.2 pd x16 INV_S lower [0.84, 1.0] upper [0.42, 2.0]: error 1.066 LSB (B4 proxy 0.101), 12.83 um2, 713 fJ (inverter 113), clip 0.013/0.044
+[2026-11-26 14:43:50] r* 0.3 B4 -> B4_r030: dac_remap D 0.2 pd x16 INV_S lower [0.42, 1.0] upper [0.42, 2.0]: error 0.848 LSB (B4 proxy 0.122), 12.17 um2, 710 fJ (inverter 113), clip 0.018/0.044
+[2026-11-26 14:43:50] design phase done: 18002 of 19440 feasible; 11 cells; R1 True; C_clip True; 776.0 s
