@@ -1,0 +1,513 @@
+{
+ "checks": {
+  "R0g": true,
+  "instrument_checks": true,
+  "E5_C5": true,
+  "units": true,
+  "K1": true,
+  "R1i": true
+ },
+ "R1i_d": {
+  "max_rel": 6.661338147750939e-16,
+  "pass": true
+ },
+ "K1_new": [
+  {
+   "cell": "Mwowi_r005",
+   "type": "L6T",
+   "pred_lsb": 0.033478997852078626,
+   "sim_lsb": 0.03333264453535003,
+   "pass": true
+  },
+  {
+   "cell": "Mwowi_r005",
+   "type": "UINV",
+   "pred_lsb": 0.05377610065226369,
+   "sim_lsb": 0.054334538717705744,
+   "pass": true
+  },
+  {
+   "cell": "Mw_loo_breast_canceri_r005",
+   "type": "L6T",
+   "pred_lsb": 0.033478997852078626,
+   "sim_lsb": 0.03333264453535003,
+   "pass": true
+  },
+  {
+   "cell": "Mw_loo_breast_canceri_r005",
+   "type": "UINV",
+   "pred_lsb": 0.047544732916783544,
+   "sim_lsb": 0.04813220995617843,
+   "pass": true
+  },
+  {
+   "cell": "Mwoir_r010",
+   "type": "L6T",
+   "pred_lsb": 0.08301672072266966,
+   "sim_lsb": 0.0824226384244812,
+   "pass": true
+  },
+  {
+   "cell": "Mwoir_r010",
+   "type": "UINV",
+   "pred_lsb": 0.059132968749687626,
+   "sim_lsb": 0.05847453305745032,
+   "pass": true
+  }
+ ],
+ "K14": {
+  "pairs": 145,
+  "fails": [
+   {
+    "cell": "U_r010",
+    "node": "dac_remap",
+    "dataset": "digits",
+    "system_lsb": 0.08715011716823905,
+    "e_w_own_lsb": 0.07667897699208077,
+    "rel": 0.13655816218361538,
+    "pass": false,
+    "L6T_system": 0.0691771742472712,
+    "UINV_system": 0.08715011716823905,
+    "L6T_pred": 0.06998162982149407,
+    "UINV_pred": 0.07667897699208077
+   },
+   {
+    "cell": "U_r030",
+    "node": "dac_remap",
+    "dataset": "digits",
+    "system_lsb": 0.25520342134538837,
+    "e_w_own_lsb": 0.2276435541946055,
+    "rel": 0.12106587971835481,
+    "pass": false,
+    "L6T_system": 0.22719809301634683,
+    "UINV_system": 0.25520342134538837,
+    "L6T_pred": 0.21980194698054106,
+    "UINV_pred": 0.2276435541946055
+   }
+  ],
+  "max_abs_rel": 0.13655816218361538,
+  "pass": false
+ },
+ "K15": [
+  {
+   "target_lsb": 0.05,
+   "dataset": "iris",
+   "cell": "Mstarwg_r005",
+   "system_lsb": 0.047194839636631215,
+   "over_target": 0.9438967927326243,
+   "e_w_signoff": 0.04697441149424438,
+   "area_over_Mstar": 0.7826172502240107,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.05,
+   "dataset": "wine",
+   "cell": "Mwowi_r005",
+   "system_lsb": 0.04448504780053726,
+   "over_target": 0.8897009560107452,
+   "e_w_signoff": 0.04372880037009422,
+   "area_over_Mstar": 0.726954183764805,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.05,
+   "dataset": "breast_cancer",
+   "cell": "Bprimeg_r010",
+   "system_lsb": 0.050289674808127356,
+   "over_target": 1.005793496162547,
+   "e_w_signoff": 0.04976363261714816,
+   "area_over_Mstar": 0.41091426773540524,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.05,
+   "dataset": "digits",
+   "cell": "Bprimeg_r005",
+   "system_lsb": 0.048964213386167854,
+   "over_target": 0.9792842677233571,
+   "e_w_signoff": 0.047968468510818915,
+   "area_over_Mstar": 0.5198412975976445,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.05,
+   "dataset": "synthetic",
+   "cell": "Mwowi_r005",
+   "system_lsb": 0.046204053336366915,
+   "over_target": 0.9240810667273383,
+   "e_w_signoff": 0.04539700992071948,
+   "area_over_Mstar": 0.726954183764805,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.1,
+   "dataset": "iris",
+   "cell": "Mwoir_r010",
+   "system_lsb": 0.08681834378353315,
+   "over_target": 0.8681834378353315,
+   "e_w_signoff": 0.08791643087849317,
+   "area_over_Mstar": 1.3384041150208186,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.1,
+   "dataset": "wine",
+   "cell": "Mstar_r010",
+   "system_lsb": 0.09269533744546025,
+   "over_target": 0.9269533744546025,
+   "e_w_signoff": 0.09187902295278946,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.1,
+   "dataset": "breast_cancer",
+   "cell": "Mstar_r010",
+   "system_lsb": 0.08464838530124814,
+   "over_target": 0.8464838530124814,
+   "e_w_signoff": 0.08387268082687717,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.1,
+   "dataset": "digits",
+   "cell": "Mstar_r010",
+   "system_lsb": 0.08624446532935409,
+   "over_target": 0.8624446532935409,
+   "e_w_signoff": 0.08527809371370527,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.1,
+   "dataset": "synthetic",
+   "cell": "Bprimeg_r010",
+   "system_lsb": 0.05523793425807866,
+   "over_target": 0.5523793425807866,
+   "e_w_signoff": 0.05435849204332299,
+   "area_over_Mstar": 1.3730993091659272,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.2,
+   "dataset": "iris",
+   "cell": "Mstare_r020",
+   "system_lsb": 0.11229332625082233,
+   "over_target": 0.5614666312541117,
+   "e_w_signoff": 0.11186366894665338,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.2,
+   "dataset": "wine",
+   "cell": "Mstare_r020",
+   "system_lsb": 0.11049275466134306,
+   "over_target": 0.5524637733067153,
+   "e_w_signoff": 0.10959147545324834,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.2,
+   "dataset": "breast_cancer",
+   "cell": "Mstare_r020",
+   "system_lsb": 0.10575186925375146,
+   "over_target": 0.5287593462687573,
+   "e_w_signoff": 0.10511244111854663,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.2,
+   "dataset": "digits",
+   "cell": "Mstare_r020",
+   "system_lsb": 0.10280087138282686,
+   "over_target": 0.5140043569141343,
+   "e_w_signoff": 0.10172426315698138,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.2,
+   "dataset": "synthetic",
+   "cell": "Mstare_r020",
+   "system_lsb": 0.11384152081463284,
+   "over_target": 0.5692076040731642,
+   "e_w_signoff": 0.1125756928364766,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.3,
+   "dataset": "iris",
+   "cell": "Mstare_r030",
+   "system_lsb": 0.1717523708462118,
+   "over_target": 0.5725079028207061,
+   "e_w_signoff": 0.17128190692500664,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.3,
+   "dataset": "wine",
+   "cell": "Mstare_r030",
+   "system_lsb": 0.14256331808571704,
+   "over_target": 0.47521106028572346,
+   "e_w_signoff": 0.14177855444868193,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.3,
+   "dataset": "breast_cancer",
+   "cell": "Bstarf_r030",
+   "system_lsb": 0.2623148661704672,
+   "over_target": 0.8743828872348907,
+   "e_w_signoff": 0.2618621714396619,
+   "area_over_Mstar": 0.9979303729862247,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.3,
+   "dataset": "digits",
+   "cell": "Bstarf_r030",
+   "system_lsb": 0.28483155638777113,
+   "over_target": 0.9494385212925704,
+   "e_w_signoff": 0.28372350846636135,
+   "area_over_Mstar": 0.9979303729862247,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.3,
+   "dataset": "synthetic",
+   "cell": "Mstare_r030",
+   "system_lsb": 0.17088644679614876,
+   "over_target": 0.5696214893204958,
+   "e_w_signoff": 0.16959200066178137,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  }
+ ],
+ "K13": [
+  {
+   "target_lsb": 0.05,
+   "dataset": "iris",
+   "cell": "Mstarwg_r005",
+   "system_lsb": 0.047194839636631215,
+   "over_target": 0.9438967927326243,
+   "e_w_signoff": 0.04925181122915268,
+   "area_over_Mstar": 0.7826172502240107,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.05,
+   "dataset": "wine",
+   "cell": "Mstarwg_r005",
+   "system_lsb": 0.04195572076567316,
+   "over_target": 0.8391144153134631,
+   "e_w_signoff": 0.04946792667372577,
+   "area_over_Mstar": 0.7826172502240107,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.05,
+   "dataset": "breast_cancer",
+   "cell": "Mw_loo_breast_canceri_r005",
+   "system_lsb": 0.034674729680184146,
+   "over_target": 0.6934945936036829,
+   "e_w_signoff": 0.04870985157198752,
+   "area_over_Mstar": 0.8323996954813697,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.05,
+   "dataset": "digits",
+   "cell": "Mwowi_r005",
+   "system_lsb": 0.06690345855069452,
+   "over_target": 1.3380691710138903,
+   "e_w_signoff": 0.04422351561228792,
+   "area_over_Mstar": 0.726954183764805,
+   "pass": false
+  },
+  {
+   "target_lsb": 0.05,
+   "dataset": "synthetic",
+   "cell": "Bprimeg_r005",
+   "system_lsb": 0.053519830338256164,
+   "over_target": 1.0703966067651232,
+   "e_w_signoff": 0.04869560698345421,
+   "area_over_Mstar": 0.5198412975976445,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.1,
+   "dataset": "iris",
+   "cell": "Mstar_r010",
+   "system_lsb": 0.1025668424503076,
+   "over_target": 1.025668424503076,
+   "e_w_signoff": 0.09410140553523783,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.1,
+   "dataset": "wine",
+   "cell": "Mstar_r010",
+   "system_lsb": 0.09269533744546025,
+   "over_target": 0.9269533744546025,
+   "e_w_signoff": 0.09444577905728845,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.1,
+   "dataset": "breast_cancer",
+   "cell": "Mstar_r010",
+   "system_lsb": 0.08464838530124814,
+   "over_target": 0.8464838530124814,
+   "e_w_signoff": 0.0953679025658171,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.1,
+   "dataset": "digits",
+   "cell": "Mstar_r010",
+   "system_lsb": 0.08624446532935409,
+   "over_target": 0.8624446532935409,
+   "e_w_signoff": 0.09955123136784047,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.1,
+   "dataset": "synthetic",
+   "cell": "Mstar_r010",
+   "system_lsb": 0.10399187856919433,
+   "over_target": 1.0399187856919432,
+   "e_w_signoff": 0.08651884630529766,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.2,
+   "dataset": "iris",
+   "cell": "Mstare_r020",
+   "system_lsb": 0.11229332625082233,
+   "over_target": 0.5614666312541117,
+   "e_w_signoff": 0.107586864784316,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.2,
+   "dataset": "wine",
+   "cell": "Mstare_r020",
+   "system_lsb": 0.11049275466134306,
+   "over_target": 0.5524637733067153,
+   "e_w_signoff": 0.10764398006117881,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.2,
+   "dataset": "breast_cancer",
+   "cell": "Mstare_r020",
+   "system_lsb": 0.10575186925375146,
+   "over_target": 0.5287593462687573,
+   "e_w_signoff": 0.10798253406228295,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.2,
+   "dataset": "digits",
+   "cell": "Mstare_r020",
+   "system_lsb": 0.10280087138282686,
+   "over_target": 0.5140043569141343,
+   "e_w_signoff": 0.11126299836071052,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.2,
+   "dataset": "synthetic",
+   "cell": "Mstare_r020",
+   "system_lsb": 0.11384152081463284,
+   "over_target": 0.5692076040731642,
+   "e_w_signoff": 0.10345003857951976,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.3,
+   "dataset": "iris",
+   "cell": "Mstare_r030",
+   "system_lsb": 0.1717523708462118,
+   "over_target": 0.5725079028207061,
+   "e_w_signoff": 0.1529132852162524,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.3,
+   "dataset": "wine",
+   "cell": "Mstare_r030",
+   "system_lsb": 0.14256331808571704,
+   "over_target": 0.47521106028572346,
+   "e_w_signoff": 0.15392949115648946,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.3,
+   "dataset": "breast_cancer",
+   "cell": "Mstare_r030",
+   "system_lsb": 0.12416414275830605,
+   "over_target": 0.41388047586102017,
+   "e_w_signoff": 0.15628831399841442,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.3,
+   "dataset": "digits",
+   "cell": "Mstare_r030",
+   "system_lsb": 0.14234023612053273,
+   "over_target": 0.4744674537351091,
+   "e_w_signoff": 0.16189299924875994,
+   "area_over_Mstar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.3,
+   "dataset": "synthetic",
+   "cell": "Bstarf_r030",
+   "system_lsb": 0.35692570773382315,
+   "over_target": 1.189752359112744,
+   "e_w_signoff": 0.2857609007655755,
+   "area_over_Mstar": 0.9979303729862247,
+   "pass": false
+  }
+ ],
+ "decision_accuracy": "PER_WORKLOAD_ACCURACY_FAILS",
+ "decision_own": "PER_WORKLOAD_SIGNOFF_HOLDS",
+ "decision_transfer": "WEIGHTED_SIGNOFF_DOES_NOT_TRANSFER",
+ "failures_own": [],
+ "failures_transfer": [
+  [
+   0.05,
+   "digits",
+   "Mwowi_r005",
+   1.338
+  ],
+  [
+   0.3,
+   "synthetic",
+   "Bstarf_r030",
+   1.19
+  ]
+ ]
+}

@@ -1,0 +1,79 @@
+{
+  "experiment": "S4i",
+  "name": "S4i_workload_signoff",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4i",
+  "plan_version": "1.0",
+  "title": "Occupancy-weighted sign-off per workload and across workloads: per-dataset accuracy of the weighted laws, sign-off with the deployed workload's own occupancy, and leave-one-dataset-out transfer",
+  "why": "S4g found that the re-exposure laws weighted by the threshold-level occupancy reproduce the system error within about 1 % and allow a 22 % smaller cell at 0.05 LSB. Both audits noted that the occupancy came from the same workload (all five datasets pooled) that the system evaluates. For an aCAM tree accelerator the thresholds are known once the forest is trained, i.e. before the cells are programmed, so a per-workload occupancy is available at deployment; the cell itself, however, is designed before the workload is known. S4i asks (1) whether the weighted laws are accurate per workload, (2) whether a cell signed off with the deployed workload's own occupancy meets the target on that workload, and (3) whether a sign-off made with the occupancy of other workloads transfers to an unseen one.",
+  "reuse": {
+    "s4h_script": "experiments/S4h_pvt_pcm.py",
+    "s4h_config": "experiments/S4h_config.json",
+    "s4g_script": "experiments/S4g_cell_system.py",
+    "s4g_config": "experiments/S4g_config.json",
+    "s4g_run": "results/S4g_20261127_0130",
+    "s4g_cells": "results/S4g_20261127_0130/cells.json",
+    "s4g_ustar_space": "results/S4g_20261127_0130/ustar_space.csv",
+    "s4g_mstar_space": "results/S4g_20261127_0130/mstar_space.csv",
+    "s4f_run": "results/S4f_20261126_2308",
+    "s4e_run": "results/S4e_20261126_2055",
+    "s4d_run": "results/S4d_20261126_1844",
+    "s4c_run": "results/S4c_20261126_1703",
+    "s4b_run": "results/S4b_20261126_1430",
+    "s4b_cells": "results/S4b_20261126_1430/cells.json",
+    "s4b_units": "results/S4b_20261126_1430/system/units.json",
+    "s4_config": "experiments/S4_config.json",
+    "e4_config": "experiments/E4_config.json",
+    "e5_config": "experiments/E5_config.json",
+    "e5_script": "experiments/E5_reliability_cost.py",
+    "e4_script": "experiments/E4_forest_system.py",
+    "note": "cost model, space (D <= 0.3 V, tt, 27 C) and selection rules as S4g; the instrument and system phases of experiments/S4g_cell_system.py are run unchanged on the new cells of this run (they read the S4g config for the instrument and system settings)"
+  },
+  "datasets": [
+    "iris",
+    "wine",
+    "breast_cancer",
+    "digits",
+    "synthetic"
+  ],
+  "occupancy": {
+    "per_dataset": "h_all_d: histogram of the 16 threshold levels of all bounds of dataset d over its 3 splits and 20 device seeds (E5.forest_bounds, levels round(theta * 15)), per bound type; the sum over the five datasets must equal the S4g hist_all",
+    "pooled_without_d": "sum of h_all over the four other datasets",
+    "normalisation": "per bound type"
+  },
+  "targets_lsb": [
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "designs": {
+    "Mstar": "S4g M* (uniform weighting over levels; data-independent)",
+    "Mw_own_d": "for each dataset d: as S4g Mw* with the occupancy h_all_d (sign-off with the deployed workload's own thresholds)",
+    "Mw_loo_d": "for each dataset d: as S4g Mw* with the pooled occupancy of the four other datasets (sign-off made without the deployed workload)",
+    "rules": "S4g, D <= 0.3 V: design error <= guard r* (guards remap 1.00, supply 0.91), top-level clipping p_clip_top_c <= 0.05, E' <= E'(U*(r*)) of S4g (no cap where U* does not exist), smallest area, ties by E'",
+    "new_cells": "named Mwo<d>_r<target> (own) and Mwl<d>_r<target> (leave-one-out), d = first letters of the dataset; a selection equal to a cell of S4b-S4g (same design) reuses that cell's system data"
+  },
+  "system_error_per_dataset": "for a cell at its node: rms over all bounds of the dataset's 60 units (3 splits x 20 seeds), condition unif, 1 y, from per_unit.npz (accumulators of E5.4: sum of squares and count of non-extreme errors); the cell's value is the worse of the two bound types",
+  "regression": {
+    "R1i": "(a) the five per-dataset histograms sum to the S4g hist_all exactly; (b) the tt, 27 C space of this run reproduces the S4g space rows (D <= 0.3 V) for e_cell and e_w within 1e-9 LSB, and the per-level arrays weighted uniformly reproduce e_cell within 1e-9; (c) with the S4g hist_all the Mw rule selects the S4g Mw* and the uniform rule the S4g M*, and U* equals the S4g U*, at the four targets; (d) per-dataset system errors computed from per_unit.npz, pooled over the five datasets, equal the stored e54 values within 1e-12 relative for every cell used",
+    "R0g_instrument": "new instrument groups that already exist in S4b-S4f reproduce those instruments (S4g instrument phase)",
+    "system_checks": "instrument checks, E5 C5, units identical to S4b (S4g system phase)"
+  },
+  "criteria": {
+    "checks": "R1i, R0g, instrument checks, E5 C5, units; K1 on the new cells (as S4g: every chosen-node row within 15 % or 0.02 LSB)",
+    "K14_per_workload_accuracy": "for every equal-divider cell of S4b-S4g and S4i except the anchors P1 and P3, and every dataset d: the worse-type system error on d is within 10 % of the worse-type occupancy-weighted law error with h_all_d (both at the cell's node). Passes if every (cell, dataset) pair is within 10 %; type-level rows are reported",
+    "K15_own_workload_signoff": "for every dataset d and target r* where Mw_own_d exists: its system error on d <= 1.10 r*. Decision PER_WORKLOAD_SIGNOFF_HOLDS if all pass, else PER_WORKLOAD_SIGNOFF_FAILS with the failing pairs",
+    "K13_transfer": "for every dataset d and target r* where Mw_loo_d exists: its system error on d <= 1.10 r*. Decision WEIGHTED_SIGNOFF_TRANSFERS if all pass, else WEIGHTED_SIGNOFF_DOES_NOT_TRANSFER with the failing pairs",
+    "reported": "M* per dataset against 1.10 r*; areas Mw_own_d / M* and Mw_loo_d / M*; per-dataset occupancy; the S4g Mw* (pooled, in-sample) per dataset"
+  },
+  "known_before": [
+    "The per-dataset occupancies were computed before the freeze (to check that they sum to hist_all): digits has 2.0-3.7 % of its thresholds at each of the top levels 12-15 (both types); the other four datasets have at most 2.4 % at level 12, at most 1.4 % at level 13 and at most 0.5 % at levels 14-15. The top levels carry the largest shared-data-line residual, so a sign-off without digits under-weights them: a K13 failure on held-out digits at tight targets is likely.",
+    "The per-dataset system errors of all cells of S4b-S4g are stored. One was looked at before the freeze: Mstarwg_r005 (S4g Mw*, 0.05 LSB) measures 0.047 / 0.042 / 0.035 / 0.060 / 0.044 LSB on iris / wine / breast_cancer / digits / synthetic, i.e. 1.19 r* on digits. No other per-dataset value and no S4i selection was computed before the freeze."
+  ],
+  "not_modelled": [
+    "only five workloads (E5.4 forests on five datasets); leave-one-out over five is a small sample of workloads",
+    "as S4g: tt, 27 C; linear PCM; bound errors only; replica mismatch and DAC quantization; static energy; footprint area"
+  ],
+  "freeze": "config, code and protocol are frozen before the design phase; hashes in run_info of every phase"
+}

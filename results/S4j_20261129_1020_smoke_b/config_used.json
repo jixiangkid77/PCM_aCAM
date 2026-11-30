@@ -1,0 +1,123 @@
+{
+  "experiment": "S4j",
+  "name": "S4j_pvt_extended",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4j",
+  "plan_version": "1.0",
+  "title": "Extended PVT sign-off of the equal-divider cell design: skewed corners, supply voltage, energy at every point, joint PVT x PCM nonlinearity, and Monte Carlo of both branches at the deciding points",
+  "why": "The S4h audits found four gaps: (1) only the correlated corners ss/ff at nominal VDD were covered, while the inverter switching point is most sensitive to the skewed corners sf/fs and to VDD; (2) energy was computed at tt only, and the energy cap shaped the 0.2/0.3 LSB results; (3) the PVT and the PCM-nonlinearity parts were separate, while the 0.1 LSB reversal under PVT relies on the supply node, which fails under nonlinearity; (4) the upper-branch laws were checked by Monte Carlo at tt, 27 C only.",
+  "reuse": {
+    "s4h_script": "experiments/S4h_pvt_pcm.py",
+    "s4h_config": "experiments/S4h_config.json",
+    "s4h_run": "results/S4h_20261128_1154",
+    "models_s4h": "third_party/sky130_fd_pr_subset_pvt",
+    "s4b_run": "results/S4b_20261126_1430",
+    "s4_config": "experiments/S4_config.json",
+    "s4_script": "experiments/S4_cell_system.py",
+    "s4b_script": "experiments/S4b_cell_system.py",
+    "s4c_script": "experiments/S4c_cell_system.py",
+    "s4e_script": "experiments/S4e_cell_system.py",
+    "e3b_script": "experiments/E3b_upper_branch.py",
+    "e3b_config": "experiments/E3b_config.json",
+    "e4_config": "experiments/E4_config.json",
+    "p0_config": "experiments/P0_config.json",
+    "s4g_config": "experiments/S4g_config.json",
+    "note": "cost model, spaces (D <= 0.3 V), rules, guards and nonlinear correction as S4h"
+  },
+  "models": {
+    "subset_dir": "third_party/sky130_fd_pr_subset_skew",
+    "lib_pattern": "sky130_subset_{corner}.lib.spice",
+    "built_with": "python experiments/S4j_build_models.py <fd_pr checkout at f62031a1be9aefe902d6d54cddd6f59b57627436> third_party/sky130_fd_pr_subset_skew (devices nfet_01v8, nfet_01v8_lvt, pfet_01v8; corners tt, ss, ff, sf, fs)",
+    "corner_meaning": "ss/ff: slow-slow/fast-fast; sf: slow nMOS, fast pMOS; fs: fast nMOS, slow pMOS"
+  },
+  "pvt": {
+    "corners_correlated": [
+      "tt",
+      "ss",
+      "ff"
+    ],
+    "corners_skewed": [
+      "sf",
+      "fs"
+    ],
+    "temps_c": [
+      -40,
+      27,
+      85
+    ],
+    "vdd_nominal_v": 1.8,
+    "vdd_v": [
+      1.62,
+      1.98
+    ],
+    "vdd_points": [
+      "tt27",
+      "ff85",
+      "ssm40",
+      "sf27",
+      "fs27"
+    ],
+    "note": "25 points: 9 correlated (as S4h) and 6 skewed corner-temperature points at 1.8 V, and VDD -10 % / +10 % at tt/27 C, the S4h worst point ff/85 C, ss/-40 C and the two skewed corners at 27 C. All transistors share the point's corner, temperature and VDD; programming and read happen at the same point (isothermal).",
+    "vdd_handling": "the cost model uses VDD in the pull-down, V_Y* and inverter-energy simulations; the bound and supply-headroom limits are VDD - 0.05 V (1.75 V at nominal, as before); for VDD above 1.8 V the gate sweep runs to VDD"
+  },
+  "targets_lsb": [
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "pcm_nonlinearity": {
+    "model": "E3a, as S4h (supply node, linear rule, both branches)",
+    "grid": {
+      "v0_ref_v": [
+        2.0,
+        1.0,
+        0.6
+      ],
+      "beta": [
+        -0.5,
+        0.0,
+        0.5
+      ]
+    },
+    "note": "evaluated at every PVT point (joint); the PCM itself is held at room temperature"
+  },
+  "designs": {
+    "tt": "U*, M* of S4g/S4h at tt, 27 C (energy at tt), reproduced (R1j)",
+    "U_wc, M_wc, Mw_wc (main)": "S4h worst-case rules over the 25 points, with the energy cap and ties by the maximum over the 25 points of E' (inverter energy simulated at each point with that point's V_Y*)",
+    "variant energy_tt": "as main with E' at tt, 27 C (the S4h rule), reported",
+    "variant weighted_both": "U and M both signed off with the occupancy-weighted error (same metric), reported",
+    "joint": "per nonlinearity grid point: the main worst-case rules with the supply-node errors replaced by the nonlinear ones at every PVT point"
+  },
+  "monte_carlo": {
+    "procedure": "E3b procedure (setting pdk: divider, pull-down and inverter mismatched, PDK mismatch model), extended to the lower branch with the pull-down switching voltage as the switching point; at the point's corner, temperature and VDD; 1 y, at the cell's node; rms over instances and the 16 levels; compared with the law of the same branch (no shared-data-line residual)",
+    "cells": "every distinct U_wc and M_wc of the main variant at 0.1, 0.2 and 0.3 LSB (and 0.05 if it exists), at tt/27 C and at each worst point of the cell",
+    "n_instances": 1000,
+    "smoke_n": 20,
+    "base_seed": 20261129,
+    "tolerance": "|pred - sim| <= max(0.15 sim, 0.02 LSB) (E3b); invalid pairs <= 1 %; nominal switching point equal to the design model within 1e-6 V"
+  },
+  "regression": {
+    "R0j": "every file of third_party/sky130_fd_pr_subset_pvt (S4h) except MANIFEST.json is byte-identical in the new subset",
+    "R1j": "the 9 correlated points at 1.8 V reproduce the S4h spaces exactly (same rows; area, E' read part, e_cell, e_w, clipping and switching points within 1e-12), the tt/27 C nonlinear columns reproduce S4h for the common grid points, and the tt designs U*, M* equal S4h"
+  },
+  "criteria": {
+    "checks": "R0j, R1j",
+    "J1_laws_at_pvt": "every Monte Carlo comparison within tolerance. Decision LAWS_HOLD_AT_PVT or LAWS_FAIL_AT_PVT",
+    "J2_tt_signoff": "the tt designs U*, M* keep e_cell <= 1.10 guard r* and clipping <= 0.05 at all 25 points. Decision TT_SIGNOFF_ROBUST or TT_SIGNOFF_NOT_ROBUST",
+    "J3_payoff": "per target in {0.1, 0.2, 0.3} LSB (main variant): U_wc and M_wc exist, A(M_wc) <= 0.80 A(U_wc) and max-over-PVT E'(M_wc) <= that of U_wc. Decision EXT_PVT_ADVANTAGE_<targets> or EXT_PVT_ADVANTAGE_NONE",
+    "J4_joint": "at every nonlinearity grid point and every target in {0.1, 0.2, 0.3} LSB the J3 condition holds. Decision JOINT_ADVANTAGE_HOLDS or JOINT_ADVANTAGE_FAILS (failing pairs listed)",
+    "reported": "which point is worst for each design; the variants energy_tt and weighted_both; 0.05 LSB; Mw_wc; area cost against the tt designs and against the S4h worst case (9 points)"
+  },
+  "known_before": [
+    "S4h: over the 9 correlated points the 0.1 LSB ratio reversed (1.124, U_wc on the supply node) and 0.2/0.3 LSB passed (0.690/0.646 with the tt energy cap; 0.496/0.470 without a cap); the supply node fails under PCM nonlinearity at V0_ref <= 2 V at tt; H1 failed.",
+    "No point of the 16 new ones, no energy at a point other than tt and no joint selection was computed before the freeze, apart from a program check on a tiny sub-space (stated in the protocol)."
+  ],
+  "not_modelled": [
+    "programming and read at different temperatures; PCM temperature dependence",
+    "VDD and temperature varied together only at the five VDD points; local VDD drop",
+    "no system (forest) evaluation at the PVT points; Monte Carlo of the branches only",
+    "guards are the tt biases; area is a footprint proxy; static energy with the capacitive term counting divider gates only"
+  ],
+  "freeze": "config, code and protocol are frozen before any space is computed"
+}
