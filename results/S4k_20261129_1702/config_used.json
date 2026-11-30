@@ -1,0 +1,102 @@
+{
+  "experiment": "S4k",
+  "name": "S4k_signoff_rules",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4k",
+  "plan_version": "1.0",
+  "title": "Sign-off rules that do not rely on the evaluated workload or on the baseline's clipping: largest per-level error (workload-agnostic), held-out forest splits, a clipping term in the laws, and an ideal clipping remedy for the baseline over PVT",
+  "why": "S4i found that the occupancy-weighted laws are accurate per workload once clipping is removed, that a sign-off with the deployed workload's own occupancy is safe in sample, that it does not transfer to other workloads, and that the uniform sign-off M* is not a bound for every workload; its audits asked for (1) a workload-agnostic sign-off and its area cost, (2) a test on forests not used for the sign-off, and (3) a clipping term in the per-level laws. S4j found that at 0.2 and 0.3 LSB the worst-case baseline is set by top-level clipping at fast corners, 85 C and 1.98 V, so (4) the advantage must be checked against a baseline whose clipping is removed.",
+  "reuse": {
+    "s4i_script": "experiments/S4i_workload.py",
+    "s4i_config": "experiments/S4i_config.json",
+    "s4i_run": "results/S4i_20261128_1426",
+    "s4h_script": "experiments/S4h_pvt_pcm.py",
+    "s4h_config": "experiments/S4h_config.json",
+    "s4g_script": "experiments/S4g_cell_system.py",
+    "s4g_config": "experiments/S4g_config.json",
+    "s4g_run": "results/S4g_20261127_0130",
+    "s4g_cells": "results/S4g_20261127_0130/cells.json",
+    "s4g_ustar_space": "results/S4g_20261127_0130/ustar_space.csv",
+    "s4g_mstar_space": "results/S4g_20261127_0130/mstar_space.csv",
+    "s4f_run": "results/S4f_20261126_2308",
+    "s4e_run": "results/S4e_20261126_2055",
+    "s4d_run": "results/S4d_20261126_1844",
+    "s4c_run": "results/S4c_20261126_1703",
+    "s4b_run": "results/S4b_20261126_1430",
+    "s4b_cells": "results/S4b_20261126_1430/cells.json",
+    "s4b_units": "results/S4b_20261126_1430/system/units.json",
+    "s4j_script": "experiments/S4j_pvt_extended.py",
+    "s4j_config": "experiments/S4j_config.json",
+    "s4j_run": "results/S4j_20261129_1033",
+    "s4_config": "experiments/S4_config.json",
+    "e5_config": "experiments/E5_config.json",
+    "note": "cost model, tt space (D <= 0.3 V) and selection rules as S4g/S4i; instrument and system phases of experiments/S4g_cell_system.py run unchanged on the new cells; the PVT part reads the stored S4j spaces (25 points) and simulates only inverter energies"
+  },
+  "datasets": [
+    "iris",
+    "wine",
+    "breast_cancer",
+    "digits",
+    "synthetic"
+  ],
+  "splits": [
+    0,
+    1,
+    2
+  ],
+  "targets_lsb": [
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "designs": {
+    "Ustar, Mstar": "S4g/S4i (uniform weighting over levels): U e_cell <= 1.10 guard r*, M e_cell <= guard r*, top-level clipping p_clip_top_c <= 0.05, M with E' <= E'(U*), smallest area, ties by E'",
+    "Umax, Mmax (workload-agnostic)": "as U*, M* with the largest per-level error over both branches (lower branch per level; upper branch per level including the shared-data-line residual at the input remap) in place of e_cell; M with E' <= E'(Umax). For any threshold occupancy the occupancy-weighted error is then <= the signed-off value",
+    "Mw_ho_d_s (held-out forest)": "for each dataset d and split s: as the S4i own-workload sign-off (e_w <= guard r*, clipping, E' <= E'(U*)) with the occupancy of the other two splits of d (all 20 device seeds); judged on the 20 units of split s of d",
+    "new_cells": "named Umaxk_r<t>, Mmaxk_r<t> and Mwh<d><s>_r<t> (d: ir, wi, bc, di, sy); a selection equal to a cell of S4b-S4i reuses that cell's system data"
+  },
+  "clipping_term": {
+    "model": "for each bound type and level l: q_l = E[(15 g_l (1 - exp(arg - eps)) / dg)^2 ; eps > arg] over the pull-down/V_Y* deviation delta and the divider mismatch eps (both Gaussian, as the S4b/S4c clipping model; arg = ln(G_MAX/g_l) - off_l + lambda_l delta + ln(1 - delta/D), off_l the shared-data-line offset of the upper branch, 0 for the lower branch): the mean-square error added by bounds programmed at G_MAX instead of the required conductance, which shifts the bound by the missing conductance divided by the instance's gain",
+    "prediction": "per dataset d, type t, at the cell's node, 1 y: sqrt(sum_l h_all_d,t,l (e_l^2 + q_l) / sum_l h_all_d,t,l), e_l the per-level law of S4i (with the residual for the upper branch at the input remap); the cell value is the worse type"
+  },
+  "pvt": {
+    "source": "results/S4j_20261129_1033 space files (25 points); main S4j worst-case rules (U <= 1.10 guard r*, M <= guard r* at every point; E' cap and ties by the maximum over the 25 points of E', simulated at each point with the stored V_Y*)",
+    "variants": {
+      "trim_U": "clipping constraint removed for U only (an ideal, free clipping remedy for the baseline); M keeps clipping <= 0.05",
+      "trim_both": "clipping constraint removed for U and M"
+    },
+    "targets_lsb": [
+      0.1,
+      0.2,
+      0.3
+    ]
+  },
+  "regression": {
+    "R1k": "(a) the per-split histograms sum to the S4i per-dataset histograms; (b) the tt space reproduces the S4g space rows (D <= 0.3 V) for e_cell and e_w within 1e-9 LSB, and U* and M* equal the S4i selections (area and e_cell within 1e-9) at the four targets; (c) per-dataset system errors pooled over splits reproduce the S4i k14_per_dataset.csv system values within 1e-12 relative; (d) the PVT part with the clipping constraint kept reproduces the S4j main selections (areas within 1e-9) at 0.1, 0.2 and 0.3 LSB",
+    "R2k": "the clipping-term model at q = 0 reproduces the S4i K14 predictions within 1e-12 relative",
+    "system_checks": "R0g, instrument checks, E5 C5, units identical to S4b (S4g phases); K1 on the new cells (as S4g)",
+    "R3k": "the clipped fraction from the integration of the clipping term equals the S4b/S4c clipping model per level within 0.02 x max(P_clip, 0.05) (implementation check of the integration)"
+  },
+  "criteria": {
+    "K16a_maxlevel_safe": "for every target where Mmax exists: its system error <= 1.10 r* on every dataset and on every (dataset, split). Decision MAXLEVEL_SIGNOFF_SAFE or MAXLEVEL_SIGNOFF_UNSAFE",
+    "K16b_maxlevel_payoff": "per target in {0.05, 0.1, 0.2, 0.3} LSB: Umax and Mmax exist and A(Mmax) <= 0.80 A(Umax). Decision MAXLEVEL_ADVANTAGE_<targets> or MAXLEVEL_ADVANTAGE_NONE",
+    "K17_heldout": "for every (dataset, split, target) where Mw_ho exists: its system error on that split <= 1.10 r*. Decision HELDOUT_SIGNOFF_HOLDS or HELDOUT_SIGNOFF_FAILS",
+    "K18_clipping_term": "for every equal-divider cell of S4b-S4i except the anchors P1 and P3, every new cell of this run, and every dataset: the worse-type system error is within 10 % of the prediction with the clipping term. Decision CLIPPED_LAW_HOLDS or CLIPPED_LAW_FAILS",
+    "K19_baseline_trim": "in the PVT variant trim_U, at 0.2 and 0.3 LSB: U_wc and M_wc exist, A(M_wc) <= 0.80 A(U_wc) and E'_wc(M_wc) <= E'_wc(U_wc). Decision ADVANTAGE_SURVIVES_BASELINE_TRIM or ADVANTAGE_NEEDS_BASELINE_CLIPPING",
+    "reported": "areas Mmax/M*, Umax/U*, Mmax/Mw_own (S4i); Umax/Mmax per dataset and split; the S4i own sign-off per split (in sample, as reference); K18 without the clipping term (the S4i K14 values); trim_both; 0.1 LSB in the PVT variants; which constraint binds each PVT design",
+    "gate": "decisions are reported only if R1k, R2k, R3k and the system checks pass"
+  },
+  "known_before": [
+    "S4i: the per-dataset system errors of all S4b-S4i cells; two pairs outside 10 % without a clipping term (S4b U_r010 and U_r030 on digits, +13.7 % and +12.1 %); with the measured clipped excess apportioned by occupancy every pair was within about 2.3 % (audit). The clipping-term model of this plan has not been evaluated on any cell before the freeze.",
+    "S4i audit: for an occupancy at the top level only, M*(0.1) reaches 1.23 r* and U*(0.1) 1.59 r*; Mstare_r020 and Mstare_r030 stay below r* for any occupancy (0.70 and 0.82 r*). This implies Mmax(0.2) and Mmax(0.3) may equal M*; no max-level selection was computed before the freeze.",
+    "S4i audit: a per-split check kept every S4i own sign-off at or below 1.011 r* (in sample).",
+    "S4j: at 0.2/0.3 LSB no U smaller than 21.92 um2 meets clipping <= 0.05 at ff85_v198, while 107 (0.2) and 284 (0.3) of them meet the error target; the trim variants were not computed before the freeze."
+  ],
+  "not_modelled": [
+    "as S4i: tt, 27 C for K16-K18; five workloads; linear PCM; bound errors only; replica mismatch and DAC quantization; static energy; footprint area",
+    "the clipping remedy of K19 is ideal and free (an upper bound on what any remedy can give the baseline); its circuit and cost are not modelled",
+    "held-out splits share device pools with the sign-off (one pool per cell); they test the forest, not the devices"
+  ],
+  "freeze": "config, code and protocol are frozen before the design phase; hashes in run_info of every phase"
+}

@@ -1,0 +1,63 @@
+{
+  "experiment": "S4l",
+  "name": "S4l_window_remedy",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4l",
+  "plan_version": "1.0",
+  "title": "A real clipping remedy for both designs: shifting the programmed conductance window down to gain headroom below G_MAX, at tt and over the 25 PVT points, with its PCM-noise cost",
+  "why": "S4k K19 showed that the area advantage of the equal-divider co-design at 0.2/0.3 LSB comes from top-level clipping (programmability): with an ideal, free clipping remedy for the baseline it disappears. A real remedy has a cost. The simplest circuit-level remedy is to place the programmed window [g_lo, g_hi] (2.5-22.5 uS) lower, so that the top level has more headroom below G_MAX = 25 uS while the window width and hence the LSB in conductance stays the same. The remedy is a design parameter open to both designs.",
+  "reuse": {
+    "s4j_script": "experiments/S4j_pvt_extended.py",
+    "s4j_config": "experiments/S4j_config.json",
+    "s4j_run": "results/S4j_20261129_1033",
+    "s4h_script": "experiments/S4h_pvt_pcm.py",
+    "s4h_config": "experiments/S4h_config.json",
+    "s4_config": "experiments/S4_config.json",
+    "e4_config": "experiments/E4_config.json",
+    "note": "cost model, spaces (D <= 0.3 V), guards, rules and the 25 PVT points of S4j; the window enters the model only through g_lo and g_hi (width 20 uS kept); G_MAX = 25 uS"
+  },
+  "window_shift_us": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "targets_lsb": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "designs": {
+    "tt": "per shift: the S4g/S4h tt rules (U e_cell <= 1.10 guard r*, M e_cell <= guard r*, top-level clipping <= 0.05, M with E' <= E'(U*), smallest area, ties by E'); with the window as a design parameter: the smallest U over all shifts, then the smallest M over all shifts under its energy cap",
+    "pvt": "the S4j main worst-case rules over the 25 points (error and clipping at every point, E' cap and ties by the maximum over the points), with the window as a design parameter for both families (rows of all shifts compete)",
+    "pvt_nonlinear": "as pvt with the supply-node errors replaced by the S4j nonlinear correction at V0_ref = 1 V, beta = 0 at every point",
+    "evaluation": "a row is evaluated at the PVT points only if it meets the rule at tt for its shift (a necessary condition), in order of area, point by point (hard points first) until it fails; energies at the points are simulated for rows that meet error and clipping at all points",
+    "input_map_grid": "the cost model checks that the bound exists on the input-map grid x in [-0.12, 1.6] (P0); at shift 0 its lowest conductance is 0.1 uS. With a shifted window the grid below level 0 is cut where the conductance would fall below 0.1 uS (x >= -0.12 + s/20), i.e. the same conductance floor; without this the lower-bound check fails for every row because the grid would require negative conductances"
+  },
+  "pcm_floor": {
+    "model": "AIHWKit PCMLikeNoiseModel as E4 (programming noise, drift with state-dependent exponent spread, accumulated read noise; replica estimate a_hat from 64 replica cells at 12.5 uS), ideal compensation node, condition all, 1 y; per level the bound error 15 ((G(t)/a_hat - g_lo)/dg - theta) LSB without any transistor term; 200000 draws per level, seed 20261129",
+    "reported": "rms over the 16 levels and per level, per shift (the PCM-noise part of the system error that the sign-off metric, condition unif, does not contain)"
+  },
+  "regression": {
+    "R1l": "shift 0: the tt space equals the S4j tt27 space (rows; area, energy, e_cell, clipping within 1e-12) and the evaluation at every PVT point equals the S4j space row of the same point for every row evaluated; the shift-0 selections equal the S4j main selections (areas within 1e-9) at 0.1, 0.2, 0.3 LSB",
+    "R2l": "pcm_floor at shift 0 reproduces the AIHWKit programming-noise sigma at three conductances within 1 % (implementation check)"
+  },
+  "criteria": {
+    "L1_tt": "with the window as a parameter for both: at 0.2 and 0.3 LSB, A(M*) <= 0.80 A(U*) with E'(M*) <= E'(U*). Decision TT_ADVANTAGE_WITH_WINDOW_<targets> or TT_ADVANTAGE_WITH_WINDOW_NONE",
+    "L2_pvt": "with the window as a parameter for both, over the 25 points: at 0.2 and 0.3 LSB, A(M_wc) <= 0.80 A(U_wc) with E'_wc(M_wc) <= E'_wc(U_wc). Decision ADVANTAGE_SURVIVES_WINDOW_REMEDY or ADVANTAGE_FAILS_WITH_WINDOW_REMEDY",
+    "L3_pvt_nonlinear": "as L2 with the nonlinear supply-node correction (V0_ref 1 V, beta 0). Decision NL_ADVANTAGE_SURVIVES_WINDOW_REMEDY or NL_ADVANTAGE_FAILS_WITH_WINDOW_REMEDY",
+    "reported": "0.1 LSB in all three; the shift chosen by each design; the binding constraint (error or clipping) of each design; the PCM-noise floor per shift; the selections per shift",
+    "gate": "decisions only if R1l and R2l pass"
+  },
+  "known_before": [
+    "S4k: with the clipping constraint removed for the baseline (ideal remedy) the 25-point ratios at 0.2/0.3 LSB were 1.051 / 1.466 (linear PCM) and 0.911 / 1.348 (V0_ref 1 V); the trimmed baselines clipped 24-40 % before the remedy. No shifted window was evaluated before the freeze.",
+    "The headroom ln(G_MAX / g_hi) grows from 0.105 (shift 0) to 0.128 / 0.151 / 0.174 / 0.198 for shifts 0.5 / 1 / 1.5 / 2 uS; a shift of 2 uS therefore adds about 0.093 to the log-conductance margin against clipping, i.e. about 10 % of the required conductance (computed from the definition only).",
+    "AIHWKit programming noise sigma(G) rises with G (0.45 uS at 2.5 uS, 1.08 uS at 22.5 uS), and the drift-exponent spread grows at low G; the sign of the PCM-floor change with the shift was not computed before the freeze."
+  ],
+  "not_modelled": [
+    "as S4j: isothermal program/read, no PCM temperature dependence, static energy, footprint area, no system (forest) evaluation at PVT points",
+    "the shifted window is not evaluated in the forest system (condition unif); the PCM-noise floor is computed without the cell"
+  ],
+  "freeze": "config, code and protocol are frozen before the first phase; hashes in run_info of every phase"
+}

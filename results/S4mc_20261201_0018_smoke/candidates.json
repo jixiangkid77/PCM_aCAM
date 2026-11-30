@@ -1,0 +1,134 @@
+{
+ "groups": [
+  {
+   "group": "linear|0.1|U",
+   "variant": "linear",
+   "target_lsb": 0.1,
+   "family": "U",
+   "n": 2,
+   "set": "low"
+  },
+  {
+   "group": "linear|0.1|M",
+   "variant": "linear",
+   "target_lsb": 0.1,
+   "family": "M",
+   "n": 112,
+   "set": "low"
+  },
+  {
+   "group": "linear|0.2|U",
+   "variant": "linear",
+   "target_lsb": 0.2,
+   "family": "U",
+   "n": 6,
+   "set": "main"
+  },
+  {
+   "group": "linear|0.2|M",
+   "variant": "linear",
+   "target_lsb": 0.2,
+   "family": "M",
+   "n": 16,
+   "set": "main"
+  },
+  {
+   "group": "linear|0.3|U",
+   "variant": "linear",
+   "target_lsb": 0.3,
+   "family": "U",
+   "n": 12,
+   "set": "main"
+  },
+  {
+   "group": "linear|0.3|M",
+   "variant": "linear",
+   "target_lsb": 0.3,
+   "family": "M",
+   "n": 39,
+   "set": "main"
+  },
+  {
+   "group": "nonlinear|0.1|U",
+   "variant": "nonlinear",
+   "target_lsb": 0.1,
+   "family": "U",
+   "n": 55,
+   "set": "low"
+  },
+  {
+   "group": "nonlinear|0.1|M",
+   "variant": "nonlinear",
+   "target_lsb": 0.1,
+   "family": "M",
+   "n": 222,
+   "set": "low"
+  },
+  {
+   "group": "nonlinear|0.2|U",
+   "variant": "nonlinear",
+   "target_lsb": 0.2,
+   "family": "U",
+   "n": 4,
+   "set": "main"
+  },
+  {
+   "group": "nonlinear|0.2|M",
+   "variant": "nonlinear",
+   "target_lsb": 0.2,
+   "family": "M",
+   "n": 82,
+   "set": "main"
+  },
+  {
+   "group": "nonlinear|0.3|U",
+   "variant": "nonlinear",
+   "target_lsb": 0.3,
+   "family": "U",
+   "n": 6,
+   "set": "main"
+  },
+  {
+   "group": "nonlinear|0.3|M",
+   "variant": "nonlinear",
+   "target_lsb": 0.3,
+   "family": "M",
+   "n": 27,
+   "set": "main"
+  }
+ ],
+ "rows": [
+  {
+   "key": [
+    "U",
+    "supply",
+    0.3,
+    8.0,
+    "INV_Sn2",
+    1.1879,
+    0.4243
+   ],
+   "groups": [
+    "linear|0.2|U",
+    "linear|0.3|U"
+   ]
+  },
+  {
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    1.0,
+    "INV_M",
+    0.84,
+    1.0
+   ],
+   "groups": [
+    "linear|0.2|M",
+    "linear|0.3|M",
+    "nonlinear|0.2|M",
+    "nonlinear|0.3|M"
+   ]
+  }
+ ]
+}

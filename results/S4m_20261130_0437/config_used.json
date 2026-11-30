@@ -1,0 +1,63 @@
+{
+  "experiment": "S4m",
+  "name": "S4m_level15_encoding",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4m",
+  "plan_version": "1.0",
+  "title": "The top threshold level is degenerate in the 4-bit encoding: sizing both designs for the highest level that carries information (level 14), at tt and over the 25 PVT points",
+  "why": "Thresholds are quantized as theta_j = j / 15 including theta_15 = 1, and test inputs are clipped to [0, 1]. An upper bound at theta_15 (x <= 1) is therefore always true and a lower bound at theta_15 (x > 1) never true: the first is a wildcard, the second marks a row that cannot match, already in the ideal 4-bit CAM. A compiler can encode level-15 upper bounds as wildcards (bypassed cell) and drop rows with a level-15 lower bound without any change of the ideal function. All S4b-S4l selections were sized by top-level clipping at level 15 (margin ln(25/22.5) = 0.105); with level 15 not programmed, the highest programmed level is 14 (G = 21.17 uS, margin 0.166). S4m repeats the S4j/S4l selections with level 14 as the top programmed level.",
+  "reuse": {
+    "s4l_script": "experiments/S4l_window.py",
+    "s4l_config": "experiments/S4l_config.json",
+    "s4l_run": "results/S4l_20261129_1833",
+    "s4j_script": "experiments/S4j_pvt_extended.py",
+    "s4j_config": "experiments/S4j_config.json",
+    "s4j_run": "results/S4j_20261129_1033",
+    "s4h_script": "experiments/S4h_pvt_pcm.py",
+    "s4_config": "experiments/S4_config.json",
+    "note": "cost model, spaces (D <= 0.3 V), guards, rules, the 25 PVT points and the nonlinear correction (V0_ref 1 V, beta 0) of S4j/S4l at the E4 window (shift 0)"
+  },
+  "encoding": {
+    "W14": "levels 0-14 are programmed; level-15 upper bounds are wildcards, rows with a level-15 lower bound are removed (functionally exact for inputs in [0, 1])",
+    "e14": "design error: max over the two branches of the rms over levels 0-14 of the per-level law error (upper branch with the shared-data-line residual at the input remap), i.e. the S4j e_cell restricted to the programmed levels",
+    "c14": "programmability: max over the two branches of the clipping probability at level 14 (lower branch S4b model, upper branch S4c model with the shared-data-line offset)",
+    "energy": "E' unchanged (static energy with inputs uniform on [0, 1] over all 16 levels; level 15 holds about 1 % of the bounds)",
+    "area": "unchanged"
+  },
+  "targets_lsb": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "designs": {
+    "tt": "the S4j tt rules with (e14, c14): U e14 <= 1.10 guard r*, M e14 <= guard r*, c14 <= 0.05, M with E' <= E'(U*), smallest area, ties by E'",
+    "pvt": "the S4j main worst-case rules over the 25 points with (e14, c14) at every point, E' cap and ties by the maximum over the points",
+    "pvt_nonlinear": "as pvt with the supply-node errors replaced by the nonlinear correction (V0_ref 1 V, beta 0) restricted to levels 0-14",
+    "evaluation": "as S4l: a row is evaluated at the PVT points only if it meets the rule at tt, in order of area, point by point (hard points first) until it fails"
+  },
+  "reported_tt_sensitivity": {
+    "rules": "tt selections for the top-level clipping limit 0.01, 0.05 and 0.10, each with (e_cell, c15) and with (e14, c14)",
+    "occupancy": "share of level-15 bounds in the S4g workload occupancy (both branches)"
+  },
+  "regression": {
+    "R1m_a": "tt: the e_cell and top-level clipping columns equal the S4l shift-0 tt space (all 6706 rows, within 1e-12), and the e_cell recomputed from the per-level errors equals the cost-model e_cell within 1e-12",
+    "R1m_b": "pvt: every row evaluated at a PVT point reproduces the S4j space row of that point (area, energy, e_cell, top-level clipping and, at the supply node, the nonlinear e_cell, within 1e-12) where that row exists",
+    "R1m_c": "tt with (e_cell, c15) and limit 0.05 reproduces the S4l shift-0 tt selections (areas within 1e-9)"
+  },
+  "criteria": {
+    "M1_tt": "W14 at tt: at 0.2 and 0.3 LSB, A(M*) <= 0.80 A(U*) with E'(M*) <= E'(U*). Decision TT_ADVANTAGE_W14_<targets> or TT_ADVANTAGE_W14_NONE",
+    "M2_pvt": "W14 over the 25 points, linear PCM: at 0.2 and 0.3 LSB, A(M_wc) <= 0.80 A(U_wc) with E'_wc(M_wc) <= E'_wc(U_wc). Decision PVT_ADVANTAGE_W14_<targets> or PVT_ADVANTAGE_W14_NONE",
+    "M3_pvt_nonlinear": "as M2 with the nonlinear supply-node correction. Decision NL_ADVANTAGE_W14_<targets> or NL_ADVANTAGE_W14_NONE",
+    "reported": "0.1 LSB in all three; the binding constraint (error, clipping or energy cap) of each selection; worst points; the tt sensitivity rules; the level-15 occupancy",
+    "gate": "decisions only if R1m_a, R1m_b and R1m_c pass"
+  },
+  "known_before": [
+    "Level-15 occupancy (S4g hist_all, counted while writing this plan): 3620 of 360800 lower bounds and 3860 of 360820 upper bounds (about 1 %).",
+    "The margin to G_MAX at level 14 is ln(25 / 21.1667) = 0.166 against 0.105 at level 15 (from the definition). The S4l window shift of 2 uS gave a level-15 margin of 0.198; its 25-point ratio was 0.806 at 0.2 and 0.3 LSB. No row with (e14, c14) was computed before the freeze."
+  ],
+  "not_modelled": [
+    "as S4j/S4l: isothermal program/read, no PCM temperature dependence, static energy, footprint area, no forest-system evaluation; the energy keeps level 15",
+    "the bypass of a wildcard upper bound and the removal of dead rows are assumed free"
+  ],
+  "freeze": "config, code and protocol are frozen before the first phase; hashes in run_info of every phase"
+}

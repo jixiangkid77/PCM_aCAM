@@ -1,0 +1,73 @@
+{
+ "checks": {
+  "R1m_a": true,
+  "R1m_b_linear": true,
+  "R1m_b_nonlinear": true,
+  "R1m_c": true
+ },
+ "R1m_a": {
+  "rows": 6706,
+  "s4l_rows": 6706,
+  "unmatched": 0,
+  "max_diff": 0.0,
+  "e16_vs_e_cell": 2.220446049250313e-16,
+  "pass": true
+ },
+ "R1m_c": [
+  {
+   "target": 0.1,
+   "pass": true
+  },
+  {
+   "target": 0.2,
+   "pass": true
+  },
+  {
+   "target": 0.3,
+   "pass": true
+  }
+ ],
+ "M1": [
+  [
+   0.2,
+   0.7952026602703748,
+   true
+  ],
+  [
+   0.3,
+   0.8431850790982652,
+   true
+  ]
+ ],
+ "M2": [
+  [
+   0.2,
+   0.7046188701802348,
+   true
+  ],
+  [
+   0.3,
+   0.732100517159572,
+   true
+  ]
+ ],
+ "M3": [
+  [
+   0.2,
+   0.761187719524473,
+   true
+  ],
+  [
+   0.3,
+   0.732100517159572,
+   true
+  ]
+ ],
+ "level15_occupancy": {
+  "L6T": 0.010033259423503325,
+  "UINV": 0.010842696629213482
+ },
+ "decision_tt": "TT_ADVANTAGE_W14_0.2",
+ "decision_pvt": "PVT_ADVANTAGE_W14_0.2_0.3",
+ "decision_pvt_nl": "NL_ADVANTAGE_W14_0.2_0.3"
+}

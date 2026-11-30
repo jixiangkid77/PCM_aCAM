@@ -1,0 +1,126 @@
+{
+ "checks": {
+  "R0g": true,
+  "instrument_checks": true,
+  "E5_C5": true,
+  "units": true,
+  "K1": true,
+  "R1k_ab": true,
+  "R1k_c": true,
+  "R1k_d": true,
+  "R2k": true,
+  "R3k": true
+ },
+ "R1k_c_max_rel": 0.0,
+ "R2k_max_rel": 0.0,
+ "R3k_max_dev": 0.0009641871499847104,
+ "K1_new": [
+  {
+   "cell": "Mmaxk_r005",
+   "type": "L6T",
+   "pred_lsb": 0.035139441349174586,
+   "sim_lsb": 0.034878830817128836,
+   "pass": true
+  },
+  {
+   "cell": "Mmaxk_r005",
+   "type": "UINV",
+   "pred_lsb": 0.035805459050051794,
+   "sim_lsb": 0.03602940685775898,
+   "pass": true
+  },
+  {
+   "cell": "Umaxk_r010",
+   "type": "L6T",
+   "pred_lsb": 0.04774561013988425,
+   "sim_lsb": 0.04748264074899448,
+   "pass": true
+  },
+  {
+   "cell": "Umaxk_r010",
+   "type": "UINV",
+   "pred_lsb": 0.04896497525151127,
+   "sim_lsb": 0.04889249863179372,
+   "pass": true
+  }
+ ],
+ "K16b": [
+  {
+   "target_lsb": 0.05,
+   "Umax": null,
+   "Mmax": "Mmaxk_r005",
+   "area_Umax": null,
+   "area_Mmax": 39.9906,
+   "ratio": null,
+   "energy_ok": false,
+   "Mmax_over_Mstar": 1.0147965006504802,
+   "Umax_over_Ustar": null,
+   "pass": false
+  },
+  {
+   "target_lsb": 0.1,
+   "Umax": "Umaxk_r010",
+   "Mmax": "M_r010",
+   "area_Umax": 31.548705359999996,
+   "area_Mmax": 16.7762,
+   "ratio": 0.5317555762928461,
+   "energy_ok": true,
+   "Mmax_over_Mstar": 1.4225428705521432,
+   "Umax_over_Ustar": 1.7964655013767763,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.2,
+   "Umax": "Ustare_r010",
+   "Mmax": "Mstare_r020",
+   "area_Umax": 17.56154256,
+   "area_Mmax": 9.6259068,
+   "ratio": 0.5481242189922979,
+   "energy_ok": true,
+   "Mmax_over_Mstar": 1.0,
+   "Umax_over_Ustar": 1.0,
+   "pass": true
+  },
+  {
+   "target_lsb": 0.3,
+   "Umax": "Ustare_r010",
+   "Mmax": "Mstare_r020",
+   "area_Umax": 17.56154256,
+   "area_Mmax": 9.6259068,
+   "ratio": 0.5481242189922979,
+   "energy_ok": true,
+   "Mmax_over_Mstar": 0.8058541725129541,
+   "Umax_over_Ustar": 1.0,
+   "pass": true
+  }
+ ],
+ "K18": {
+  "pairs": 155,
+  "fails": [],
+  "max_abs_rel_clip": 0.05749120096782423,
+  "max_abs_rel_noclip": 0.1601306381163916,
+  "pass": true
+ },
+ "K16a_failures": [],
+ "K17_failures": [],
+ "K19": {
+  "rows": [
+   [
+    0.2,
+    1.0505481806217263,
+    true
+   ],
+   [
+    0.3,
+    1.4655930479162713,
+    true
+   ]
+  ],
+  "pass": false
+ },
+ "decision_maxlevel_safe": "MAXLEVEL_SIGNOFF_SAFE",
+ "decision_maxlevel_payoff": "MAXLEVEL_ADVANTAGE_0.1_0.2_0.3",
+ "decision_heldout": "HELDOUT_SIGNOFF_HOLDS",
+ "decision_clipping": "CLIPPED_LAW_HOLDS",
+ "decision_trim": "ADVANTAGE_NEEDS_BASELINE_CLIPPING"
+}

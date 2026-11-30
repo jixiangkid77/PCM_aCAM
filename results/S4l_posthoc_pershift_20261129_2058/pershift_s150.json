@@ -1,0 +1,1694 @@
+{
+ "shift_us": 1.5,
+ "rows": [
+  {
+   "variant": "linear",
+   "shift_us": 1.5,
+   "target_lsb": 0.2,
+   "U": {
+    "shift_us": 1.5,
+    "node": "supply",
+    "d_v": 0.3,
+    "k": 12.0,
+    "inv": "INV_S",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area_um2": 12.30701616,
+    "energy2_wc_fJ": 2713.8582974491,
+    "e_max_over_limit": 0.9539398222337714,
+    "clip_max": 0.04359319958350468
+   },
+   "M": {
+    "shift_us": 1.5,
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area_um2": 9.233,
+    "energy2_wc_fJ": 1291.403071442313,
+    "e_max_over_limit": 0.9173165143563353,
+    "clip_max": 0.0309361048738627
+   },
+   "area_ratio": 0.7502224649715582,
+   "energy_ok": true,
+   "ratio_le_0.80": true,
+   "U_tried": [
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_S",
+     "div": [
+      1.1879,
+      0.4243
+     ],
+     "area_um2": 10.58070388,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_Sn2",
+     "div": [
+      1.1879,
+      0.4243
+     ],
+     "area_um2": 11.37722552,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 10.0,
+     "inv": "INV_S",
+     "div": [
+      1.3282,
+      0.4743
+     ],
+     "area_um2": 11.46195704,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 6.0,
+     "inv": "INV_Sn4",
+     "div": [
+      1.0288,
+      0.3674
+     ],
+     "area_um2": 11.747236479999998,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 10.0,
+     "inv": "INV_Sn2",
+     "div": [
+      1.3282,
+      0.4743
+     ],
+     "area_um2": 12.25847868,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 12.0,
+     "inv": "INV_S",
+     "div": [
+      1.4549,
+      0.5196
+     ],
+     "area_um2": 12.30701616,
+     "fails_at": null,
+     "fails_on": null
+    }
+   ],
+   "M_tried": [
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 5.461599999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 5.494399999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 5.821706799999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 5.854506799999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 6.4048,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 6.4376,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 7.377051939999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 7.409851939999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 7.6616,
+     "fails_at": "sf85",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 8.0217068,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 8.116,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 8.476106799999998,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 8.604800000000001,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 16.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 9.047199999999998,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 9.059199999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      0.5
+     ],
+     "area_um2": 9.14125194,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_S",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 9.233,
+     "fails_at": null,
+     "fails_on": null
+    }
+   ]
+  },
+  {
+   "variant": "nonlinear",
+   "shift_us": 1.5,
+   "target_lsb": 0.2,
+   "U": {
+    "shift_us": 1.5,
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 20.0,
+    "inv": "INV_S",
+    "div": [
+     1.8783,
+     0.6708
+    ],
+    "area_um2": 15.46254256,
+    "energy2_wc_fJ": 1303.0506809957092,
+    "e_max_over_limit": 0.9590469227940852,
+    "clip_max": 0.018671482955859072
+   },
+   "M": {
+    "shift_us": 1.5,
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area_um2": 9.233,
+    "energy2_wc_fJ": 1291.403071442313,
+    "e_max_over_limit": 0.9173165143563353,
+    "clip_max": 0.0309361048738627
+   },
+   "area_ratio": 0.5971204259695827,
+   "energy_ok": true,
+   "ratio_le_0.80": true,
+   "U_tried": [
+    {
+     "node": "dac_remap",
+     "d_v": 0.2,
+     "k": 20.0,
+     "inv": "INV_S",
+     "div": [
+      1.8783,
+      0.6708
+     ],
+     "area_um2": 15.46254256,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 20.0,
+     "inv": "INV_S",
+     "div": [
+      1.8783,
+      0.6708
+     ],
+     "area_um2": 15.46254256,
+     "fails_at": null,
+     "fails_on": null
+    }
+   ],
+   "M_tried": [
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 5.461599999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 5.494399999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 5.821706799999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 5.854506799999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 6.4048,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 6.4376,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 7.377051939999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 7.409851939999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 7.6616,
+     "fails_at": "sf85",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 8.0217068,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 8.116,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 8.476106799999998,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 8.604800000000001,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 16.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 9.047199999999998,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 9.059199999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_S",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 9.233,
+     "fails_at": null,
+     "fails_on": null
+    }
+   ]
+  },
+  {
+   "variant": "linear",
+   "shift_us": 1.5,
+   "target_lsb": 0.3,
+   "U": {
+    "shift_us": 1.5,
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 12.0,
+    "inv": "INV_S",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area_um2": 12.30701616,
+    "energy2_wc_fJ": 1304.9382473765213,
+    "e_max_over_limit": 0.8251461921840777,
+    "clip_max": 0.04359319958350468
+   },
+   "M": {
+    "shift_us": 1.5,
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area_um2": 9.233,
+    "energy2_wc_fJ": 1291.403071442313,
+    "e_max_over_limit": 0.6115443429042237,
+    "clip_max": 0.0309361048738627
+   },
+   "area_ratio": 0.7502224649715582,
+   "energy_ok": true,
+   "ratio_le_0.80": true,
+   "U_tried": [
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_S",
+     "div": [
+      1.1879,
+      0.4243
+     ],
+     "area_um2": 10.58070388,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_S",
+     "div": [
+      1.1879,
+      0.4243
+     ],
+     "area_um2": 10.58070388,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_Sn2",
+     "div": [
+      1.1879,
+      0.4243
+     ],
+     "area_um2": 11.37722552,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_Sn2",
+     "div": [
+      1.1879,
+      0.4243
+     ],
+     "area_um2": 11.37722552,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 10.0,
+     "inv": "INV_S",
+     "div": [
+      1.3282,
+      0.4743
+     ],
+     "area_um2": 11.46195704,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 10.0,
+     "inv": "INV_S",
+     "div": [
+      1.3282,
+      0.4743
+     ],
+     "area_um2": 11.46195704,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 6.0,
+     "inv": "INV_Sn4",
+     "div": [
+      1.0288,
+      0.3674
+     ],
+     "area_um2": 11.747236479999998,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 10.0,
+     "inv": "INV_Sn2",
+     "div": [
+      1.3282,
+      0.4743
+     ],
+     "area_um2": 12.25847868,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 10.0,
+     "inv": "INV_Sn2",
+     "div": [
+      1.3282,
+      0.4743
+     ],
+     "area_um2": 12.25847868,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 12.0,
+     "inv": "INV_S",
+     "div": [
+      1.4549,
+      0.5196
+     ],
+     "area_um2": 12.30701616,
+     "fails_at": null,
+     "fails_on": null
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 12.0,
+     "inv": "INV_S",
+     "div": [
+      1.4549,
+      0.5196
+     ],
+     "area_um2": 12.30701616,
+     "fails_at": null,
+     "fails_on": null
+    }
+   ],
+   "M_tried": [
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 4.134399999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 4.4945068,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 5.077599999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 5.461599999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 5.494399999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 5.821706799999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 5.854506799999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 6.04985194,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 6.4048,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 6.4376,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 7.377051939999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 7.409851939999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      0.5
+     ],
+     "area_um2": 7.585906799999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 7.6616,
+     "fails_at": "sf85",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 7.905799999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 8.0217068,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 8.116,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      0.5
+     ],
+     "area_um2": 8.169,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 8.2659068,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 8.2659068,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_Sn2",
+     "div": [
+      0.42,
+      0.5
+     ],
+     "area_um2": 8.38242844,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 8.476106799999998,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_S",
+     "div": [
+      0.84,
+      0.5
+     ],
+     "area_um2": 8.4931068,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 8.604800000000001,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_Sn2",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 8.702321640000001,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 8.849,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 8.849,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_Sn2",
+     "div": [
+      0.42,
+      0.5
+     ],
+     "area_um2": 8.96552164,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 16.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 9.047199999999998,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 9.059199999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_Sn2",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 9.06242844,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_Sn2",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 9.06242844,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_S",
+     "div": [
+      0.84,
+      0.5
+     ],
+     "area_um2": 9.0762,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "supply",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      0.5
+     ],
+     "area_um2": 9.14125194,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_S",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 9.233,
+     "fails_at": null,
+     "fails_on": null
+    }
+   ]
+  },
+  {
+   "variant": "nonlinear",
+   "shift_us": 1.5,
+   "target_lsb": 0.3,
+   "U": {
+    "shift_us": 1.5,
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 12.0,
+    "inv": "INV_S",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area_um2": 12.30701616,
+    "energy2_wc_fJ": 1304.9382473765213,
+    "e_max_over_limit": 0.8251461921840777,
+    "clip_max": 0.04359319958350468
+   },
+   "M": {
+    "shift_us": 1.5,
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area_um2": 9.233,
+    "energy2_wc_fJ": 1291.403071442313,
+    "e_max_over_limit": 0.6115443429042237,
+    "clip_max": 0.0309361048738627
+   },
+   "area_ratio": 0.7502224649715582,
+   "energy_ok": true,
+   "ratio_le_0.80": true,
+   "U_tried": [
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_S",
+     "div": [
+      1.1879,
+      0.4243
+     ],
+     "area_um2": 10.58070388,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_Sn2",
+     "div": [
+      1.1879,
+      0.4243
+     ],
+     "area_um2": 11.37722552,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 10.0,
+     "inv": "INV_S",
+     "div": [
+      1.3282,
+      0.4743
+     ],
+     "area_um2": 11.46195704,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 10.0,
+     "inv": "INV_Sn2",
+     "div": [
+      1.3282,
+      0.4743
+     ],
+     "area_um2": 12.25847868,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 12.0,
+     "inv": "INV_S",
+     "div": [
+      1.4549,
+      0.5196
+     ],
+     "area_um2": 12.30701616,
+     "fails_at": null,
+     "fails_on": null
+    }
+   ],
+   "M_tried": [
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 4.134399999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 4.4945068,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 5.077599999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 5.461599999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 5.494399999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 5.821706799999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 5.854506799999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 6.04985194,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 6.4048,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 6.4376,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 7.377051939999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 8.0,
+     "inv": "INV_M",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area_um2": 7.409851939999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 7.6616,
+     "fails_at": "sf85",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 7.905799999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 8.0217068,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 8.116,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 8.2659068,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 8.476106799999998,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      2.0
+     ],
+     "area_um2": 8.604800000000001,
+     "fails_at": null,
+     "fails_on": "energy_cap"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_Sn2",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 8.702321640000001,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 8.849,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 16.0,
+     "inv": "INV_M",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 9.047199999999998,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 4.0,
+     "inv": "INV_M",
+     "div": [
+      1.68,
+      1.0
+     ],
+     "area_um2": 9.059199999999999,
+     "fails_at": "ff85_v198",
+     "fails_on": "clipping"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_Sn2",
+     "div": [
+      0.42,
+      1.0
+     ],
+     "area_um2": 9.06242844,
+     "fails_at": "ff85_v198",
+     "fails_on": "error"
+    },
+    {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 1.0,
+     "inv": "INV_S",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area_um2": 9.233,
+     "fails_at": null,
+     "fails_on": null
+    }
+   ]
+  }
+ ]
+}
