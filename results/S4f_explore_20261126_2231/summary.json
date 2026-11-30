@@ -1,0 +1,1995 @@
+{
+ "rows": [
+  {
+   "d_max": 0.3,
+   "gate_energy": false,
+   "target": 0.05,
+   "U": null,
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.15,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     8.0
+    ],
+    "area": 24.633,
+    "e_law": 0.0409,
+    "e_proxy": 0.0288,
+    "clip": 0.2582,
+    "E2": 673.2
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     8.0
+    ],
+    "area": 39.4075,
+    "e_law": 0.0327,
+    "e_proxy": 0.0236,
+    "clip": 0.0348,
+    "E2": 1352.1
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 11.7931,
+    "e_law": 0.0975,
+    "e_proxy": 0.0472,
+    "clip": 0.0387,
+    "E2": 1157.7
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.9505866609534064,
+   "ratio_M_U": null
+  },
+  {
+   "d_max": 0.3,
+   "gate_energy": false,
+   "target": 0.1,
+   "U": {
+    "node": "supply",
+    "d_v": 0.3,
+    "k": 20.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.8783,
+     0.6708
+    ],
+    "area": 17.5615,
+    "e_law": 0.0982,
+    "e_proxy": 0.0823,
+    "clip": 0.0498,
+    "E2": 2806.2
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.0989,
+    "e_proxy": 0.0495,
+    "clip": 0.1025,
+    "E2": 2909.1
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 11.7931,
+    "e_law": 0.0975,
+    "e_proxy": 0.0472,
+    "clip": 0.0387,
+    "E2": 1157.7
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     2.0
+    ],
+    "area": 9.6259,
+    "e_law": 0.1105,
+    "e_proxy": 0.0541,
+    "clip": 0.0453,
+    "E2": 1145.0
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.105414425095896,
+   "ratio_M_U": 0.6715302348702107
+  },
+  {
+   "d_max": 0.3,
+   "gate_energy": false,
+   "target": 0.2,
+   "U": {
+    "node": "supply",
+    "d_v": 0.3,
+    "k": 20.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.8783,
+     0.6708
+    ],
+    "area": 17.5615,
+    "e_law": 0.0982,
+    "e_proxy": 0.0823,
+    "clip": 0.0498,
+    "E2": 2806.2
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area": 5.4616,
+    "e_law": 0.1743,
+    "e_proxy": 0.1148,
+    "clip": 0.236,
+    "E2": 2898.6
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     2.0
+    ],
+    "area": 9.6259,
+    "e_law": 0.1105,
+    "e_proxy": 0.0541,
+    "clip": 0.0453,
+    "E2": 1145.0
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.3468117709809304,
+   "ratio_M_U": 0.5481242189922979
+  },
+  {
+   "d_max": 0.3,
+   "gate_energy": false,
+   "target": 0.3,
+   "U": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 20.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.8783,
+     0.6708
+    ],
+    "area": 17.5615,
+    "e_law": 0.2292,
+    "e_proxy": 0.1469,
+    "clip": 0.0498,
+    "E2": 1093.9
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 4.1344,
+    "e_law": 0.2735,
+    "e_proxy": 0.1048,
+    "clip": 0.1808,
+    "E2": 2900.8
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 8.0,
+    "inv": "INV_Sn2",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area": 11.945,
+    "e_law": 0.1687,
+    "e_proxy": 0.1059,
+    "clip": 0.0495,
+    "E2": 715.4
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 8.0,
+    "inv": "INV_Sn4",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 11.9203,
+    "e_law": 0.3399,
+    "e_proxy": 0.1284,
+    "clip": 0.0374,
+    "E2": 707.1
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.1330275811385901,
+   "ratio_M_U": 0.6801779250990809
+  },
+  {
+   "d_max": 0.3,
+   "gate_energy": true,
+   "target": 0.05,
+   "U": null,
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.15,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     8.0
+    ],
+    "area": 24.633,
+    "e_law": 0.0409,
+    "e_proxy": 0.0288,
+    "clip": 0.2582,
+    "E2": 673.2
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     8.0
+    ],
+    "area": 39.4075,
+    "e_law": 0.0327,
+    "e_proxy": 0.0236,
+    "clip": 0.0348,
+    "E2": 1352.1
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 11.7931,
+    "e_law": 0.0975,
+    "e_proxy": 0.0472,
+    "clip": 0.0387,
+    "E2": 1157.7
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.9505866609534064,
+   "ratio_M_U": null
+  },
+  {
+   "d_max": 0.3,
+   "gate_energy": true,
+   "target": 0.1,
+   "U": {
+    "node": "supply",
+    "d_v": 0.3,
+    "k": 20.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.8783,
+     0.6708
+    ],
+    "area": 17.5615,
+    "e_law": 0.0982,
+    "e_proxy": 0.0823,
+    "clip": 0.0498,
+    "E2": 2806.2
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.0989,
+    "e_proxy": 0.0495,
+    "clip": 0.1025,
+    "E2": 2909.1
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 11.7931,
+    "e_law": 0.0975,
+    "e_proxy": 0.0472,
+    "clip": 0.0387,
+    "E2": 1157.7
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     2.0
+    ],
+    "area": 9.6259,
+    "e_law": 0.1105,
+    "e_proxy": 0.0541,
+    "clip": 0.0453,
+    "E2": 1145.0
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.105414425095896,
+   "ratio_M_U": 0.6715302348702107
+  },
+  {
+   "d_max": 0.3,
+   "gate_energy": true,
+   "target": 0.2,
+   "U": {
+    "node": "supply",
+    "d_v": 0.3,
+    "k": 20.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.8783,
+     0.6708
+    ],
+    "area": 17.5615,
+    "e_law": 0.0982,
+    "e_proxy": 0.0823,
+    "clip": 0.0498,
+    "E2": 2806.2
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area": 5.4616,
+    "e_law": 0.1743,
+    "e_proxy": 0.1148,
+    "clip": 0.236,
+    "E2": 2898.6
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     2.0
+    ],
+    "area": 9.6259,
+    "e_law": 0.1105,
+    "e_proxy": 0.0541,
+    "clip": 0.0453,
+    "E2": 1145.0
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.3468117709809304,
+   "ratio_M_U": 0.5481242189922979
+  },
+  {
+   "d_max": 0.3,
+   "gate_energy": true,
+   "target": 0.3,
+   "U": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 20.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.8783,
+     0.6708
+    ],
+    "area": 17.5615,
+    "e_law": 0.2292,
+    "e_proxy": 0.1469,
+    "clip": 0.0498,
+    "E2": 1093.9
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 4.1344,
+    "e_law": 0.2735,
+    "e_proxy": 0.1048,
+    "clip": 0.1808,
+    "E2": 2900.8
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 8.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 9.8213,
+    "e_law": 0.2704,
+    "e_proxy": 0.1042,
+    "clip": 0.0461,
+    "E2": 1108.6
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 8.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 9.8213,
+    "e_law": 0.2704,
+    "e_proxy": 0.1042,
+    "clip": 0.0461,
+    "E2": 1108.6
+   },
+   "error_binding": true,
+   "B_differs": false,
+   "B_law_error_over_target": 0.9013476888742574,
+   "ratio_M_U": 0.5592476803472781
+  },
+  {
+   "d_max": 0.4,
+   "gate_energy": false,
+   "target": 0.05,
+   "U": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 40.0,
+    "inv": "INV_Sn12",
+    "div": [
+     2.6563,
+     0.9487
+    ],
+    "area": 28.8511,
+    "e_law": 0.0467,
+    "e_proxy": 0.039,
+    "clip": 0.0022,
+    "E2": 4324.7
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.15,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     8.0
+    ],
+    "area": 24.633,
+    "e_law": 0.0409,
+    "e_proxy": 0.0288,
+    "clip": 0.2582,
+    "E2": 673.2
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     8.0
+    ],
+    "area": 39.4075,
+    "e_law": 0.0327,
+    "e_proxy": 0.0236,
+    "clip": 0.0348,
+    "E2": 1352.1
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.6807315452734533,
+   "ratio_M_U": 1.3658909948861506
+  },
+  {
+   "d_max": 0.4,
+   "gate_energy": false,
+   "target": 0.1,
+   "U": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 14.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.5715,
+     0.5612
+    ],
+    "area": 15.2236,
+    "e_law": 0.0793,
+    "e_proxy": 0.0661,
+    "clip": 0.0471,
+    "E2": 4387.2
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.0989,
+    "e_proxy": 0.0495,
+    "clip": 0.1025,
+    "E2": 2909.1
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "error_binding": false,
+   "B_differs": false,
+   "B_law_error_over_target": 0.8403657726367266,
+   "ratio_M_U": 0.5032702053370816
+  },
+  {
+   "d_max": 0.4,
+   "gate_energy": false,
+   "target": 0.2,
+   "U": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 16.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.68,
+     0.6
+    ],
+    "area": 14.7175,
+    "e_law": 0.1035,
+    "e_proxy": 0.0867,
+    "clip": 0.0492,
+    "E2": 4410.2
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area": 5.4616,
+    "e_law": 0.1743,
+    "e_proxy": 0.1148,
+    "clip": 0.236,
+    "E2": 2898.6
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "error_binding": false,
+   "B_differs": false,
+   "B_law_error_over_target": 0.4201828863183633,
+   "ratio_M_U": 0.5205767783059975
+  },
+  {
+   "d_max": 0.4,
+   "gate_energy": false,
+   "target": 0.3,
+   "U": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 16.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.68,
+     0.6
+    ],
+    "area": 14.7175,
+    "e_law": 0.2516,
+    "e_proxy": 0.1447,
+    "clip": 0.0492,
+    "E2": 1582.1
+   },
+   "M_error_only": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 2.0,
+    "inv": "INV_M",
+    "div": [
+     0.42,
+     0.15
+    ],
+    "area": 3.3385,
+    "e_law": 0.2322,
+    "e_proxy": 0.1932,
+    "clip": 0.6893,
+    "E2": 5941.8
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "error_binding": true,
+   "B_differs": false,
+   "B_law_error_over_target": 0.897874513987287,
+   "ratio_M_U": 0.6012561229024971
+  },
+  {
+   "d_max": 0.4,
+   "gate_energy": true,
+   "target": 0.05,
+   "U": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 40.0,
+    "inv": "INV_Sn12",
+    "div": [
+     2.6563,
+     0.9487
+    ],
+    "area": 28.8511,
+    "e_law": 0.0467,
+    "e_proxy": 0.039,
+    "clip": 0.0022,
+    "E2": 4324.7
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.15,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     8.0
+    ],
+    "area": 24.633,
+    "e_law": 0.0409,
+    "e_proxy": 0.0288,
+    "clip": 0.2582,
+    "E2": 673.2
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     8.0
+    ],
+    "area": 39.4075,
+    "e_law": 0.0327,
+    "e_proxy": 0.0236,
+    "clip": 0.0348,
+    "E2": 1352.1
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.6807315452734533,
+   "ratio_M_U": 1.3658909948861506
+  },
+  {
+   "d_max": 0.4,
+   "gate_energy": true,
+   "target": 0.1,
+   "U": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 14.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.5715,
+     0.5612
+    ],
+    "area": 15.2236,
+    "e_law": 0.0793,
+    "e_proxy": 0.0661,
+    "clip": 0.0471,
+    "E2": 4387.2
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.0989,
+    "e_proxy": 0.0495,
+    "clip": 0.1025,
+    "E2": 2909.1
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "error_binding": false,
+   "B_differs": false,
+   "B_law_error_over_target": 0.8403657726367266,
+   "ratio_M_U": 0.5032702053370816
+  },
+  {
+   "d_max": 0.4,
+   "gate_energy": true,
+   "target": 0.2,
+   "U": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 16.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.68,
+     0.6
+    ],
+    "area": 14.7175,
+    "e_law": 0.1035,
+    "e_proxy": 0.0867,
+    "clip": 0.0492,
+    "E2": 4410.2
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area": 5.4616,
+    "e_law": 0.1743,
+    "e_proxy": 0.1148,
+    "clip": 0.236,
+    "E2": 2898.6
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "error_binding": false,
+   "B_differs": false,
+   "B_law_error_over_target": 0.4201828863183633,
+   "ratio_M_U": 0.5205767783059975
+  },
+  {
+   "d_max": 0.4,
+   "gate_energy": true,
+   "target": 0.3,
+   "U": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 16.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.68,
+     0.6
+    ],
+    "area": 14.7175,
+    "e_law": 0.2516,
+    "e_proxy": 0.1447,
+    "clip": 0.0492,
+    "E2": 1582.1
+   },
+   "M_error_only": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 2.0,
+    "inv": "INV_M",
+    "div": [
+     0.42,
+     0.15
+    ],
+    "area": 3.3385,
+    "e_law": 0.2322,
+    "e_proxy": 0.1932,
+    "clip": 0.6893,
+    "E2": 5941.8
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "error_binding": true,
+   "B_differs": false,
+   "B_law_error_over_target": 0.897874513987287,
+   "ratio_M_U": 0.6012561229024971
+  },
+  {
+   "d_max": 0.5,
+   "gate_energy": false,
+   "target": 0.05,
+   "U": {
+    "node": "supply",
+    "d_v": 0.5,
+    "k": 24.0,
+    "inv": "INV_Sn8",
+    "div": [
+     2.0576,
+     0.7348
+    ],
+    "area": 21.2455,
+    "e_law": 0.0484,
+    "e_proxy": 0.0404,
+    "clip": 0.0061,
+    "E2": 6231.4
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     4.0
+    ],
+    "area": 23.5274,
+    "e_law": 0.047,
+    "e_proxy": 0.0228,
+    "clip": 0.0183,
+    "E2": 2323.8
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     0.5
+    ],
+    "area": 7.5859,
+    "e_law": 0.3999,
+    "e_proxy": 0.1482,
+    "clip": 0.0387,
+    "E2": 2212.3
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     4.0
+    ],
+    "area": 23.5274,
+    "e_law": 0.047,
+    "e_proxy": 0.0228,
+    "clip": 0.0183,
+    "E2": 2323.8
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.6807315452734533,
+   "ratio_M_U": 1.1074081199934822
+  },
+  {
+   "d_max": 0.5,
+   "gate_energy": false,
+   "target": 0.1,
+   "U": {
+    "node": "supply",
+    "d_v": 0.5,
+    "k": 12.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area": 13.1035,
+    "e_law": 0.0828,
+    "e_proxy": 0.0694,
+    "clip": 0.0468,
+    "E2": 6343.6
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.0989,
+    "e_proxy": 0.0495,
+    "clip": 0.1025,
+    "E2": 2909.1
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     0.5
+    ],
+    "area": 7.5859,
+    "e_law": 0.3999,
+    "e_proxy": 0.1482,
+    "clip": 0.0387,
+    "E2": 2212.3
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "error_binding": true,
+   "B_differs": false,
+   "B_law_error_over_target": 0.8403657726367266,
+   "ratio_M_U": 0.5846970579197321
+  },
+  {
+   "d_max": 0.5,
+   "gate_energy": false,
+   "target": 0.2,
+   "U": {
+    "node": "supply",
+    "d_v": 0.5,
+    "k": 12.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area": 13.1035,
+    "e_law": 0.0828,
+    "e_proxy": 0.0694,
+    "clip": 0.0468,
+    "E2": 6343.6
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area": 5.4616,
+    "e_law": 0.1743,
+    "e_proxy": 0.1148,
+    "clip": 0.236,
+    "E2": 2898.6
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     0.5
+    ],
+    "area": 7.5859,
+    "e_law": 0.3999,
+    "e_proxy": 0.1482,
+    "clip": 0.0387,
+    "E2": 2212.3
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     0.5
+    ],
+    "area": 7.5859,
+    "e_law": 0.3999,
+    "e_proxy": 0.1482,
+    "clip": 0.0387,
+    "E2": 2212.3
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.9994667773877364,
+   "ratio_M_U": 0.5846970579197321
+  },
+  {
+   "d_max": 0.5,
+   "gate_energy": false,
+   "target": 0.3,
+   "U": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 12.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area": 13.1035,
+    "e_law": 0.2782,
+    "e_proxy": 0.1485,
+    "clip": 0.0468,
+    "E2": 2157.7
+   },
+   "M_error_only": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 2.0,
+    "inv": "INV_M",
+    "div": [
+     0.42,
+     0.15
+    ],
+    "area": 3.3385,
+    "e_law": 0.2322,
+    "e_proxy": 0.1932,
+    "clip": 0.6893,
+    "E2": 5941.8
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     0.5
+    ],
+    "area": 7.5859,
+    "e_law": 0.3999,
+    "e_proxy": 0.1482,
+    "clip": 0.0387,
+    "E2": 2212.3
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.2659,
+    "e_law": 0.2196,
+    "e_proxy": 0.0865,
+    "clip": 0.0231,
+    "E2": 1632.5
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.2659,
+    "e_law": 0.2196,
+    "e_proxy": 0.0865,
+    "clip": 0.0231,
+    "E2": 1632.5
+   },
+   "error_binding": true,
+   "B_differs": false,
+   "B_law_error_over_target": 0.7319023307957879,
+   "ratio_M_U": 0.6308148933641416
+  },
+  {
+   "d_max": 0.5,
+   "gate_energy": true,
+   "target": 0.05,
+   "U": {
+    "node": "supply",
+    "d_v": 0.5,
+    "k": 24.0,
+    "inv": "INV_Sn8",
+    "div": [
+     2.0576,
+     0.7348
+    ],
+    "area": 21.2455,
+    "e_law": 0.0484,
+    "e_proxy": 0.0404,
+    "clip": 0.0061,
+    "E2": 6231.4
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     4.0
+    ],
+    "area": 23.5274,
+    "e_law": 0.047,
+    "e_proxy": 0.0228,
+    "clip": 0.0183,
+    "E2": 2323.8
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     0.5
+    ],
+    "area": 7.5859,
+    "e_law": 0.3999,
+    "e_proxy": 0.1482,
+    "clip": 0.0387,
+    "E2": 2212.3
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     4.0
+    ],
+    "area": 23.5274,
+    "e_law": 0.047,
+    "e_proxy": 0.0228,
+    "clip": 0.0183,
+    "E2": 2323.8
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.6807315452734533,
+   "ratio_M_U": 1.1074081199934822
+  },
+  {
+   "d_max": 0.5,
+   "gate_energy": true,
+   "target": 0.1,
+   "U": {
+    "node": "supply",
+    "d_v": 0.5,
+    "k": 12.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area": 13.1035,
+    "e_law": 0.0828,
+    "e_proxy": 0.0694,
+    "clip": 0.0468,
+    "E2": 6343.6
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.0989,
+    "e_proxy": 0.0495,
+    "clip": 0.1025,
+    "E2": 2909.1
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     0.5
+    ],
+    "area": 7.5859,
+    "e_law": 0.3999,
+    "e_proxy": 0.1482,
+    "clip": 0.0387,
+    "E2": 2212.3
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "error_binding": true,
+   "B_differs": false,
+   "B_law_error_over_target": 0.8403657726367266,
+   "ratio_M_U": 0.5846970579197321
+  },
+  {
+   "d_max": 0.5,
+   "gate_energy": true,
+   "target": 0.2,
+   "U": {
+    "node": "supply",
+    "d_v": 0.5,
+    "k": 12.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area": 13.1035,
+    "e_law": 0.0828,
+    "e_proxy": 0.0694,
+    "clip": 0.0468,
+    "E2": 6343.6
+   },
+   "M_error_only": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area": 5.4616,
+    "e_law": 0.1743,
+    "e_proxy": 0.1148,
+    "clip": 0.236,
+    "E2": 2898.6
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     0.5
+    ],
+    "area": 7.5859,
+    "e_law": 0.3999,
+    "e_proxy": 0.1482,
+    "clip": 0.0387,
+    "E2": 2212.3
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     0.5
+    ],
+    "area": 7.5859,
+    "e_law": 0.3999,
+    "e_proxy": 0.1482,
+    "clip": 0.0387,
+    "E2": 2212.3
+   },
+   "error_binding": true,
+   "B_differs": true,
+   "B_law_error_over_target": 1.9994667773877364,
+   "ratio_M_U": 0.5846970579197321
+  },
+  {
+   "d_max": 0.5,
+   "gate_energy": true,
+   "target": 0.3,
+   "U": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 12.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area": 13.1035,
+    "e_law": 0.2782,
+    "e_proxy": 0.1485,
+    "clip": 0.0468,
+    "E2": 2157.7
+   },
+   "M_error_only": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 2.0,
+    "inv": "INV_M",
+    "div": [
+     0.42,
+     0.15
+    ],
+    "area": 3.3385,
+    "e_law": 0.2322,
+    "e_proxy": 0.1932,
+    "clip": 0.6893,
+    "E2": 5941.8
+   },
+   "M_clip_only": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     0.5
+    ],
+    "area": 7.5859,
+    "e_law": 0.3999,
+    "e_proxy": 0.1482,
+    "clip": 0.0387,
+    "E2": 2212.3
+   },
+   "M_law": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.2659,
+    "e_law": 0.2196,
+    "e_proxy": 0.0865,
+    "clip": 0.0231,
+    "E2": 1632.5
+   },
+   "B_proxy": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.2659,
+    "e_law": 0.2196,
+    "e_proxy": 0.0865,
+    "clip": 0.0231,
+    "E2": 1632.5
+   },
+   "error_binding": true,
+   "B_differs": false,
+   "B_law_error_over_target": 0.7319023307957879,
+   "ratio_M_U": 0.6308148933641416
+  }
+ ],
+ "script_sha256": "5eb717fba031ba793bb1e6da1b18c92f28d64899cf99174b9c27ef025ee60514",
+ "end_jst": "2026-11-26T23:05:52+09:00",
+ "elapsed_s": 2059.6
+}
