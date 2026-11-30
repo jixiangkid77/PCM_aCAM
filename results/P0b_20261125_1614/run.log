@@ -1,0 +1,26 @@
+[2026-11-25 16:14:36] part A tt -40 C: 540 rows, 32.2 s
+[2026-11-25 16:15:07] part A tt 27 C: 540 rows, 31.8 s
+[2026-11-25 16:15:42] part A tt 85 C: 540 rows, 34.6 s
+[2026-11-25 16:16:18] part A ss -40 C: 540 rows, 35.5 s
+[2026-11-25 16:16:51] part A ss 27 C: 540 rows, 33.8 s
+[2026-11-25 16:17:25] part A ss 85 C: 540 rows, 33.2 s
+[2026-11-25 16:17:59] part A ff -40 C: 540 rows, 34.7 s
+[2026-11-25 16:18:33] part A ff 27 C: 540 rows, 34.3 s
+[2026-11-25 16:19:07] part A ff 85 C: 540 rows, 33.1 s
+[2026-11-25 16:19:07] A r* 0.1: M_tt dac_remap div 0.84/2.0 pd x1 D 0.3 -> tt 0.097, max 0.134 (ff85), 3.33 um2, 524 fJ | M_wc dac_remap div 0.84/4.0 pd x2 D 0.2 -> tt 0.071, max 0.096 (ff85), 5.71 um2, 324 fJ
+[2026-11-25 16:19:07] A r* 0.2: M_tt dac_remap div 0.84/1.0 pd x1 D 0.15 -> tt 0.182, max 0.226 (ff85), 2.23 um2, 216 fJ | M_wc dac_remap div 0.84/1.0 pd x1 D 0.3 -> tt 0.148, max 0.185 (ff85), 2.23 um2, 517 fJ
+[2026-11-25 16:19:07] A r* 0.3: M_tt dac_remap div 0.42/1.0 pd x1 D 0.3 -> tt 0.268, max 0.362 (ff85), 1.57 um2, 513 fJ | M_wc supply div 0.42/0.15 pd x8 D 0.2 -> tt 0.212, max 0.212 (ss85), 1.95 um2, 724 fJ
+[2026-11-25 16:19:07] part A Monte Carlo: 30 conditions; sha256 6f4989bf3962c17d94ae90361d9d22e3bc8187981f5984a93c23d3cbab54b59d
+[2026-11-25 16:19:15] part B INV_S: V_Y* 0.5703 V, sigma_dY 11.00 mV
+[2026-11-25 16:19:23] part B INV_M: V_Y* 0.8497 V, sigma_dY 17.55 mV
+[2026-11-25 16:19:23] B r* 0.1: M_up dac_remap INV_M div 0.42/4.0 D 0.2 -> 0.097 LSB, 4.60 um2, 446 fJ
+[2026-11-25 16:19:23] B r* 0.2: M_up dac_remap INV_M div 0.84/1.0 D 0.15 -> 0.183 LSB, 3.23 um2, 315 fJ
+[2026-11-25 16:19:23] B r* 0.3: M_up dac_remap INV_M div 0.42/1.0 D 0.3 -> 0.272 LSB, 2.56 um2, 713 fJ
+[2026-11-25 16:19:23] part B Monte Carlo: 4 conditions (1 candidate rows); sha256 6239ee8ba3917afec3bec52fb280775065e826c6ed1bf99587bafbaa64dbee5c
+[2026-11-25 17:15:19] A r* 0.1: {"target_lsb": 0.1, "M_wc": {"w_div_um": 0.84, "l_div_um": 4.0, "pd_k": 2, "d_v": 0.2, "node": "dac_remap", "area_um2": 5.7144534, "energy_tt": 324.1243306163358, "pred_max": 0.0959990289641641, "worst_pvt": "ff85"}, "M_tt": {"w_div_um": 0.84, "l_div_um": 2.0, "pd_k": 1, "d_v": 0.3, "node": "dac_remap", "area_um2": 3.3344000000000005, "energy_tt": 523.739374001119, "pred_max": 0.13399251868844658, "worst_pvt": "ff85"}, "per_pvt": [{"pvt": "ttm40", "pred": 0.0607352627192233, "mc": 0.0608793379615135, "meets": true, "within_tol": true}, {"pvt": "ttm40", "other_node": "supply", "pred": 0.4281661
+[2026-11-25 17:15:19] A r* 0.2: {"target_lsb": 0.2, "M_wc": {"w_div_um": 0.84, "l_div_um": 1.0, "pd_k": 1, "d_v": 0.3, "node": "dac_remap", "area_um2": 2.2344, "energy_tt": 516.767374001119, "pred_max": 0.18518994383649431, "worst_pvt": "ff85"}, "M_tt": {"w_div_um": 0.84, "l_div_um": 1.0, "pd_k": 1, "d_v": 0.15, "node": "dac_remap", "area_um2": 2.2344, "energy_tt": 215.59317068631282, "pred_max": 0.2264343241828145, "worst_pvt": "ff85"}, "per_pvt": [{"pvt": "ttm40", "pred": 0.1441912645734772, "mc": 0.1468468669040578, "meets": true, "within_tol": true}, {"pvt": "ttm40", "other_node": "supply", "pred": 0.4068187687889208, "m
+[2026-11-25 17:15:19] A r* 0.3: {"target_lsb": 0.3, "M_wc": {"w_div_um": 0.42, "l_div_um": 0.15, "pd_k": 8, "d_v": 0.2, "node": "supply", "area_um2": 1.95052597, "energy_tt": 723.7122313867932, "pred_max": 0.21170544110810935, "worst_pvt": "ss85"}, "M_tt": {"w_div_um": 0.42, "l_div_um": 1.0, "pd_k": 1, "d_v": 0.3, "node": "dac_remap", "area_um2": 1.5708, "energy_tt": 513.281374001119, "pred_max": 0.3619830157125779, "worst_pvt": "ff85"}, "per_pvt": [{"pvt": "ttm40", "other_node": "dac_remap", "pred": 0.6762168247016727, "mc": 0.7218036532767068, "within_tol": true}, {"pvt": "ttm40", "pred": 0.2116067899308055, "mc": 0.216151
+[2026-11-25 17:15:19] B r* 0.1: M_up dac_remap INV_M div 0.42/4.0 D 0.2 -> 0.097 LSB, 4.60 um2, 446 fJ MC 0.09573603559241158; O_up dac_remap INV_M div 0.42/4.0 D 0.2 -> 0.097 LSB, 4.60 um2, 446 fJ MC 0.09573603559241158
+[2026-11-25 17:15:19] B r* 0.2: M_up dac_remap INV_M div 0.84/1.0 D 0.15 -> 0.183 LSB, 3.23 um2, 315 fJ MC 0.17532079734463596; O_up dac_remap INV_M div 0.84/1.0 D 0.15 -> 0.183 LSB, 3.23 um2, 315 fJ MC 0.17532079734463596
+[2026-11-25 17:15:19] B r* 0.3: M_up dac_remap INV_M div 0.42/1.0 D 0.3 -> 0.272 LSB, 2.56 um2, 713 fJ MC 0.26095433491736464; O_up dac_remap INV_M div 0.42/1.0 D 0.3 -> 0.272 LSB, 2.56 um2, 713 fJ MC 0.26095433491736464
+[2026-11-25 17:15:19] criteria {'A1': {'pass': True, 'rate': 0.9629629629629629, 'n': 54}, 'A2': True, 'B1': True, 'B2': True, 'mc_checks': {'A': True, 'B': True}} -> ROBUST

@@ -1,0 +1,15 @@
+[2026-11-25 00:46:25] Mg r* 0.1: dac_remap div 0.84/4.0 pd x1 D 0.15 -> 0.089 LSB, 5.53 um2, 237 fJ
+[2026-11-25 00:46:25] Mg r* 0.2: dac_remap div 0.84/1.0 pd x1 D 0.15 -> 0.182 LSB, 2.23 um2, 216 fJ
+[2026-11-25 00:46:25] Mg r* 0.3: dac_remap div 0.42/1.0 pd x1 D 0.3 -> 0.268 LSB, 1.57 um2, 513 fJ
+[2026-11-25 00:46:25] B5 sub-spaces: 28 conditions (both nodes simulated)
+[2026-11-25 00:46:25] stage 1 configuration: 30 conditions; sha256 248ac3b0d880a23d187e90857422997bb84bf26f9770f3dda57decafbd7805aa
+[2026-11-25 01:03:47] B4 r* 0.1: dac_remap div 0.42/2.0 pd x1 D 0.15 -> 0.188 LSB, 2.25 um2, 216 fJ, proxy 0.078
+[2026-11-25 01:03:47] B4 r* 0.2: dac_remap div 0.42/1.0 pd x1 D 0.15 -> 0.383 LSB, 1.57 um2, 212 fJ, proxy 0.174
+[2026-11-25 01:03:47] B4 r* 0.3: dac_remap div 0.42/0.5 pd x1 D 0.3 -> 0.514 LSB, 1.23 um2, 512 fJ, proxy 0.231
+[2026-11-25 01:03:47] calibration on B1: k_r 0.2633 (MC 0.812 LSB / static 3.085 LSB), k_s 0.00540 (MC 0.610 LSB / sigma_delta/D 113.1 mV/V)
+[2026-11-25 01:03:47] O candidates: 24 designs; stage 2: 21 new conditions
+[2026-11-25 01:03:47] stage 2 configuration: 21 conditions; sha256 2f1659d5cc4d5eed7f5f58fa76dd9a6915775e8659489932d89c21292b22415b
+[2026-11-25 01:15:15] r* 0.1: Mg dac_remap div 0.84/4.0 pd x1 D 0.15 -> 0.089 LSB, 5.53 um2, 237 fJ MC 0.0841949478163741; B4 dac_remap div 0.42/2.0 pd x1 D 0.15 -> 0.188 LSB, 2.25 um2, 216 fJ MC 0.17843460618729506; B5 none MC None; O dac_remap div 0.84/2.0 pd x1 D 0.3 -> 0.097 LSB, 3.33 um2, 524 fJ MC 0.09291438591014908
+[2026-11-25 01:15:15] r* 0.2: Mg dac_remap div 0.84/1.0 pd x1 D 0.15 -> 0.182 LSB, 2.23 um2, 216 fJ MC 0.17435337759081623; B4 dac_remap div 0.42/1.0 pd x1 D 0.15 -> 0.383 LSB, 1.57 um2, 212 fJ MC 0.3629690322435874; B5 dac_remap div 0.42/2.0 pd x1 D 0.3 -> 0.108 LSB, 2.25 um2, 517 fJ MC 0.10330883578478806; O dac_remap div 0.84/1.0 pd x1 D 0.15 -> 0.182 LSB, 2.23 um2, 216 fJ MC 0.17435337759081623
+[2026-11-25 01:15:15] r* 0.3: Mg dac_remap div 0.42/1.0 pd x1 D 0.3 -> 0.268 LSB, 1.57 um2, 513 fJ MC 0.254716447534531; B4 dac_remap div 0.42/0.5 pd x1 D 0.3 -> 0.514 LSB, 1.23 um2, 512 fJ MC 0.4862211502316992; B5 dac_remap div 0.42/1.0 pd x1 D 0.3 -> 0.268 LSB, 1.57 um2, 513 fJ MC 0.254716447534531; O dac_remap div 0.42/1.0 pd x1 D 0.3 -> 0.268 LSB, 1.57 um2, 513 fJ MC 0.254716447534531
+[2026-11-25 01:15:15] criteria {'K1': True, 'K2': False, 'K3': True, 'K4': True} -> WEAK; B5 needed 28 Monte Carlo conditions

@@ -1,0 +1,132 @@
+{
+  "experiment": "S1",
+  "name": "S1_compensation_budget",
+  "project": "PCM_aCAM",
+  "run_prefix": "S1",
+  "plan_version": "1.0",
+  "title": "The errors of the drift compensation itself (replica estimate, data-line DAC, supply-line DAC) as analytic terms of the cell error budget: laws checked against E5, then the S4 sign-off with the full budget at tt and over the 25 PVT points",
+  "why": "The S4-S4l sign-off contains only the transistor part of the bound error (e_cell); the replica estimate of the drift factor and the DAC resolutions were measured in E5 for the anchors P1 and P3 only and are listed as not modelled in every S4 protocol. A design paper must state the whole budget and whether the co-design advantage survives it. The data-line DAC term depends on the slope of the cell's input map and therefore on the divider and pull-down sizing; it is the only compensation term that is not common to both designs.",
+  "reuse": {
+    "e5_config": "experiments/E5_config.json",
+    "e5_run": "results/E5_20261024_0210",
+    "e4_config": "experiments/E4_config.json",
+    "s4l_script": "experiments/S4l_window.py",
+    "s4l_config": "experiments/S4l_config.json",
+    "s4l_run": "results/S4l_20261129_1833",
+    "s4j_script": "experiments/S4j_pvt_extended.py",
+    "s4j_config": "experiments/S4j_config.json",
+    "s4j_run": "results/S4j_20261129_1033",
+    "s4h_script": "experiments/S4h_pvt_pcm.py",
+    "s4g_config": "experiments/S4g_config.json",
+    "s4b_cells": "results/S4b_20261126_1430/cells.json",
+    "s4_config": "experiments/S4_config.json",
+    "note": "cost model, spaces (D <= 0.3 V), guards, rules and the 25 PVT points of S4j/S4l at the E4 window (shift 0); the tt space is results/S4l_20261129_1833/space_tt_s000.csv (equal to the S4j tt27 space)"
+  },
+  "terms": {
+    "level_conductance": "g_l = g_lo + theta_l dg, theta_l = l/15, l = 0..15; window 2.5-22.5 uS",
+    "gain": "a relative error g of the applied drift factor (a_hat = a (1 + g)) moves every bound to the conductance g_l / (1 + g), at both nodes: de_l = 15 (1/(1 + g) - 1) G_l / dg (LSB), G_l the bound's conductance referred to programming",
+    "replica": "a_hat from N replica cells programmed to the window centre (E4 estimator: mean G(t) over mean G right after programming; AIHWKit model of E4, 1 y); q(N) = rms of (a_inf / a_hat - 1) over arrays, a_inf the large-sample limit; e_rep = 15 q(N) sqrt(mean_l E[(G_l(t)/a_inf)^2]) / dg, the expectation over the PCM model (condition all) or G_l = g_l (no PCM noise)",
+    "dl_dac": "the data-line voltage of an input is rounded to a uniform grid of step Delta; a bound at V* switches at a grid point -+ Delta/2, i.e. it moves by a voltage uniform in [-Delta/2, Delta/2], which is a threshold shift Delta_V / M'(theta_l) in x; e_DL = 15 (Delta / sqrt 12) sqrt(mean_l M'(theta_l)^-2). M(x) is the cell's input map at 1 y: the nominal lower-divider curve at V_DS = V_sw at the current m G(x) D, m = a(1 y) at the input-remap node, m = 1 at the supply node. Grids: full scale 1.8 V (Delta = 1.8 / (2^b - 1)) and span-trimmed (Delta = (M(1) - M(0)) / (2^b - 1))",
+    "sl_dac": "supply node only: one supply-line DAC (full scale 1.8 V, b bits) sets V_SL = V_sp + D / a_hat; worst case rounding +-Delta/2 scales every bound current by (1 + gamma), gamma = Delta a_hat / (2 D); de_l = 15 gamma G_l / dg",
+    "weights": "the S4 sign-off metric weights the 16 levels uniformly (per branch type); the E5 check weights them with the E4 forest occupancy (S4g hist_all per type), as E5 averaged over the forest bounds",
+    "total": "e_tot = sqrt(e_cell^2 + e_rep^2 + e_DL^2 + e_SL^2) (independent terms; e_SL = 0 at the input-remap node)"
+  },
+  "reference_setting": {
+    "replicas": 1024,
+    "dl": [
+      "span",
+      8
+    ],
+    "sl_bits": 10,
+    "meaning": "1024 replica cells; data-line DAC span-trimmed, 8 bits; supply-line DAC full scale 1.8 V, 10 bits",
+    "why": "E5: N = 256 keeps the replica term below 0.1 LSB, which would use the whole 0.1 LSB target; a range-trimmed data-line DAC needs 6 bits for 0.1 LSB added (E5) and 8 bits leaves a margin; the supply DAC needed 8 bits in E5 at D = 0.2 V, and D down to 0.15 V is in the space"
+  },
+  "sensitivity_tt": [
+    {
+      "name": "N256",
+      "replicas": 256,
+      "dl": [
+        "span",
+        8
+      ],
+      "sl_bits": 10
+    },
+    {
+      "name": "N4096",
+      "replicas": 4096,
+      "dl": [
+        "span",
+        8
+      ],
+      "sl_bits": 10
+    },
+    {
+      "name": "DLfull8",
+      "replicas": 1024,
+      "dl": [
+        "full",
+        8
+      ],
+      "sl_bits": 10
+    },
+    {
+      "name": "DLfull10",
+      "replicas": 1024,
+      "dl": [
+        "full",
+        10
+      ],
+      "sl_bits": 10
+    },
+    {
+      "name": "SL8",
+      "replicas": 1024,
+      "dl": [
+        "span",
+        8
+      ],
+      "sl_bits": 8
+    }
+  ],
+  "replica_mc": {
+    "replica_counts": [
+      16,
+      64,
+      256,
+      1024,
+      4096
+    ],
+    "arrays": 20000,
+    "a_inf_samples": 4000000,
+    "level_samples": 200000,
+    "seed": 20261129,
+    "time": "1y"
+  },
+  "designs": {
+    "rule": "the S4j/S4l rules with the compensation terms in the budget: U e_cell <= guard * sqrt((1.10 r*)^2 - e_add^2), M e_cell <= guard * sqrt(r*^2 - e_add^2) (guard on the transistor part as before; a row with e_add >= the limit is infeasible), top-level clipping <= 0.05, M with E' <= E'(U), smallest area, ties by E'",
+    "tt": "the tt space (6706 rows, shift 0), targets 0.1, 0.2, 0.3 LSB, reference setting and the sensitivity settings",
+    "pvt": "the S4l pvt procedure at shift 0 (rows in order of area that meet the budget rule at tt, point by point with hard points first, E' cap and ties by the maximum over the 25 points), linear PCM, targets 0.2 and 0.3 LSB, reference setting; e_DL at every point from the lower-divider curve of that point"
+  },
+  "regression": {
+    "R1s": "E5 check of the laws (run of record E5_20261024_0210, 6T2M, P1 and P3 with the S4b anchor geometries, L6T and UINV, 1 y): (a) gain, variant c, condition unif, nodes dac_remap and supply, 8 gains; (b) replica: q(N) against the E5 rms relative deviation of a_hat (variant d, 1 y, N 16-1024) and the added rms (variant d, condition all, both nodes); (c) data-line DAC, condition unif, both nodes, full and span grids, 6-12 bits; (d) supply DAC, condition unif, +half and -half, 6-12 bits. Entries with an E5 added rms between 0.01 and 0.5 LSB are compared; each must agree within 15 % (relative)",
+    "R2s": "with every compensation term set to 0 the tt selections equal the S4l shift-0 selections (areas within 1e-9) at 0.1, 0.2 and 0.3 LSB, and the PVT selections at 0.2 and 0.3 LSB equal the S4j main selections"
+  },
+  "criteria": {
+    "B0_laws": "R1s passes for all four terms. Decision COMPENSATION_LAWS_HOLD, otherwise COMPENSATION_LAWS_FAIL_<terms>",
+    "B1_tt": "reference setting, tt: at 0.2 and 0.3 LSB, A(M) <= 0.80 A(U) and E'(M) <= E'(U). Decision BUDGET_TT_ADVANTAGE_<targets> or BUDGET_TT_ADVANTAGE_NONE",
+    "B2_pvt": "reference setting, 25 PVT points, linear PCM: the same. Decision BUDGET_PVT_ADVANTAGE_<targets> or BUDGET_PVT_ADVANTAGE_NONE",
+    "reported": "the term breakdown of every selected design; 0.1 LSB at tt; the sensitivity settings at tt; the smallest full-scale data-line DAC resolution of each selected design with e_DL <= 0.25 r*; q(N)",
+    "gate": "B1 and B2 only if B0 and R2s pass"
+  },
+  "known_before": [
+    "E5 (run of record, reported 2026-10-24): gain limits for 0.1 LSB added rms 1.08-1.17 %; replica a_hat rms relative deviation at 1 y 3.47 / 1.66 / 0.92 / 0.42 % for N = 16 / 64 / 256 / 1024 (300 arrays) and the smallest N for 0.1 LSB added 256; smallest data-line DAC resolution 10 (P1) and 8 (P3) bits full scale, 6 bits span-trimmed; supply DAC 8 bits. Single E5 rows seen while reading the file formats: P1 6T2M L6T 1y supply SL +half 10 bits 0.0197 LSB; P1 L6T dac_remap DL full 10 bits 0.0743 LSB (condition all); P1 L6T 1d dac_remap gain -0.005 0.0443 LSB.",
+    "The analytic terms were derived from the definitions (above) and have not been evaluated on any cell before the freeze. A rough estimate from E5 alone puts the replica term near 0.045 LSB at N = 1024, so the reference setting tightens the transistor budget by about 10 % at 0.1 LSB and about 3 % at 0.2 LSB; no selection with the budget was computed before the freeze.",
+    "S4j/S4l: at 0.2/0.3 LSB the 25-point U is set by top-level clipping at ff85_v198 and M by the energy cap; P1 (divider 0.42/0.15 um) needs more full-scale DL bits than P3 (0.42/4 um) in E5."
+  ],
+  "not_modelled": [
+    "as S4j/S4l: isothermal program/read, no PCM temperature dependence, static energy, footprint area, no forest-system evaluation at PVT points",
+    "the circuits of the replica read-out and the DACs, their area, energy and offsets (only resolution); DAC integral nonlinearity; replica-estimate staleness between updates (E5: about 62 updates in the first year for a 1.1 % gain limit)",
+    "the replica term is common to the whole array (one a_hat), so it is a shift of all bounds of an array; it is added to the per-bound rms in quadrature as an rms over arrays"
+  ],
+  "freeze": "config, code and protocol are frozen before the first phase; hashes in run_info of every phase"
+}
