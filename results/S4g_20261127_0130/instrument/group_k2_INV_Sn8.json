@@ -1,0 +1,116 @@
+{
+ "group": "k2_INV_Sn8",
+ "n": 2000,
+ "geometries": [
+  "W0p84_L4"
+ ],
+ "cells": [
+  "Bprimeg_r005"
+ ],
+ "checks": {
+  "C1": {
+   "D0.3/W0p84_L4/L6T": {
+    "max_abs_diff_mV": 0.0005350787430913329,
+    "pass": true
+   },
+   "D0.3/W0p84_L4/UINV": {
+    "max_abs_diff_mV": 0.003385756483398339,
+    "pass": true
+   },
+   "D0.3/W0p84_L4/LBUF": {
+    "max_abs_diff_mV": 0.002928253951317572,
+    "pass": true
+   }
+  },
+  "C3": {
+   "D0.3/W0p84_L4/L6T": {
+    "max_abs_diff_uV": 4.647384969025392,
+    "pass": true
+   },
+   "D0.3/W0p84_L4/UINV": {
+    "max_abs_diff_uV": 4.549772816719866,
+    "pass": true
+   }
+  },
+  "C6": {
+   "D0.3/pool W0p84_L4/L6T": {
+    "max_abs_diff_uV": 0.07480482844268721,
+    "pass": true
+   },
+   "D0.3/pool W0p84_L4/UINV": {
+    "max_abs_diff_uV": 0.06570028676655681,
+    "pass": true
+   },
+   "D0.3/pool W0p84_L4/LBUF": {
+    "max_abs_diff_uV": 0.07159378534460359,
+    "pass": true
+   },
+   "D0.3/chain L6T": {
+    "max_abs_dln_w": 4.581223363777689e-07,
+    "pass": true
+   },
+   "D0.3/chain UINV": {
+    "max_abs_dln_w": 4.104711272216953e-07,
+    "pass": true
+   },
+   "D0.3/chain LBUF": {
+    "max_abs_dln_w": 4.581223363777689e-07,
+    "pass": true
+   }
+  },
+  "C2": {
+   "Bprimeg_r005/6T2M/L6T": {
+    "max_abs_lsb": {
+     "dac_remap": 4.6614379023424135e-11,
+     "supply": 2.806088694740083e-11,
+     "ideal": 2.806088694740083e-11,
+     "t0": 2.806088694740083e-11
+    },
+    "checked": [
+     "t0",
+     "supply",
+     "ideal",
+     "dac_remap"
+    ],
+    "pass": true
+   },
+   "Bprimeg_r005/6T2M/UINV": {
+    "max_abs_lsb": {
+     "dac_remap": 0.028041335701252113,
+     "supply": 2.806088694740083e-11,
+     "ideal": 2.806088694740083e-11,
+     "t0": 2.806088694740083e-11
+    },
+    "checked": [
+     "t0",
+     "supply",
+     "ideal"
+    ],
+    "pass": true,
+    "shared_dl_residual_dac_remap_max_lsb": 0.028041335701252113
+   }
+  },
+  "C4": {
+   "L6T": {
+    "sigma_mV": 15.867022718104407,
+    "predicted_mV": 15.94791456764864,
+    "tolerance": 0.15,
+    "pass": true
+   },
+   "UINV": {
+    "sigma_mV": 3.922633674818523,
+    "predicted_mV": 3.931315360638223,
+    "tolerance": 0.15,
+    "pass": true
+   },
+   "LBUF": {
+    "sigma_mV": 3.869885399952499,
+    "note": "not used; reported only"
+   }
+  }
+ },
+ "R0": null,
+ "instrument": "instrument_k2_INV_Sn8.npz",
+ "instrument_sha256": "2855e1949e86bd4361af040a1479b81aebf7ae0ccb5696d9df4932f6db4a5505",
+ "elapsed_s": 838.0
+}

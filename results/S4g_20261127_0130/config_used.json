@@ -1,0 +1,195 @@
+{
+  "experiment": "S4g",
+  "name": "S4g_cell_system_recalibration_drange",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4g",
+  "plan_version": "1.0",
+  "title": "Signing off the equal-divider cell: a static-mismatch proxy recalibrated at the designer's own selection, the re-exposure laws weighted by threshold-level occupancy, and the D range up to 0.5 V; evaluated with the E4/E5 machinery",
+  "why": [
+    "S4f (results/S4f_20261126_2308): ATTRIBUTION_NOT_CONFIRMED. The P1-calibrated proxy under-predicted the system error 1.5-2.6 x, but its calibration cell lies far from the design region, and the new B* cells were set by programmability and the energy cap, not by the proxy. Whether a designer who recalibrates the proxy near the design region still signs off wrongly was not tested.",
+    "S4e/S4f: four of five selected cells use D = 0.3 V, the top of the D grid. A design-model exploration with D up to 0.5 V (S4f exploration, repeated here) gives M*/U* 0.50-0.63 at 0.1-0.3 LSB, but a U* smaller than M* at 0.05 LSB (1.11-1.37). No system result exists for D > 0.3 V.",
+    "S4f: the law-based sign-off averages the per-level error uniformly over the 16 levels and is 2-15 % conservative; weighted by the measured level histogram the laws agree with the system within 1.6 %. The threshold-level occupancy is a property of the workload (identical in all 26 system runs of S4b-S4f), so a designer can weight the laws by it before any cell is built."
+  ],
+  "reuse": {
+    "s4f_script": "experiments/S4f_cell_system.py",
+    "s4f_config": "experiments/S4f_config.json",
+    "s4f_run": "results/S4f_20261126_2308",
+    "s4f_cells": "results/S4f_20261126_2308/cells.json",
+    "s4f_attribution": "results/S4f_20261126_2308/attribution.csv",
+    "exploration": "results/S4g_explore_20261127_0054/summary.json",
+    "exploration_script": "experiments/S4g_explore_design.py",
+    "s4e_script": "experiments/S4e_cell_system.py",
+    "s4e_config": "experiments/S4e_config.json",
+    "s4e_run": "results/S4e_20261126_2055",
+    "s4e_cells": "results/S4e_20261126_2055/cells.json",
+    "s4d_script": "experiments/S4d_cell_system.py",
+    "s4d_config": "experiments/S4d_config.json",
+    "s4d_run": "results/S4d_20261126_1844",
+    "s4d_cells": "results/S4d_20261126_1844/cells.json",
+    "s4c_script": "experiments/S4c_cell_system.py",
+    "s4c_run": "results/S4c_20261126_1703",
+    "s4c_cell_space": "results/S4c_20261126_1703/cell_space_c.csv",
+    "s4c_cells": "results/S4c_20261126_1703/cells.json",
+    "s4b_script": "experiments/S4b_cell_system.py",
+    "s4b_run": "results/S4b_20261126_1430",
+    "s4b_cells": "results/S4b_20261126_1430/cells.json",
+    "s4b_u_sweep": "results/S4b_20261126_1430/u_sweep.csv",
+    "s4b_units": "results/S4b_20261126_1430/system/units.json",
+    "s4_script": "experiments/S4_cell_system.py",
+    "s4_config": "experiments/S4_config.json",
+    "p0_script": "experiments/P0_codesign_probe.py",
+    "e4_config": "experiments/E4_config.json",
+    "e4_script": "experiments/E4_forest_system.py",
+    "e5_config": "experiments/E5_config.json",
+    "e5_script": "experiments/E5_reliability_cost.py",
+    "e3b_config": "experiments/E3b_config.json",
+    "p0_config": "experiments/P0_config.json",
+    "note": "cost model, spaces and U*/M*/B* rules as S4f; instrument builder, checks, system procedure and bootstrap as S4f. Cells already evaluated in S4b-S4f are not rerun"
+  },
+  "inverters": {
+    "scaled_both": "INV_Sx<m>: both INV_S devices scaled by sqrt(m) in W and L (as S4d)",
+    "scaled_nmos": "INV_Sn<m>: only the INV_S nMOS scaled by sqrt(m) in W and L, pMOS 0.42/4 um kept; m in {2, 4, 8, 12} (nMOS W <= 7 um within the model bins)",
+    "set_u": [
+      "INV_S",
+      "INV_Sx2",
+      "INV_Sx4",
+      "INV_Sx8",
+      "INV_Sx12",
+      "INV_Sn2",
+      "INV_Sn4",
+      "INV_Sn8",
+      "INV_Sn12"
+    ],
+    "set_m": [
+      "INV_S",
+      "INV_Sx2",
+      "INV_Sx4",
+      "INV_Sx8",
+      "INV_Sx12",
+      "INV_Sn2",
+      "INV_Sn4",
+      "INV_Sn8",
+      "INV_Sn12",
+      "INV_M"
+    ]
+  },
+  "targets_lsb": [
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "designs": {
+    "U_star, M_star, B_star": "as S4f in the space D in d_v_main (must reproduce the S4f selections; reused)",
+    "B_prime": "recalibrated proxy designer: the S4f B* proxy with its static part (k_b4, both nodes and both bound types) multiplied by one factor s(r*) per target, chosen so that the proxy at the S4f B*(r*) cell equals that cell's S4f system error (worse type, unif, 1 y, at its node; read from the S4f attribution.csv); the residual is not rescaled. Same space (D in d_v_main), guard, clipping limit and energy cap E'(U*(r*)) as M* and B*; smallest area, ties by E'",
+    "U5_star": "as U* with D in d_v_ext (supply headroom and bound feasibility checked by the S4 model)",
+    "M5_star": "as M* with D in d_v_ext, energy cap E'(U5*(r*))",
+    "no_U": "where no U* or U5* exists the energy cap is not applied and the M-versus-U criteria count as failed (report only)",
+    "reuse": "a design equal to an S4b-S4f cell reuses its system results; only new designs get instruments and system runs",
+    "Mw_star": "occupancy-weighted law designer: the same space (D in d_v_main), guard, clipping limit and energy cap E'(U*(r*)) as M*, with the design error e_w = max over the two bound types of sqrt(sum_levels occ * err_level^2), err_level the per-level law (upper bound with the shared-data-line residual at the input remap node); smallest area, ties by E'"
+  },
+  "instrument": "as S4d; INV_Sx and INV_Sn inverters resolved by name in every phase",
+  "system": {
+    "procedure": "as S4d (E5.4 job_e54 and post_e54, 300 single-seed units, memoized forest bounds, per-level counts under condition unif, level jobs sorted before summing)",
+    "workers": 2
+  },
+  "bootstrap": {
+    "method": "as S4d (paired, stratified by dataset and split, the same weights for every cell); two-sided 95 % interval, the upper end is the bound",
+    "replicates": 2000,
+    "seed": 20261126
+  },
+  "regression": {
+    "R1g": "(a) the S4d checks R1d within 1e-9; (b) the S4f selections of U*, M* and B* are reproduced at all four targets (same designs); (c) the exploration is reproduced: B' area and s (1e-6 relative) at all four targets, U5* and M5* areas (1e-4 relative) at all four targets; (d) the per-level arrays used for e_w, weighted uniformly, reproduce the design error e_cell of every row within 1e-9 LSB",
+    "R0g": "for every new instrument group that S4b-S4f also built, the shared pools and chains are identical (<= 1e-9; dln <= 1e-6)",
+    "R2": "design-phase residual equals the E4 C2 residual of every new cell within 0.002 LSB",
+    "units": "the system units equal the S4b units (same order)"
+  },
+  "criteria": {
+    "K1_laws": "as S4e, on the new cells",
+    "K7_model_new_cells": "as S4e, on the new cells",
+    "K11_recalibrated_proxy": "counted only at targets where the B' cell is new (system result from S4g): (a) under-design: the B' system error (worse type, unif, 1 y, at its node) exceeds 1.10 r*; or (b) over-design: the B' area exceeds 1.10 x the area of M*(r*) while M*(r*) meets 1.10 r* in the system. K11 passes if (a) or (b) occurs at one or more counted targets. B' cells equal to earlier cells are reported with their earlier system values and marked known",
+    "decision_Bprime": "PROXY_INSUFFICIENT if R1g, R0g, R2, units, the instrument checks, E5 C5, K1, K7 and K11 pass; PROXY_SUFFICIENT_AFTER_RECALIBRATION if the checks pass and K11 fails; CHECKS_FAILED otherwise",
+    "K12_weighted_signoff": "counted only at targets where the Mw* cell is new (system result from S4g): for every counted cell the system error (worse type, unif, 1 y, at its node) lies within 10 % of e_w and does not exceed 1.10 r*; K12 fails if no target is counted",
+    "decision_weighted": "WEIGHTED_SIGNOFF_HOLDS if the checks and K12 pass; WEIGHTED_SIGNOFF_NOT_CONFIRMED if the checks pass and K12 fails; CHECKS_FAILED otherwise",
+    "M5_vs_U5": "K2, K5, K3 per target as S4e for the pair (M5*, U5*)",
+    "decision_D_range": "D_RANGE_<targets> listing the targets at which the checks and K2, K5, K3 pass; D_RANGE_NONE if none",
+    "report_only": "sign-off accuracy of the laws on the new cells; Mw* area against M*, B' and U*; per-level clipping; intervals; B' against B* and M*",
+    "known_before_freeze": "filled in the protocol from the exploration"
+  },
+  "smoke": {
+    "n_instances": 40,
+    "datasets": [
+      "iris",
+      "wine"
+    ],
+    "split_seeds": [
+      0
+    ],
+    "device_seeds": 2,
+    "note": "program check only; outcomes not interpreted"
+  },
+  "not_modelled": [
+    "match-line crosstalk and accuracy",
+    "process corners and temperature (tt, 27 C only)",
+    "replica-cell mismatch and DAC quantization",
+    "settling, dynamic and match-line energy; the inverter energy assumes inputs uniform on [0, 1]; the capacitive energy term counts divider gates only",
+    "inverter scaling beyond m = 12 (model bins)",
+    "layout: area is a footprint proxy",
+    "PCM model beyond its characterised read voltage: the PCM statistics (programming noise, drift, read noise) come from devices read at 0.3 V; at D = 0.4-0.5 V they are extrapolated, and read disturb and the read nonlinearity (E3a: the supply node loses accuracy with a nonlinear PCM) are not modelled"
+  ],
+  "freeze": "this file, experiments/S4g_cell_system.py and experiments/S4g_protocol.md are hashed in run_info of every phase; nothing above is changed after the design phase starts; changes before any result are recorded in the protocol",
+  "d_v_main": [
+    0.15,
+    0.2,
+    0.3
+  ],
+  "d_v_ext": [
+    0.15,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "occupancy": {
+    "hist_all": {
+      "L6T": [
+        26200,
+        21840,
+        18600,
+        19020,
+        27240,
+        25460,
+        28380,
+        44660,
+        59600,
+        41440,
+        21320,
+        8960,
+        6920,
+        4600,
+        2940,
+        3620
+      ],
+      "UINV": [
+        21560,
+        20540,
+        17140,
+        16060,
+        24460,
+        26160,
+        28920,
+        45160,
+        60880,
+        41980,
+        23080,
+        10500,
+        7260,
+        5100,
+        3340,
+        3860
+      ]
+    },
+    "source": "hist_all of results/S4f_20261126_2308/system/Mstarf_r005/unclipped.json; identical in all 26 system runs of S4b-S4f (all bounds of the E5.4 forests, 300 units, by threshold level)",
+    "note": "normalised per bound type before use"
+  }
+}

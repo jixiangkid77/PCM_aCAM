@@ -1,0 +1,943 @@
+{
+ "bprime": [
+  {
+   "target": 0.05,
+   "calibration_cell": "Mstar_r010",
+   "calibration_system_lsb": 0.09534607194056904,
+   "s": 2.0301084089238683,
+   "B_prime": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_Sn8",
+    "div": [
+     0.84,
+     4.0
+    ],
+    "area": 20.4856,
+    "e_law": 0.0533,
+    "e_proxy_P1": 0.0251,
+    "e_proxy_s": 0.0473,
+    "clip": 0.039,
+    "E2": 1172.9
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     8.0
+    ],
+    "area": 39.4075,
+    "e_law": 0.0327,
+    "e_proxy_P1": 0.0236,
+    "e_proxy_s": 0.0321,
+    "clip": 0.0348,
+    "E2": 1352.1
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 11.7931,
+    "e_law": 0.0975,
+    "e_proxy_P1": 0.0472,
+    "e_proxy_s": 0.0953,
+    "clip": 0.0387,
+    "E2": 1157.7
+   },
+   "B_prime_same_as_M": false,
+   "B_prime_law_over_target": 1.0654114202538978,
+   "B_prime_area_over_M": 0.5198412975976445
+  },
+  {
+   "target": 0.1,
+   "calibration_cell": "Mstare_r020",
+   "calibration_system_lsb": 0.10881648770610604,
+   "s": 2.2597735669865653,
+   "B_prime": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     4.0
+    ],
+    "area": 16.1931,
+    "e_law": 0.0617,
+    "e_proxy_P1": 0.0418,
+    "e_proxy_s": 0.0624,
+    "clip": 0.039,
+    "E2": 1185.2
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 11.7931,
+    "e_law": 0.0975,
+    "e_proxy_P1": 0.0472,
+    "e_proxy_s": 0.1061,
+    "clip": 0.0387,
+    "E2": 1157.7
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     2.0
+    ],
+    "area": 9.6259,
+    "e_law": 0.1105,
+    "e_proxy_P1": 0.0541,
+    "e_proxy_s": 0.1088,
+    "clip": 0.0453,
+    "E2": 1145.0
+   },
+   "B_prime_same_as_M": false,
+   "B_prime_law_over_target": 0.6167591674646029,
+   "B_prime_area_over_M": 1.3730993091659272
+  },
+  {
+   "target": 0.2,
+   "calibration_cell": "Bstarf_r020",
+   "calibration_system_lsb": 0.26425767565408054,
+   "s": 2.6443086103896145,
+   "B_prime": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     2.0
+    ],
+    "area": 9.6259,
+    "e_law": 0.1105,
+    "e_proxy_P1": 0.0541,
+    "e_proxy_s": 0.1262,
+    "clip": 0.0453,
+    "E2": 1145.0
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     2.0
+    ],
+    "area": 9.6259,
+    "e_law": 0.1105,
+    "e_proxy_P1": 0.0541,
+    "e_proxy_s": 0.1262,
+    "clip": 0.0453,
+    "E2": 1145.0
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy_P1": 0.1015,
+    "e_proxy_s": 0.2643,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "B_prime_same_as_M": true,
+   "B_prime_law_over_target": 0.552707212547948,
+   "B_prime_area_over_M": 1.0
+  },
+  {
+   "target": 0.3,
+   "calibration_cell": "Bstarf_r030",
+   "calibration_system_lsb": 0.3206061148365757,
+   "s": 2.504812756659998,
+   "B_prime": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 8.0,
+    "inv": "INV_Sn2",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area": 11.945,
+    "e_law": 0.1687,
+    "e_proxy_P1": 0.1059,
+    "e_proxy_s": 0.2646,
+    "clip": 0.0495,
+    "E2": 715.4
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 8.0,
+    "inv": "INV_Sn2",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area": 11.945,
+    "e_law": 0.1687,
+    "e_proxy_P1": 0.1059,
+    "e_proxy_s": 0.2646,
+    "clip": 0.0495,
+    "E2": 715.4
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 8.0,
+    "inv": "INV_Sn4",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 11.9203,
+    "e_law": 0.3399,
+    "e_proxy_P1": 0.1284,
+    "e_proxy_s": 0.3206,
+    "clip": 0.0374,
+    "E2": 707.1
+   },
+   "B_prime_same_as_M": true,
+   "B_prime_law_over_target": 0.5623646838514124,
+   "B_prime_area_over_M": 1.0
+  }
+ ],
+ "d_range": [
+  {
+   "d_max": 0.3,
+   "target": 0.05,
+   "U": null,
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     8.0
+    ],
+    "area": 39.4075,
+    "e_law": 0.0327,
+    "e_proxy_P1": 0.0236,
+    "e_proxy_s": 0.0236,
+    "clip": 0.0348,
+    "E2": 1352.1
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 11.7931,
+    "e_law": 0.0975,
+    "e_proxy_P1": 0.0472,
+    "e_proxy_s": 0.0472,
+    "clip": 0.0387,
+    "E2": 1157.7
+   },
+   "ratio_M_U": null
+  },
+  {
+   "d_max": 0.3,
+   "target": 0.1,
+   "U": {
+    "node": "supply",
+    "d_v": 0.3,
+    "k": 20.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.8783,
+     0.6708
+    ],
+    "area": 17.5615,
+    "e_law": 0.0982,
+    "e_proxy_P1": 0.0823,
+    "e_proxy_s": 0.0823,
+    "clip": 0.0498,
+    "E2": 2806.2
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 11.7931,
+    "e_law": 0.0975,
+    "e_proxy_P1": 0.0472,
+    "e_proxy_s": 0.0472,
+    "clip": 0.0387,
+    "E2": 1157.7
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     2.0
+    ],
+    "area": 9.6259,
+    "e_law": 0.1105,
+    "e_proxy_P1": 0.0541,
+    "e_proxy_s": 0.0541,
+    "clip": 0.0453,
+    "E2": 1145.0
+   },
+   "ratio_M_U": 0.6715302348702107
+  },
+  {
+   "d_max": 0.3,
+   "target": 0.2,
+   "U": {
+    "node": "supply",
+    "d_v": 0.3,
+    "k": 20.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.8783,
+     0.6708
+    ],
+    "area": 17.5615,
+    "e_law": 0.0982,
+    "e_proxy_P1": 0.0823,
+    "e_proxy_s": 0.0823,
+    "clip": 0.0498,
+    "E2": 2806.2
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     2.0
+    ],
+    "area": 9.6259,
+    "e_law": 0.1105,
+    "e_proxy_P1": 0.0541,
+    "e_proxy_s": 0.0541,
+    "clip": 0.0453,
+    "E2": 1145.0
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy_P1": 0.1015,
+    "e_proxy_s": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "ratio_M_U": 0.5481242189922979
+  },
+  {
+   "d_max": 0.3,
+   "target": 0.3,
+   "U": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 20.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.8783,
+     0.6708
+    ],
+    "area": 17.5615,
+    "e_law": 0.2292,
+    "e_proxy_P1": 0.1469,
+    "e_proxy_s": 0.1469,
+    "clip": 0.0498,
+    "E2": 1093.9
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 8.0,
+    "inv": "INV_Sn2",
+    "div": [
+     0.84,
+     1.0
+    ],
+    "area": 11.945,
+    "e_law": 0.1687,
+    "e_proxy_P1": 0.1059,
+    "e_proxy_s": 0.1059,
+    "clip": 0.0495,
+    "E2": 715.4
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.2,
+    "k": 8.0,
+    "inv": "INV_Sn4",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 11.9203,
+    "e_law": 0.3399,
+    "e_proxy_P1": 0.1284,
+    "e_proxy_s": 0.1284,
+    "clip": 0.0374,
+    "E2": 707.1
+   },
+   "ratio_M_U": 0.6801779250990809
+  },
+  {
+   "d_max": 0.4,
+   "target": 0.05,
+   "U": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 40.0,
+    "inv": "INV_Sn12",
+    "div": [
+     2.6563,
+     0.9487
+    ],
+    "area": 28.8511,
+    "e_law": 0.0467,
+    "e_proxy_P1": 0.039,
+    "e_proxy_s": 0.039,
+    "clip": 0.0022,
+    "E2": 4324.7
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     8.0
+    ],
+    "area": 39.4075,
+    "e_law": 0.0327,
+    "e_proxy_P1": 0.0236,
+    "e_proxy_s": 0.0236,
+    "clip": 0.0348,
+    "E2": 1352.1
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy_P1": 0.0464,
+    "e_proxy_s": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "ratio_M_U": 1.3658909948861506
+  },
+  {
+   "d_max": 0.4,
+   "target": 0.1,
+   "U": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 14.0,
+    "inv": "INV_Sn4",
+    "div": [
+     1.5715,
+     0.5612
+    ],
+    "area": 15.2236,
+    "e_law": 0.0793,
+    "e_proxy_P1": 0.0661,
+    "e_proxy_s": 0.0661,
+    "clip": 0.0471,
+    "E2": 4387.2
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy_P1": 0.0464,
+    "e_proxy_s": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy_P1": 0.0464,
+    "e_proxy_s": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "ratio_M_U": 0.5032702053370816
+  },
+  {
+   "d_max": 0.4,
+   "target": 0.2,
+   "U": {
+    "node": "supply",
+    "d_v": 0.4,
+    "k": 16.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.68,
+     0.6
+    ],
+    "area": 14.7175,
+    "e_law": 0.1035,
+    "e_proxy_P1": 0.0867,
+    "e_proxy_s": 0.0867,
+    "clip": 0.0492,
+    "E2": 4410.2
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy_P1": 0.0464,
+    "e_proxy_s": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy_P1": 0.0464,
+    "e_proxy_s": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "ratio_M_U": 0.5205767783059975
+  },
+  {
+   "d_max": 0.4,
+   "target": 0.3,
+   "U": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 16.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.68,
+     0.6
+    ],
+    "area": 14.7175,
+    "e_law": 0.2516,
+    "e_proxy_P1": 0.1447,
+    "e_proxy_s": 0.1447,
+    "clip": 0.0492,
+    "E2": 1582.1
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy_P1": 0.1015,
+    "e_proxy_s": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.3,
+    "k": 4.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.849,
+    "e_law": 0.2694,
+    "e_proxy_P1": 0.1015,
+    "e_proxy_s": 0.1015,
+    "clip": 0.0362,
+    "E2": 1123.7
+   },
+   "ratio_M_U": 0.6012561229024971
+  },
+  {
+   "d_max": 0.5,
+   "target": 0.05,
+   "U": {
+    "node": "supply",
+    "d_v": 0.5,
+    "k": 24.0,
+    "inv": "INV_Sn8",
+    "div": [
+     2.0576,
+     0.7348
+    ],
+    "area": 21.2455,
+    "e_law": 0.0484,
+    "e_proxy_P1": 0.0404,
+    "e_proxy_s": 0.0404,
+    "clip": 0.0061,
+    "E2": 6231.4
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 1.0,
+    "inv": "INV_S",
+    "div": [
+     1.68,
+     4.0
+    ],
+    "area": 23.5274,
+    "e_law": 0.047,
+    "e_proxy_P1": 0.0228,
+    "e_proxy_s": 0.0228,
+    "clip": 0.0183,
+    "E2": 2323.8
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy_P1": 0.0464,
+    "e_proxy_s": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "ratio_M_U": 1.1074081199934822
+  },
+  {
+   "d_max": 0.5,
+   "target": 0.1,
+   "U": {
+    "node": "supply",
+    "d_v": 0.5,
+    "k": 12.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area": 13.1035,
+    "e_law": 0.0828,
+    "e_proxy_P1": 0.0694,
+    "e_proxy_s": 0.0694,
+    "clip": 0.0468,
+    "E2": 6343.6
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy_P1": 0.0464,
+    "e_proxy_s": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy_P1": 0.0464,
+    "e_proxy_s": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "ratio_M_U": 0.5846970579197321
+  },
+  {
+   "d_max": 0.5,
+   "target": 0.2,
+   "U": {
+    "node": "supply",
+    "d_v": 0.5,
+    "k": 12.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area": 13.1035,
+    "e_law": 0.0828,
+    "e_proxy_P1": 0.0694,
+    "e_proxy_s": 0.0694,
+    "clip": 0.0468,
+    "E2": 6343.6
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 1.0,
+    "inv": "INV_M",
+    "div": [
+     0.84,
+     2.0
+    ],
+    "area": 7.6616,
+    "e_law": 0.084,
+    "e_proxy_P1": 0.0464,
+    "e_proxy_s": 0.0464,
+    "clip": 0.0493,
+    "E2": 3152.6
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     0.5
+    ],
+    "area": 7.5859,
+    "e_law": 0.3999,
+    "e_proxy_P1": 0.1482,
+    "e_proxy_s": 0.1482,
+    "clip": 0.0387,
+    "E2": 2212.3
+   },
+   "ratio_M_U": 0.5846970579197321
+  },
+  {
+   "d_max": 0.5,
+   "target": 0.3,
+   "U": {
+    "node": "dac_remap",
+    "d_v": 0.5,
+    "k": 12.0,
+    "inv": "INV_Sn2",
+    "div": [
+     1.4549,
+     0.5196
+    ],
+    "area": 13.1035,
+    "e_law": 0.2782,
+    "e_proxy_P1": 0.1485,
+    "e_proxy_s": 0.1485,
+    "clip": 0.0468,
+    "E2": 2157.7
+   },
+   "M": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.2659,
+    "e_law": 0.2196,
+    "e_proxy_P1": 0.0865,
+    "e_proxy_s": 0.0865,
+    "clip": 0.0231,
+    "E2": 1632.5
+   },
+   "B_P1": {
+    "node": "dac_remap",
+    "d_v": 0.4,
+    "k": 2.0,
+    "inv": "INV_S",
+    "div": [
+     0.42,
+     1.0
+    ],
+    "area": 8.2659,
+    "e_law": 0.2196,
+    "e_proxy_P1": 0.0865,
+    "e_proxy_s": 0.0865,
+    "clip": 0.0231,
+    "E2": 1632.5
+   },
+   "ratio_M_U": 0.6308148933641416
+  }
+ ],
+ "bprime_global": {
+  "s": 2.3478367163344265,
+  "rows": [
+   {
+    "target": 0.05,
+    "B_prime": {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_S",
+     "div": [
+      1.68,
+      8.0
+     ],
+     "area": 39.4075,
+     "e_law": 0.0327,
+     "e_proxy_P1": 0.0236,
+     "e_proxy_s": 0.0353,
+     "clip": 0.0348,
+     "E2": 1352.1
+    },
+    "law_over_target": 0.6535967195133475
+   },
+   {
+    "target": 0.1,
+    "B_prime": {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_S",
+     "div": [
+      0.84,
+      4.0
+     ],
+     "area": 16.1931,
+     "e_law": 0.0617,
+     "e_proxy_P1": 0.0418,
+     "e_proxy_s": 0.0641,
+     "clip": 0.039,
+     "E2": 1185.2
+    },
+    "law_over_target": 0.6167591674646029
+   },
+   {
+    "target": 0.2,
+    "B_prime": {
+     "node": "dac_remap",
+     "d_v": 0.3,
+     "k": 2.0,
+     "inv": "INV_S",
+     "div": [
+      0.42,
+      2.0
+     ],
+     "area": 9.6259,
+     "e_law": 0.1105,
+     "e_proxy_P1": 0.0541,
+     "e_proxy_s": 0.1128,
+     "clip": 0.0453,
+     "E2": 1145.0
+    },
+    "law_over_target": 0.552707212547948
+   },
+   {
+    "target": 0.3,
+    "B_prime": {
+     "node": "dac_remap",
+     "d_v": 0.2,
+     "k": 8.0,
+     "inv": "INV_Sn2",
+     "div": [
+      0.84,
+      1.0
+     ],
+     "area": 11.945,
+     "e_law": 0.1687,
+     "e_proxy_P1": 0.1059,
+     "e_proxy_s": 0.248,
+     "clip": 0.0495,
+     "E2": 715.4
+    },
+    "law_over_target": 0.5623646838514124
+   }
+  ]
+ },
+ "script_sha256": "e974e7a28298c729cf0120147b1eb6432b4fe11af6a6259b0111c98bd9701cc5",
+ "end_jst": "2026-11-27T01:27:37+09:00",
+ "elapsed_s": 1994.3
+}
