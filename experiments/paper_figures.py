@@ -6,7 +6,7 @@
 Writes figures/paper/fig1_architecture.pdf, fig2_mechanism.pdf, fig3_validation.pdf, fig4_costmodel.pdf,
 fig5_designspace.pdf, fig6_pvt.pdf, fig7_programmability.pdf and fig8_signoff_budget.pdf (and .png previews).
 Fig. 1 is a drawing (schematic panel with schemdraw); Figs. 2-3 read the E1/E2/E3a/E3b records, Figs. 4-8 the
-S4c-S4m and S1 records named below. Fig. 2 follows the figure script of the earlier manuscript version
+S4c-S4o and S1 records named below. Fig. 2 follows the figure script of the earlier manuscript version
 (paper/figure_src/fig03_mechanism.py, same data and quantities).
 """
 
@@ -36,6 +36,7 @@ RUN = {
     "s4l_ph": RES / "S4l_posthoc_pershift_20261129_2058",
     "s1": RES / "S1_20261129_2215",
     "s4m": RES / "S4m_20261130_0437",
+    "s4o": RES / "S4o_20261202_1744",
     "e1cal_pred": RES / "E2cal_E1_predict_20261014_0303",
     "e1cal_mc": RES / "E2cal_E1_20261014_0303",
     "e2": RES / "E2_20261014_0316",
@@ -484,12 +485,13 @@ def fig6():
     tags += [tag(c, t) for c in p["corners_skewed"] for t in p["temps_c"]]
     tags += [f"{b}_v{round(100 * v)}" for b in p["vdd_points"] for v in p["vdd_v"]]
     dec = json.loads((RUN["s4j"] / "decision.json").read_text())
-    joint = json.loads((RUN["s4j"] / "joint_selection.json").read_text())
     hdec = json.loads((RUN["s4h"] / "decision.json").read_text())
     ttp = rows(RUN["s4j"] / "tt_designs_pvt.csv")
-    w14 = json.loads((RUN["s4m"] / "pvt_linear.json").read_text())["rows"]
+    # 25-point selections with the top-level clipping signed off by Monte Carlo near the limit (S4o groups; at 0.2
+    # and 0.3 LSB they equal S4md and S4me)
+    s4o = {x["group"]: x for x in json.loads((RUN["s4o"] / "decision.json").read_text())["selections"]}
     fails = {(float(t), r, q) for t, r, q in dec["J2_failures"]}
-    fig = plt.figure(figsize=(W2, 3.9))
+    fig = plt.figure(figsize=(W2, 3.6))
     gs = fig.add_gridspec(2, 1, height_ratios=[1.15, 1])
     ax = fig.add_subplot(gs[0])
     x = np.arange(len(tags))
@@ -531,9 +533,9 @@ def fig6():
         return np.nan if b is None else b["area_um2"]
     groups = [("tt", lambda r_, k: area(dec["tt_selection"][f"{r_:g}"][k + "star"])),
               ("9 points", lambda r_, k: area(next(q for q in hdec["H2_rows"] if q["target_lsb"] == r_)[k + "_wc"])),
-              ("25 points", lambda r_, k: area(next(q for q in dec["J3"] if q["target_lsb"] == r_ and q["variant"] == "main")[k])),
-              ("25 points, nonlinear PCM", lambda r_, k: area(next(q for q in joint if q["target_lsb"] == r_ and q["grid"] == "v1_b+0")[k])),
-              ("25 points, level 15\nnot programmed", lambda r_, k: area(next(q for q in w14 if q["target_lsb"] == r_)[k]))]
+              ("25 points", lambda r_, k: s4o[f"W15|linear|{r_:g}"][k]["area"]),
+              ("25 points, nonlinear PCM", lambda r_, k: s4o[f"W15|v1_b+0|{r_:g}"][k]["area"]),
+              ("25 points, level 15\nnot programmed", lambda r_, k: s4o[f"W14|linear|{r_:g}"][k]["area"])]
     w = 0.36
     xt, xl = [], []
     for gi, (gname, fn) in enumerate(groups):
@@ -546,15 +548,16 @@ def fig6():
                 bx.text(pos, max(vu, vm) + 1.5, f"{vm / vu:.2f}", ha="center", fontsize=5.8)
             xt.append(pos)
             xl.append(f"{r_:g}")
-        bx.annotate(gname, (gi * 4 + 1, -0.17), xycoords=("data", "axes fraction"), ha="center", va="top", fontsize=6.4)
+        bx.annotate(gname, (gi * 4 + 1, -0.21), xycoords=("data", "axes fraction"), ha="center", va="top", fontsize=6.4)
     bx.set_xticks(xt)
     bx.set_xticklabels(xl)
     bx.set_ylabel(r"cell area ($\mu$m$^2$)")
     bx.set_ylim(0, 75)
     bx.legend(frameon=False, loc="upper left")
-    label(bx, "(b)", "selected cells per target (LSB) and sign-off; numbers: area ratio M/U")
+    label(bx, "(b)", "selected cells per target (LSB) and sign-off (25 points: clipping near the limit by Monte Carlo); "
+                     "numbers: area ratio M/U")
     clean(bx)
-    fig.tight_layout(h_pad=2.6)
+    fig.tight_layout(h_pad=2.0)
     save(fig, "fig6_pvt")
 
 
@@ -562,7 +565,7 @@ def fig6():
 def fig7():
     k = json.loads((RUN["s4k"] / "pvt_selection.json").read_text())["rows"]
     nl = [x for x in json.loads((RUN["s4k_nl"] / "selection.json").read_text()) if x["grid"] == "v1_b+0"]
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(W2, 2.4), gridspec_kw={"width_ratios": [1.05, 1]})
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(W2, 2.25), gridspec_kw={"width_ratios": [1.05, 1]})
     var = (("keep", "on both cells"), ("trim_U", "removed for U"), ("trim_both", "removed for both"))
     cols = (BLUE, ORANGE, GRAY)
     w = 0.26
