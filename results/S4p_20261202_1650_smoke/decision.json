@@ -1,0 +1,285 @@
+{
+ "smoke": true,
+ "checks": {
+  "R1p": true,
+  "R2p": true,
+  "R3p": true
+ },
+ "R1p": [
+  {
+   "pool": "k2_INV_S_0.42x2@tt27",
+   "source": "reused",
+   "pass": true
+  },
+  {
+   "pool": "k2_INV_S_0.42x2@ttm40",
+   "source": "built",
+   "L6T": 0.0,
+   "UINV": 0.0,
+   "a_1y": 0.0,
+   "pass": true
+  },
+  {
+   "pool": "k2_INV_S_0.42x2@tt85",
+   "source": "built",
+   "L6T": 0.0,
+   "UINV": 0.0,
+   "a_1y": 0.0,
+   "pass": true
+  },
+  {
+   "pool": "k2_INV_S_0.42x2@sf27",
+   "source": "built",
+   "L6T": 0.0,
+   "UINV": 6.010569819636657e-11,
+   "a_1y": 0.0,
+   "pass": true
+  },
+  {
+   "pool": "k2_INV_S_0.42x2@sfm40",
+   "source": "built",
+   "L6T": 0.0,
+   "UINV": 1.1102230246251565e-16,
+   "a_1y": 0.0,
+   "pass": true
+  },
+  {
+   "pool": "k2_INV_S_0.42x2@sf85",
+   "source": "reused",
+   "pass": true
+  }
+ ],
+ "R2p": [
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "point": "tt27",
+   "pass": true
+  },
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "point": "sf85",
+   "pass": true
+  }
+ ],
+ "R3p": [
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "corner": "tt",
+   "t_read": "27",
+   "pass": true
+  },
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "corner": "tt",
+   "t_read": "m40",
+   "pass": true
+  },
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "corner": "tt",
+   "t_read": "85",
+   "pass": true
+  },
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "corner": "sf",
+   "t_read": "27",
+   "pass": true
+  },
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "corner": "sf",
+   "t_read": "m40",
+   "pass": true
+  },
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "corner": "sf",
+   "t_read": "85",
+   "pass": true
+  }
+ ],
+ "rows": [
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "enc": "W14",
+   "corner": "tt",
+   "t_read": "27",
+   "limit": 0.3,
+   "e_tracked": 0.1589474260585812,
+   "e_tracked_over_limit": 0.529824753528604,
+   "e_iso_read": 0.1589474260585812,
+   "e_iso_read_over_limit": 0.529824753528604,
+   "e_iso_prog_over_limit": 0.529824753528604,
+   "tracked_over_iso": 1.0,
+   "e_untracked_over_limit": 0.529824753528604,
+   "tracked_extreme": 0,
+   "untracked_extreme": 0,
+   "clip_top_prog": {
+    "L6T": 0.0,
+    "UINV": 0.05
+   },
+   "aging_divider_lsb_per_mV": 0.07226267826722835,
+   "aging_switching_point_lsb_per_mV": 0.049353898444466034,
+   "boot95_over_limit": [
+    0.3674696502638241,
+    0.757187182006457
+   ]
+  },
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "enc": "W14",
+   "corner": "tt",
+   "t_read": "m40",
+   "limit": 0.3,
+   "e_tracked": 0.1831084158488925,
+   "e_tracked_over_limit": 0.6103613861629751,
+   "e_iso_read": 0.14833431301037917,
+   "e_iso_read_over_limit": 0.49444771003459725,
+   "e_iso_prog_over_limit": 0.529824753528604,
+   "tracked_over_iso": 1.2344306056554841,
+   "e_untracked_over_limit": 4.976258570417144,
+   "tracked_extreme": 0,
+   "untracked_extreme": 0,
+   "clip_top_prog": {
+    "L6T": 0.0,
+    "UINV": 0.05
+   },
+   "aging_divider_lsb_per_mV": 0.07226267826722835,
+   "aging_switching_point_lsb_per_mV": 0.049353898444466034,
+   "boot95_over_limit": [
+    0.46766210635878347,
+    0.774831235477827
+   ],
+   "forest_unif_L6T": 0.128418660400373,
+   "forest_unif_UINV": 0.17932990433688822,
+   "forest_all_L6T": 1.3431884405937593,
+   "forest_all_UINV": 1.4220891995077387,
+   "loss_unif_pp": -1.1111111111111127,
+   "loss_all_pp": 1.2962962962962952
+  },
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "enc": "W14",
+   "corner": "tt",
+   "t_read": "85",
+   "limit": 0.3,
+   "e_tracked": 0.17355096744322174,
+   "e_tracked_over_limit": 0.5785032248107391,
+   "e_iso_read": 0.171243003167439,
+   "e_iso_read_over_limit": 0.5708100105581301,
+   "e_iso_prog_over_limit": 0.529824753528604,
+   "tracked_over_iso": 1.0134777143187919,
+   "e_untracked_over_limit": 6.05980818179842,
+   "tracked_extreme": 0,
+   "untracked_extreme": 0,
+   "clip_top_prog": {
+    "L6T": 0.0,
+    "UINV": 0.05
+   },
+   "aging_divider_lsb_per_mV": 0.07226267826722835,
+   "aging_switching_point_lsb_per_mV": 0.049353898444466034,
+   "boot95_over_limit": [
+    0.37009787077246487,
+    0.756654316362324
+   ],
+   "forest_unif_L6T": 0.1332591284009742,
+   "forest_unif_UINV": 0.18212281758669932,
+   "forest_all_L6T": 1.3422417361276067,
+   "forest_all_UINV": 1.4329140544644676,
+   "loss_unif_pp": -0.9259259259259245,
+   "loss_all_pp": 1.2962962962962952
+  },
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "enc": "W14",
+   "corner": "sf",
+   "t_read": "27",
+   "limit": 0.3,
+   "e_tracked": 0.19339413172349557,
+   "e_tracked_over_limit": 0.6446471057449853,
+   "e_iso_read": 0.19339413172349557,
+   "e_iso_read_over_limit": 0.6446471057449853,
+   "e_iso_prog_over_limit": 0.6446471057449853,
+   "tracked_over_iso": 1.0,
+   "e_untracked_over_limit": 0.6446471057449853,
+   "tracked_extreme": 0,
+   "untracked_extreme": 0,
+   "clip_top_prog": {
+    "L6T": 0.0,
+    "UINV": 0.05
+   },
+   "aging_divider_lsb_per_mV": 0.08010232139317629,
+   "aging_switching_point_lsb_per_mV": 0.049353898444466034,
+   "boot95_over_limit": [
+    0.41143289275637307,
+    0.9491577945025859
+   ]
+  },
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "enc": "W14",
+   "corner": "sf",
+   "t_read": "m40",
+   "limit": 0.3,
+   "e_tracked": 0.2007251488601432,
+   "e_tracked_over_limit": 0.6690838295338107,
+   "e_iso_read": 0.17466925530993965,
+   "e_iso_read_over_limit": 0.5822308510331322,
+   "e_iso_prog_over_limit": 0.6446471057449853,
+   "tracked_over_iso": 1.1491727522623771,
+   "e_untracked_over_limit": 4.620772057103934,
+   "tracked_extreme": 0,
+   "untracked_extreme": 0,
+   "clip_top_prog": {
+    "L6T": 0.0,
+    "UINV": 0.05
+   },
+   "aging_divider_lsb_per_mV": 0.08010232139317629,
+   "aging_switching_point_lsb_per_mV": 0.049353898444466034,
+   "boot95_over_limit": [
+    0.5111827910396403,
+    0.9133730678100287
+   ],
+   "forest_unif_L6T": 0.13785125182966818,
+   "forest_unif_UINV": 0.19646888077712463,
+   "forest_all_L6T": 1.3452471304648737,
+   "forest_all_UINV": 1.4252822373067622,
+   "loss_unif_pp": -1.1111111111111127,
+   "loss_all_pp": 1.2962962962962952
+  },
+  {
+   "cell_node": "W14_M_dac_remap_D0.2_k2_INV_S_0.42x2",
+   "enc": "W14",
+   "corner": "sf",
+   "t_read": "85",
+   "limit": 0.3,
+   "e_tracked": 0.21296028795161467,
+   "e_tracked_over_limit": 0.7098676265053823,
+   "e_iso_read": 0.21141667707255052,
+   "e_iso_read_over_limit": 0.7047222569085018,
+   "e_iso_prog_over_limit": 0.6446471057449853,
+   "tracked_over_iso": 1.007301273014212,
+   "e_untracked_over_limit": 5.737545520541745,
+   "tracked_extreme": 0,
+   "untracked_extreme": 0,
+   "clip_top_prog": {
+    "L6T": 0.0,
+    "UINV": 0.05
+   },
+   "aging_divider_lsb_per_mV": 0.08010232139317629,
+   "aging_switching_point_lsb_per_mV": 0.049353898444466034,
+   "boot95_over_limit": [
+    0.5172176865317244,
+    0.82268203303993
+   ],
+   "forest_unif_L6T": 0.1626116316590434,
+   "forest_unif_UINV": 0.2191921898721924,
+   "forest_all_L6T": 1.3476386721887823,
+   "forest_all_UINV": 1.4391358775335366,
+   "loss_unif_pp": -0.9259259259259245,
+   "loss_all_pp": 1.2962962962962952
+  }
+ ],
+ "decision_P1": "NONISOTHERMAL_HOLDS_WITH_TRACKED_REFERENCES"
+}

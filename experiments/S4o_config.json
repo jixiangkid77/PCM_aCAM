@@ -1,0 +1,94 @@
+{
+ "experiment": "S4o",
+ "name": "S4o_superset",
+ "project": "PCM_aCAM",
+ "run_prefix": "S4o",
+ "plan_version": "1.0",
+ "title": "Superset comparison: the co-design space extended by every baseline device, 25-point selections at 0.1, 0.2 and 0.3 LSB with the Monte Carlo sign-off near the clipping limit (level 15 not programmed and programmed)",
+ "why": "The co-design (M) of S4md and S4me is drawn from an equal-divider grid (divider W 0.42-1.68 um, L 0.15-8 um, pull-down 1-16 times the minimum area) that does not contain the baseline's devices (uniformly upsized divider and pull-down, k up to 256, L values between the grid steps). The paper states that this is why the baseline wins at 0.1 LSB with a linear read (25-point ratios 1.49 with level 15 not programmed and 1.24 with it, clipping model). If the co-design designer may take every baseline device, its selection can only shrink; whether it then matches the baseline at 0.1 LSB, and whether it changes at 0.2 and 0.3 LSB, separates the effect of the grid from that of the rules (the baseline's 10 % error allowance, the energy cap).",
+ "reuse": {
+  "s4j_run": "results/S4j_20261129_1033",
+  "s4j_script": "experiments/S4j_pvt_extended.py",
+  "s4j_config": "experiments/S4j_config.json",
+  "s4m_run": "results/S4m_20261130_0437",
+  "s4m_script": "experiments/S4m_level15.py",
+  "s4mc_run": "results/S4mc_20261201_0019",
+  "s4mc_script": "experiments/S4mc_check.py",
+  "s4md_run": "results/S4md_20261201_2330",
+  "s4md_script": "experiments/S4md_mc_signoff.py",
+  "s4md_config": "experiments/S4md_config.json",
+  "s4me_run": "results/S4me_20261202_0214",
+  "s4me_script": "experiments/S4me_mc_signoff.py",
+  "s4me_config": "experiments/S4me_config.json",
+  "s4_config": "experiments/S4_config.json",
+  "note": "W14 row values at the 25 points from the S4mc eval files, the S4md eval_new.json and rows evaluated here with the S4md evaluation (S4m evaluator, same quantities); W15 row values from the S4j spaces, worst-case energies with the S4me energy code (S4me energy.json reused, new rows computed here); Monte Carlo records of S4mc, S4md and S4me reused (same procedure; a record holds all 16 levels, so it serves both encodings), new records with the S4mc procedure"
+ },
+ "groups": {
+  "targets_lsb": [0.1, 0.2, 0.3],
+  "W14": "linear read (error column e14) and nonlinear read V0_ref 1 V, beta 0 (e14_nl); top programmed level 14, clipping column c14",
+  "W15": "linear read (e_cell) and each of the nine S4j nonlinear grid points (e_cell|<grid>); top level 15, clipping column c15 (p_clip_top_c)"
+ },
+ "designers": {
+  "U": "baseline as S4md / S4me: U rows, limit 1.10 r guard[node], clipping sign-off, smallest area, ties within 1e-12 um2 by the lowest worst-case E'",
+  "M": "co-design as S4md / S4me: M rows, limit r guard[node], energy cap E'(M) <= E'(U), clipping sign-off; searched without area cap (a ratio above 1 is reported)",
+  "Mplus": "superset co-design: M rows and U rows under the co-design rules (limit r guard[node], energy cap E' <= E'(U), clipping sign-off), searched without area cap"
+ },
+ "pools": {
+  "rule": "from the tt space of the encoding (W14: S4m space_tt.csv; W15: S4j space_tt27.csv), sorted by area: U pool = U rows with tt error <= 1.10 r guard and tt top-level clipping <= 0.08; M pool = M rows with tt error <= r guard and tt clipping <= 0.06; Mplus pool = M pool plus U rows with tt error <= r guard and tt clipping <= 0.08",
+  "feasible": "a row is usable only if it is feasible at all 25 points (W14: feasible in every evaluation; W15: present in all 25 S4j spaces) and meets its error limit at all 25 points"
+ },
+ "clipping_signoff": {
+  "band": {"U": 0.05, "M": 0.04},
+  "cutoff": {"U": 0.08, "M": 0.06},
+  "family": "band and cutoff follow the family of the row (U rows keep the U values when they are Mplus candidates), because the model bias was measured per family",
+  "rule": "as S4md / S4me: fail if the model top-level clipping exceeds the cutoff at any point; Monte Carlo at the band points in decreasing model value, stopping at the first point that does not pass; model elsewhere",
+  "limit": 0.05
+ },
+ "monte_carlo": {
+  "procedure": "S4mc mc_clip at the point's corner, temperature and VDD; both branches; counted at the top programmed level of the group's encoding",
+  "n_first": 2000,
+  "n_extension": 6000,
+  "extend_if": "the Wilson 95 % interval of the branch's first 2000 instances contains 0.05",
+  "decision": "pass if the larger branch share (first chunk, pooled with the extension where extended) is at most 0.05; a branch with Wilson lower bound above 0.05 fails at once; both upper bounds below 0.05 pass at once",
+  "base_seed": 20261205,
+  "seed": "[base_seed, crc32(cell name), point index, branch index, chunk, part]",
+  "part_size": 1000,
+  "reuse": "S4mc records (2000 instances, the first chunk), S4md and S4me records (parts of 1000) of the same hardware and point"
+ },
+ "order": "per group: U first; then M and Mplus under the energy cap of U. Checks per row in this order: evaluation (W14), feasibility, error, model cutoff, energy (W15: computed when first needed), energy cap, Monte Carlo",
+ "max_mc_cellpoints": 60,
+ "screen_points": ["sf85", "sf27_v198", "ff85_v198", "ffm40"],
+ "screen_note": "W14 rows are first evaluated at these four points (the worst error and clipping points of the S4md / S4me selections); a row that misses its error limit or the clipping cutoff at an evaluated point is out, otherwise it is evaluated at the remaining 21 points; screening changes only the cost, not the selections",
+ "max_eval_points": 2500,
+ "smoke": {
+  "groups": ["W15|linear|0.1", "W14|linear|0.1"],
+  "n_first": 20,
+  "n_extension": 20,
+  "part_size": 10,
+  "max_cellpoints": 2,
+  "max_eval_points": 12,
+  "max_energy_rows": 6
+ },
+ "checks": {
+  "R1o": "the same code with the model clipping only (pass iff the model top-level clipping is at most 0.05 at all points; no Monte Carlo) reproduces the U and M selections of S4m (W14, linear and nonlinear, 0.1-0.3 LSB) and S4j (W15, main J3 and joint J4, 0.1-0.3 LSB)",
+  "R2o": "with the Monte Carlo sign-off, the U and M selections at 0.2 and 0.3 LSB equal those of S4md (W14) and S4me (W15)",
+  "R3o": "every new Monte Carlo record: nominal switching point equal to the model within 1e-6 V and at most 1 % invalid instances; no duplicate (hardware, point, branch, chunk, part) among reused and new records; the worst-case E' of the reproduced S4j and S4m selections equals their stored values within 1e-6 fJ"
+ },
+ "criteria": {
+  "O1": "SUPERSET_LEAVES_0.2_0.3_UNCHANGED if A(Mplus) = A(M) in every 0.2 and 0.3 LSB group of both encodings; otherwise SUPERSET_CHANGES_<groups> with the new ratios",
+  "O2": "at 0.1 LSB with the linear read, for each encoding: CO_DESIGN_MATCHES_BASELINE_WITH_SUPERSET_<enc> if A(Mplus)/A(U) <= 1, otherwise BASELINE_STILL_WINS_<enc> (ratio given); a group without U or Mplus is INCOMPLETE",
+  "reported": "every group: U, M, Mplus (area, E', family, model clipping), A(M)/A(U) and A(Mplus)/A(U), the family of Mplus; at 0.1 LSB the Monte-Carlo-signed-off U and M against the clipping-model selections of S4m / S4j; for every simulated cell and point the pooled shares, Wilson intervals and the model",
+  "gate": "decisions only if R1o, R2o and R3o pass"
+ },
+ "known_before": [
+  "S4m, S4j, S4mc, S4md and S4me results and audits; the paper's statements on 0.1 LSB.",
+  "A look-ahead on the stored W15 values while writing this plan (model clipping, energies only where S4me had computed them): at 0.2 and 0.3 LSB no U row below the S4me co-design (13.185 um2) meets the co-design rules, so Mplus = M is expected there; at 0.1 LSB (linear) the U rows of 19.755 um2 (k20 INV_Sn8, supply; model c15 7.30 %, S4me Monte Carlo 6.50 % at ff85_v198) and 21.245 um2 (k24 INV_Sn8, supply; model 5.68 %, S4me Monte Carlo 4.84 % at ff85_v198) meet both the baseline and the co-design error limits at the supply node, so the baseline and the superset co-design may select the same device; the energies of these supply rows and of the 0.1 LSB co-design candidates had not been computed.",
+  "W14 at 0.1 LSB (linear): the S4m baseline (16.02 um2, supply, model error / limit 0.995) does not meet the co-design limit; the U rows above 16.02 um2 had not been evaluated at the 25 points."
+ ],
+ "not_modelled": [
+  "as S4md / S4me: design model for the errors (S4n checks the system at the worst points of the 0.2 / 0.3 LSB selections), isothermal points, static energy, footprint area",
+  "the superset contains whole baseline cells; combinations of a baseline pull-down with a grid divider (or the reverse) are not added",
+  "0.05 LSB not covered"
+ ],
+ "freeze": "config, code and protocol are frozen before the smoke run; hashes in run_info of every phase"
+}

@@ -1,0 +1,84 @@
+{
+  "experiment": "S4p",
+  "name": "S4p_nonisothermal",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4p",
+  "plan_version": "1.0",
+  "title": "Non-isothermal sign-off of the selected cells: threshold-verify programming at 27 C, read at -40 C and 85 C after one year of drift, with tracked and untracked references; aging sensitivity",
+  "why": "Every sign-off so far (S4j to S4n) is isothermal: the cell is programmed and read at the same PVT point, so threshold verify absorbs the transistor state of that point. A cell programmed at room temperature and read hot or cold sees its switching points and divider characteristics move after programming. With references that follow the nominal devices (supply and input map from the nominal switching point and divider at the read temperature) the nominal cell stays exact, but each instance's absorbed mismatch is re-exposed by the temperature change, as drift compensation re-exposes it. The paper names this as a limitation (about 44 mV of V_sw shift between 27 and 85 C). Transistor aging after programming is the same kind of change; its size is device- and stress-specific, so it is given as a sensitivity.",
+  "reuse": {
+    "s4n_config": "experiments/S4n_config.json",
+    "s4n_script": "experiments/S4n_system_pvt.py",
+    "s4n_protocol": "experiments/S4n_protocol.md",
+    "s4n_run": "results/S4n_20261202_1624",
+    "s4n_smoke_run": "results/S4n_20261202_1622_smoke",
+    "e4_config": "experiments/E4_config.json",
+    "e5_config": "experiments/E5_config.json",
+    "s4j_config": "experiments/S4j_config.json",
+    "note": "cell-nodes, roles and limits from the S4n plan; pools built with the S4n builder (E4 procedure, same instances at every point, 2000 instances) or reused from the S4n run where the same hardware and point were built there; cell-level and forest statistics with the S4n code, programming and read on different pools"
+  },
+  "cells": "the 8 S4n cell-nodes (every U and M selection of S4md and S4me) with their roles and limits",
+  "points": {
+    "vdd": 1.8,
+    "corners": "tt, and for each hardware the corner of the worst isothermal error point of each of its cell-nodes (S4n plan): sf for seven cell-nodes, ff for the supply-node W14 baseline",
+    "programming": "<corner>27 (27 C)",
+    "read": "<corner>m40 and <corner>85 (-40 C and 85 C); <corner>27 is the isothermal reference",
+    "pools": "one pool per hardware and point; pools of the S4n run reused when present (tt27 for every hardware, sf85 for the four co-design hardware cells), their sha256 checked against the S4n build records"
+  },
+  "references": {
+    "tracked": "at read, V_SL = V_sp,nom(T_read) + D_eff and the input map from the nominal lower divider at T_read (replica-biased references); the nominal cell is exact at every temperature",
+    "untracked": "V_SL and the input map keep their 27 C values (programming references); reported only"
+  },
+  "evaluation": {
+    "cell_level": "every pool instance at every level: programming at 27 C (targets from the 27 C pool, g_max 25 uS), uniform drift to 1 year (a_hat = a), compensation at the cell's node, bound on the read pool; per-level rms over unclipped instances with |e| <= 15 LSB; e_sys = maximum over the two branch types of the rms over the encoded levels (W14 0-14, W15 0-15); bootstrap 95 % intervals (2000 replicates)",
+    "isothermal": "the same statistics with programming and read on the read pool (S4n procedure), for comparison",
+    "forest_level": "the S4n forest statistics (300 forests, W14 or W15 encoding, uniform drift and AIHWKit PCM noise at 1 year, accuracy loss from bound violations) with programming on the 27 C pool and read on the read pool, tracked references",
+    "aging_sensitivity": "from the nominal curves of the 27 C pools of each corner: input-referred error per mV (LSB/mV) of a random threshold shift of the divider after programming (dx = 15 (G/dG) dlnI0/dV dV at the read bound) and of a switching-point shift (dx = 15 a_m G / (D dG) dV, a_m = 1 at the remap node and a at the supply node), per level, and their rms over the encoded levels; reported"
+  },
+  "bootstrap": {
+    "replicates": 2000
+  },
+  "base_seed": 20261206,
+  "workers": 2,
+  "smoke": {
+    "cells": [
+      "M|dac_remap|0.2|2|INV_S|0.42|2"
+    ],
+    "corners": [
+      "tt",
+      "sf"
+    ],
+    "n_instances": 20,
+    "datasets": [
+      "iris",
+      "wine"
+    ],
+    "split_seeds": [
+      0
+    ],
+    "device_seeds": 1,
+    "bootstrap_replicates": 50,
+    "note": "program check only; reuses the pools of the S4n smoke run"
+  },
+  "checks": {
+    "R1p": "every new pool: nominal switching points equal to the design model within 1e-6 V and a(1 y) equal to the E4 factor (S4n R1n); every reused pool: sha256 equal to the S4n build record",
+    "R2p": "the isothermal cell-level statistics at points also evaluated by S4n equal the S4n values (per-level rms and counts; same pools and code)",
+    "R3p": "programming and read on the same 27 C pool through the two-pool code path equal the isothermal statistics at 27 C exactly"
+  },
+  "criteria": {
+    "P1": "NONISOTHERMAL_HOLDS_WITH_TRACKED_REFERENCES if for every cell-node, corner and read temperature (-40 C, 85 C) e_sys (tracked) <= the smallest limit of its roles; otherwise NONISOTHERMAL_EXCEEDS_<list> with e_sys / limit and the bootstrap interval",
+    "reported": "e_sys / limit and the ratio to the isothermal read at the same point; per-level values; untracked references; forest statistics, PCM-noise statistics and accuracy loss; top-level clipping at 27 C programming against the isothermal worst point; the isothermal model against the system at the new points; aging sensitivity",
+    "gate": "decisions only if R1p, R2p and R3p pass"
+  },
+  "known_before": [
+    "S4n plan and the S4n smoke run (S4n main run in progress when this plan was written; none of its system results had been seen).",
+    "The paper's estimate of a 44 mV V_sw shift between 27 and 85 C; no non-isothermal result of this cell family exists."
+  ],
+  "not_modelled": [
+    "PCM temperature dependence (a uniform conductance factor would be absorbed by the replica a_hat like drift; a state-dependent one is not modelled)",
+    "supply-voltage changes between programming and read; programming at temperatures other than 27 C",
+    "the reference circuits themselves (tracking assumed ideal) and their own mismatch",
+    "an aging model: aging enters as a sensitivity only"
+  ],
+  "freeze": "config, code and protocol are frozen before the smoke run; hashes in run_info of every phase"
+}

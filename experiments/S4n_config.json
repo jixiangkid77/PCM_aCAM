@@ -1,0 +1,113 @@
+{
+ "experiment": "S4n",
+ "name": "S4n_system_pvt",
+ "project": "PCM_aCAM",
+ "run_prefix": "S4n",
+ "plan_version": "1.0",
+ "title": "Forest-system confirmation of the Monte-Carlo-signed-off selections at their worst PVT points (transistor pools built by SPICE at the point; level 15 not programmed (W14) or programmed (W15))",
+ "why": "The 25-point selections of S4md (W14: 0.753 / 0.785 / 0.761 / 0.785) and S4me (W15: 0.621) rest on the design model: first-order laws of both branches, the shared-data-line residual and the clipping model, evaluated at every point. The Monte Carlo sign-off covered the top-level clipping only. The error model was tested with transistor Monte Carlo at PVT points in S4j (per branch, no shared data line, for the S4j cells), and the forest system (E4 instrument with SPICE pools of both branch types, E5.4 bound errors) confirmed the model at tt only. The selected cells sit close to their error limits at their worst points (model error / limit up to 0.993). This experiment builds the E4 pools of every selected cell at its worst points and evaluates the cell and the forest system there.",
+ "reuse": {
+  "e4_config": "experiments/E4_config.json",
+  "e4_script": "experiments/E4_forest_system.py",
+  "e5_config": "experiments/E5_config.json",
+  "e5_script": "experiments/E5_reliability_cost.py",
+  "s4_config": "experiments/S4_config.json",
+  "s4_script": "experiments/S4_cell_system.py",
+  "s4j_config": "experiments/S4j_config.json",
+  "s4j_script": "experiments/S4j_pvt_extended.py",
+  "s4j_run": "results/S4j_20261129_1033",
+  "s4m_script": "experiments/S4m_level15.py",
+  "s4mc_script": "experiments/S4mc_check.py",
+  "s4mc_run": "results/S4mc_20261201_0019",
+  "s4md_run": "results/S4md_20261201_2330",
+  "s4me_run": "results/S4me_20261202_0214",
+  "note": "selections from the S4md and S4me decision files; stored model values at the 25 points from the S4mc eval files and the S4md eval_new.json (W14) and from the S4j spaces (W15); model per level recomputed with the S4m evaluator (S4j model at the point, window shift 0); pools built with the E4 procedure; bound errors with the E4 cell model (CellModel, pcm_states, forest_state) and the E5 forest bounds"
+ },
+ "cells": {
+  "W14": "every U and M selection of the four S4md groups (linear and nonlinear read, 0.2 and 0.3 LSB); level 15 not programmed; error column e14 (linear) or e14_nl (nonlinear), clipping c14",
+  "W15": "every U and M selection of the 20 S4me groups (linear read and the nine nonlinear grid points, 0.2 and 0.3 LSB); all 16 levels programmed; error column e_cell or e_cell|<grid>, clipping c15 (p_clip_top_c)",
+  "cell_node": "a selected row (family, node, D, k, inverter, divider W/L) with its encoding; its roles are the groups that select it, each with the limit 1.10 r guard[node] (U) or r guard[node] (M)",
+  "hardware": "pull-down k, inverter and divider W/L; one instrument per hardware and point (the pools do not depend on D or the node)"
+ },
+ "points": {
+  "rule": "for every cell-node: tt27, the point of the largest model error relative to its limit (maximum over its roles of error column / limit) and the point of the largest model clipping at its top programmed level (c14 or c15); ties to the first point in the S4j order; the points of a hardware are the union over its cell-nodes, and every cell-node of the hardware is evaluated at all of them",
+  "order": "S4j all_tags order"
+ },
+ "pools": {
+  "procedure": "E4 build_instrument restricted to the two branch types of the 6T2M cell: pull-down switching voltages with drain at VDD (lower: pd_lo draws, upper: pd_hi draws), the upper inverter transfer (un, up draws) and V_Y*, the divider I-V of every instance at V_DS = its switching point (div_lo, div_hi draws), compressed as in E4 (window, 5 mV coarse grid)",
+  "n_instances": 2000,
+  "draws": "E4 pool draws (E4_config pools: base_seed 20261017, rng_stream 5, full 2000 x 4 per key, first n rows used): the same mismatch instances at every point",
+  "point": "corner library of S4j (third_party/sky130_fd_pr_subset_skew), .temp of the point, VDD of the point; gate sweeps run to max(1.8 V, VDD) as in S4j; inverter input swept 0-VDD",
+  "types": ["L6T", "UINV"],
+  "not_built": "LBUF pools, match-line chains and I-V surfaces (not used by the bound errors)"
+ },
+ "cell_level": {
+  "what": "every instance of each branch type at each of the 16 levels: threshold-verify programming at the point (data-line target from the nominal lower divider at the point, V_SL,nom = V_sp,nom + D, g_max 25 uS), uniform drift to 1 year (a = ((t + t0)/t0)^-0.049, a_hat = a), compensation at the cell's node, input-referred error 15 (x_eff - theta)",
+  "per_level": "rms over instances that are not clipped and have |e| <= 15 LSB; counts of clipped and extreme instances",
+  "aggregate": "e_sys = maximum over the two branch types of the rms over the encoded levels of the per-level rms (W14: levels 0-14; W15: 0-15), the counterpart of the model's e14 / e_cell",
+  "bootstrap": {"replicates": 2000, "what": "instances resampled with replacement (the same draw for all levels of a type); 95 % percentile interval of e_sys and of each branch value"}
+ },
+ "forest_level": {
+  "set": "E5.4 full set: 5 datasets x 3 splits x 20 device seeds (300 forests); constraints, instance assignment and PCM draws from E4 forest_state",
+  "encoding": "W14: a constraint at theta = 1 is digital: an upper bound (x <= 1) is a wildcard and a row with a lower bound at theta = 1 (x > 1) never matches; in the CAM its threshold is set to 10 (always met for an upper bound, never for a lower bound, inputs in [0, 1]); it is not programmed and not counted in the bound statistics. W15: every constraint is an analog bound.",
+  "conditions": {
+   "unif": "uniform drift to 1 year, a_hat = a (no PCM noise): rms over analog bounds that are not clipped and have |e| <= 15 LSB, per branch type; level histogram of these bounds",
+   "all": "AIHWKit PCM noise (programming noise, drift spread, read noise) with the 64-cell replica a_hat at 1 year: E5.4 statistics over all analog bounds (rms without |e| > 15 LSB, shares above 0.5, 1 and 2 LSB)"
+  },
+  "accuracy": "bound violations only (no match-line crosstalk): loss in percentage points against the ideal 4-bit CAM with the same encoding, mean over datasets of the per-dataset mean (E4 definition); reported, not decided",
+  "model_weighting": "occupancy-weighted model value per type: sqrt(sum_j h_j per_j^2 / sum_j h_j) with h the level histogram of the unclipped analog bounds and per_j the model value of level j at the point"
+ },
+ "tolerance": {"rel": 0.15, "abs_lsb": 0.02, "rule": "|model - system| <= max(0.15 system, 0.02 LSB) (S4j J1)"},
+ "n4_alpha": 0.01,
+ "base_seed": 20261204,
+ "workers": 2,
+ "stored_reference": {
+  "instruments": [
+   {"run": "results/S4g_20261127_0130", "file": "instrument/instrument_k24_INV_Sn8.npz", "design": "W2p0576_L0p7348", "k": 24.0, "inv": "INV_Sn8", "w": 2.0576, "l": 0.7348},
+   {"run": "results/S4e_20261126_2055", "file": "instrument/instrument_k2_INV_S.npz", "design": "W0p42_L2", "k": 2.0, "inv": "INV_S", "w": 0.42, "l": 2.0}
+  ],
+  "system": [
+   {"run": "results/S4g_20261127_0130", "cell": "Ustar5g_r005", "nodes": ["dac_remap", "supply"]},
+   {"run": "results/S4e_20261126_2055", "cell": "Mstare_r020", "nodes": ["dac_remap", "supply"]}
+  ],
+  "note": "both hardware cells are selected cells of S4n (S4me U k24 INV_Sn8 2.0576/0.7348; S4md 0.3 LSB M k2 INV_S 0.42/2), so the tt27 instruments of the main run serve as the reproduction check; the stored system results were computed at tt with D 0.5 V (S4g) and 0.3 V (S4e)"
+ },
+ "checks": {
+  "R0n": "reproduction at tt27: the pools built here at tt27 equal the stored S4g and S4e pools of the same hardware (L6T and UINV: v_sp, coarse grid and nominal curve within 1e-9, dln within 1e-6, as S4 R0; first n + 1 instances in a smoke run), and the unclipped statistics at 1 year of the two stored cells (both nodes, W15, uniform drift) recomputed here with these pools equal the stored unclipped.json (counts equal, rms within 1e-9 relative; not evaluated in a smoke run)",
+  "R1n": "at every built point the nominal switching points of the pools equal those of the design model within 1e-6 V (L6T: pull-down V_sw; UINV: V_Y*), and the model's a(1 y) equals the E4 uniform factor within 1e-12",
+  "R2n": "at every cell-node and point the recomputed model values equal the stored ones within 1e-9 (error column(s) of its roles, e14 or e_cell, and the top-level clipping)",
+  "N5": "W14 encoding exact: for every dataset and split the ideal CAM with the W14 handling gives the predictions of the quantized tree traversal (0 differences), and all test inputs lie in [0, 1]"
+ },
+ "criteria": {
+  "D1": "MODEL_HOLDS_AT_WORST_POINTS if for every cell-node, point and branch type the system value (rms over the encoded levels of the per-level rms) meets the tolerance against the model value of the same branch; otherwise MODEL_FAILS_AT_<n>_OF_<m> with the list",
+  "D2": "SELECTIONS_HOLD_IN_SYSTEM if for every cell-node and point e_sys <= the smallest limit of its roles; otherwise SELECTIONS_EXCEED_LIMIT_<list> (cell-node, point, e_sys / limit, bootstrap interval / limit)",
+  "D3": "FOREST_AGREES_WITH_MODEL if for every cell-node, point and type the forest rms (unif) meets the tolerance against the occupancy-weighted model; otherwise FOREST_DIFFERS_<n>_OF_<m>",
+  "D4": "CLIPPING_CONSISTENT_WITH_MC if, at every (cell, point) with stored Monte Carlo records (S4mc, S4md, S4me) and for both branches, the clipped share of the pools at the top programmed level does not differ from the pooled stored share at the two-sided 1 % level (two-proportion z test); otherwise CLIPPING_INCONSISTENT_<list>",
+  "reported": "per level: system against model (both branches); clipped and extreme counts; forest statistics with PCM noise; accuracy loss; e_sys / limit with bootstrap intervals",
+  "gate": "decisions only if R0n, R1n, R2n and N5 pass (otherwise CHECKS_FAILED with the values reported)"
+ },
+ "consequence": "a cell-node that exceeds its limit in the system at a point (D2) leaves the ratio of its groups unconfirmed at that point; S4n does not re-select (a new selection would be a new experiment)",
+ "smoke": {
+  "cells": ["M|dac_remap|0.2|2|INV_S|0.42|2", "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348"],
+  "max_points_per_hardware": 2,
+  "n_instances": 20,
+  "datasets": ["iris", "wine"],
+  "split_seeds": [0],
+  "device_seeds": 1,
+  "bootstrap_replicates": 50,
+  "note": "program check only; the stored system reproduction needs 2000 instances and is not evaluated"
+ },
+ "known_before": [
+  "S4md and S4me selections and their model profiles over the 25 points (model error / limit at the worst point: W14 linear 0.2 U 0.708 (ff85_v198), linear 0.3 U 0.939 (sf27_v198), linear 0.2 M 0.957 (sf85), 0.3 M 0.702 (sf85), nonlinear 0.2 U 0.993 (sf27_v198), nonlinear 0.2 M 0.851 (sf85); W15 U 0.960 at 0.2 LSB (sf27_v198), M 0.943 (sf85)), read while writing this plan.",
+  "S4j J1 (transistor Monte Carlo per branch, 1000 instances, rms over 16 levels, no shared data line): 16 of 16 within the tolerance, model minus simulation -2.4 % to +4.9 %, for the S4j cells at their worst points and tt27.",
+  "S4 to S4g: the forest system at tt matched the occupancy-weighted laws (K1-type checks) for the cells simulated there.",
+  "Before the freeze, as program checks that are not part of the results: the pool builder at tt27 with 40 instances reproduced the first 41 instances of the stored S4g k24 INV_Sn8 and S4e k2 INV_S pools (L6T exactly, UINV switching points within 4e-12 V); the forest statistics on the stored S4e instrument reproduced the stored S4e system output of Mstare_r020 (both nodes, 300 forests, counts and histograms equal, rms within 2.2e-16 relative); a timing run on the stored S4e pools printed, for the 0.3 LSB M (D 0.2 V, remap, W14) at tt, e_sys 0.150 LSB (model e14 at tt27: 0.149) and, for 30 forests, accuracy losses of -0.16 pp (uniform drift) and 2.0 pp (PCM noise)."
+ ],
+ "not_modelled": [
+  "programming and read at the same point (isothermal); no PCM temperature dependence; no aging",
+  "PCM read nonlinearity (all selected cells evaluated at the remap node are unaffected; the selected supply-node cell is a linear-read selection)",
+  "match-line crosstalk, sense amplifier, DAC quantization (as the S4 system phase)",
+  "points other than tt27 and the worst error and clipping points of each cell-node"
+ ],
+ "freeze": "config, code and protocol are frozen before the smoke run; hashes in run_info of every phase"
+}

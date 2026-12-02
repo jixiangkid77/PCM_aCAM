@@ -1,0 +1,3104 @@
+{
+ "name": "W14_M_dac_remap_D0.3_k1_INV_S_0.84x1",
+ "tag": "ffm40",
+ "key": [
+  "M",
+  "dac_remap",
+  0.3,
+  1.0,
+  "INV_S",
+  0.84,
+  1.0
+ ],
+ "enc": "W14",
+ "top": 14,
+ "nodes": [
+  "dac_remap"
+ ],
+ "cell": {
+  "levels": {
+   "L6T": {
+    "rms": [
+     0.027849365598810433,
+     0.041452117176076456,
+     0.05617974993531396,
+     0.07140851547810735,
+     0.0867184205432739,
+     0.10186892547666972,
+     0.11671903067658103,
+     0.13119374613327922,
+     0.14525654631552593,
+     0.15889405576447668,
+     0.17210249074717532,
+     0.18489059975346323,
+     0.19709425018234214,
+     0.20841684165747335,
+     0.2173554174749032,
+     0.22590569352476805
+    ],
+    "mean": [
+     0.0016330165100555576,
+     0.002228407638408326,
+     0.0027313189494572974,
+     0.003165502628294148,
+     0.0035418585864134926,
+     0.0038671544434884346,
+     0.0041474169478846745,
+     0.004385919822196836,
+     0.004588492260846922,
+     0.004757263583726669,
+     0.004896069243304984,
+     0.005008027321877751,
+     0.0053102093028290056,
+     0.006788190087244307,
+     0.013538248843030284,
+     0.025831568017457004
+    ],
+    "n_ok": [
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     1999,
+     1988,
+     1922,
+     1751
+    ],
+    "n_clipped": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     12,
+     78,
+     249
+    ],
+    "n_extreme": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "UINV": {
+    "rms": [
+     0.028437705122839507,
+     0.04222040152357157,
+     0.05715039608049669,
+     0.07260010897262871,
+     0.08814089226834285,
+     0.10352520659229593,
+     0.11860715983459016,
+     0.1333087269074583,
+     0.14759118775662264,
+     0.1614401707736501,
+     0.1748513793091966,
+     0.18783351147229022,
+     0.2004012740124748,
+     0.21256983674093297,
+     0.2236871444612755,
+     0.2242491261351523
+    ],
+    "mean": [
+     -0.002701503240322068,
+     -0.004058605445294236,
+     -0.0051195068529554105,
+     -0.005936102993879887,
+     -0.0065467732884320375,
+     -0.00697591469672475,
+     -0.007239710617612898,
+     -0.007350084335524139,
+     -0.007311625866962588,
+     -0.007129559985521123,
+     -0.006806489187124725,
+     -0.006343074179112593,
+     -0.005738887236933077,
+     -0.004994203131756601,
+     -0.0031171162060688175,
+     0.014980751374164849
+    ],
+    "n_ok": [
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     2000,
+     1995,
+     1902
+    ],
+    "n_clipped": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     98
+    ],
+    "n_extreme": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "enc": {
+   "L6T": 0.14122308272246759,
+   "UINV": 0.1438833866556103
+  },
+  "e_sys": 0.1438833866556103,
+  "bootstrap95": {
+   "L6T": [
+    0.13673072114787757,
+    0.14573547156568742
+   ],
+   "UINV": [
+    0.13939313655122934,
+    0.14839362900151054
+   ],
+   "e_sys": [
+    0.14066990884232028,
+    0.14839786320186962
+   ]
+  }
+ },
+ "forest": {
+  "unif": {
+   "L6T|dac_remap": {
+    "n": 357012,
+    "n_extreme": 0,
+    "rms_lsb": 0.1261131427857608,
+    "max_abs_lsb": 0.8783962067037471
+   },
+   "UINV|dac_remap": {
+    "n": 352134,
+    "n_extreme": 0,
+    "rms_lsb": 0.13113592802075497,
+    "max_abs_lsb": 0.8918051204147776
+   }
+  },
+  "all": {
+   "L6T|dac_remap": {
+    "n": 357180,
+    "n_extreme": 2,
+    "rms_noext_lsb": 1.4175529140849814,
+    "p_exc_0.5": 0.7032588610784478,
+    "p_exc_1": 0.4447981409933367,
+    "p_exc_2": 0.1461364018142113
+   },
+   "UINV|dac_remap": {
+    "n": 352140,
+    "n_extreme": 1,
+    "rms_noext_lsb": 1.43201130233559,
+    "p_exc_0.5": 0.7061963991594252,
+    "p_exc_1": 0.45093712727892316,
+    "p_exc_2": 0.14982677344238088
+   }
+  },
+  "hist": {
+   "unclipped": {
+    "L6T": [
+     26200,
+     21840,
+     18600,
+     19020,
+     27240,
+     25460,
+     28380,
+     44660,
+     59600,
+     41440,
+     21320,
+     8960,
+     6916,
+     4566,
+     2810,
+     0
+    ],
+    "UINV": [
+     21560,
+     20540,
+     17140,
+     16060,
+     24460,
+     26160,
+     28920,
+     45160,
+     60880,
+     41980,
+     23080,
+     10500,
+     7260,
+     5100,
+     3334,
+     0
+    ]
+   },
+   "analog": {
+    "L6T": [
+     26200,
+     21840,
+     18600,
+     19020,
+     27240,
+     25460,
+     28380,
+     44660,
+     59600,
+     41440,
+     21320,
+     8960,
+     6920,
+     4600,
+     2940,
+     0
+    ],
+    "UINV": [
+     21560,
+     20540,
+     17140,
+     16060,
+     24460,
+     26160,
+     28920,
+     45160,
+     60880,
+     41980,
+     23080,
+     10500,
+     7260,
+     5100,
+     3340,
+     0
+    ]
+   },
+   "clipped": {
+    "L6T": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     34,
+     130,
+     0
+    ],
+    "UINV": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     0
+    ]
+   }
+  },
+  "units": 300,
+  "elapsed_s": 25.4,
+  "accuracy": {
+   "dac_remap|unif": {
+    "mean_loss_pp": -0.07161533463287828,
+    "per_dataset_pp": {
+     "iris": -0.925925925925925,
+     "wine": -0.4938271604938262,
+     "breast_cancer": 0.07797270955165597,
+     "digits": 1.2592592592592595,
+     "synthetic": -0.2755555555555558
+    },
+    "max_unit_loss_pp": 4.074074074074074
+   },
+   "dac_remap|all": {
+    "mean_loss_pp": 2.7422157244964267,
+    "per_dataset_pp": {
+     "iris": 2.25925925925926,
+     "wine": 0.8641975308641999,
+     "breast_cancer": 1.3450292397660812,
+     "digits": 4.4259259259259265,
+     "synthetic": 4.816666666666667
+    },
+    "max_unit_loss_pp": 11.111111111111116
+   }
+  },
+  "accuracy_rows": [
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 0.9555555555555556
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.8888888888888888
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 0.9555555555555556
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 0,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.9777777777777777,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9555555555555556,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9555555555555556,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9111111111111111
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9555555555555556
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9555555555555556,
+    "acc_all": 0.8666666666666667
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.8888888888888888
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9555555555555556,
+    "acc_all": 0.8888888888888888
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.8444444444444444
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9555555555555556,
+    "acc_all": 0.9111111111111111
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9555555555555556,
+    "acc_all": 0.9111111111111111
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9555555555555556,
+    "acc_all": 0.8666666666666667
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9777777777777777,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 1,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.9555555555555556,
+    "acc_unif": 0.9555555555555556,
+    "acc_all": 0.9111111111111111
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9111111111111111
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9555555555555556
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9555555555555556
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9555555555555556
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9333333333333333
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9555555555555556
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9555555555555556
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9777777777777777
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "iris",
+    "split": 2,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 0.9444444444444444
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 0.9259259259259259
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9259259259259259
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 0,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 1.0,
+    "acc_all": 0.9444444444444444
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 1,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 1.0,
+    "acc_unif": 1.0,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9444444444444444
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9629629629629629,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9814814814814815
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 1.0
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "wine",
+    "split": 2,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.9814814814814815,
+    "acc_unif": 0.9814814814814815,
+    "acc_all": 0.9629629629629629
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.935672514619883,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.8596491228070176
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.9181286549707602
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.935672514619883,
+    "acc_all": 0.8888888888888888
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9298245614035088,
+    "acc_all": 0.9415204678362573
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.935672514619883,
+    "acc_all": 0.8888888888888888
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.9298245614035088
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.935672514619883,
+    "acc_all": 0.8888888888888888
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.9181286549707602
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9122807017543859,
+    "acc_all": 0.9122807017543859
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.8830409356725146
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9239766081871345,
+    "acc_all": 0.9122807017543859
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.935672514619883,
+    "acc_all": 0.935672514619883
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9298245614035088,
+    "acc_all": 0.9239766081871345
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.9181286549707602
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.935672514619883,
+    "acc_all": 0.9122807017543859
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.9005847953216374
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.935672514619883,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9064327485380117
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 0,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.9415204678362573,
+    "acc_unif": 0.935672514619883,
+    "acc_all": 0.9239766081871345
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.9649122807017544
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.935672514619883,
+    "acc_all": 0.9532163742690059
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.9298245614035088
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.9532163742690059
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9415204678362573
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9415204678362573
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.9415204678362573
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9415204678362573
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.9415204678362573
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.9532163742690059
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.935672514619883,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.9590643274853801
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.935672514619883
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.935672514619883
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 1,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.935672514619883
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9532163742690059
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9415204678362573,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9298245614035088
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9590643274853801,
+    "acc_all": 0.9122807017543859
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9590643274853801
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9590643274853801,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9415204678362573
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.9415204678362573
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.935672514619883,
+    "acc_all": 0.9239766081871345
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9005847953216374
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9649122807017544
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.9064327485380117
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.9005847953216374
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9590643274853801,
+    "acc_all": 0.935672514619883
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9590643274853801
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9590643274853801,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.935672514619883
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9532163742690059,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "breast_cancer",
+    "split": 2,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.9473684210526315,
+    "acc_unif": 0.9473684210526315,
+    "acc_all": 0.9473684210526315
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.8981481481481481,
+    "acc_all": 0.8796296296296297
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.9,
+    "acc_all": 0.8703703703703703
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.9,
+    "acc_all": 0.8574074074074074
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.9,
+    "acc_all": 0.8537037037037037
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.8962962962962963,
+    "acc_all": 0.8444444444444444
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.8722222222222222,
+    "acc_all": 0.8592592592592593
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.8851851851851852,
+    "acc_all": 0.8611111111111112
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.9111111111111111,
+    "acc_all": 0.8611111111111112
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.8944444444444445,
+    "acc_all": 0.8407407407407408
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.9018518518518519,
+    "acc_all": 0.8425925925925926
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.912962962962963,
+    "acc_all": 0.8574074074074074
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.8981481481481481,
+    "acc_all": 0.8666666666666667
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.8907407407407407,
+    "acc_all": 0.8518518518518519
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.9037037037037037,
+    "acc_all": 0.8518518518518519
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.9018518518518519,
+    "acc_all": 0.8759259259259259
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.8851851851851852,
+    "acc_all": 0.8314814814814815
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.9111111111111111,
+    "acc_all": 0.8814814814814815
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.8944444444444445,
+    "acc_all": 0.8740740740740741
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.9018518518518519,
+    "acc_all": 0.8703703703703703
+   },
+   {
+    "dataset": "digits",
+    "split": 0,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.912962962962963,
+    "acc_unif": 0.9,
+    "acc_all": 0.8685185185185185
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9222222222222223,
+    "acc_all": 0.8981481481481481
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.924074074074074,
+    "acc_all": 0.8740740740740741
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9296296296296296,
+    "acc_all": 0.9055555555555556
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9296296296296296,
+    "acc_all": 0.9037037037037037
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.937037037037037,
+    "acc_all": 0.8925925925925926
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.924074074074074,
+    "acc_all": 0.9018518518518519
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9222222222222223,
+    "acc_all": 0.8944444444444445
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.924074074074074,
+    "acc_all": 0.8944444444444445
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9259259259259259,
+    "acc_all": 0.9111111111111111
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9277777777777778,
+    "acc_all": 0.8870370370370371
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9259259259259259,
+    "acc_all": 0.9055555555555556
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9351851851851852,
+    "acc_all": 0.8962962962962963
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9185185185185185,
+    "acc_all": 0.9037037037037037
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9296296296296296,
+    "acc_all": 0.8759259259259259
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9314814814814815,
+    "acc_all": 0.8888888888888888
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9296296296296296,
+    "acc_all": 0.8888888888888888
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9203703703703704,
+    "acc_all": 0.8925925925925926
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9351851851851852,
+    "acc_all": 0.8833333333333333
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.9222222222222223,
+    "acc_all": 0.9018518518518519
+   },
+   {
+    "dataset": "digits",
+    "split": 1,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.937037037037037,
+    "acc_unif": 0.924074074074074,
+    "acc_all": 0.8888888888888888
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.9,
+    "acc_all": 0.8666666666666667
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8944444444444445,
+    "acc_all": 0.8555555555555555
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8888888888888888,
+    "acc_all": 0.85
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8888888888888888,
+    "acc_all": 0.8666666666666667
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8759259259259259,
+    "acc_all": 0.8777777777777778
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.9018518518518519,
+    "acc_all": 0.8629629629629629
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8962962962962963,
+    "acc_all": 0.8888888888888888
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.9055555555555556,
+    "acc_all": 0.85
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8944444444444445,
+    "acc_all": 0.8833333333333333
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.9018518518518519,
+    "acc_all": 0.8833333333333333
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.9,
+    "acc_all": 0.8666666666666667
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.9,
+    "acc_all": 0.8870370370370371
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8925925925925926,
+    "acc_all": 0.8759259259259259
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8888888888888888,
+    "acc_all": 0.85
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.9092592592592592,
+    "acc_all": 0.8574074074074074
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.9,
+    "acc_all": 0.8851851851851852
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8907407407407407,
+    "acc_all": 0.8574074074074074
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8796296296296297,
+    "acc_all": 0.8685185185185185
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8888888888888888,
+    "acc_all": 0.8870370370370371
+   },
+   {
+    "dataset": "digits",
+    "split": 2,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.9074074074074074,
+    "acc_unif": 0.8962962962962963,
+    "acc_all": 0.8833333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.722,
+    "acc_all": 0.6666666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.726,
+    "acc_all": 0.6853333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.722,
+    "acc_all": 0.6866666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.722,
+    "acc_all": 0.7226666666666667
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.712,
+    "acc_all": 0.666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.73,
+    "acc_all": 0.6626666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7253333333333334,
+    "acc_all": 0.6806666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7186666666666667,
+    "acc_all": 0.6806666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.722,
+    "acc_all": 0.6546666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7253333333333334,
+    "acc_all": 0.6513333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7173333333333334,
+    "acc_all": 0.6746666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7246666666666667,
+    "acc_all": 0.686
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7186666666666667,
+    "acc_all": 0.682
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7233333333333334,
+    "acc_all": 0.6826666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7133333333333334,
+    "acc_all": 0.6846666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.732,
+    "acc_all": 0.68
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7173333333333334,
+    "acc_all": 0.6733333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7233333333333334,
+    "acc_all": 0.6846666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7193333333333334,
+    "acc_all": 0.6673333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 0,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.718,
+    "acc_unif": 0.7293333333333333,
+    "acc_all": 0.6866666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.72,
+    "acc_all": 0.6953333333333334
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7166666666666667,
+    "acc_all": 0.6813333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.718,
+    "acc_all": 0.6586666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.718,
+    "acc_all": 0.6433333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7173333333333334,
+    "acc_all": 0.668
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7106666666666667,
+    "acc_all": 0.662
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7166666666666667,
+    "acc_all": 0.6646666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7153333333333334,
+    "acc_all": 0.6493333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7093333333333334,
+    "acc_all": 0.678
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.716,
+    "acc_all": 0.6526666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.72,
+    "acc_all": 0.658
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7173333333333334,
+    "acc_all": 0.6626666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7106666666666667,
+    "acc_all": 0.6513333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.716,
+    "acc_all": 0.6873333333333334
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7153333333333334,
+    "acc_all": 0.6613333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7173333333333334,
+    "acc_all": 0.6813333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7106666666666667,
+    "acc_all": 0.662
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7053333333333334,
+    "acc_all": 0.6893333333333334
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.714,
+    "acc_all": 0.6933333333333334
+   },
+   {
+    "dataset": "synthetic",
+    "split": 1,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.7086666666666667,
+    "acc_unif": 0.7133333333333334,
+    "acc_all": 0.678
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 0,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.73,
+    "acc_all": 0.6786666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 1,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7393333333333333,
+    "acc_all": 0.666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 2,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7333333333333333,
+    "acc_all": 0.668
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 3,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.736,
+    "acc_all": 0.6786666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 4,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.728,
+    "acc_all": 0.666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 5,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7313333333333333,
+    "acc_all": 0.6573333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 6,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7326666666666667,
+    "acc_all": 0.6766666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 7,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7386666666666667,
+    "acc_all": 0.6913333333333334
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 8,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7266666666666667,
+    "acc_all": 0.6613333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 9,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.736,
+    "acc_all": 0.6793333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 10,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7393333333333333,
+    "acc_all": 0.6673333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 11,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7306666666666667,
+    "acc_all": 0.6766666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 12,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.736,
+    "acc_all": 0.69
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 13,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7313333333333333,
+    "acc_all": 0.6773333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 14,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.736,
+    "acc_all": 0.6686666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 15,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7446666666666667,
+    "acc_all": 0.6633333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 16,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.728,
+    "acc_all": 0.6673333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 17,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7353333333333333,
+    "acc_all": 0.6806666666666666
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 18,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.732,
+    "acc_all": 0.6833333333333333
+   },
+   {
+    "dataset": "synthetic",
+    "split": 2,
+    "seed": 19,
+    "node": "dac_remap",
+    "acc_ref": 0.7366666666666667,
+    "acc_unif": 0.7446666666666667,
+    "acc_all": 0.6413333333333333
+   }
+  ]
+ },
+ "elapsed_s": 25.7
+}
