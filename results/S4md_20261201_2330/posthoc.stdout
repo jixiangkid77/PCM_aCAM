@@ -1,0 +1,37 @@
+U: 24 branch comparisons, model - Monte Carlo +0.11 to +2.10 pp, model above in 24
+M: 12 branch comparisons, model - Monte Carlo -0.23 to +0.66 pp, model above in 7
+cell-points decided under the S4md rule: 16, model agrees in 12; undecided: D0.3|k12|INV_S|1.4549/0.5196 ff85_v198, D0.3|k8|INV_Sn4|1.1879/0.4243 ff85_v198
+linear|0.2     U 13.104 -> 12.258 (-6.45 %), M 9.233 -> 9.233 (+0.00 %), ratio 0.7046 -> 0.7532
+linear|0.3     U 13.104 -> 12.258 (-6.45 %), M 9.593 -> 9.626 (+0.34 %), ratio 0.7321 -> 0.7852
+nonlinear|0.2  U 16.259 -> 16.259 (+0.00 %), M 12.376 -> 12.376 (+0.00 %), ratio 0.7612 -> 0.7612
+nonlinear|0.3  U 13.104 -> 12.258 (-6.45 %), M 9.593 -> 9.626 (+0.34 %), ratio 0.7321 -> 0.7852
+frozen
+   linear|0.2     decided  U 12.25847868          M 9.233                ratio 0.7531929728820151
+   linear|0.3     decided  U 12.25847868          M 9.6259068            ratio 0.7852448131026973
+   nonlinear|0.2  decided  U 16.2590642           M 12.3762              ratio 0.761187719524473
+   nonlinear|0.3  decided  U 12.25847868          M 9.6259068            ratio 0.7852448131026973
+co-design 9.59 um2 passes at ffm40
+   linear|0.2     decided  U 12.25847868          M 9.233                ratio 0.7531929728820151
+   linear|0.3     decided  U 12.25847868          M 9.593106800000001    ratio 0.7825691140329986
+   nonlinear|0.2  decided  U 16.2590642           M 12.3762              ratio 0.761187719524473
+   nonlinear|0.3  decided  U 12.25847868          M 9.593106800000001    ratio 0.7825691140329986
+baseline 12.26 um2 fails at ff85_v198, model elsewhere
+   linear|0.2     decided  U 13.1035378           M 9.233                ratio 0.7046188701802348
+   linear|0.3     decided  U 13.1035378           M 9.6259068            ratio 0.7346036579525874
+   nonlinear|0.2  decided  U 16.2590642           M 12.3762              ratio 0.761187719524473
+   nonlinear|0.3  decided  U 13.1035378           M 9.6259068            ratio 0.7346036579525874
+baseline 12.26 um2 fails at ff85_v198, first S4mc chunk elsewhere
+   linear|0.2     decided  U 12.30701616          M 9.233                ratio 0.7502224649715582
+   linear|0.3     decided  U 12.30701616          M 9.233                ratio 0.7502224649715582
+   nonlinear|0.2  decided  U 16.2590642           M 12.3762              ratio 0.761187719524473
+   nonlinear|0.3  decided  U 12.30701616          M 9.233                ratio 0.7502224649715582
+rule: pass only if the Wilson upper bound is below 5 %
+   linear|0.2     decided  U 13.1035378           M 9.233                ratio 0.7046188701802348
+   linear|0.3     decided  U 13.1035378           M 9.6259068            ratio 0.7346036579525874
+   nonlinear|0.2  decided  U 16.2590642           M 12.3762              ratio 0.761187719524473
+   nonlinear|0.3  decided  U 13.1035378           M 9.6259068            ratio 0.7346036579525874
+rule: fail only if the Wilson lower bound is above 5 %
+   linear|0.2     decided  U 12.25847868          M 9.233                ratio 0.7531929728820151
+   linear|0.3     decided  U 12.25847868          M 9.593106800000001    ratio 0.7825691140329986
+   nonlinear|0.2  decided  U 16.2590642           M 12.3762              ratio 0.761187719524473
+   nonlinear|0.3  decided  U 12.25847868          M 9.593106800000001    ratio 0.7825691140329986

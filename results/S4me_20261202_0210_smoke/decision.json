@@ -1,0 +1,43 @@
+{
+ "checks": {
+  "R1e": true,
+  "R2e": true,
+  "R3e": true
+ },
+ "R1e": [
+  {
+   "group": "linear|0.2",
+   "status": "decided",
+   "U": "U|dac_remap|0.3|32|INV_Sn4|2.3759|0.8485",
+   "M": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+   "s4j": {
+    "U": "U|dac_remap|0.3|32|INV_Sn4|2.3759|0.8485",
+    "M": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "U_e2_wc": 1405.2948748365989,
+    "M_e2_wc": 1393.096324716439,
+    "ratio": 0.6013589529479598
+   },
+   "pass": true
+  }
+ ],
+ "R2e_failures": [],
+ "R3e_max_energy_diff_fJ": 0.0,
+ "R3e_max_c15_diff": 0.0,
+ "selections": [
+  {
+   "group": "linear|0.2",
+   "kind": "linear",
+   "target_lsb": 0.2,
+   "status": "pending",
+   "U": null,
+   "M": null,
+   "ratio": null,
+   "ratio_s4j": 0.6013589529479598
+  }
+ ],
+ "decision_D1": "INCOMPLETE",
+ "decision_D2": "NOT_RUN",
+ "model_vs_mc": [],
+ "n_rows_with_energy": 14,
+ "n_mc_records": 0
+}

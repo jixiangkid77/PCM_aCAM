@@ -1,0 +1,17 @@
+U: 12 branch comparisons at level 15, model - Monte Carlo +0.16 to +0.90 pp, model above in 12
+M: 2 branch comparisons at level 15, model - Monte Carlo -0.37 to -0.25 pp, model above in 0
+frozen
+   linear|0.2   decided  U 21.245464589999997   M 13.184634240000001   ratio 0.6205858282904231 need_mc 0
+   linear|0.3   decided  U 21.245464589999997   M 13.184634240000001   ratio 0.6205858282904231 need_mc 0
+U k24 INV_Sn8 fails at ff85_v198
+   linear|0.2   decided  U 21.924732600000002   M 13.184634240000001   ratio 0.6013589529479598 need_mc 0
+   linear|0.3   decided  U 21.924732600000002   M 13.184634240000001   ratio 0.6013589529479598 need_mc 0
+U k28 INV_Sn4 passes at ff85_v198
+   linear|0.2   decided  U 20.50349152          M 13.184634240000001   ratio 0.6430433678644017 need_mc 0
+   linear|0.3   decided  U 20.50349152          M 13.184634240000001   ratio 0.6430433678644017 need_mc 0
+rule: pass only if the Wilson upper bound is below 5 %
+   linear|0.2   decided  U 21.924732600000002   M 13.184634240000001   ratio 0.6013589529479598 need_mc 0
+   linear|0.3   decided  U 21.924732600000002   M 13.184634240000001   ratio 0.6013589529479598 need_mc 0
+rule: fail only if the Wilson lower bound is above 5 %
+   linear|0.2   decided  U 20.50349152          M 13.184634240000001   ratio 0.6430433678644017 need_mc 0
+   linear|0.3   decided  U 20.50349152          M 13.184634240000001   ratio 0.6430433678644017 need_mc 0

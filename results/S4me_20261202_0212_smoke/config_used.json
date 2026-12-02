@@ -1,0 +1,93 @@
+{
+  "experiment": "S4me",
+  "name": "S4me_mc_clip_signoff_w15",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4me",
+  "plan_version": "1.0",
+  "title": "Monte Carlo sign-off of the level-15 clipping for the 25-point selections with all 16 levels programmed (0.2 and 0.3 LSB, linear and nonlinear reads)",
+  "why": "With all 16 levels programmed (level 15 included), S4j selected over 25 PVT points a uniformly upsized baseline of 21.925 um2 and an equal-divider co-design of 13.185 um2 at 0.2 and 0.3 LSB (ratio 0.601), for the linear read and at all nine nonlinear grid points. The baseline is bound by the model clipping of the top level (c15): 96 of the 112 smaller U rows that meet the 0.2 LSB error limit exceed 8 % in the model, 14 lie between 5 and 8 %. S4mc and S4md showed that the clipping model overestimates the baseline's clipping (24 of 24 branch comparisons at level 14, by 0.11-2.10 pp) and errs in both directions for the co-design. The 0.601 ratio, quoted in the abstract, therefore rests on a model that favours the co-design. This experiment applies the S4md sign-off to the S4j selections with level 15.",
+  "reuse": {
+    "s4j_run": "results/S4j_20261129_1033",
+    "s4j_script": "experiments/S4j_pvt_extended.py",
+    "s4j_config": "experiments/S4j_config.json",
+    "s4mc_script": "experiments/S4mc_check.py",
+    "s4md_script": "experiments/S4md_mc_signoff.py",
+    "note": "row values at the 25 points from the S4j spaces (area_um2, energy_fJ, e_cell, e_cell|<grid>, p_clip_top_c, v_sp_UINV); the inverter energy at every point as in the S4j decide phase (energy2 = energy_fJ + inverter energy with the stored V_Y*); Monte Carlo of threshold-verify programming with the S4mc procedure (mc_clip), counted at level 15; decision rule, extension and adaptive search as in S4md"
+  },
+  "top_level": 15,
+  "groups": {
+    "linear": [
+      0.2,
+      0.3
+    ],
+    "joint_grid_targets": [
+      0.2,
+      0.3
+    ],
+    "note": "linear: error column e_cell; joint: each of the nine S4j nonlinear grid points with its column e_cell|<label> (the remap node is unchanged by the nonlinearity)"
+  },
+  "pool_tt_c15_max": {
+    "U": 0.08,
+    "M": 0.06
+  },
+  "pools": {
+    "U": "U rows of the S4j tt27 space with error at tt within 1.10 r guard[node], c15 at tt at most 0.08 and area not above the S4j U selection of the group (21.925 um2 for all groups)",
+    "M": "M rows with error at tt within r guard[node] and c15 at tt at most 0.06, any area; searched in increasing area up to the area of the selected U"
+  },
+  "band": {
+    "U": 0.05,
+    "M": 0.04
+  },
+  "cutoff": {
+    "U": 0.08,
+    "M": 0.06
+  },
+  "band_cutoff_reason": "as S4md: the model is conservative for U (S4mc and S4md, 24 of 24 at level 14, by 0.11-2.10 pp), so a point with model c15 at most 5 % passes and a point above 8 % would need the model to overestimate by more than 3 pp; for M the model errs by -0.23 to +0.66 pp (S4md pooled; -0.86 pp in a single S4mc chunk), so points within 1 pp below the limit are simulated and rows more than 1 pp above it fail",
+  "monte_carlo": {
+    "procedure": "S4mc mc_clip at the point's corner, temperature and VDD; both branches; level-15 share per branch",
+    "n_first": 2000,
+    "n_extension": 6000,
+    "extend_if": "the Wilson 95 % interval of the branch's first 2000 instances contains 0.05",
+    "decision": "the cell passes the point if the larger branch share (first 2000, pooled with the extension where extended) is at most 0.05; a branch whose Wilson lower bound exceeds 0.05 fails the point at once; if both upper bounds are below 0.05 the point passes at once",
+    "base_seed": 20261203,
+    "seed": "[base_seed, crc32(cell name), point index, branch index, chunk, part]",
+    "part_size": 1000,
+    "parts": "each chunk runs as parts of at most 1000 instances on the two processes, longest jobs first",
+    "reuse": "none: S4mc and S4md records are not reused"
+  },
+  "selection": "per group: U = the smallest-area row of the U pool that is feasible at all 25 points (present in all S4j spaces), meets the error limit 1.10 r guard[node] at all points and passes the clipping sign-off (ties within 1e-12 um2: lowest worst-case E'); M = the same over the M pool with the limit r guard[node] and worst-case E' at most that of U, searched up to the area of U. Checks in this order: feasibility, error, model cutoff, energy cap, Monte Carlo. Clipping sign-off of a row: fail if its model c15 exceeds the cutoff at any point; otherwise the Monte Carlo decision at the band points in decreasing model c15, stopping at the first point that does not pass, and the model elsewhere. The worst-case E' of a row is computed when first needed.",
+  "ratio_max": 0.8,
+  "max_mc_cellpoints": 60,
+  "smoke": {
+    "groups": [
+      "linear|0.2"
+    ],
+    "n_first": 20,
+    "n_extension": 20,
+    "part_size": 10,
+    "max_cellpoints": 2,
+    "max_energy_rows": 8
+  },
+  "checks": {
+    "R1e": "the same selection code with the model only (no Monte Carlo; clipping pass if model c15 <= 0.05 at all points) reproduces the S4j selections of all groups (main J3 at 0.2 and 0.3 LSB; joint J4 at the nine grid points)",
+    "R2e": "every Monte Carlo record: nominal switching point equal to the design model within 1e-6 V; invalid fraction at most 1 %",
+    "R3e": "the worst-case E' recomputed here equals the S4j values of its selected U and M (wc_selection.json) within 1e-6 fJ; at every simulated cell and point the larger branch model value at level 15 equals the S4j p_clip_top_c of that hardware and point within 1e-9"
+  },
+  "criteria": {
+    "D1": "W15_ADVANTAGE_HOLDS_UNDER_MC_SIGNOFF if A(M)/A(U) <= 0.80 at 0.2 and 0.3 LSB with the linear read; otherwise W15_ADVANTAGE_FAILS_UNDER_MC_SIGNOFF_<targets> (a group without M up to the area of U fails); INCOMPLETE if the budget stops the search",
+    "D2": "W15_JOINT_HOLDS_UNDER_MC_SIGNOFF if the ratio is at most 0.80 for both targets at all nine grid points; otherwise W15_JOINT_FAILS_UNDER_MC_SIGNOFF; INCOMPLETE if the budget stops the search",
+    "reported": "selections and ratios against S4j; for every simulated cell and point the model decision against the Monte Carlo decision (points left undecided are listed as such), with pooled shares and Wilson intervals",
+    "gate": "decisions only if R1e, R2e and R3e pass"
+  },
+  "known_before": [
+    "S4j selections (0.601 at 0.2 and 0.3 LSB for the linear read and at all nine grid points), S4mc and S4md results, audits and post hoc analyses (clipping model bias at level 14; the selected W14 ratios 0.753 / 0.785 / 0.761 / 0.785).",
+    "A look-ahead on the S4j spaces while writing this plan: up to 21.925 um2, 112 U rows (0.2 LSB) and 290 (0.3 LSB) meet the linear error limit at all points; of these 96 / 272 exceed 8 % in the model, 14 / 16 lie between 5 and 8 % (65 / 74 band points), and only the selected rows pass by the model. The smallest band rows are U D 0.3 V k24 INV_Sn4 (19.052 um2, model at most 7.01 %, 4 band points), k28 INV_Sn2 (19.201, 7.96 %), k20 INV_Sn8 (19.755, 7.30 %), k28 INV_Sn4 (20.503, 5.79 %, 1 band point) and k32 INV_Sn2 (20.622, 7.05 %). Up to 13.185 um2, 6 (0.2 LSB) and 10 (0.3 LSB) M rows that meet the error limit lie between 4 and 6 % in the model.",
+    "The S4j selected M (13.185 um2, 1393.1 fJ) is 0.87 % below the energy cap of the S4j U (1405.3 fJ); a different U changes the cap. The worst-case E' of the other rows was not computed while writing this plan."
+  ],
+  "not_modelled": [
+    "as S4j: design model for the errors, isothermal points, no PCM temperature dependence, static energy, footprint area, no forest-system evaluation",
+    "Monte Carlo of clipping only; points outside the band and rows beyond the cutoffs use the model; one seed stream per cell, point, branch, chunk and part",
+    "0.1 LSB not covered"
+  ],
+  "freeze": "config, code and protocol are frozen before the smoke run; hashes in run_info of every phase"
+}

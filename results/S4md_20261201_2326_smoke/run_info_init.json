@@ -1,0 +1,55 @@
+{
+  "experiment": "S4md",
+  "phase": "init",
+  "smoke": true,
+  "start_jst": "2026-12-01T23:26:19+09:00",
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39"
+  },
+  "ngspice": "ngspice-42 : Circuit level simulation program",
+  "sha256": {
+    "experiments/S4md_config.json": "823ee096ae32c47b2c29b15b4032fac220ad89b4c9e15abb40281bb133c7fca9",
+    "experiments/S4md_mc_signoff.py": "41ed1ae88b5d3dbc76e084c7e2e6e8e0d82b007cd3b5a89e6e31fc1f92025f7e",
+    "experiments/S4md_protocol.md": "e16d0cee40235bdc28eb798ffa6d887b1ae7d7b982c0acdd9c84a0733dd686a0",
+    "experiments/S4mc_config.json": "2f26b653b6c45c8436610bb4426fcfe723b05f42791558e7f8edf50c12628766",
+    "experiments/S4mc_check.py": "9da63f7596c293d74bee3741bb82a1fc73f72f4f357f162b0c164984bf037f71",
+    "experiments/S4mc_protocol.md": "54da2bc545e2b7e617c0e3de158bb47925aa31786d983bafef24cafd9b5802a5",
+    "experiments/S4m_level15.py": "5d55458c37713a08420b7abcb0fd039d62f170d022981dc18e11dffb9800de1d",
+    "experiments/S4m_config.json": "b01cf73da04e17b8d3b198a1516cea33681a23a727653cf7073c168e981265e0",
+    "experiments/S4l_window.py": "16c34a8cf61879b1bf3fd38538b82ba39688e1f9d45609356b2503ba237c1495",
+    "experiments/S4j_pvt_extended.py": "b47ff31c8bc7ab5d9a8678d2a679d27bcfcda1f4779b3f52afc4ddf69043f1fe",
+    "experiments/S4j_config.json": "d51a7a045c77e4722e624a27ed30513f540606849af395305ee643235700c5b8",
+    "experiments/S4h_pvt_pcm.py": "e5277399b0b5afa46a61e6482d19bf488f5e88568f67ae9bbe93f881bc616669",
+    "experiments/S4_config.json": "51fe5d26a7c928facb1fc7d9446f8e87ca6d743fa928b6fab39bab5b74240236",
+    "src/pcm_acam/law_predict.py": "4e0f1a4d7acacd43e7b81fc4e4e5f1d70d6b86c141959e3f79122f96694d0ee3",
+    "src/pcm_acam/inverter.py": "7dbf86d401d7f55889e03aa62ada9799f3a8cc3c719fec1f7e04d7b12798474b",
+    "src/pcm_acam/branch_post.py": "1b2d1db2755eb4973d249065b31909ae57e30f5fd4a7baf323aad4b6cc7dfaf1",
+    "src/pcm_acam/spice_iv.py": "1e016b586a84cf26870619f4bea4fa16d213341405f82d1a565d9d2a439bd073",
+    "src/pcm_acam/pcm_iv.py": "be1ef7fac0f644d97d4f3f386afc3127410713ecd173c9094632d87d0ee7909d",
+    "src/pcm_acam/sky130_models.py": "e6286b31c2da355e92a602dd3ca9f5fca3c1f84cd3af53cd1bbd5dfcf0c09150",
+    "src/pcm_acam/pcm_model.py": "50aac8817aab38ced8438151a5864dfac2e64d840c207dc90f85570a4b7ff6c7",
+    "src/pcm_acam/io_utils.py": "d24473db814cd1cc247cff54a8df9f5ed85dc9ed9d4877d0a4a251afdcd1326b",
+    "experiments/S4_cell_system.py": "015d404851d2ad7a0ce38d17d5bb6e66dad48e3b8e46187623795b548cf6d7d7",
+    "experiments/S4b_cell_system.py": "cfc4a68116bbbef06e4ba635d8a26081a31c7814638c9ade678a0d2d9547092a",
+    "experiments/S4c_cell_system.py": "8994880d11639bf67fe99473c79b42cf0b5007a03e67b92fb0a506c21e13c098",
+    "experiments/S4e_cell_system.py": "dcf329a2ffadb2d67e841c7bbdc157a2ba7d4f811bcbddcf057272f97639fda7",
+    "experiments/P0_codesign_probe.py": "beb414252fe53915ccce213c64353f6174d0e57f3445ff87752318e76c31930e",
+    "experiments/E3b_upper_branch.py": "905d6174a2677b09fcf023fdbd3f05d29cb5778b80dcabc88be174ebe861a7e2",
+    "results/S4m_20261130_0437/space_tt.csv": "031ce6eb8157ecb4127598ec33ab1e825f810411409c85a3c17605a7bc750278",
+    "results/S4m_20261130_0437/pvt_linear.json": "bf3878375b35d94250631c5a5a3cb336b4057ccf5fb45ce70229559168540826",
+    "results/S4m_20261130_0437/pvt_nonlinear.json": "069c340ba420114c0ac14948e1d23bc819a277116137108c52aa818f872c74b6",
+    "results/S4mc_20261201_0019/candidates.json": "f8b15ed33a8d09f436a371213dc2d12936cab6f992fb4d374b9fe0005b98ef50",
+    "results/S4mc_20261201_0019/mc_selected.json": "284eab622a2c54b672d01619dfd594141814a58c841105c45d5561258f9f645a",
+    "results/S4mc_20261201_0019/mc_rejected.json": "8d68366aa554f28d412b926bf0cbcd61d06d0107d2453726432748fd82ba5179",
+    "results/S4mc_20261201_0019/decision.json": "6ed06d70b565a98580f224b18c65f0a719667f2fe5cf636c4d82e686570a30f6"
+  },
+  "pool_sizes": {
+    "nonlinear|0.2": [
+      5,
+      1055
+    ]
+  }
+}

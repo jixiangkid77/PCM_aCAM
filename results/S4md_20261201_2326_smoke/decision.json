@@ -1,0 +1,88 @@
+{
+ "checks": {
+  "R1d": true,
+  "R2d": true,
+  "R3d": true
+ },
+ "R1d": [
+  {
+   "group": "nonlinear|0.2",
+   "status": "decided",
+   "U": "U|dac_remap|0.2|20.0|INV_Sn2|1.8783|0.6708",
+   "M": "M|dac_remap|0.15|4.0|INV_S|0.84|2.0",
+   "s4m": {
+    "U": "U|dac_remap|0.2|20.0|INV_Sn2|1.8783|0.6708",
+    "M": "M|dac_remap|0.15|4.0|INV_S|0.84|2.0",
+    "ratio": 0.761187719524473
+   },
+   "pass": true
+  }
+ ],
+ "R2d_failures": [],
+ "R3d_max_diff": 0.0,
+ "selections": [
+  {
+   "group": "nonlinear|0.2",
+   "status": "pending",
+   "U": null,
+   "M": null,
+   "ratio": null,
+   "ratio_s4m": 0.761187719524473
+  }
+ ],
+ "decision": "INCOMPLETE",
+ "model_vs_mc": [
+  {
+   "cell": "D0.15|k20|INV_Sn2|1.8783/0.6708",
+   "pvt": "ff85_v198",
+   "model_c14": 0.07707861132389322,
+   "model_pass": false,
+   "mc_decision": "pass",
+   "branches": {
+    "upper": {
+     "n": 40,
+     "share": 0.05,
+     "wilson95": [
+      0.013820667386148353,
+      0.1650387736914096
+     ]
+    },
+    "lower": {
+     "n": 40,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.08762160119728664
+     ]
+    }
+   }
+  },
+  {
+   "cell": "D0.2|k20|INV_S|1.8783/0.6708",
+   "pvt": "ff85_v198",
+   "model_c14": 0.0674345833172212,
+   "model_pass": false,
+   "mc_decision": "fail",
+   "branches": {
+    "lower": {
+     "n": 2010,
+     "share": 0.006467661691542288,
+     "wilson95": [
+      0.0037836592722268105,
+      0.011034517546006583
+     ]
+    },
+    "upper": {
+     "n": 2010,
+     "share": 0.06119402985074627,
+     "wilson95": [
+      0.05152931176873636,
+      0.07253281721683004
+     ]
+    }
+   }
+  }
+ ],
+ "n_rows_evaluated_here": 1,
+ "n_mc_records_here": 10
+}

@@ -1,0 +1,98 @@
+{
+  "experiment": "S4md",
+  "name": "S4md_mc_clip_signoff",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4md",
+  "plan_version": "1.0",
+  "title": "Monte Carlo sign-off of the level-14 clipping for the 0.2 and 0.3 LSB selections over the 25 PVT points",
+  "why": "S4mc confirmed the S4m selections under the frozen model rules, but its Monte Carlo showed that the clipping model is conservative for the uniformly upsized cells (model above the measured share in 14 of 14 comparisons, by 0.11-2.10 pp) and unbiased within about 0.9 pp for the co-design cells, that the selected 0.3 LSB co-design cell measured 5.65 % (model 4.79 %) and a rejected 12.31 um2 baseline 4.30 % (model 5.22 %), and that the rejected-cell rule did not test the baseline rows closest to the limit. The headline ratios therefore depend on the clipping model near the limit. This experiment replaces the model by Monte Carlo wherever the model is close to the limit and redoes the selections.",
+  "reuse": {
+    "s4mc_script": "experiments/S4mc_check.py",
+    "s4mc_config": "experiments/S4mc_config.json",
+    "s4mc_run": "results/S4mc_20261201_0019",
+    "s4m_script": "experiments/S4m_level15.py",
+    "s4m_config": "experiments/S4m_config.json",
+    "s4m_run": "results/S4m_20261130_0437",
+    "note": "row evaluation (S4m Evaluator, the 25 points, e14, e14_nl, c14, worst-case E'), Monte Carlo procedure (mc_clip of S4mc: PDK mismatch of divider, pull-down and inverter, shared data line, G_MAX 25 uS) and the W14 rules exactly as in S4m and S4mc"
+  },
+  "groups": [
+    [
+      "linear",
+      0.2
+    ],
+    [
+      "linear",
+      0.3
+    ],
+    [
+      "nonlinear",
+      0.2
+    ],
+    [
+      "nonlinear",
+      0.3
+    ]
+  ],
+  "pool_tt_c14_max": {
+    "U": 0.08,
+    "M": 0.06
+  },
+  "pools": {
+    "U": "U rows of the S4m tt space with error at tt within 1.10 r guard[node] (e14 for the linear read, e14_nl for the nonlinear read), c14 at tt at most 0.08 and area not above the S4m U selection of the group",
+    "M": "M rows with error at tt within r guard[node] and c14 at tt at most 0.06, any area; searched in increasing area up to the area of the selected U"
+  },
+  "band": {
+    "U": 0.05,
+    "M": 0.04
+  },
+  "cutoff": {
+    "U": 0.08,
+    "M": 0.06
+  },
+  "band_cutoff_reason": "U: the model is conservative for U (S4mc, 14 of 14; measured/model at least 0.73), so a point with model c14 at most 5 % passes, and a model share above 8 % would need a ratio below 0.625 to pass. M: the model differences in S4mc lie within -0.86 to +0.66 pp, so points within 1 pp below the limit are simulated and rows more than 1 pp above it fail.",
+  "monte_carlo": {
+    "procedure": "S4mc mc_clip at the point's corner, temperature and VDD; both branches; level-14 share per branch",
+    "n_first": 2000,
+    "n_extension": 6000,
+    "extend_if": "the Wilson 95 % interval of the branch's first 2000 instances contains 0.05",
+    "decision": "the cell passes the point if the larger branch share (first 2000, pooled with the extension where extended) is at most 0.05; a branch whose Wilson lower bound exceeds 0.05 fails the point at once; if both upper bounds are below 0.05 the point passes at once",
+    "reuse_s4mc": "S4mc Monte Carlo of a cell and point (2000 instances per branch) counts as the first chunk",
+    "base_seed": 20261202,
+    "seed": "[base_seed, crc32(cell name), point index, branch index, chunk]"
+  },
+  "selection": "per group: U = the smallest-area row of the U pool that is feasible at all 25 points, meets the error limit at all points and passes the clipping sign-off at all points (ties within 1e-12 um2: lowest worst-case E'); M = the same over the M pool with the limit r guard[node] and worst-case E' at most that of U, searched up to the area of U. Clipping sign-off of a row: fail if its model c14 exceeds the cutoff at any point; otherwise the Monte Carlo decision at every band point (in decreasing model c14, stopping at the first failure) and the model elsewhere. Rows are evaluated at the 25 points when first needed; Monte Carlo runs in rounds (2 processes) until every group is decided.",
+  "ratio_max": 0.8,
+  "max_mc_cellpoints": 60,
+  "smoke": {
+    "group": [
+      "nonlinear",
+      0.2
+    ],
+    "n_first": 20,
+    "n_extension": 20,
+    "max_cellpoints": 2,
+    "max_eval_rows": 3
+  },
+  "checks": {
+    "R1d": "the same selection code with the model only (no Monte Carlo, clipping pass if model c14 <= 0.05 at all points) reproduces the S4m selections of the four groups (U and M rows)",
+    "R2d": "every new Monte Carlo record: nominal switching point equal to the design model within 1e-6 V; invalid fraction at most 1 %",
+    "R3d": "every row evaluated here reproduces the S4m tt space at tt27 (area, energy, e_cell, c15, e14, c14, e_cell_nl, e14_nl) within 1e-12; the 26 S4mc Monte Carlo records are loaded"
+  },
+  "criteria": {
+    "D1": "ADVANTAGE_HOLDS_UNDER_MC_SIGNOFF if the area ratio A(M)/A(U) is at most 0.80 in all four groups; otherwise ADVANTAGE_FAILS_UNDER_MC_SIGNOFF_<groups> (a group without M up to the area of U fails); INCOMPLETE if the budget stops the search",
+    "reported": "selections and ratios against S4m; for every simulated cell and point the model decision against the Monte Carlo decision, with pooled shares and Wilson intervals",
+    "gate": "decisions only if R1d, R2d and R3d pass"
+  },
+  "known_before": [
+    "S4m selections and ratios, S4mc decisions, Monte Carlo results, audits and post hoc analysis (S4mc_protocol.md Record), including the post hoc result that the ratios become 0.750 / 0.750 / 0.761 / 0.750 when the 26 S4mc measurements replace the model.",
+    "Model profiles of the selected cells: the 0.3 LSB M exceeds 4 % at 18 points (largest 4.79 % ffm40, 4.78 % sfm40, 4.59 % ttm40); the linear 0.2 LSB M stays below 3.7 %; the nonlinear 0.2 LSB M exceeds 4 % only at ff85_v198 (4.44 %); the selected U rows stay below 4.5 %.",
+    "Pool sizes counted while writing this plan: U pools 14 / 26 / 5 / 14 rows (31 distinct, 15 not in S4mc); M pools up to the U area 135 / 244 / 254 / 144 rows.",
+    "The U rows smaller than the selections that fail only by model clipping (from S4mc): 12.680 um2 (k8 INV_Sn4, model up to 7.95 %, measured 5.85 % at ff85_v198), 12.307 (k12 INV_S, 5.22 %, measured 4.30 %), 12.258 (k10 INV_Sn2, 6.30 %), 11.462 (k10 INV_S, 7.26 %), 11.377 (k8 INV_Sn2, 9.07 %)."
+  ],
+  "not_modelled": [
+    "as S4m: design model for the errors, isothermal points, no PCM temperature dependence, static energy, footprint area, no forest-system evaluation",
+    "Monte Carlo of clipping only; points outside the band and rows beyond the cutoffs use the model; one seed stream per cell, point, branch and chunk",
+    "0.1 LSB not covered"
+  ],
+  "freeze": "config, code and protocol are frozen before init; hashes in run_info of every phase"
+}
