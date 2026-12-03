@@ -1,0 +1,118 @@
+{
+ "experiment": "S4q",
+ "name": "S4q_noniso_codesign",
+ "project": "PCM_aCAM",
+ "run_prefix": "S4q",
+ "plan_version": "1.0",
+ "title": "Co-design and sign-off with programming and read at different temperatures: two-point re-exposure laws, their check against device pools, and the worst-case selections over 5 corners x 3 temperatures x 3 supply voltages under three operating assumptions",
+ "why": "S4p: the isothermal 25-point selections exceed their limits in 17 of 36 cases when programmed at 27 C and read at -40 C or 85 C, although programming on the read pool meets every limit. The paper's selections assume that programming and read happen at the same point, while a cell is programmed once and read over the operating range. Whether the co-design keeps its area advantage when the sign-off covers the temperature between programming and read is not known.",
+ "reuse": {
+  "s4j_run": "results/S4j_20261129_1033",
+  "s4j_script": "experiments/S4j_pvt_extended.py",
+  "s4j_config": "experiments/S4j_config.json",
+  "s4_config": "experiments/S4_config.json",
+  "s4m_script": "experiments/S4m_level15.py",
+  "s4mc_run": "results/S4mc_20261201_0019",
+  "s4mc_script": "experiments/S4mc_check.py",
+  "s4md_run": "results/S4md_20261201_2330",
+  "s4me_run": "results/S4me_20261202_0214",
+  "s4o_run": "results/S4o_20261202_1744",
+  "s4o_config": "experiments/S4o_config.json",
+  "s4n_script": "experiments/S4n_system_pvt.py",
+  "s4p_run": "results/S4p_20261202_1738",
+  "s4p_script": "experiments/S4p_nonisothermal.py",
+  "note": "cost model, spaces, guards, nonlinear reads and energies of S4j / S4m (same code); Monte Carlo records of S4mc, S4md, S4me and S4o and stored worst-case energies at the S4j points reused; S4p system results for the retrospective check of the two-point laws; pools with the S4n builder; two-pool cell evaluation of S4p"
+ },
+ "grid": {
+  "corners": ["tt", "ss", "ff", "sf", "fs"],
+  "temps_c": [-40, 27, 85],
+  "vdd_v": [1.62, 1.8, 1.98],
+  "combo_order": ["tt@1.8", "sf@1.8", "ff@1.8", "ff@1.98", "ss@1.98", "sf@1.98", "tt@1.98", "fs@1.98", "ff@1.62", "ss@1.62", "ss@1.8", "fs@1.8", "tt@1.62", "sf@1.62", "fs@1.62"],
+  "note": "45 points: every corner at every temperature and supply (the 25 S4j points are a subset); the supply is static per chip, so programming and read share the corner and the supply"
+ },
+ "law": {
+  "file": "experiments/S4q_law.py",
+  "summary": "first-order laws for programming at P and read at R with references tracking the nominal devices at R; same instance (mismatch draws) at both points; remap: (G/dG)[eps_R(aI) - eps_P(I) - (delta_R - delta_P)/D]; supply, linear PCM: (G/dG)[eps_R(I) - eps_P(I) + ln((D - a delta_R)/(D - delta_P))] (lower) or + r - 1 (upper, E3b form); nonlinear PCM read: pcm_iv form with rho(delta_P, delta_R); upper branch: nominal two-point residual added as a mean; at P = R every term reduces to the isothermal model",
+  "quadrature": "P = R: trapezoid in delta, 4001 points on +-6 sigma (as the isothermal laws); P != R: trapezoid in delta_P (801 points) x 12 Gauss-Hermite nodes for the independent part of delta_R; points at or above 0.95 of the limit dropped and weights renormalized"
+ },
+ "space": {
+  "rows": "the S4j space rows (U: k of S4b with the uniform geometry, U inverter set; M: equal dividers of the P0 grid, S4 pull-down factors, M inverter set; D 0.15, 0.2, 0.3 V; both nodes)",
+  "isothermal": "per row and point the S4j columns (area, static energy, e_cell, c15, nonlinear e_cell for the 9 grid points) and the S4m W14 columns (e14, c14, e14_nl at V0 1 V, beta 0), and per-branch encoded rms",
+  "pairs": "per row and ordered pair of different temperatures of a combo (6 pairs) the same error columns from the two-point laws",
+  "prune": "rows that miss every group at the combo's 27 C point (smallest error column above 1.10 x 0.3 LSB x guard, or both top-level clippings above the family's cutoff, or infeasible) are not evaluated at the combo's other temperatures; this is applied only where the combo's 27 C point belongs to the S4j set, and every scenario contains the 27 C points, so no selection is affected"
+ },
+ "prune": {"loosest_target_lsb": 0.3, "loosest_factor": 1.10, "cutoff": {"U": 0.08, "M": 0.06}},
+ "scenarios": {
+  "decided": ["I45", "C", "G"],
+  "checks": ["I25"],
+  "I45": "programming and read at the same point; errors and clipping at all 45 points",
+  "C": "programming at 27 C at the chip's corner and supply, read at -40, 27 and 85 C: errors at the pairs (27 -> T), clipping at the 27 C points",
+  "G": "programming and read at any of -40, 27, 85 C: errors at all nine ordered temperature pairs per corner and supply, clipping at all 45 points",
+  "I25": "check only: I45 restricted to the 25 S4j points must reproduce S4o (model clipping: S4o model_only; Monte Carlo sign-off: S4o selections)",
+  "feasibility": "a row is usable only if it is feasible at every point of the scenario's grid (45 points; 25 for I25)",
+  "energy": "worst-case E' over the scenario's grid (45 points; 25 for I25), as S4j / S4me"
+ },
+ "groups": {"targets_lsb": [0.1, 0.2, 0.3], "W14": "linear (e14) and nonlinear V0 1 V, beta 0 (e14_nl); clipping c14", "W15": "linear (e15) and the nine S4j nonlinear grid points (e15|<grid>); clipping c15"},
+ "designers": {
+  "U": "U rows, limit 1.10 r guard[node]",
+  "M": "M rows, limit r guard[node], energy cap E'(M) <= E'(U)",
+  "Mplus": "M and U rows under the M rules (reported)",
+  "rule": "smallest area, ties within 1e-12 um2 by the lowest worst-case E'; no area cap; error = maximum over the scenario's error entries of the group's column; clipping sign-off at the scenario's programming points"
+ },
+ "clipping_signoff": {"limit": 0.05, "band": {"U": 0.05, "M": 0.04}, "cutoff": {"U": 0.08, "M": 0.06}, "rule": "as S4md / S4me / S4o: fail if the model top-level clipping exceeds the family's cutoff at a programming point; Monte Carlo at the programming points with model clipping in the band, in decreasing model value, stopping at the first point that does not pass; model elsewhere"},
+ "monte_carlo": {"procedure": "S4mc mc_clip at the point's corner, temperature and supply; both branches; counted at the top programmed level of the group's encoding", "n_first": 2000, "n_extension": 6000, "part_size": 1000, "base_seed": 20261207, "seed": "[base_seed, crc32(cell name), index of the point in the 45-point list, branch index, chunk, part]", "reuse": "records of S4mc, S4md, S4me and S4o of the same hardware and point"},
+ "max_mc_cellpoints": 200,
+ "max_energy_rows": 6000,
+ "validation": {
+  "tolerance": {"rel": 0.15, "abs_lsb": 0.02, "rule": "|model - system| <= max(0.15 system, 0.02 LSB) (S4j J1, S4n D1)"},
+  "retrospective": "the two-point model of every S4p cell-node at every S4p pair (27 C -> -40 / 85 C at tt, sf and ff, 1.8 V) and at 27 C against the S4p tracked system values, per branch, rms over the encoded levels",
+  "prospective": "the final cells of the confirmation (new pools at their binding pairs)"
+ },
+ "confirmation": {
+  "scenarios": ["C", "G"],
+  "targets_lsb": [0.2, 0.3],
+  "reads": "linear (the pools hold a linear PCM; the nonlinear reads change only supply-node rows)",
+  "cells": "every U, M and Mplus selection of the linear groups at 0.2 and 0.3 LSB in C and G",
+  "pair": "for each cell and scenario the ordered pair (P, R) where the model error over limit is largest over the cell's roles",
+  "n_instances": 2000,
+  "pools": "S4n builder (E4 draws, the same instances at every point) at P and R",
+  "evaluation": "S4p two-pool cell level with tracked references; e_sys per encoding with 2000 bootstrap replicates",
+  "max_pools": 40,
+  "bootstrap_replicates": 2000,
+  "base_seed": 20261208
+ },
+ "checks": {
+  "R1q": "the isothermal W15 values at the 25 S4j points equal the S4j spaces (area, static energy, e_cell, c15, nine nonlinear e_cell), relative difference at most 1e-12, and the sets of feasible rows agree (rows pruned at the 27 C point excluded)",
+  "R2q": "the two-point laws at P = R equal the isothermal per-level model for every row at every combo's 27 C point (linear and nine nonlinear reads, both branches), relative difference at most 1e-12",
+  "R3q": "the selection code on I25 reproduces S4o: with the model clipping the S4o model_only selections, with the Monte Carlo sign-off the S4o selections (U, M, Mplus of all 36 groups)",
+  "R4q": "stored worst-case energies agree where two earlier runs give the same row and point (no conflict)"
+ },
+ "checks_tolerance": {"R1q": 1e-12, "R2q": 1e-12},
+ "criteria": {
+  "Q1a": "NONISO_MODEL_HOLDS_ON_S4P if every cross-pair comparison of the retrospective validation is within the tolerance; otherwise NONISO_MODEL_FAILS_<n>_OF_<m>",
+  "Q1b": "NONISO_MODEL_HOLDS_PROSPECTIVE if every branch of every confirmed role is within the tolerance at its pair; otherwise NONISO_MODEL_FAILS_PROSPECTIVE_<n>_OF_<m>",
+  "Q2": "scenario C: CO_DESIGN_ADVANTAGE_HOLDS_C if M/U <= 0.80 in every 0.2 and 0.3 LSB group of both encodings and all reads; ADVANTAGE_FAILS_C_<groups:ratio> otherwise; NO_DESIGN_C_<groups> where a group has no U or no M",
+  "Q3": "scenario G: the same with G",
+  "Q4": "FINAL_CELLS_HOLD_IN_SYSTEM if every confirmed role meets its limit at its binding pair in the system (point estimate); otherwise FINAL_CELLS_EXCEED_<list>",
+  "targets_lsb": [0.2, 0.3],
+  "ratio_max": 0.80,
+  "gate": "the decisions are made only if R1q, R2q, R3q and R4q pass",
+  "reported": "I45 selections and their difference to the 25-point selections; 0.1 LSB in every scenario; Mplus; the area cost of C and G against I45; binding pairs and points; model clipping and Monte Carlo per selection; the confirmation (e_sys, bootstrap, model against system)"
+ },
+ "smoke": {"combos": ["tt_v180"], "n_k_u": 2, "n_inv": 2, "n_k_m": 1, "n_geo": 2, "n_d": 1, "groups": ["W15|linear|0.2", "W14|linear|0.2"], "n_first": 20, "n_extension": 20, "part_size": 10, "max_cellpoints": 2, "max_energy_rows": 6, "n_instances": 20, "max_pools": 4},
+ "workers": 2,
+ "known_before": [
+  "S4p results and audits (the tracked errors of the eight S4n cell-nodes at 27 -> -40 / 85 C, tt / sf / ff, 1.8 V; review A's decomposition: the divider-curve change carries the excess).",
+  "Development checks while writing the laws: at P = R the two-point laws equal the isothermal per-level model within 4.4e-16 (six rows at tt27); against fresh 400-instance pools of three cells not used by S4p (M supply D0.2 k4 INV_Sn2 0.84/2 at tt 27 -> -40 C, U remap D0.2 k12 INV_S at sf 27 -> 85 C, M remap D0.3 k8 INV_Sn2 0.84/4 at ff 27 -> -40 C) the model / pool ratios of the encoded rms were 1.069 / 1.028, 1.109 / 1.022 and 1.017 / 0.998 (lower / upper branch). No S4p value was compared with the two-point laws before the freeze.",
+  "No selection under C or G and no two-point value of any other row was computed before the freeze."
+ ],
+ "not_modelled": [
+  "PCM temperature dependence (a state-dependent activation energy is not modelled; a uniform factor would be absorbed by the replica); the S4p review quantified 0.06 - 0.11 LSB per meV of activation-energy difference",
+  "the reference circuits themselves (ideal tracking of the nominal devices)",
+  "supply changes between programming and read (the supply is static per chip); temperatures between the grid points (errors grow with the temperature difference, so the grid's extreme pairs are taken to bound them)",
+  "aging; static energy; footprint area; the pools hold a linear PCM, so the nonlinear reads are confirmed by the model only",
+  "the PDK mismatch model is not validated over temperature (S4p review A)"
+ ],
+ "freeze": "config, code (S4q_noniso.py, S4q_law.py) and protocol are frozen before the smoke run; hashes in run_info of every phase",
+ "amendments": ["2026-12-03: max_mc_cellpoints 80 -> 200 after the selection stopped at the budget (protocol Record, correction 3); the rules of the clipping sign-off are unchanged and no record is discarded"]
+}

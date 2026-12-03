@@ -1,0 +1,24 @@
+[2026-12-02 21:53:49] init: 1 combos, 3 points, 16 rows
+[2026-12-02 21:53:55] space: 1 combos on 2 processes
+[2026-12-02 21:55:53] tt_v180: 16 of 16 rows kept, 16 feasible at all three temperatures; R2q 5.99e-16; 117.5 s (118 s)
+[2026-12-02 21:55:53] space phase done (118 s)
+[2026-12-02 21:55:54] validate: W14_U_supply_D0.3_k10_INV_Sn2_1.3282x0.4743 not in the space
+[2026-12-02 21:55:54] validate: W14_M_dac_remap_D0.3_k1_INV_S_0.84x1 not in the space
+[2026-12-02 21:55:54] validate: W14_U_dac_remap_D0.3_k10_INV_Sn2_1.3282x0.4743 not in the space
+[2026-12-02 21:55:54] validate: W14_M_dac_remap_D0.2_k2_INV_S_0.42x2 not in the space
+[2026-12-02 21:55:54] validate: W14_U_dac_remap_D0.2_k20_INV_Sn2_1.8783x0.6708 not in the space
+[2026-12-02 21:55:54] validate: W14_M_dac_remap_D0.15_k4_INV_S_0.84x2 not in the space
+[2026-12-02 21:55:54] validate: W15_U_dac_remap_D0.3_k24_INV_Sn8_2.0576x0.7348 not in the space
+[2026-12-02 21:55:54] validate: W15_M_dac_remap_D0.3_k4_INV_Sx2_0.84x1 not in the space
+[2026-12-02 21:55:54] validate: NONISO_MODEL_FAILS_0_OF_0; cross 0/0, iso 0/0; model/system None
+[2026-12-02 21:55:57] energies of 2 rows (6 row-points, 1 s); 2 rows with new energies
+[2026-12-02 21:55:57] select: decided; 10 of 10 decided (1.1 s)
+[2026-12-02 21:55:58] confirm: 6 pools exceed the budget of 4; the cells are confirmed in the order of the plan until the budget is used
+[2026-12-02 21:55:58] confirm: 2 cells, 4 pools on 2 processes
+[2026-12-02 21:56:04] pool k16_INV_S_1.68x4@tt27: R1q True (5.8 s; 6 s)
+[2026-12-02 21:56:07] pool k16_INV_S_1.68x4@ttm40: R1q True (8.6 s; 9 s)
+[2026-12-02 21:56:10] pool k224_INV_S_6.286x2.245@tt27: R1q True (6.6 s; 12 s)
+[2026-12-02 21:56:20] pool k224_INV_S_6.286x2.245@ttm40: R1q True (13.8 s; 22 s)
+[2026-12-02 21:56:20] confirm C U|dac_remap|0.3|224|INV_S|6.286|2.245 ['tt27', 'ttm40']: e_sys W14 0.0847, W15 0.0888 (0.1 s)
+[2026-12-02 21:56:20] confirm C M|dac_remap|0.3|16|INV_S|1.68|4 ['tt27', 'ttm40']: e_sys W14 0.0843, W15 0.0886 (0.1 s)
+[2026-12-02 21:56:20] confirm phase done (23 s)
