@@ -1,0 +1,33 @@
+Post hoc design-model exploration, not part of any plan. It ran on 2026-12-04 and was still running when the S4r plan was frozen (experiments/S4r_protocol.md, "Known before the freeze").
+
+Question
+Does the one S4q group whose co-design advantage failed (C, W14|nonlinear|0.2, ratio 0.956) keep failing on a finer co-design grid?
+
+Rows
+- Co-design cells at the input remap, D = 0.15 V.
+- Pull-down k: 3, 4, 6, 8.
+- Inverters: INV_Sn2, INV_Sn4, INV_Sn8, INV_Sx2.
+- Equal dividers: W 0.84-1.68 um (9 values), L 1.5-3.5 um (5 values).
+- Footprint up to that of the frozen co-design cell (19.72 um^2).
+- Scenario C only: programming at 27 C, read at -40, 27 and 85 C.
+- Unchanged: the frozen baseline (remap D 0.15 V k32 INV_Sn2, 20.622 um^2) and its energy cap E'(U) = 1013.1 fJ.
+
+Scripts (in experiments/)
+- S4q_explore_grid.py, S4q_explore_energy.py and S4q_explore_confirm.py are byte-identical copies of the scripts that ran from a scratch folder. Their usage lines keep the scratch names (explore_grid.py, explore_energy.py, explore_confirm.py).
+- S4q_explore_select.py was written for the repository and produced select.json here.
+
+Files
+- pass1_before_resume.json, pass1_w0.pre_resume, pass1_w1.pre_resume: the first pass over 450 rows with two workers (pass1.log). It was stopped after the sf combos at 1.98 V and 1.62 V because it was too slow.
+- pass1_w10.json, pass1_w11.json: the pass resumed at sf, 1.8 V (resume.log). It kept the 91 surviving rows whose footprint is at most 17.5 um^2, using the resume mode of S4q_explore_grid.py. 17.5 um^2 is 0.849 of the baseline area, so no larger row could give a ratio of 0.80.
+- energies_first_point.json: energies at ff85_v198, where the S4q energies bind; 19 of the 91 rows are at or below the cap there (energy.log).
+- energies.json: energies at all 45 points for those 19 rows.
+- select.json: the rows that meet the C limit (0.2 LSB, guard 1.00), the clipping cutoff and the cap.
+- check/: 2000-instance device pools of the smallest row whose clipping the model signs off, at its binding pair (sf27_v198 -> sf85_v198), and its evaluation (the S4q computation). confirm_summary.json summarizes it.
+
+Result
+- Smallest row with the top-level clipping signed off by the model (at most 4 %): D 0.15 V k4 INV_Sn4 0.84/2.5.
+  - 15.575 um^2, ratio 0.755.
+  - Model: 0.894 of the limit, clipping 2.69 %.
+  - E'/cap 0.9956.
+  - In device pools: 0.890 of the limit (95 % interval 0.869-0.915).
+- A smaller row (k3, 15.298 um^2, ratio 0.742) would need Monte Carlo of its clipping (model 4.82 %). That Monte Carlo was not run.

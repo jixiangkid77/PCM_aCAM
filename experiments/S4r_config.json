@@ -1,0 +1,81 @@
+{
+ "experiment": "S4r",
+ "name": "S4r_nl_confirmation",
+ "project": "PCM_aCAM",
+ "run_prefix": "S4r",
+ "plan_version": "1.0",
+ "title": "Device-pool confirmation of the S4q cells selected only for the nonlinear reads, with follow-up selections for any role that exceeds its limit",
+ "why": "S4q confirmed in device pools only the cells of its linear-read groups at 0.2 and 0.3 LSB in C and G (13 cells, 24 roles). The cells selected for the nonlinear reads rest on the two-point model; they all use the input remap, whose error does not depend on the PCM read, so linear-PCM pools test them. One of them is the baseline of the only group where the advantage failed (C, W14, nonlinear read, 0.2 LSB: remap D 0.15 V k32 INV_Sn2, model error 0.9904 of its limit), inside the accuracy of the model (S4q Q1b: model / system 0.968-1.033).",
+ "reuse": {
+  "s4q_run": "results/S4q_20261202_2158",
+  "s4q_script": "experiments/S4q_noniso.py",
+  "s4q_config": "experiments/S4q_config.json",
+  "note": "selections, binding pairs, spaces, energies and Monte Carlo records of S4q; S4q pools of the same hardware and point; the S4q pool builder (pool_job), the S4p two-pool evaluation with tracked references and the S4q bootstrap (replicates and seeds of the S4q config)"
+ },
+ "cells": {
+  "scenarios": [
+   "C",
+   "G"
+  ],
+  "targets_lsb": [
+   0.2,
+   0.3
+  ],
+  "rule": "every distinct (scenario, cell) among the U, M and Mplus selections of the nonlinear-read groups (W14 nonlinear; W15 at the nine grid reads) at 0.2 and 0.3 LSB in C and G; pair: the ordered pair (P, R) where the stored model error over limit is largest over the cell's roles (S4q rule); a cell that S4q confirmed at the same pair is covered by the S4q result"
+ },
+ "confirmation": {
+  "n_instances": 2000,
+  "pools": "S4q pool_job (S4n builder, E4 draws, the same instances at every point) at P and R; an S4q pool of the same hardware and point is reused",
+  "evaluation": "S4q confirm_job computation (S4p cell_levels_2, tracked references; e_sys per encoding with the S4q bootstrap), stored per (scenario, cell, pair)",
+  "max_pools": 50,
+  "max_rounds": 3,
+  "max_energy_rows": 300,
+  "max_mc_cellpoints": 40
+ },
+ "followup": {
+  "rule": "a U or M role whose e_sys exceeds its limit (point estimate) is excluded from its group's selection for that designer; the group is selected again with the S4q rules (energies and Monte Carlo records computed as in S4q with the S4q seeds where missing, within the budgets), and its new U and M are confirmed at their binding pairs in the next round; at most max_rounds rounds; a cell already confirmed at the same pair is reused",
+  "scope": "only groups with a failing U or M role; Mplus is reported, not followed"
+ },
+ "checks": {
+  "R1r": "the S4q selections (U and M) of the nonlinear groups at 0.2 and 0.3 LSB in C and G are reproduced from the stored records",
+  "R2r": "every pool built here has its nominal switching points equal to the model's within 1e-6 V (S4q pool_job check)",
+  "R3r": "the confirmation code reproduces the stored S4q evaluation of one cell on the S4q pools (e_sys and bootstrap bounds of both encodings within 1e-12 LSB)",
+  "R3r_reference": {
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348"
+  },
+  "R4r": "every U and M role of the nonlinear groups is evaluated in round 0 or covered by an S4q evaluation at the same pair"
+ },
+ "criteria": {
+  "Q1c": "NONISO_MODEL_HOLDS_PROSPECTIVE_NL if every branch of every round-0 role is within max(15 % of the system value, 0.02 LSB); otherwise NONISO_MODEL_FAILS_PROSPECTIVE_NL_<n>_OF_<m>",
+  "Q4n": "FINAL_CELLS_HOLD_IN_SYSTEM_NL if every round-0 role meets its limit at its pair (point estimate); otherwise FINAL_CELLS_EXCEED_NL_<roles>",
+  "Q2s": "per scenario C and G: CO_DESIGN_ADVANTAGE_HOLDS_<scn>_SYSTEM if M/U <= 0.80 in every 0.2 and 0.3 LSB group with every U and M confirmed in the system (S4q for the linear groups and covered cells, this run otherwise, follow-up selections where a role failed); ADVANTAGE_FAILS_<scn>_SYSTEM_<groups:ratio> otherwise; UNRESOLVED_<scn>_SYSTEM_<groups> where the follow-up ends without a confirmed U and M",
+  "Q5": "the failing S4q group (C, W14|nonlinear|0.2): FAILURE_HOLDS_IN_SYSTEM if its U and M meet their limits in the system; FAILURE_CHANGES_IN_SYSTEM_<ratio> if a role exceeds and the follow-up ends with a confirmed U and M; FAILURE_UNRESOLVED otherwise",
+  "targets_lsb": [
+   0.2,
+   0.3
+  ],
+  "ratio_max": 0.8,
+  "gate": "the decisions are made only if R1r, R2r, R3r and R4r pass",
+  "reported": "e_sys over limit with the bootstrap 95 % interval and model against system per branch for every role; the follow-up selections; the frozen S4q labels are not changed"
+ },
+ "smoke": {
+  "n_instances": 20,
+  "n_cells": 2,
+  "max_pools": 6,
+  "max_rounds": 1,
+  "max_energy_rows": 5,
+  "max_mc_cellpoints": 2,
+  "force_fail_first_role": true,
+  "note": "two cells with 20-instance pools; the first cell's roles are set to fail so that the follow-up path runs; its decisions are not interpreted"
+ },
+ "workers": 2,
+ "known_before": [
+  "S4q results, reviews and Record.",
+  "Post-hoc analyses of 2026-12-04 (scratch scripts, design model, not part of S4q) on the failing group C, W14|nonlinear|0.2: its selection path has no Monte Carlo decision (195 baseline rows of up to the selected area fail the error limit; 756 co-design rows fail the error limit or the energy cap); with every model error scaled by 1.024 its baseline misses the limit and the ratio becomes 0.557, by 0.989 it becomes 0.930; with the baseline restricted to the input remap the linear-read group of the same encoding and target also gives 0.956; without the baseline's 10 % allowance 0.843.",
+  "A design-model exploration of a finer co-design divider-length grid (L 1.5-3.5 um) was running when this plan was frozen: at the sf combos (27 C programming), rows with L = 2.5-3 um met the 0.2 LSB co-design limit; their energies were not yet computed.",
+  "Program check before the freeze, in a scratch folder outside results/ with the smoke settings: round 0, the forced follow-up and the decide phase ran; one change, the stored pool paths are written relative to the repository root only when possible (the scratch folder is outside it); no value is affected.",
+  "No cell of this plan had been evaluated on a 2000-instance device pool before the freeze."
+ ],
+ "freeze": "config, code (S4r_nlconfirm.py) and protocol are frozen before the smoke run; hashes in run_info of every phase"
+}

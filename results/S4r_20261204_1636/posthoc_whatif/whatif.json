@@ -1,0 +1,526 @@
+{
+ "note": "post hoc, design model; not part of the frozen S4r decisions",
+ "cases": [
+  {
+   "scenario": "C",
+   "group": "W14|nonlinear|0.2",
+   "excluded": {
+    "U": "U|dac_remap|0.15|32|INV_Sn2|2.3759|0.8485"
+   },
+   "status": "decided",
+   "U": {
+    "ks": "U|dac_remap|0.15|32|INV_Sn4|2.3759|0.8485",
+    "family": "U",
+    "area": 21.924732600000002,
+    "e2_wc": 994.730419059983,
+    "e_over_limit": 0.9819780281905055,
+    "clip_model_max": 0.020255732561558947,
+    "mc": {}
+   },
+   "M": {
+    "ks": "M|dac_remap|0.15|8|INV_Sx2|1.68|2",
+    "family": "M",
+    "area": 20.691286180000002,
+    "e2_wc": 992.0690524642607,
+    "e_over_limit": 0.8834865871608806,
+    "clip_model_max": 0.009646662166887518,
+    "mc": {}
+   },
+   "ratio_M": 0.9437417804584763
+  }
+ ],
+ "grid_rows_failing_group": {
+  "cap_fJ": 1013.0959996334735,
+  "frozen_M": "M|dac_remap|0.15|4|INV_Sx2|1.68|2",
+  "rows": [
+   {
+    "ks": "M|dac_remap|0.15|4|INV_S|0.42|2",
+    "area": 10.209,
+    "e_over_limit": 1.3162954782480791,
+    "clip_model_max": 0.0465854418492784,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn2|0.42|2",
+    "area": 11.00552164,
+    "e_over_limit": 1.316156697421205,
+    "clip_model_max": 0.030334166359886967,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_S|0.42|2",
+    "area": 11.18125194,
+    "e_over_limit": 1.3160384308259845,
+    "clip_model_max": 0.04997998251405639,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn2|0.42|2",
+    "area": 11.977773580000001,
+    "e_over_limit": 1.3159420792930572,
+    "clip_model_max": 0.012524964621038403,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn4|0.42|2",
+    "area": 12.308,
+    "e_over_limit": 1.3078586302833255,
+    "clip_model_max": 0.030334166359886967,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_S|0.84|2",
+    "area": 12.3762,
+    "e_over_limit": 1.0431585025839525,
+    "clip_model_max": 0.03757871623974749,
+    "e2_wc": 1070.7168654562342,
+    "e2_over_cap": 1.056876017518189
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_S|0.42|2",
+    "area": 12.851399999999998,
+    "e_over_limit": 1.3176006238515343,
+    "clip_model_max": 0.05419492631580637,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_S|0.42|4",
+    "area": 12.928999999999998,
+    "e_over_limit": 1.1768194628335324,
+    "clip_model_max": 0.047588127331150844,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn2|0.84|2",
+    "area": 13.17272164,
+    "e_over_limit": 1.0408931830891646,
+    "clip_model_max": 0.02870985906321408,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sx2|0.42|2",
+    "area": 13.21743424,
+    "e_over_limit": 1.3158770454043347,
+    "clip_model_max": 0.030334166359886967,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn4|0.42|2",
+    "area": 13.28025194,
+    "e_over_limit": 1.307617079829626,
+    "clip_model_max": 0.004691874121171491,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_S|0.84|2",
+    "area": 13.34845194,
+    "e_over_limit": 1.0432004518010967,
+    "clip_model_max": 0.03870494195339289,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_Sn2|0.42|2",
+    "area": 13.64792164,
+    "e_over_limit": 1.3171536802622092,
+    "clip_model_max": 0.014495510568061443,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn2|0.42|4",
+    "area": 13.72552164,
+    "e_over_limit": 1.0620544622538168,
+    "clip_model_max": 0.030964614285834503,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_S|0.42|4",
+    "area": 13.901251939999998,
+    "e_over_limit": 1.4391033371473951,
+    "clip_model_max": 0.054049650877092036,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn2|0.84|2",
+    "area": 14.144973580000002,
+    "e_over_limit": 1.0412618830900173,
+    "clip_model_max": 0.00769840661789931,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sx2|0.42|2",
+    "area": 14.189686180000002,
+    "e_over_limit": 1.3158611185984155,
+    "clip_model_max": 0.012457124041123927,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn4|0.84|2",
+    "area": 14.475200000000001,
+    "e_over_limit": 1.0338320150654374,
+    "clip_model_max": 0.02870985906321408,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn8|0.42|2",
+    "area": 14.50154267,
+    "e_over_limit": 1.3032199226871062,
+    "clip_model_max": 0.030334166359886967,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn2|0.42|4",
+    "area": 14.69777358,
+    "e_over_limit": 1.3179789090380696,
+    "clip_model_max": 0.016478763368622605,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_Sn4|0.42|2",
+    "area": 14.950399999999998,
+    "e_over_limit": 1.3086598968258536,
+    "clip_model_max": 0.0016612111836049454,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_S|0.84|2",
+    "area": 15.0186,
+    "e_over_limit": 1.04420128861973,
+    "clip_model_max": 0.04017890478172848,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn4|0.42|4",
+    "area": 15.027999999999999,
+    "e_over_limit": 1.032028951608721,
+    "clip_model_max": 0.030964614285834503,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sx2|0.84|2",
+    "area": 15.38463424,
+    "e_over_limit": 1.041923090772873,
+    "clip_model_max": 0.02870985906321408,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|2",
+    "area": 15.44745194,
+    "e_over_limit": 1.0341082220454816,
+    "clip_model_max": 0.004209047832834934,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn8|0.42|2",
+    "area": 15.473794609999999,
+    "e_over_limit": 1.3030534783360963,
+    "clip_model_max": 0.004691874121171491,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_Sn2|0.84|2",
+    "area": 15.815121640000001,
+    "e_over_limit": 1.0424373055347258,
+    "clip_model_max": 0.008281466067808375,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_Sx2|0.42|2",
+    "area": 15.859834240000001,
+    "e_over_limit": 1.317181724153242,
+    "clip_model_max": 0.014414673781122758,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sx2|0.42|4",
+    "area": 15.937434240000002,
+    "e_over_limit": 1.0567074861381716,
+    "clip_model_max": 0.030964614285834503,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn4|0.42|4",
+    "area": 16.00025194,
+    "e_over_limit": 1.240082742919724,
+    "clip_model_max": 0.004703031762683448,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sx2|0.84|2",
+    "area": 16.356886180000004,
+    "e_over_limit": 1.042387525004213,
+    "clip_model_max": 0.007587911502216412,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn12|0.42|2",
+    "area": 16.46334472,
+    "e_over_limit": 1.3026872791799995,
+    "clip_model_max": 0.030334166359886967,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn8|0.84|2",
+    "area": 16.66874267,
+    "e_over_limit": 1.0303288126990588,
+    "clip_model_max": 0.02870985906321408,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_S|1.68|2",
+    "area": 16.7106,
+    "e_over_limit": 0.9408806526965687,
+    "clip_model_max": 0.04034614332977804,
+    "e2_wc": 1098.4448415930462,
+    "e2_over_cap": 1.0842455621090705
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_S|0.84|4",
+    "area": 16.7762,
+    "e_over_limit": 0.7454602487325946,
+    "clip_model_max": 0.03217779847889509,
+    "e2_wc": 1097.1843274753294,
+    "e2_over_cap": 1.0830013422936011
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sx2|0.42|4",
+    "area": 16.90968618,
+    "e_over_limit": 1.3149499257646142,
+    "clip_model_max": 0.0159103754622574,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_Sn4|0.84|2",
+    "area": 17.1176,
+    "e_over_limit": 1.0351384229740468,
+    "clip_model_max": 0.0006574623201905983,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_Sn8|0.42|2",
+    "area": 17.143942669999998,
+    "e_over_limit": 1.3039525137101315,
+    "clip_model_max": 0.00027970164497501815,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn8|0.42|4",
+    "area": 17.221542669999998,
+    "e_over_limit": 1.0118674372238765,
+    "clip_model_max": 0.030964614285834503,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn12|0.42|2",
+    "area": 17.43559666,
+    "e_over_limit": 1.3024631025362046,
+    "clip_model_max": 0.004691874121171491,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn2|1.68|2",
+    "area": 17.50712164,
+    "e_over_limit": 0.8813062595167648,
+    "clip_model_max": 0.031474953300107716,
+    "e2_wc": 1048.1951484127512,
+    "e2_over_cap": 1.0346454322117313
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn2|0.84|4",
+    "area": 17.57272164,
+    "e_over_limit": 0.6045371004461554,
+    "clip_model_max": 0.025183910667208403,
+    "e2_wc": 1047.000808199576,
+    "e2_over_cap": 1.0334665308898356
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn8|0.84|2",
+    "area": 17.64099461,
+    "e_over_limit": 1.0306672287231071,
+    "clip_model_max": 0.004209047832834934,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_S|1.68|2",
+    "area": 17.68285194,
+    "e_over_limit": 0.9451030906996845,
+    "clip_model_max": 0.04132547779778949,
+    "e2_wc": 1093.4498133984416,
+    "e2_over_cap": 1.0793151032024992
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_S|0.84|4",
+    "area": 17.74845194,
+    "e_over_limit": 0.7510180453005969,
+    "clip_model_max": 0.03321526980887347,
+    "e2_wc": 1092.1758890066958,
+    "e2_over_cap": 1.0780576464637432
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_Sx2|0.84|2",
+    "area": 18.027034240000003,
+    "e_over_limit": 1.0435238127912194,
+    "clip_model_max": 0.008164011789082637,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn8|0.42|4",
+    "area": 18.193794609999998,
+    "e_over_limit": 1.1560362127464567,
+    "clip_model_max": 0.004703031762683448,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn2|1.68|2",
+    "area": 18.47937358,
+    "e_over_limit": 0.8821414357324311,
+    "clip_model_max": 0.009776148182010442,
+    "e2_wc": 1043.2756787747942,
+    "e2_over_cap": 1.0297895551381502
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn2|0.84|4",
+    "area": 18.54497358,
+    "e_over_limit": 0.6046205599321728,
+    "clip_model_max": 0.00479784728577221,
+    "e2_wc": 1042.0777704989391,
+    "e2_over_cap": 1.028607131876891
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn12|0.84|2",
+    "area": 18.63054472,
+    "e_over_limit": 1.029355802954283,
+    "clip_model_max": 0.02870985906321408,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sx4|0.42|2",
+    "area": 18.6316,
+    "e_over_limit": 1.3076288654005155,
+    "clip_model_max": 0.030334166359886967,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn4|1.68|2",
+    "area": 18.8096,
+    "e_over_limit": 0.8720593557668388,
+    "clip_model_max": 0.031474953300107716,
+    "e2_wc": 1030.0053746909603,
+    "e2_over_cap": 1.016690792445735
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn4|0.84|4",
+    "area": 18.8752,
+    "e_over_limit": 0.5941437799272397,
+    "clip_model_max": 0.025183910667208403,
+    "e2_wc": 1028.9655447850655,
+    "e2_over_cap": 1.0156644041209653
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_Sn12|0.42|2",
+    "area": 19.105744719999997,
+    "e_over_limit": 1.30342485905129,
+    "clip_model_max": 0.00027970164497501815,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sn12|0.42|4",
+    "area": 19.183344719999997,
+    "e_over_limit": 1.0051258359310173,
+    "clip_model_max": 0.030964614285834503,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_Sn8|0.84|2",
+    "area": 19.31114267,
+    "e_over_limit": 1.0315422217783103,
+    "clip_model_max": 0.00022810869549591464,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_S|1.68|2",
+    "area": 19.352999999999998,
+    "e_over_limit": 0.9509375760266189,
+    "clip_model_max": 0.042572415805229975,
+    "e2_wc": 1088.1222198797036,
+    "e2_over_cap": 1.0740563779477696
+   },
+   {
+    "ks": "M|dac_remap|0.15|16|INV_S|0.84|4",
+    "area": 19.418599999999998,
+    "e_over_limit": 0.7589036822719639,
+    "clip_model_max": 0.03475658596581949,
+    "e2_wc": 1086.8306075992339,
+    "e2_over_cap": 1.072781461966523
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sn12|0.84|2",
+    "area": 19.60279666,
+    "e_over_limit": 1.0296447067433423,
+    "clip_model_max": 0.004209047832834934,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|8|INV_Sx4|0.42|2",
+    "area": 19.60385194,
+    "e_over_limit": 1.3075414566717627,
+    "clip_model_max": 0.004691874121171491,
+    "e2_wc": null,
+    "e2_over_cap": null
+   },
+   {
+    "ks": "M|dac_remap|0.15|4|INV_Sx2|1.68|2",
+    "area": 19.719034240000003,
+    "e_over_limit": 0.8825584592425045,
+    "clip_model_max": 0.031474953300107716,
+    "e2_wc": 996.9920867343419,
+    "e2_over_cap": 0.984104257735735
+   }
+  ]
+ }
+}
