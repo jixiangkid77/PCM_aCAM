@@ -1,0 +1,245 @@
+{
+ "rules": [
+  [
+   "npc.1",
+   "width of NPC",
+   0.27
+  ],
+  [
+   "npc.2",
+   "spacing of NPC to NPC",
+   0.27
+  ],
+  [
+   "npc.4",
+   "spacing (no overlap) of NPC to gate",
+   0.09
+  ],
+  [
+   "licon.15",
+   "enclosure of a poly licon by NPC",
+   0.1
+  ],
+  [
+   "n/psd.1",
+   "width of NSDM (PSDM)",
+   0.38
+  ],
+  [
+   "n/psd.2",
+   "spacing of NSDM (PSDM) to NSDM (PSDM)",
+   0.38
+  ],
+  [
+   "n/psd.5a",
+   "enclosure of diff by NSDM (PSDM)",
+   0.125
+  ],
+  [
+   "n/psd.5b",
+   "enclosure of tap by NSDM (PSDM)",
+   0.125
+  ],
+  [
+   "n/psd.7",
+   "spacing of NSDM (PSDM) to diff or tap of the opposite type",
+   0.13
+  ],
+  [
+   "n/psd.8",
+   "NSDM (PSDM) must not overlap diff or tap of the opposite type",
+   0.0
+  ],
+  [
+   "n/psd.9",
+   "diff and tap must be inside the implant of their type",
+   0.0
+  ],
+  [
+   "n/psd.10a",
+   "area of NSDM",
+   0.265
+  ],
+  [
+   "n/psd.10b",
+   "area of PSDM",
+   0.255
+  ],
+  [
+   "n/psd.11",
+   "area of NSDM (PSDM) holes",
+   0.265
+  ],
+  [
+   "lvtn.1a",
+   "width of LVTN",
+   0.38
+  ],
+  [
+   "lvtn.2",
+   "spacing of LVTN to LVTN",
+   0.38
+  ],
+  [
+   "lvtn.3a",
+   "spacing of LVTN to a gate outside it",
+   0.18
+  ],
+  [
+   "lvtn.3b",
+   "spacing of LVTN to a pfet (every direction)",
+   0.235
+  ],
+  [
+   "lvtn.4b",
+   "enclosure of a gate by LVTN",
+   0.18
+  ],
+  [
+   "lvtn.10",
+   "enclosure of LVTN by the n-well, where LVTN meets the n-well",
+   0.38
+  ],
+  [
+   "lvtn.13",
+   "area of LVTN",
+   0.265
+  ],
+  [
+   "lvtn.14",
+   "area of LVTN holes",
+   0.265
+  ],
+  [
+   "licon.1",
+   "size of licon (exact)",
+   0.17
+  ],
+  [
+   "licon.2",
+   "spacing of licon to licon",
+   0.17
+  ],
+  [
+   "ct.1",
+   "size of mcon (exact)",
+   0.17
+  ],
+  [
+   "ct.2",
+   "spacing of mcon to mcon",
+   0.19
+  ],
+  [
+   "via.1a",
+   "size of via (exact)",
+   0.15
+  ],
+  [
+   "via.2",
+   "spacing of via to via",
+   0.17
+  ]
+ ],
+ "arrays": {
+  "c23_arr:hier": {
+   "findings": {
+    "npc.2": [
+     [
+      7.39,
+      6.805,
+      7.6,
+      7.28,
+      0.21
+     ],
+     [
+      7.39,
+      4.0,
+      7.6,
+      4.475,
+      0.21
+     ],
+     [
+      7.39,
+      1.165,
+      7.6,
+      1.64,
+      0.21
+     ],
+     [
+      7.39,
+      9.64,
+      7.6,
+      10.115,
+      0.21
+     ]
+    ]
+   },
+   "area_um2": {
+    "nwell": 60.9812,
+    "diff": 70.8022,
+    "tap": 1.435,
+    "poly": 81.8604,
+    "licon": 6.647,
+    "mcon": 3.5836,
+    "via": 0.9,
+    "npc": 5.476,
+    "nsdm": 66.9186,
+    "psdm": 52.8408,
+    "lvtn": 12.1768,
+    "gate": 49.1526
+   }
+  },
+  "c23_arr:flat": {
+   "findings": {},
+   "area_um2": {
+    "nwell": 60.9812,
+    "diff": 70.8022,
+    "tap": 1.435,
+    "poly": 81.8604,
+    "licon": 6.647,
+    "mcon": 3.5836,
+    "via": 0.9,
+    "npc": 6.0388,
+    "nsdm": 66.9186,
+    "psdm": 52.8408,
+    "lvtn": 12.1768,
+    "gate": 49.1526
+   }
+  },
+  "c23_tarr:hier": {
+   "findings": {},
+   "area_um2": {
+    "nwell": 63.8232,
+    "diff": 70.8022,
+    "tap": 2.1525,
+    "poly": 81.8604,
+    "licon": 6.8493,
+    "mcon": 3.7281,
+    "via": 0.9,
+    "npc": 5.476,
+    "nsdm": 67.8352,
+    "psdm": 52.3908,
+    "lvtn": 12.1768,
+    "gate": 49.1526
+   }
+  },
+  "c23_tarr:flat": {
+   "findings": {},
+   "area_um2": {
+    "nwell": 63.8232,
+    "diff": 70.8022,
+    "tap": 2.1525,
+    "poly": 81.8604,
+    "licon": 6.8493,
+    "mcon": 3.7281,
+    "via": 0.9,
+    "npc": 5.476,
+    "nsdm": 67.8352,
+    "psdm": 52.3908,
+    "lvtn": 12.1768,
+    "gate": 49.1526
+   }
+  }
+ }
+}

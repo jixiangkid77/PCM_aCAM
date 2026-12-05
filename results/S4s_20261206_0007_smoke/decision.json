@@ -1,0 +1,106 @@
+{
+  "checks": {
+    "R1": {
+      "groups": 146,
+      "cells": 56,
+      "ratio_mismatches": [],
+      "pass": true
+    },
+    "R2": {
+      "tools": {
+        "magic": "8.3.105",
+        "netgen": "1.5.133"
+      },
+      "tech_sha256_ok": true,
+      "pass": true
+    },
+    "R5": true,
+    "R5_detail": {
+      "c55": {
+        "expected": [
+          "c55_arr:flat npc.2",
+          "c55_tarr:flat npc.2"
+        ],
+        "found": {
+          "c55_arr:hier": [
+            "npc.2"
+          ],
+          "c55_arr:flat": [
+            "npc.2"
+          ],
+          "c55_tarr:hier": [
+            "npc.2"
+          ],
+          "c55_tarr:flat": [
+            "npc.2"
+          ]
+        },
+        "pass": true
+      },
+      "c17": {
+        "expected": [
+          "c17_tarr:flat n/psd.1:NSDM"
+        ],
+        "found": {
+          "c17_tarr:hier": [
+            "n/psd.1:NSDM"
+          ],
+          "c17_tarr:flat": [
+            "n/psd.1:NSDM"
+          ]
+        },
+        "pass": true
+      },
+      "c23": {
+        "expected": [
+          "c23_arr:hier npc.2"
+        ],
+        "found": {
+          "c23_arr:hier": [
+            "npc.2"
+          ]
+        },
+        "pass": true
+      }
+    },
+    "R3": true,
+    "R4": true,
+    "R3_failed_cells": [],
+    "R4_failed_cells": []
+  },
+  "checks_pass": true,
+  "Q1": "LAYOUTS_CLEAN",
+  "Q2": {
+    "S4md": {
+      "groups": 2,
+      "footprint_le": 2,
+      "layout_le": 0,
+      "footprint_range": [
+        0.7852448131026973,
+        0.7852448131026973
+      ],
+      "layout_range": [
+        0.9199862637362638,
+        0.9199862637362638
+      ],
+      "label": "LAYOUT_CHANGES_SIDE_2",
+      "changed": [
+        "linear|0.3:0.785->0.920",
+        "nonlinear|0.3:0.785->0.920"
+      ],
+      "S1_with_taps_range": [
+        0.9195926025194318,
+        0.9195926025194318
+      ],
+      "S1_changes_against_layout": [],
+      "S2_range": [
+        0.9199862637362638,
+        0.9199862637362638
+      ],
+      "S2_missing": [],
+      "S2_ratio_differs": [],
+      "S2_changes_against_layout": []
+    }
+  },
+  "decided": false
+}

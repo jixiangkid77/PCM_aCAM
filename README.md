@@ -14,8 +14,9 @@ results/        one folder per run, never overwritten
 logs/           console logs of the main runs and of two independent-check reruns;
                 freeze records (SHA-256) of E2-E6
 figures/        figures of each step (PDF and PNG), made by experiments/*_figures.py
-third_party/    sky130 device-model subsets for ngspice and the layout view (LEF) of one
-                sky130 standard cell (see THIRD_PARTY_NOTICES.md)
+third_party/    sky130 device-model subsets for ngspice, the layout view (LEF) of one
+                sky130 standard cell and the sky130A technology file of magic
+                (see THIRD_PARTY_NOTICES.md)
 ```
 
 The scripts find the library, the model files and earlier runs through paths relative to the repository root, so the folders must stay together. Run every command from the repository root.
@@ -35,6 +36,7 @@ The scripts find the library, the model files and earlier runs through paths rel
 | `inverter.py` | upper-bound branch: inverter transfer curve, trip point, sensitivities |
 | `ml_transient.py` | match-line transient: row netlists, crossing times, bisection |
 | `row_model.py` | row-level match-line model: Monte Carlo pools of the branch types, per-instance leakage, row decisions and votes |
+| `sky130_layout/` | S4s cell layouts: design rules and device blocks (`geom.py`), floorplan and assembly (`cell.py`), router (`router.py`), magic and netgen runs (`magic_io.py`), checks of a layout (`verify.py`) and of the layers magic generates (`derived.py`), variant search (`search.py`), plots (`plot.py`), the magic technology file (`tech.py`) |
 
 ## Experiments
 
@@ -96,6 +98,7 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S4q | co-design and sign-off with programming and read at different temperatures: two-point re-exposure laws (verify at one point, read at another; checked against S4p and on device pools), worst-case selections over 45 points (5 corners, -40/27/85 °C, 1.62/1.8/1.98 V) with isothermal, 27 °C-programmed and any-temperature sign-off and the Monte Carlo clipping sign-off; the Monte Carlo budget was raised after the search reached it (the state at the frozen budget is kept as `selections_budget80.json` and `decision_budget80.json`); items computed after the run by `S4q_posthoc.py` (`posthoc.json`) | `S4q_noniso.py`, `S4q_law.py` | `S4q_20261202_2158` |
 | S4r | device-pool confirmation of the S4q cells selected only for the nonlinear reads (all at the input remap; linear-PCM pools, which match the nonlinear reads exactly only when programming and read share a temperature, see the Record) at the temperature pair of their largest model error, with pre-registered follow-up selections where a baseline or co-design role exceeds its limit; the system-checked advantage in C and G and the decision on the one failing group; after the run, the follow-up selection had that group's baseline exceeded its limit (`S4r_posthoc_whatif.py`, `posthoc_whatif/`) and the cells evaluated with the PCM read of their own groups (`S4r_posthoc_sinh.py`, `posthoc_sinh/`); how the area ratios of the selected cells of S4md, S4me, S4q and S4r change with the layout beyond the transistor footprint: a common area per cell, device spacing by the sky130 rules, shared diffusion, both together and a wiring floor (`S4r_posthoc_area.py`, `posthoc_area/`) | `S4r_nlconfirm.py` (with `S4q_noniso.py`) | `S4r_20261204_1636` |
 | S4q, post hoc | what limits the S4q selections, and how the failing group (C, W14, nonlinear read, 0.2 LSB) responds to the comparison rules and to the model accuracy (`posthoc_failure.json` in the S4q run); which limit sizes the selected cells under each sign-off (`posthoc_binding.json`); a design-model exploration of a finer co-design divider grid for that group with a device-pool check of its smallest cell (`NOTE_post_hoc.txt` in its folder); not part of any plan | `S4q_posthoc_failure.py`, `S4q_posthoc_binding.py`; `S4q_explore_grid.py`, `S4q_explore_energy.py`, `S4q_explore_select.py`, `S4q_explore_confirm.py` | `S4q_20261202_2158`, `S4q_grid_20261204_1555` |
+| S4s | sky130 layouts of the 56 distinct U and M cells of the S4r area groups, drawn by one generator for both (the PCM devices are not drawn) and kept only if they pass magic's DRC in two mirrored arrays, a check of the layers magic generates (NPC, implants, LVTN, contact cuts) and netgen LVS; the layout area ratios against 0.80, with tap columns (S1) and with the hierarchical GDS also checked (S2); the post hoc checks of the first amended run that led to amendment 2 (`S4s_posthoc_checks.py`, `posthoc_checks/` in `S4s_20261205_2250`) | `S4s_layout.py` | `S4s_20261206_0007` |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -201,6 +204,21 @@ PYTHONPATH=src python -m pcm_acam.sky130_models ../skywater-pdk-libs-sky130_fd_p
 
 This reproduces the three subsets byte for byte; `MANIFEST.json` in each lists the source commit and the SHA-256 of the original and of every written file. The 8 µm divider of E1 lies on a model bin edge (4-8 and 8-20 µm); ngspice-42 uses the 8-20 µm bin, and the other choice moves the nominal bounds by at most 0.11 mV, about 0.002 LSB (`results/E1_independent_check_20261014_0206/bin_probe.json`).
 
+S4s also needs magic 8.3.105 and netgen 1.5.133 on the PATH (Ubuntu 24.04: `apt install magic netgen-lvs`) and the Python package klayout. The magic technology file in `third_party/sky130A_magic_tech_c9b68fa/` is rebuilt from open_pdks, whose `sky130/magic/sky130.tech` is read as text (nothing of open_pdks is run); `MANIFEST.json` lists the SHA-256 of the source and of the result. Then a smoke run (two cells), the main run (about 11 min with 2 processes) and the post hoc checks of the first amended run (about 1 min):
+
+```
+git clone https://github.com/RTimothyEdwards/open_pdks ../open_pdks
+git -C ../open_pdks checkout c9b68faba3e95462bb1da035cbb01de957f9cb5b
+PYTHONPATH=src python -m pcm_acam.sky130_layout.tech ../open_pdks third_party/sky130A_magic_tech_c9b68fa/sky130A.tech
+python experiments/S4s_layout.py --out results/S4s_repeat_smoke --smoke
+python experiments/S4s_layout.py --out results/S4s_repeat --jobs 2
+mkdir results/S4s_20261205_2250_copy
+cp -r results/S4s_20261205_2250/cells results/S4s_20261205_2250_copy/
+python experiments/S4s_posthoc_checks.py --run results/S4s_20261205_2250_copy
+```
+
+`S4s_posthoc_checks.py` reads only the `cells/` folder of a run and writes `posthoc_checks/` into it; it stops if that folder exists, hence the copy. S4s runs on Linux (magic and netgen).
+
 ## Data
 
 The five datasets are loaded at run time: iris, wine, breast cancer (Wisconsin, diagnostic) and digits as shipped with scikit-learn, and a synthetic set from `sklearn.datasets.make_classification` (parameters in the plans and in `src/pcm_acam/trees.py`). No data file is included.
@@ -208,14 +226,14 @@ The five datasets are loaded at run time: iris, wine, breast cancer (Wisconsin, 
 ## What is not here
 
 - No measured device or chip data. In E0.1, E0.2 and E4 the PCM follows the AIHWKit PCM model (programming noise, drift with a state-dependent exponent, read noise); E1-E3c use a uniform drift factor (exponent 0.049) with ideal tracking. In SPICE the PCM is a linear conductance, or a sinh-type element in E3a.
-- Transistors are the sky130 models, with the PDK's mismatch model in E1-E3b and E4 (E3c and E6 use nominal devices); there is no layout and no parasitic extraction (no source and drain diffusion geometry; E6 adds an assumed capacitance at the divider node), and the match line is a lumped capacitance. Converters, adjustable supplies, look-up tables and the replica readout are not designed at transistor level; E6 counts them and estimates the storage area of the tables from standard-cell flip-flops (without read multiplexers and write logic).
+- Transistors are the sky130 models, with the PDK's mismatch model in E1-E3b and E4 (E3c and E6 use nominal devices); apart from the S4s cell layouts, which are drawn and checked but neither extracted for parasitics nor simulated, there is no layout and no parasitic extraction (no source and drain diffusion geometry in the simulations; E6 adds an assumed capacitance at the divider node), and the match line is a lumped capacitance. Converters, adjustable supplies, look-up tables and the replica readout are not designed at transistor level; E6 counts them and estimates the storage area of the tables from standard-cell flip-flops (without read multiplexers and write logic).
 - Temperature enters only through the transistor models (E2: −40 and 85 °C); the PCM model has no temperature dependence.
 - The PCM read nonlinearity is studied in E3a only; E4 uses a linear read characteristic.
 - The written protocols and reports of the steps are working documents and are not included.
 
 ## License
 
-My code and records are under the MIT License (`LICENSE`). `third_party/` holds modified subsets of the SkyWater sky130 device models and an unmodified layout view of one sky130 standard cell, both under the Apache License 2.0, and `src/pcm_acam/pcm_model.py` transcribes formulas and constants of IBM AIHWKit (MIT License); see `THIRD_PARTY_NOTICES.md`.
+My code and records are under the MIT License (`LICENSE`). `third_party/` holds modified subsets of the SkyWater sky130 device models, an unmodified layout view of one sky130 standard cell and the sky130A technology file of magic from open_pdks with its conditional blocks resolved, all under the Apache License 2.0, and `src/pcm_acam/pcm_model.py` transcribes formulas and constants of IBM AIHWKit (MIT License); see `THIRD_PARTY_NOTICES.md`.
 
 ## References
 
