@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "R1": {
+      "groups": 146,
+      "cells": 56,
+      "ratio_mismatches": [],
+      "pass": true
+    },
+    "R2": {
+      "tools": {
+        "magic": "8.3.105",
+        "netgen": "1.5.133"
+      },
+      "tech_sha256_ok": true,
+      "pass": true
+    },
+    "R3_planted": [
+      "locali",
+      4710,
+      1020,
+      4880,
+      1190,
+      null
+    ],
+    "R3_drc_planted_errors": 32,
+    "R3_messages": [
+      "Local interconnect minimum area < 0.0561um^2 (li.6)",
+      "Local interconnect spacing < 0.17um (li.3)"
+    ],
+    "R3": true,
+    "R4_lvs_match_with_planted_swap": false,
+    "R4": true
+  },
+  "checks_pass": true,
+  "Q1": "LAYOUTS_CLEAN",
+  "Q2": {
+    "S4md": {
+      "groups": 2,
+      "footprint_le": 2,
+      "layout_le": 0,
+      "footprint_range": [
+        0.7852448131026973,
+        0.7852448131026973
+      ],
+      "layout_range": [
+        0.9199862637362638,
+        0.9199862637362638
+      ],
+      "label": "LAYOUT_CHANGES_SIDE_2",
+      "changed": [
+        "linear|0.3:0.785->0.920",
+        "nonlinear|0.3:0.785->0.920"
+      ],
+      "S1_with_taps_range": [
+        0.9195926025194318,
+        0.9195926025194318
+      ],
+      "S1_changes_against_layout": []
+    }
+  },
+  "decided": false
+}

@@ -98,3 +98,15 @@ The decisions are made only if R1-R4 pass.
 - W and L are snapped to 5 nm. A device of f fingers can differ from its design width by up to f x 2.5 nm.
 
 ## Record (after the freeze)
+
+### Amendment 1 (2026-12-05, after the first main run; no decision was made from that run)
+- **First main run.** `results/S4s_20261205_2242`: all 56 cells got a verified layout, but the gate failed at R3, so the run made no decisions (`decided: false`).
+- **Cause.** The control found no place to plant its rectangle in the first layout (c00). The frozen rule looked only to the left and right of li shapes of X, at their bottom edge, and every such place in c00 lay within 0.17 um of another li shape. A control that cannot plant its error says nothing about the DRC. The rule was too narrow; this is a fault of the control, not of the checks it tests.
+- **Change.**
+  - R3 plants a 0.17 um li square 0.10 um from the first li shape (in sorted order) that has room beside, above or below it, inside the cell, at least 0.17 um from every other li-plane shape.
+  - R3 passes if the DRC of the abutment array reports li.3 in every layout.
+  - R4 (X and Y swapped at one divider) likewise runs on every layout.
+  - Both controls now cover every layout instead of the first one only, which is stronger than the frozen check.
+- **Tried before the rerun.** The amended search was tried on the 56 layouts of the first run, rebuilt from their stored variants (W and H reproduced). It found a place in every one.
+- **Known.** The first run printed its Q2 lines, the same as the device-placement areas listed above in every set. Nothing else in the plan, the code or the criteria changed, and the layouts are deterministic.
+- **Rerun.** A smoke run and a main run with the amended script; the hashes are in their `run_info.json`.

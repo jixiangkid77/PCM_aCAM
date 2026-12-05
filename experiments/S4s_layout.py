@@ -119,31 +119,36 @@ def cell_job(args):
     rec.update({"clean": True, "variant": best["key"], "variant_fields": best["variant"], "w_nm": res["w"],
                 "h_nm": res["h"], "area_um2": res["w"] * res["h"] / 1e6, "dir": best["dir"],
                 "drawn": drawn_vs_design(res, sizes)})
+    res["_dir"] = best["dir"]
+    rec["controls"] = controls(name, res, Path(work) / "controls")
     return rec, res
 
 
-def controls(name: str, res: dict, work: Path, log) -> dict:
-    """R3, R4: the checks find a planted error. R3 adds a li rectangle 0.10 um from a li shape of another net;
-    R4 swaps X and Y at one divider in the reference netlist."""
-    from pcm_acam.sky130_layout.verify import labels_for
-    out = {}
-    d3 = work / "control_drc"
-    d3.mkdir(parents=True, exist_ok=True)
+def plant_site(res: dict):
+    """A 0.17 um li square 0.10 um from one li shape and at least 0.17 um from every other li-plane shape, inside the
+    cell: beside, above or below the first li shape (sorted by position) that has room. None if there is none."""
     plane = [s for s in res["shapes"] if s.layer in geom.PLANE["li"]]
 
     def gap(r, s):
         return max(s.x0 - r.x1, r.x0 - s.x1, s.y0 - r.y1, r.y0 - s.y1)
 
-    bad = None
-    for a in sorted((s for s in plane if s.layer == "locali" and s.net == "X"), key=lambda s: (s.x0, s.y0)):
-        for r in (geom.Rect("locali", a.x1 + 100, a.y0, a.x1 + 270, a.y0 + 170, None),
-                  geom.Rect("locali", a.x0 - 270, a.y0, a.x0 - 100, a.y0 + 170, None)):
+    for a in sorted((s for s in plane if s.layer == "locali"), key=lambda s: (s.x0, s.y0, s.x1, s.y1)):
+        for (x0, y0) in ((a.x1 + 100, a.y0), (a.x0 - 270, a.y0), (a.x0, a.y1 + 100), (a.x0, a.y0 - 270)):
+            r = geom.Rect("locali", x0, y0, x0 + 170, y0 + 170, None)
             inside = 85 <= r.x0 and r.x1 <= res["w"] - 85 and 85 <= r.y0 and r.y1 <= res["h"] - 85
-            if inside and all(gap(r, s) >= 170 for s in plane if s is not a) and gap(r, a) == 100:
-                bad = r
-                break
-        if bad:
-            break
+            if inside and gap(r, a) == 100 and all(gap(r, s) >= 170 for s in plane if s is not a):
+                return r
+    return None
+
+
+def controls(name: str, res: dict, work: Path) -> dict:
+    """R3, R4 for one layout: the checks find a planted error. R3 plants a li square 0.10 um from a li shape and runs
+    the DRC of the abutment array; R4 swaps X and Y at one divider in the reference netlist and runs LVS."""
+    from pcm_acam.sky130_layout.verify import labels_for
+    out = {}
+    d3 = work / "control_drc"
+    d3.mkdir(parents=True, exist_ok=True)
+    bad = plant_site(res)
     out["R3_planted"] = list(bad) if bad else None
     shapes = res["shapes"] + ([bad] if bad else [])
     magic_io.write_cell(TECH, d3, name, shapes, labels_for(res))
@@ -167,7 +172,6 @@ def controls(name: str, res: dict, work: Path, log) -> dict:
     ok, _, _ = magic_io.run_lvs(d4, name, f"{name}.spice", f"{name}_ref.spice")
     out["R4_lvs_match_with_planted_swap"] = ok
     out["R4"] = not ok
-    log(f"controls: R3 DRC finds {n} errors ({out['R3_messages']}); R4 planted swap matched={ok}")
     return out
 
 
@@ -226,16 +230,19 @@ def main() -> int:
         for rec, res in ex.map(cell_job, jobs):
             records[rec["cell"]] = rec
             if res is not None:
-                res["_dir"] = rec["dir"]
                 layouts[rec["cell"]] = res
             log(f"{rec['name']} {rec['cell']}: clean={rec['clean']} area={rec.get('area_um2')} "
                 f"{rec.get('variant')} routed {len(rec['tried'])} of {rec['variants']} ({rec['seconds']} s)")
 
-    # Controls on the first cell with a layout
-    first = next((ks for ks in cells if ks in layouts), None)
-    if first is not None:
-        checks.update(controls(names[first], layouts[first], work / "controls", log))
-    checks_pass = checks["R1"]["pass"] and checks["R2"]["pass"] and checks.get("R3") and checks.get("R4")
+    # Controls on every layout (amendment 1)
+    ctl = {ks: records[ks]["controls"] for ks in cells if records[ks].get("clean")}
+    checks["R3"] = bool(ctl) and all(c["R3"] for c in ctl.values())
+    checks["R4"] = bool(ctl) and all(c["R4"] for c in ctl.values())
+    checks["R3_failed_cells"] = [names[k] for k, c in ctl.items() if not c["R3"]]
+    checks["R4_failed_cells"] = [names[k] for k, c in ctl.items() if not c["R4"]]
+    log(f"controls on {len(ctl)} layouts: R3 {checks['R3']} {checks['R3_failed_cells']}; "
+        f"R4 {checks['R4']} {checks['R4_failed_cells']}")
+    checks_pass = checks["R1"]["pass"] and checks["R2"]["pass"] and checks["R3"] and checks["R4"]
 
     # Outputs of the chosen layouts
     cdir = out / "cells"

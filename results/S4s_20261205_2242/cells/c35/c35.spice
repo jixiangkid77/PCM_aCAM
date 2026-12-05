@@ -1,0 +1,12 @@
+* NGSPICE file created from c35.ext - technology: sky130A
+
+.subckt c35 VGND VPWR ML DL X Y SLLO SLHI VPB VNB
+X0 a_234_21# Y VPWR VPB sky130_fd_pr__pfet_01v8 w=420000u l=4e+06u
+X1 a_234_21# Y VGND VNB sky130_fd_pr__nfet_01v8 w=1.415e+06u l=210000u
+X2 Y DL VGND VNB sky130_fd_pr__nfet_01v8 w=1.33e+06u l=475000u
+X3 VGND DL X VNB sky130_fd_pr__nfet_01v8 w=1.33e+06u l=475000u
+X4 VGND Y a_234_21# VNB sky130_fd_pr__nfet_01v8 w=1.415e+06u l=210000u
+X5 ML X VGND VNB sky130_fd_pr__nfet_01v8_lvt w=1.33e+06u l=475000u
+X6 VGND a_234_21# ML VNB sky130_fd_pr__nfet_01v8_lvt w=1.33e+06u l=475000u
+.ends
+
