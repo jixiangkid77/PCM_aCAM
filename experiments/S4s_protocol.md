@@ -276,3 +276,42 @@ The decisions are made only if R1-R4 pass.
   - 53 of the 56 areas equal the smallest device placement of the family. The run therefore shows that these placements route and pass the checks; it does not explore other layout styles.
   - The 32 side changes rest on five distinct designs, and one other layout of c06 would move 27 of them.
   - Not in these numbers: the PCM devices (not drawn; they could set the area of the smallest cells), parasitics (neither extracted nor simulated) and the array periphery.
+
+### Audit of amendment 2 (two independent reviews; each finding checked)
+- Review A2 (code, rules and verification of amendment 2) and review B2 (blind recomputation of run 0007, then interpretation) read commit c9f0c69 and changed no file.
+- B2 hashed its blind results (SHA-256 7945d2b14a0b67c4fa3e2a39cc2775b26f293dfb534fccfab9bb26f224d960d9, 2026-12-06 00:32:26 JST) before it opened the outputs. It reproduced every area, ratio, count, label and list of the run bit for bit; the only difference is c54's design length, a tie it rounded up (1.125 um) and the generator to even (1.120 um), as stated above. It re-ran drc(full) on all 112 arrays (no error), extraction and LVS (56 unique matches without property errors, netlists identical) and its own check of part of the generated-layer rules (the findings of `derived.json`, nothing more).
+- A2 found the 54 unchanged cells identical to run 2250 (layouts, GDS, netlists) and re-checked c17 and c55 with its own DRC script, its own raster check of the generated layers and LVS.
+- While A2 was running, the working-tree copy of `derived.py` was changed for amendment 3 (01:11 JST). A2 reviewed the committed version that the runs used.
+
+| Finding | Source | Check | Effect |
+|---|---|---|---|
+| `derived.py` does not check licon.13 (spacing, no overlap, of NPC to a licon on diff or tap, 0.09 um) or licon.9 (spacing, no overlap, of a poly licon to PSDM, 0.11 um), although both involve the layers amendment 2 set out to check. In the flattened GDS seven kept layouts break licon.13: c01, c03, c25 and c53 (the NPC bridge magic draws between two poly contacts overlaps a diffusion contact), c14 and c15 (0.046 um, corner to corner) and c52 (0.045 um, in the flattened abutment array only, where magic merges the NPC of two cells). A2 re-ran the search of its copy of the frozen code with licon.13 added: c14 and c15 become 15.82 um^2 (+6.3 %), which moves C W14\|linear\|0.3 and I25 model W14\|linear\|0.2 from 0.765 to 0.813. | A2 | Confirmed with my own check of all 56 kept layouts of both runs: licon.13 in exactly these seven cells (and in the old c55), licon.9 nowhere. | Amendment 3 |
+| The docstring of `derived.py` implies that every rule of its tables on layers these cells have is checked. licon.4, 5a, 5c, 6, 7, 8, 8a, 9, 11, 13, 14, 16, 17, ct.4, m1.4, m1.5, via.4a, via.5a, m2.4 and m2.5 were not. | A2 | Confirmed. | Amendment 3 checks them. |
+| lvtn.10 counts LVTN that only touches the n-well; the rule excludes coincident edges. No LVTN here is closer than 0.445 um to the n-well, and lvtn.10, n/psd.11 and lvtn.14 never apply in these layouts. | A2 | Confirmed. | Amendment 3: LVTN that overlaps the n-well. |
+| `lvs_pass` accepts a report in which netgen altered the pin lists to match. All 56 reports say "Cell pin lists are equivalent." | A2 | Confirmed. | Amendment 3 requires that line. |
+| R5 covers npc.2 and n/psd.1 only. | A2 | Confirmed. | Amendment 3 adds licon.13. |
+| "An LVS unique match": 42 of the 56 reports first say "Netlists match with 1 symmetry" (identical parallel fingers); all end with "Circuits match uniquely.". "R5 found the three expected findings": four entries in three cells. The c17 sliver crosses the tap column 0.76 um below its n+ tap. | A2 | Confirmed. | Wording |
+| The Reading says "The linear-read groups stay above 1". Only the isothermal ones do; the C and G linear-read groups at 0.1 LSB are 0.513-0.636. | B2 | Confirmed. | Reading of amendment 3 |
+| "Within each role larger cells pack better" holds for U (rank correlation 0.95) and only weakly for M (0.53). "At equal area the M cells pack worse than the U cells" has an exception (M c23 0.687 against U c36 and c46 0.673). In all 35 pairs, however, the U cell packs better than its M cell. | B2 | Confirmed. | Reading of amendment 3 |
+| Margins: "some" should be "all" (1.7-13.0 %, against a packing difference of 19 %). The table's cutoff (15 %) is not stated, and it writes pairs as M/U while the pairs bullet writes U/M. The smallest margin, +1.7 % of c11, is +0.27 um^2, about 45 nm of its height. | B2 | Confirmed. | Reading of amendment 3 |
+| Scope: if the PCM devices, which are not drawn, set a common floor F to the cell area, ratios below 1 can only rise. F >= 15.58 um^2 (0.7 um^2 above the smallest M cell) moves c11/c36 and c15/c46 above 0.80; F >= 16.09 um^2 also moves c11/c37. | B2 | Confirmed. | Reading of amendment 3 |
+| The Reading leaves out the 20 I25 model W15 groups (0.648; S2 0.681) where all levels are programmed. The S2 line "C at 0.3 LSB" covers only the ten C W15 0.3 LSB groups. "The six above 1 included" means six above 1 in footprint; seven are above 1 in layout. | B2 | Confirmed. | Reading of amendment 3 |
+| The utilisation medians count number-format duplicates and identical layouts. Over the 27 distinct U and 19 distinct M layouts they are 0.766 and 0.647 (ratio 1.18 against 1.19). | B2 | Confirmed. | Reading of amendment 3 |
+| "Why the flattened GDS decides" is one-sided: the hierarchical GDS is also a mask magic writes, and which one reaches a mask depends on whether the array is flattened first. The S2 layouts are not stored. | B2 | Confirmed. The rule was a choice frozen before the rerun; S2 shows the other choice. | Amendment 3 stores the S2 layouts. |
+| `config_used.json` still describes drc(fast), a 1 nm tolerance and DRC plus LVS as "clean". | B2 | Confirmed. The amendments supersede these texts of the frozen config. | None |
+| "One other layout of c06 would move 27 of them" needs c06 at least 7.5 % smaller; 3.6 % smaller moves the 9 I45 groups. | B2 | Confirmed. | Reading of amendment 3 |
+
+### Amendment 3 (2026-12-06, after the audit of amendment 2; before any rerun)
+- **Why.** Amendment 2 was to check the layers magic generates against the sky130 rules. `derived.py` left out licon.13 and licon.9, two rules on NPC and PSDM, and several rules on the contact cuts. Seven kept layouts break licon.13 in the flattened GDS, so the checks again did not establish what Q1 states.
+- **Change.** Only the checks change.
+  1. `derived.py` checks 50 rules: every rule of the npc, n/psd and lvtn tables, and every rule of the other tables that involves NPC, NSDM, PSDM or LVTN (licon.9, licon.13, poly.1b), as far as they apply to these cells; and the size, spacing and enclosure rules of the contact cuts and their spacing to gates and diffusion. Its docstring lists the rules, the rules not checked and why. lvtn.10 applies to LVTN that overlaps the n-well.
+  2. LVS also requires "Cell pin lists are equivalent." in netgen's report.
+  3. R5 also expects licon.13 in the flattened abutment arrays of c01, c14 and c52 of run 2250 (the same layouts as in run 0007).
+  4. The S2 layouts are stored (`cells/<name>/S2/`).
+
+  Nothing else changes.
+- **Known before the rerun.**
+  - With the 50 rules, the kept layouts of run 0007 have findings in the flattened GDS in exactly c01, c03, c14, c15, c25, c52 and c53, all licon.13 (my check of all 56 layouts of both runs). A test layout with one planted error per new rule was found by each rule.
+  - A2's re-search with licon.13 added (its copy of the code of amendment 2): c14 and c15 15.82 um^2 (+6.3 %), c52 28.02 um^2 (+1.4 %, its S2 layout), c53 +0.14 %, c01 +0.13 %, c03 +0.12 %, c25 +0.09 %. If the rerun gives the same, C W14\|linear\|0.3 and I25 model W14\|linear\|0.2 move from 0.765 to 0.813: C becomes LAYOUT_CHANGES_SIDE_1 and I25 model LAYOUT_CHANGES_SIDE_2. S4md linear 0.2 LSB moves from 0.852 to 0.906; its label stays. These changes go against the co-design.
+  - The rules were added because they apply to these layers, whatever their effect; the rerun decides.
+- **Rerun.** A smoke run and a main run of the amended script; the hashes are in their `run_info.json`.

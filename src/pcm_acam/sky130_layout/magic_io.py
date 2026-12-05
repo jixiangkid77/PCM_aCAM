@@ -206,10 +206,12 @@ def run_lvs(workdir, name, layout_sp, ref_sp):
 
 
 def lvs_pass(rep):
-    """A unique match without property errors: netgen's report ends with "Circuits match uniquely." and reports no
-    property error (netgen prints the match line also when it finds property errors)."""
+    """A unique match without property errors and without repaired pin lists: netgen's report ends with "Circuits match
+    uniquely.", reports no property error (netgen prints the match line also when it finds property errors) and says
+    "Cell pin lists are equivalent." (netgen also matches after it has altered the pin lists)."""
     lines = [ln.strip() for ln in rep.splitlines() if ln.strip()]
-    return bool(lines) and lines[-1] == "Circuits match uniquely." and "property error" not in rep.lower()
+    return (bool(lines) and lines[-1] == "Circuits match uniquely." and "property error" not in rep.lower()
+            and "Cell pin lists are equivalent." in rep)
 
 
 def spice_devices(text):

@@ -12,6 +12,8 @@ the smallest layout that passes the checks. U and M cells go through the same co
 Amendment 2 of the protocol: both DRC arrays use drc(full); the layers magic generates are checked in the GDS of both
 arrays (sky130_layout/derived.py; the flattened GDS decides, the hierarchical GDS is the sensitivity S2); LVS passes on
 a unique match without property errors and with the extracted sizes equal to the reference; control R5.
+Amendment 3: derived.py checks every rule on the generated layers and the contact cuts that applies to these cells
+(50 rules); LVS also requires equivalent pin lists; R5 also expects licon.13; the S2 layouts are stored.
 
 Usage (from the repository root):
     python3 experiments/S4s_layout.py --out results/S4s_<YYYYMMDD_HHMM> [--smoke] [--work DIR] [--jobs 2]
@@ -133,7 +135,8 @@ def cell_job(args):
         rec["S2"] = {"clean": b2 is not None, "tried": tried2, "seconds": round(sec2, 1)}
         if b2 is not None:
             rec["S2"].update({"variant": b2["key"], "w_nm": b2["res"]["w"], "h_nm": b2["res"]["h"],
-                              "area_um2": b2["res"]["w"] * b2["res"]["h"] / 1e6})
+                              "area_um2": b2["res"]["w"] * b2["res"]["h"] / 1e6, "dir": b2["dir"]})
+            res["_S2"] = b2["res"]
     res["_dir"] = best["dir"]
     rec["controls"] = controls(name, res, Path(work) / "controls")
     return rec, res
@@ -195,12 +198,18 @@ def controls(name: str, res: dict, work: Path) -> dict:
 R5_CELLS = ROOT / "results" / "S4s_20261205_2250" / "cells"
 R5_EXPECT = {"c55": [("c55_arr:flat", "npc.2"), ("c55_tarr:flat", "npc.2")],
              "c17": [("c17_tarr:flat", "n/psd.1:NSDM")],
-             "c23": [("c23_arr:hier", "npc.2")]}
+             "c23": [("c23_arr:hier", "npc.2")],
+             # amendment 3: licon.13, as NPC overlapping a diffusion contact (c01), NPC 0.046 um from one (c14) and
+             # NPC merged across two cells 0.045 um from one (c52, flattened abutment array only)
+             "c01": [("c01_arr:flat", "licon.13")],
+             "c14": [("c14_arr:flat", "licon.13")],
+             "c52": [("c52_arr:flat", "licon.13")]}
 
 
 def derived_control(work: Path) -> dict:
-    """R5: NPC spacing in c55 (flattened GDS of both arrays), the NSDM sliver in the tap array of c17 (flattened) and
-    NPC spacing across the cell boundary of c23 (hierarchical abutment array) are found again."""
+    """R5: NPC spacing in c55 (flattened GDS of both arrays), the NSDM sliver in the tap array of c17 (flattened), NPC
+    spacing across the cell boundary of c23 (hierarchical abutment array) and licon.13 in c01, c14 and c52 (flattened
+    abutment array) are found again."""
     out = {}
     for name, expect in R5_EXPECT.items():
         wd = work / "control_derived" / name
@@ -306,7 +315,14 @@ def main() -> int:
             d.mkdir()
             title = f"{rec['name']} {ks}  {rec['w_nm'] / 1000:.2f} x {rec['h_nm'] / 1000:.2f} um"
             gds_and_plot(rec["name"], Path(rec["dir"]), d, layouts[ks], title)
-            rec["files"] = sorted(p.name for p in d.iterdir())
+            rec["files"] = sorted(p.name for p in d.iterdir() if p.is_file())
+            if rec.get("S2", {}).get("clean"):
+                d2 = d / "S2"
+                d2.mkdir()
+                r2 = layouts[ks]["_S2"]
+                gds_and_plot(rec["name"], Path(rec["S2"]["dir"]), d2, r2,
+                             f"{rec['name']} S2  {r2['w'] / 1000:.2f} x {r2['h'] / 1000:.2f} um")
+                rec["S2"]["files"] = sorted(p.name for p in d2.iterdir())
         fp = AREA.area(AREA.devices(ks, inv))
         rec["footprint_um2"] = fp
         if rec.get("clean"):
