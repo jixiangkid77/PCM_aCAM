@@ -110,3 +110,69 @@ The decisions are made only if R1-R4 pass.
 - **Tried before the rerun.** The amended search was tried on the 56 layouts of the first run, rebuilt from their stored variants (W and H reproduced). It found a place in every one.
 - **Known.** The first run printed its Q2 lines, the same as the device-placement areas listed above in every set. Nothing else in the plan, the code or the criteria changed, and the layouts are deterministic.
 - **Rerun.** A smoke run and a main run with the amended script; the hashes are in their `run_info.json`.
+
+### Run
+- Amended smoke run `results/S4s_20261205_2250_smoke`, then the amended main run `results/S4s_20261205_2250` (2026-12-05 22:50-22:56 JST, 2 workers, 575 s of cell searches).
+- R1-R4 pass. In all 56 layouts the controls found the planted li error (li.3) and rejected the planted swap.
+- Every cell has the same variant, W and H as in the first main run.
+
+### Decisions
+- **Q1**: LAYOUTS_CLEAN. All 56 cells have a layout with zero DRC errors in both arrays and an LVS unique match.
+- **Q2** (ratio M/U; counts are groups <= 0.80):
+
+| Set | Groups | Footprint | <= 0.80 | Layout | <= 0.80 | Label |
+|---|---|---|---|---|---|---|
+| S4md | 4 | 0.753-0.785 | 4 | 0.852-0.920 | 0 | LAYOUT_CHANGES_SIDE_4 |
+| S4me | 20 | 0.621 | 20 | 0.643 | 20 | LAYOUT_SAME_SIDE |
+| I25 model | 24 | 0.601-0.761 | 24 | 0.648-0.876 | 23 | LAYOUT_CHANGES_SIDE_1 |
+| C | 24 | 0.469-0.956 | 23 | 0.565-1.029 | 23 | LAYOUT_SAME_SIDE |
+| G | 24 | 0.304-0.516 | 24 | 0.403-0.598 | 24 | LAYOUT_SAME_SIDE |
+| C 0.1 LSB | 12 | 0.389-0.525 | 12 | 0.469-0.607 | 12 | LAYOUT_SAME_SIDE |
+| G 0.1 LSB | 2 | 0.470-0.521 | 2 | 0.580-0.636 | 2 | LAYOUT_SAME_SIDE |
+| I25 0.1 LSB | 24 | 0.564-1.491 | 20 | 0.668-1.692 | 2 | LAYOUT_CHANGES_SIDE_18 |
+| I45 0.1 LSB | 12 | 0.543-2.130 | 10 | 0.628-2.257 | 1 | LAYOUT_CHANGES_SIDE_9 |
+
+  The groups that change side:
+  - S4md: all four.
+  - I25 model: W14, nonlinear, 0.2 LSB (0.761 -> 0.876), the S4md pair of that point.
+  - I25 0.1 LSB: the 18 W15 grid-read groups (0.768 -> 0.865).
+  - I45 0.1 LSB: the 9 W15 grid-read groups (0.746 -> 0.830).
+
+  Every change is from <= 0.80 to > 0.80.
+
+### Reported
+- **Cells.**
+  - Area: U 17.47-113.97 um^2, M 14.88-69.15 um^2.
+  - Footprint / area: U 0.673-0.827 (median 0.741), M 0.592-0.714 (median 0.624).
+  - Every kept layout routed at the smallest pMOS height of its variant.
+  - Variants: all U cells D line1; M cells D line1 or stack; N 1-4 fingers; P and the pMOS one finger.
+  - Drawn against design: every length is exact, and every total width is within 5 nm (finger widths on the 5 nm grid).
+- **Ratios.** Every ratio is higher in layout than in footprint, by 0.018-0.201 (a factor 1.025-1.327). By set: S4md +0.099 to +0.135, S4me +0.023, C +0.018 to +0.112, G +0.062 to +0.126, I25 model +0.047 to +0.115.
+- **Pairs.**
+
+| Group | U (cell, um^2) | M (cell, um^2) | Footprint ratio | Layout ratio |
+|---|---|---|---|---|
+| S4md linear, 0.2 LSB | c44, 17.47 | c14, 14.88 | 0.753 | 0.852 |
+| S4md linear and nonlinear, 0.3 LSB | c35, 17.47 | c07, 16.07 | 0.785 | 0.920 |
+| S4md nonlinear, 0.2 LSB | c33, 22.77 | c00, 19.95 | 0.761 | 0.876 |
+| S4me | c39, 29.85 | c23, 19.20 | 0.621 | 0.643 |
+| Failing C group | c29, 28.60 | c03, 29.44 | 0.956 | 1.029 |
+
+- **C and G at 0.2-0.3 LSB.** 47 of 48 groups are <= 0.80 (0.403-0.765); the failing group is 1.029. C at 0.3 LSB: 0.710-0.765.
+- **Isothermal 0.1 LSB (I25, I45).** No ratio changes its side of 1: those below 1 go from 0.543-0.768 to 0.628-0.865, those above from 1.242-2.130 to 1.408-2.257.
+- **S1** (tap columns: 2-5 cells per column, widest cell 13.93 um). Ratios move by at most 0.007 (for example C 0.565-1.029 becomes 0.563-1.031), and no group changes side against its layout ratio.
+
+### Implementation notes (no decision changes)
+- **Cell c22** (M, remap, D 0.3 V, k4, INV_Sn2, 0.84/1) kept its third variant, 17.8352 um^2 (+0.16 %).
+  - Its two smallest variants, 17.8068 um^2, failed the DRC with mcon.2: two mcons 0.08 um apart.
+  - Cause: within one path, the router can place an mcon up and another down on a short met1 hop, because the via-spacing mask is renewed only between paths.
+  - The DRC caught it and the frozen code was not changed. The ten G groups that use c22 would move by at most 0.001.
+- The first main run (gate failed at R3) has the same layouts. It stays in `results/` as the record of amendment 1.
+
+### Reading
+- **Footprint against layout.** The transistor footprint understates small cells more than large ones. Rails, the n-well row, gate contacts and spacing add an area that does not scale with the devices: the footprint is 0.59-0.71 of the layout for the M cells and 0.67-0.83 for the U cells. Every ratio therefore rises in layout.
+- **Level 15 not programmed (S4md, and the I25 W14 groups at 0.2 LSB).** At 0.2-0.3 LSB the co-design needs 0.85-0.92 of the baseline's area in these layouts, above 0.80.
+- **All 16 levels programmed (S4me).** It needs 0.64.
+- **Across temperatures (C and G at 0.2-0.3 LSB).** 47 of 48 groups stay at or below 0.80 (0.40-0.77). In the failing group the co-design cell becomes larger than the baseline (1.029).
+- **0.1 LSB.** The isothermal grid-read groups move above 0.80 (0.83-0.87), and the linear-read groups stay above 1.
+- **Scope.** These are the layouts of one generator, the same for both cells. A hand layout may pack the long devices of the M cells better than this family, which would lower the ratios. The numbers above are what this generator, checked by DRC and LVS, gives.
