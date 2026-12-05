@@ -1,0 +1,5432 @@
+{
+  "rules": [
+    [
+      "npc.1",
+      "width of NPC",
+      0.27
+    ],
+    [
+      "npc.2",
+      "spacing of NPC to NPC",
+      0.27
+    ],
+    [
+      "npc.4",
+      "spacing (no overlap) of NPC to gate",
+      0.09
+    ],
+    [
+      "licon.15",
+      "enclosure of a poly licon by NPC",
+      0.1
+    ],
+    [
+      "n/psd.1",
+      "width of NSDM (PSDM)",
+      0.38
+    ],
+    [
+      "n/psd.2",
+      "spacing of NSDM (PSDM) to NSDM (PSDM)",
+      0.38
+    ],
+    [
+      "n/psd.5a",
+      "enclosure of diff by NSDM (PSDM)",
+      0.125
+    ],
+    [
+      "n/psd.5b",
+      "enclosure of tap by NSDM (PSDM)",
+      0.125
+    ],
+    [
+      "n/psd.7",
+      "spacing of NSDM (PSDM) to diff or tap of the opposite type",
+      0.13
+    ],
+    [
+      "n/psd.8",
+      "NSDM (PSDM) must not overlap diff or tap of the opposite type",
+      0.0
+    ],
+    [
+      "n/psd.9",
+      "diff and tap must be inside the implant of their type",
+      0.0
+    ],
+    [
+      "n/psd.10a",
+      "area of NSDM",
+      0.265
+    ],
+    [
+      "n/psd.10b",
+      "area of PSDM",
+      0.255
+    ],
+    [
+      "n/psd.11",
+      "area of NSDM (PSDM) holes",
+      0.265
+    ],
+    [
+      "lvtn.1a",
+      "width of LVTN",
+      0.38
+    ],
+    [
+      "lvtn.2",
+      "spacing of LVTN to LVTN",
+      0.38
+    ],
+    [
+      "lvtn.3a",
+      "spacing of LVTN to a gate outside it",
+      0.18
+    ],
+    [
+      "lvtn.3b",
+      "spacing of LVTN to a pfet (every direction)",
+      0.235
+    ],
+    [
+      "lvtn.4b",
+      "enclosure of a gate by LVTN",
+      0.18
+    ],
+    [
+      "lvtn.10",
+      "enclosure of LVTN by the n-well, where LVTN meets the n-well",
+      0.38
+    ],
+    [
+      "lvtn.13",
+      "area of LVTN",
+      0.265
+    ],
+    [
+      "lvtn.14",
+      "area of LVTN holes",
+      0.265
+    ],
+    [
+      "licon.1",
+      "size of licon (exact)",
+      0.17
+    ],
+    [
+      "licon.2",
+      "spacing of licon to licon",
+      0.17
+    ],
+    [
+      "ct.1",
+      "size of mcon (exact)",
+      0.17
+    ],
+    [
+      "ct.2",
+      "spacing of mcon to mcon",
+      0.19
+    ],
+    [
+      "via.1a",
+      "size of via (exact)",
+      0.15
+    ],
+    [
+      "via.2",
+      "spacing of via to via",
+      0.17
+    ]
+  ],
+  "summary": {
+    "cells": 56,
+    "lvs_strict_fail": [],
+    "lvs_devices_differ": [],
+    "drc_abut_full_errors": {},
+    "derived_findings": {
+      "c17": {
+        "c17_tarr:hier": [
+          "n/psd.1:NSDM"
+        ],
+        "c17_tarr:flat": [
+          "n/psd.1:NSDM"
+        ]
+      },
+      "c23": {
+        "c23_arr:hier": [
+          "npc.2"
+        ]
+      },
+      "c52": {
+        "c52_arr:hier": [
+          "npc.2"
+        ]
+      },
+      "c55": {
+        "c55_arr:hier": [
+          "npc.2"
+        ],
+        "c55_arr:flat": [
+          "npc.2"
+        ],
+        "c55_tarr:hier": [
+          "npc.2"
+        ],
+        "c55_tarr:flat": [
+          "npc.2"
+        ]
+      }
+    },
+    "derived_min_distance_um": {
+      "c17": {
+        "n/psd.1:NSDM": 0.005
+      },
+      "c23": {
+        "npc.2": 0.21
+      },
+      "c52": {
+        "npc.2": 0.18
+      },
+      "c55": {
+        "npc.2": 0.176
+      }
+    }
+  },
+  "cells": {
+    "c00": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c00_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 41.82,
+            "diff": 69.5792,
+            "tap": 1.435,
+            "poly": 75.7212,
+            "licon": 8.0342,
+            "mcon": 3.6414,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 89.5192,
+            "psdm": 32.3808,
+            "lvtn": 12.1768,
+            "gate": 46.752
+          }
+        },
+        "c00_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 41.82,
+            "diff": 69.5792,
+            "tap": 1.435,
+            "poly": 75.7212,
+            "licon": 8.0342,
+            "mcon": 3.6414,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 88.8464,
+            "psdm": 32.3808,
+            "lvtn": 12.1768,
+            "gate": 46.752
+          }
+        },
+        "c00_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.2,
+            "diff": 69.5792,
+            "tap": 2.1525,
+            "poly": 75.7212,
+            "licon": 8.2365,
+            "mcon": 3.7859,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 90.5264,
+            "psdm": 33.3708,
+            "lvtn": 12.1768,
+            "gate": 46.752
+          }
+        },
+        "c00_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.2,
+            "diff": 69.5792,
+            "tap": 2.1525,
+            "poly": 75.7212,
+            "licon": 8.2365,
+            "mcon": 3.7859,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 89.8536,
+            "psdm": 33.3708,
+            "lvtn": 12.1768,
+            "gate": 46.752
+          }
+        }
+      },
+      "seconds": 1.6
+    },
+    "c01": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c01_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 59.092,
+            "diff": 99.5028,
+            "tap": 1.435,
+            "poly": 119.6868,
+            "licon": 8.0342,
+            "mcon": 3.8148,
+            "via": 0.9,
+            "npc": 7.438,
+            "nsdm": 127.2412,
+            "psdm": 32.3808,
+            "lvtn": 12.1768,
+            "gate": 75.9864
+          }
+        },
+        "c01_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 59.092,
+            "diff": 99.5028,
+            "tap": 1.435,
+            "poly": 119.6868,
+            "licon": 8.0342,
+            "mcon": 3.8148,
+            "via": 0.9,
+            "npc": 7.438,
+            "nsdm": 126.5713,
+            "psdm": 32.3808,
+            "lvtn": 12.1768,
+            "gate": 75.9864
+          }
+        },
+        "c01_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 61.472,
+            "diff": 99.5028,
+            "tap": 2.1525,
+            "poly": 119.6868,
+            "licon": 8.2365,
+            "mcon": 3.9593,
+            "via": 0.9,
+            "npc": 7.438,
+            "nsdm": 128.4648,
+            "psdm": 33.3708,
+            "lvtn": 12.1768,
+            "gate": 75.9864
+          }
+        },
+        "c01_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 61.472,
+            "diff": 99.5028,
+            "tap": 2.1525,
+            "poly": 119.6868,
+            "licon": 8.2365,
+            "mcon": 3.9593,
+            "via": 0.9,
+            "npc": 7.438,
+            "nsdm": 127.7949,
+            "psdm": 33.3708,
+            "lvtn": 12.1768,
+            "gate": 75.9864
+          }
+        }
+      },
+      "seconds": 1.4
+    },
+    "c02": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 8,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c02_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 92.3176,
+            "diff": 289.6466,
+            "tap": 1.435,
+            "poly": 325.6578,
+            "licon": 12.6582,
+            "mcon": 3.8148,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 347.043,
+            "psdm": 31.8072,
+            "lvtn": 12.1768,
+            "gate": 251.739
+          }
+        },
+        "c02_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 92.3176,
+            "diff": 289.6466,
+            "tap": 1.435,
+            "poly": 325.6578,
+            "licon": 12.6582,
+            "mcon": 3.8148,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 345.9497,
+            "psdm": 31.8072,
+            "lvtn": 12.1768,
+            "gate": 251.739
+          }
+        },
+        "c02_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 94.6556,
+            "diff": 289.6466,
+            "tap": 2.1525,
+            "poly": 325.6578,
+            "licon": 12.8605,
+            "mcon": 3.9593,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 349.863,
+            "psdm": 32.7972,
+            "lvtn": 12.1768,
+            "gate": 251.739
+          }
+        },
+        "c02_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 94.6556,
+            "diff": 289.6466,
+            "tap": 2.1525,
+            "poly": 325.6578,
+            "licon": 12.8605,
+            "mcon": 3.9593,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 348.7697,
+            "psdm": 32.7972,
+            "lvtn": 12.1768,
+            "gate": 251.739
+          }
+        }
+      },
+      "seconds": 1.5
+    },
+    "c03": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c03_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 73.1952,
+            "diff": 117.4858,
+            "tap": 1.435,
+            "poly": 129.3,
+            "licon": 9.6526,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 7.438,
+            "nsdm": 122.9568,
+            "psdm": 51.6582,
+            "lvtn": 12.1768,
+            "gate": 89.4642
+          }
+        },
+        "c03_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 73.1952,
+            "diff": 117.4858,
+            "tap": 1.435,
+            "poly": 129.3,
+            "licon": 9.6526,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 7.438,
+            "nsdm": 122.1361,
+            "psdm": 51.6582,
+            "lvtn": 12.1768,
+            "gate": 89.4642
+          }
+        },
+        "c03_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 76.0512,
+            "diff": 117.4858,
+            "tap": 2.1525,
+            "poly": 129.3,
+            "licon": 9.8549,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 7.438,
+            "nsdm": 123.8624,
+            "psdm": 52.6482,
+            "lvtn": 12.1768,
+            "gate": 89.4642
+          }
+        },
+        "c03_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 76.0512,
+            "diff": 117.4858,
+            "tap": 2.1525,
+            "poly": 129.3,
+            "licon": 9.8549,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 7.438,
+            "nsdm": 123.0417,
+            "psdm": 52.6482,
+            "lvtn": 12.1768,
+            "gate": 89.4642
+          }
+        }
+      },
+      "seconds": 1.6
+    },
+    "c04": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c04_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 41.82,
+            "diff": 69.5792,
+            "tap": 1.435,
+            "poly": 75.7212,
+            "licon": 8.0342,
+            "mcon": 3.6414,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 89.5192,
+            "psdm": 32.3808,
+            "lvtn": 12.1768,
+            "gate": 46.752
+          }
+        },
+        "c04_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 41.82,
+            "diff": 69.5792,
+            "tap": 1.435,
+            "poly": 75.7212,
+            "licon": 8.0342,
+            "mcon": 3.6414,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 88.8464,
+            "psdm": 32.3808,
+            "lvtn": 12.1768,
+            "gate": 46.752
+          }
+        },
+        "c04_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.2,
+            "diff": 69.5792,
+            "tap": 2.1525,
+            "poly": 75.7212,
+            "licon": 8.2365,
+            "mcon": 3.7859,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 90.5264,
+            "psdm": 33.3708,
+            "lvtn": 12.1768,
+            "gate": 46.752
+          }
+        },
+        "c04_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.2,
+            "diff": 69.5792,
+            "tap": 2.1525,
+            "poly": 75.7212,
+            "licon": 8.2365,
+            "mcon": 3.7859,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 89.8536,
+            "psdm": 33.3708,
+            "lvtn": 12.1768,
+            "gate": 46.752
+          }
+        }
+      },
+      "seconds": 1.7
+    },
+    "c05": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 8,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c05_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 93.9876,
+            "diff": 295.9746,
+            "tap": 1.435,
+            "poly": 330.7978,
+            "licon": 13.3518,
+            "mcon": 3.8148,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 353.169,
+            "psdm": 31.8072,
+            "lvtn": 18.8038,
+            "gate": 255.799
+          }
+        },
+        "c05_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 93.9876,
+            "diff": 295.9746,
+            "tap": 1.435,
+            "poly": 330.7978,
+            "licon": 13.3518,
+            "mcon": 3.8148,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 352.4817,
+            "psdm": 31.8072,
+            "lvtn": 18.8038,
+            "gate": 255.799
+          }
+        },
+        "c05_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 96.3256,
+            "diff": 295.9746,
+            "tap": 2.1525,
+            "poly": 330.7978,
+            "licon": 13.5541,
+            "mcon": 3.9593,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 355.989,
+            "psdm": 32.7972,
+            "lvtn": 18.8038,
+            "gate": 255.799
+          }
+        },
+        "c05_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 96.3256,
+            "diff": 295.9746,
+            "tap": 2.1525,
+            "poly": 330.7978,
+            "licon": 13.5541,
+            "mcon": 3.9593,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 355.3017,
+            "psdm": 32.7972,
+            "lvtn": 18.8038,
+            "gate": 255.799
+          }
+        }
+      },
+      "seconds": 2.0
+    },
+    "c06": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c06_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 126.9048,
+            "diff": 328.9712,
+            "tap": 1.435,
+            "poly": 366.1492,
+            "licon": 14.2766,
+            "mcon": 3.4102,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 348.3438,
+            "psdm": 86.9704,
+            "lvtn": 18.8038,
+            "gate": 286.492
+          }
+        },
+        "c06_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 126.9048,
+            "diff": 328.9712,
+            "tap": 1.435,
+            "poly": 366.1492,
+            "licon": 14.2766,
+            "mcon": 3.4102,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 346.4298,
+            "psdm": 86.9704,
+            "lvtn": 18.8038,
+            "gate": 286.492
+          }
+        },
+        "c06_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 130.4468,
+            "diff": 328.9712,
+            "tap": 2.1525,
+            "poly": 366.1492,
+            "licon": 14.4789,
+            "mcon": 3.5547,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 348.8576,
+            "psdm": 87.9604,
+            "lvtn": 18.8038,
+            "gate": 286.492
+          }
+        },
+        "c06_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 130.4468,
+            "diff": 328.9712,
+            "tap": 2.1525,
+            "poly": 366.1492,
+            "licon": 14.4789,
+            "mcon": 3.5547,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 346.9436,
+            "psdm": 87.9604,
+            "lvtn": 18.8038,
+            "gate": 286.492
+          }
+        }
+      },
+      "seconds": 2.0
+    },
+    "c07": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c07_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 43.52,
+            "diff": 46.9572,
+            "tap": 1.435,
+            "poly": 60.7236,
+            "licon": 5.7222,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 61.0182,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c07_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 43.52,
+            "diff": 46.9572,
+            "tap": 1.435,
+            "poly": 60.7236,
+            "licon": 5.7222,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 60.7833,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c07_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 45.9,
+            "diff": 46.9572,
+            "tap": 2.1525,
+            "poly": 60.7236,
+            "licon": 5.9245,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 62.1616,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c07_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 45.9,
+            "diff": 46.9572,
+            "tap": 2.1525,
+            "poly": 60.7236,
+            "licon": 5.9245,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 61.9267,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        }
+      },
+      "seconds": 1.8
+    },
+    "c08": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 8,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c08_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 96.6216,
+            "diff": 145.3128,
+            "tap": 1.435,
+            "poly": 174.8124,
+            "licon": 8.7278,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 133.3868,
+            "psdm": 87.4674,
+            "lvtn": 8.3316,
+            "gate": 119.1312
+          }
+        },
+        "c08_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 96.6216,
+            "diff": 145.3128,
+            "tap": 1.435,
+            "poly": 174.8124,
+            "licon": 8.7278,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 132.9576,
+            "psdm": 87.4674,
+            "lvtn": 8.3316,
+            "gate": 119.1312
+          }
+        },
+        "c08_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 100.1776,
+            "diff": 145.3128,
+            "tap": 2.1525,
+            "poly": 174.8124,
+            "licon": 8.9301,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 132.6892,
+            "psdm": 88.3116,
+            "lvtn": 8.3316,
+            "gate": 119.1312
+          }
+        },
+        "c08_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 100.1776,
+            "diff": 145.3128,
+            "tap": 2.1525,
+            "poly": 174.8124,
+            "licon": 8.9301,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 132.26,
+            "psdm": 88.3116,
+            "lvtn": 8.3316,
+            "gate": 119.1312
+          }
+        }
+      },
+      "seconds": 2.0
+    },
+    "c09": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c09_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 131.2564,
+            "diff": 204.1428,
+            "tap": 1.435,
+            "poly": 235.9044,
+            "licon": 10.8086,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 194.6862,
+            "psdm": 86.9704,
+            "lvtn": 8.3316,
+            "gate": 172.8792
+          }
+        },
+        "c09_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 131.2564,
+            "diff": 204.1428,
+            "tap": 1.435,
+            "poly": 235.9044,
+            "licon": 10.8086,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 193.242,
+            "psdm": 86.9704,
+            "lvtn": 8.3316,
+            "gate": 172.8792
+          }
+        },
+        "c09_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 134.7984,
+            "diff": 204.1428,
+            "tap": 2.1525,
+            "poly": 235.9044,
+            "licon": 11.0109,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 195.494,
+            "psdm": 87.9604,
+            "lvtn": 8.3316,
+            "gate": 172.8792
+          }
+        },
+        "c09_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 134.7984,
+            "diff": 204.1428,
+            "tap": 2.1525,
+            "poly": 235.9044,
+            "licon": 11.0109,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 194.0498,
+            "psdm": 87.9604,
+            "lvtn": 8.3316,
+            "gate": 172.8792
+          }
+        }
+      },
+      "seconds": 1.8
+    },
+    "c10": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c10_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 43.52,
+            "diff": 46.9572,
+            "tap": 1.435,
+            "poly": 60.7236,
+            "licon": 5.7222,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 61.0182,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c10_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 43.52,
+            "diff": 46.9572,
+            "tap": 1.435,
+            "poly": 60.7236,
+            "licon": 5.7222,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 60.7833,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c10_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 45.9,
+            "diff": 46.9572,
+            "tap": 2.1525,
+            "poly": 60.7236,
+            "licon": 5.9245,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 62.1616,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c10_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 45.9,
+            "diff": 46.9572,
+            "tap": 2.1525,
+            "poly": 60.7236,
+            "licon": 5.9245,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 61.9267,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        }
+      },
+      "seconds": 1.7
+    },
+    "c11": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c11_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.6224,
+            "diff": 48.8388,
+            "tap": 1.435,
+            "poly": 57.0084,
+            "licon": 6.1846,
+            "mcon": 3.3524,
+            "via": 0.72,
+            "npc": 6.6216,
+            "nsdm": 57.9216,
+            "psdm": 31.8072,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c11_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.6224,
+            "diff": 48.8388,
+            "tap": 1.435,
+            "poly": 57.0084,
+            "licon": 6.1846,
+            "mcon": 3.3524,
+            "via": 0.72,
+            "npc": 6.6216,
+            "nsdm": 57.6867,
+            "psdm": 31.8072,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c11_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 46.9604,
+            "diff": 48.8388,
+            "tap": 2.1525,
+            "poly": 57.0084,
+            "licon": 6.3869,
+            "mcon": 3.4969,
+            "via": 0.72,
+            "npc": 6.6216,
+            "nsdm": 58.97,
+            "psdm": 32.7972,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c11_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 46.9604,
+            "diff": 48.8388,
+            "tap": 2.1525,
+            "poly": 57.0084,
+            "licon": 6.3869,
+            "mcon": 3.4969,
+            "via": 0.72,
+            "npc": 6.6216,
+            "nsdm": 58.7351,
+            "psdm": 32.7972,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        }
+      },
+      "seconds": 2.0
+    },
+    "c12": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c12_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.128,
+            "diff": 153.722,
+            "tap": 1.435,
+            "poly": 166.5108,
+            "licon": 10.115,
+            "mcon": 3.4102,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 187.481,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 125.3592
+          }
+        },
+        "c12_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.128,
+            "diff": 153.722,
+            "tap": 1.435,
+            "poly": 166.5108,
+            "licon": 10.115,
+            "mcon": 3.4102,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 186.0368,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 125.3592
+          }
+        },
+        "c12_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 56.508,
+            "diff": 153.722,
+            "tap": 2.1525,
+            "poly": 166.5108,
+            "licon": 10.3173,
+            "mcon": 3.5547,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 188.6344,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 125.3592
+          }
+        },
+        "c12_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 56.508,
+            "diff": 153.722,
+            "tap": 2.1525,
+            "poly": 166.5108,
+            "licon": 10.3173,
+            "mcon": 3.5547,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 187.1902,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 125.3592
+          }
+        }
+      },
+      "seconds": 1.9
+    },
+    "c13": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 8,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c13_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 67.2676,
+            "diff": 127.5714,
+            "tap": 1.435,
+            "poly": 143.5978,
+            "licon": 10.5774,
+            "mcon": 3.5836,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 160.1361,
+            "psdm": 31.8072,
+            "lvtn": 18.8038,
+            "gate": 94.519
+          }
+        },
+        "c13_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 67.2676,
+            "diff": 127.5714,
+            "tap": 1.435,
+            "poly": 143.5978,
+            "licon": 10.5774,
+            "mcon": 3.5836,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 159.733,
+            "psdm": 31.8072,
+            "lvtn": 18.8038,
+            "gate": 94.519
+          }
+        },
+        "c13_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 69.6056,
+            "diff": 127.5714,
+            "tap": 2.1525,
+            "poly": 143.5978,
+            "licon": 10.7797,
+            "mcon": 3.7281,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 161.2704,
+            "psdm": 32.7972,
+            "lvtn": 18.8038,
+            "gate": 94.519
+          }
+        },
+        "c13_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 69.6056,
+            "diff": 127.5714,
+            "tap": 2.1525,
+            "poly": 143.5978,
+            "licon": 10.7797,
+            "mcon": 3.7281,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 160.8673,
+            "psdm": 32.7972,
+            "lvtn": 18.8038,
+            "gate": 94.519
+          }
+        }
+      },
+      "seconds": 1.7
+    },
+    "c14": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c14_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.0832,
+            "diff": 46.7136,
+            "tap": 1.435,
+            "poly": 55.4988,
+            "licon": 6.1846,
+            "mcon": 3.3524,
+            "via": 0.72,
+            "npc": 7.3116,
+            "nsdm": 55.9096,
+            "psdm": 31.9984,
+            "lvtn": 6.0724,
+            "gate": 30.288
+          }
+        },
+        "c14_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.0832,
+            "diff": 46.7136,
+            "tap": 1.435,
+            "poly": 55.4988,
+            "licon": 6.1846,
+            "mcon": 3.3524,
+            "via": 0.72,
+            "npc": 7.3116,
+            "nsdm": 55.3296,
+            "psdm": 31.9984,
+            "lvtn": 6.0724,
+            "gate": 30.288
+          }
+        },
+        "c14_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 46.4352,
+            "diff": 46.7136,
+            "tap": 2.1525,
+            "poly": 55.4988,
+            "licon": 6.3869,
+            "mcon": 3.4969,
+            "via": 0.72,
+            "npc": 7.3116,
+            "nsdm": 56.958,
+            "psdm": 32.9884,
+            "lvtn": 6.0724,
+            "gate": 30.288
+          }
+        },
+        "c14_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 46.4352,
+            "diff": 46.7136,
+            "tap": 2.1525,
+            "poly": 55.4988,
+            "licon": 6.3869,
+            "mcon": 3.4969,
+            "via": 0.72,
+            "npc": 7.3116,
+            "nsdm": 56.378,
+            "psdm": 32.9884,
+            "lvtn": 6.0724,
+            "gate": 30.288
+          }
+        }
+      },
+      "seconds": 1.8
+    },
+    "c15": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c15_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.0832,
+            "diff": 46.7136,
+            "tap": 1.435,
+            "poly": 55.4988,
+            "licon": 6.1846,
+            "mcon": 3.3524,
+            "via": 0.72,
+            "npc": 7.3116,
+            "nsdm": 55.9096,
+            "psdm": 31.9984,
+            "lvtn": 6.0724,
+            "gate": 30.288
+          }
+        },
+        "c15_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.0832,
+            "diff": 46.7136,
+            "tap": 1.435,
+            "poly": 55.4988,
+            "licon": 6.1846,
+            "mcon": 3.3524,
+            "via": 0.72,
+            "npc": 7.3116,
+            "nsdm": 55.3296,
+            "psdm": 31.9984,
+            "lvtn": 6.0724,
+            "gate": 30.288
+          }
+        },
+        "c15_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 46.4352,
+            "diff": 46.7136,
+            "tap": 2.1525,
+            "poly": 55.4988,
+            "licon": 6.3869,
+            "mcon": 3.4969,
+            "via": 0.72,
+            "npc": 7.3116,
+            "nsdm": 56.958,
+            "psdm": 32.9884,
+            "lvtn": 6.0724,
+            "gate": 30.288
+          }
+        },
+        "c15_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 46.4352,
+            "diff": 46.7136,
+            "tap": 2.1525,
+            "poly": 55.4988,
+            "licon": 6.3869,
+            "mcon": 3.4969,
+            "via": 0.72,
+            "npc": 7.3116,
+            "nsdm": 56.378,
+            "psdm": 32.9884,
+            "lvtn": 6.0724,
+            "gate": 30.288
+          }
+        }
+      },
+      "seconds": 1.6
+    },
+    "c16": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c16_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.268,
+            "diff": 69.0024,
+            "tap": 1.435,
+            "poly": 77.0364,
+            "licon": 7.3406,
+            "mcon": 3.5836,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 87.67,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 47.0736
+          }
+        },
+        "c16_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.268,
+            "diff": 69.0024,
+            "tap": 1.435,
+            "poly": 77.0364,
+            "licon": 7.3406,
+            "mcon": 3.5836,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 86.858,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 47.0736
+          }
+        },
+        "c16_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 46.648,
+            "diff": 69.0024,
+            "tap": 2.1525,
+            "poly": 77.0364,
+            "licon": 7.5429,
+            "mcon": 3.7281,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 88.8936,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 47.0736
+          }
+        },
+        "c16_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 46.648,
+            "diff": 69.0024,
+            "tap": 2.1525,
+            "poly": 77.0364,
+            "licon": 7.5429,
+            "mcon": 3.7281,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 88.0816,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 47.0736
+          }
+        }
+      },
+      "seconds": 1.9
+    },
+    "c17": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 9,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 8,
+      "derived": {
+        "c17_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 98.8988,
+            "diff": 174.2344,
+            "tap": 1.435,
+            "poly": 201.11,
+            "licon": 10.8086,
+            "mcon": 4.2194,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 210.0919,
+            "psdm": 32.1896,
+            "lvtn": 8.3316,
+            "gate": 142.2032
+          }
+        },
+        "c17_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 98.8988,
+            "diff": 174.2344,
+            "tap": 1.435,
+            "poly": 201.11,
+            "licon": 10.8086,
+            "mcon": 4.2194,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 208.987,
+            "psdm": 32.1896,
+            "lvtn": 8.3316,
+            "gate": 142.2032
+          }
+        },
+        "c17_tarr:hier": {
+          "findings": {
+            "n/psd.1:NSDM": [
+              [
+                14.235,
+                1.77,
+                15.34,
+                1.775,
+                0.005
+              ],
+              [
+                14.235,
+                4.465,
+                15.34,
+                4.47,
+                0.005
+              ],
+              [
+                14.235,
+                8.01,
+                15.34,
+                8.015,
+                0.005
+              ],
+              [
+                14.235,
+                10.705,
+                15.34,
+                10.71,
+                0.005
+              ]
+            ]
+          },
+          "area_um2": {
+            "nwell": 101.2648,
+            "diff": 174.2344,
+            "tap": 2.1525,
+            "poly": 201.11,
+            "licon": 11.0109,
+            "mcon": 4.3639,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 212.7923,
+            "psdm": 33.1796,
+            "lvtn": 8.3316,
+            "gate": 142.2032
+          }
+        },
+        "c17_tarr:flat": {
+          "findings": {
+            "n/psd.1:NSDM": [
+              [
+                14.235,
+                1.77,
+                15.34,
+                1.775,
+                0.005
+              ],
+              [
+                14.235,
+                4.465,
+                15.34,
+                4.47,
+                0.005
+              ],
+              [
+                14.235,
+                8.01,
+                15.34,
+                8.015,
+                0.005
+              ],
+              [
+                14.235,
+                10.705,
+                15.34,
+                10.71,
+                0.005
+              ]
+            ]
+          },
+          "area_um2": {
+            "nwell": 101.2648,
+            "diff": 174.2344,
+            "tap": 2.1525,
+            "poly": 201.11,
+            "licon": 11.0109,
+            "mcon": 4.3639,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 211.6874,
+            "psdm": 33.1796,
+            "lvtn": 8.3316,
+            "gate": 142.2032
+          }
+        }
+      },
+      "seconds": 2.0
+    },
+    "c18": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 8,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c18_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 57.8528,
+            "diff": 65.3002,
+            "tap": 1.435,
+            "poly": 82.7652,
+            "licon": 5.491,
+            "mcon": 2.6588,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 67.12,
+            "psdm": 51.2389,
+            "lvtn": 8.3316,
+            "gate": 47.1198
+          }
+        },
+        "c18_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 57.8528,
+            "diff": 65.3002,
+            "tap": 1.435,
+            "poly": 82.7652,
+            "licon": 5.491,
+            "mcon": 2.6588,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 67.12,
+            "psdm": 51.2389,
+            "lvtn": 8.3316,
+            "gate": 47.1198
+          }
+        },
+        "c18_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 60.6808,
+            "diff": 65.3002,
+            "tap": 2.1525,
+            "poly": 82.7652,
+            "licon": 5.6933,
+            "mcon": 2.8033,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 67.6544,
+            "psdm": 52.1334,
+            "lvtn": 8.3316,
+            "gate": 47.1198
+          }
+        },
+        "c18_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 60.6808,
+            "diff": 65.3002,
+            "tap": 2.1525,
+            "poly": 82.7652,
+            "licon": 5.6933,
+            "mcon": 2.8033,
+            "via": 0.54,
+            "npc": 5.476,
+            "nsdm": 67.6544,
+            "psdm": 52.1334,
+            "lvtn": 8.3316,
+            "gate": 47.1198
+          }
+        }
+      },
+      "seconds": 1.6
+    },
+    "c19": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c19_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 43.52,
+            "diff": 46.9572,
+            "tap": 1.435,
+            "poly": 60.7236,
+            "licon": 5.7222,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 61.0182,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c19_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 43.52,
+            "diff": 46.9572,
+            "tap": 1.435,
+            "poly": 60.7236,
+            "licon": 5.7222,
+            "mcon": 3.3524,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 60.7833,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c19_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 45.9,
+            "diff": 46.9572,
+            "tap": 2.1525,
+            "poly": 60.7236,
+            "licon": 5.9245,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 62.1616,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c19_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 45.9,
+            "diff": 46.9572,
+            "tap": 2.1525,
+            "poly": 60.7236,
+            "licon": 5.9245,
+            "mcon": 3.4969,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 61.9267,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        }
+      },
+      "seconds": 1.6
+    },
+    "c20": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c20_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.6224,
+            "diff": 48.8388,
+            "tap": 1.435,
+            "poly": 57.0084,
+            "licon": 6.1846,
+            "mcon": 3.3524,
+            "via": 0.72,
+            "npc": 6.6216,
+            "nsdm": 57.9216,
+            "psdm": 31.8072,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c20_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.6224,
+            "diff": 48.8388,
+            "tap": 1.435,
+            "poly": 57.0084,
+            "licon": 6.1846,
+            "mcon": 3.3524,
+            "via": 0.72,
+            "npc": 6.6216,
+            "nsdm": 57.6867,
+            "psdm": 31.8072,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c20_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 46.9604,
+            "diff": 48.8388,
+            "tap": 2.1525,
+            "poly": 57.0084,
+            "licon": 6.3869,
+            "mcon": 3.4969,
+            "via": 0.72,
+            "npc": 6.6216,
+            "nsdm": 58.97,
+            "psdm": 32.7972,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        },
+        "c20_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 46.9604,
+            "diff": 48.8388,
+            "tap": 2.1525,
+            "poly": 57.0084,
+            "licon": 6.3869,
+            "mcon": 3.4969,
+            "via": 0.72,
+            "npc": 6.6216,
+            "nsdm": 58.7351,
+            "psdm": 32.7972,
+            "lvtn": 8.3316,
+            "gate": 31.2792
+          }
+        }
+      },
+      "seconds": 1.6
+    },
+    "c21": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c21_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 40.596,
+            "diff": 65.9588,
+            "tap": 1.435,
+            "poly": 72.9108,
+            "licon": 7.3406,
+            "mcon": 3.6414,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 86.028,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 44.7192
+          }
+        },
+        "c21_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 40.596,
+            "diff": 65.9588,
+            "tap": 1.435,
+            "poly": 72.9108,
+            "licon": 7.3406,
+            "mcon": 3.6414,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 85.2131,
+            "psdm": 32.3808,
+            "lvtn": 8.3316,
+            "gate": 44.7192
+          }
+        },
+        "c21_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 42.976,
+            "diff": 65.9588,
+            "tap": 2.1525,
+            "poly": 72.9108,
+            "licon": 7.5429,
+            "mcon": 3.7859,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 87.0352,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 44.7192
+          }
+        },
+        "c21_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 42.976,
+            "diff": 65.9588,
+            "tap": 2.1525,
+            "poly": 72.9108,
+            "licon": 7.5429,
+            "mcon": 3.7859,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 86.2203,
+            "psdm": 33.3708,
+            "lvtn": 8.3316,
+            "gate": 44.7192
+          }
+        }
+      },
+      "seconds": 2.3
+    },
+    "c22": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c22_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 47.464,
+            "diff": 57.5028,
+            "tap": 1.435,
+            "poly": 62.6916,
+            "licon": 7.5718,
+            "mcon": 3.5836,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 70.6626,
+            "psdm": 32.3808,
+            "lvtn": 12.1768,
+            "gate": 35.6664
+          }
+        },
+        "c22_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 47.464,
+            "diff": 57.5028,
+            "tap": 1.435,
+            "poly": 62.6916,
+            "licon": 7.5718,
+            "mcon": 3.5836,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 70.3291,
+            "psdm": 32.3808,
+            "lvtn": 12.1768,
+            "gate": 35.6664
+          }
+        },
+        "c22_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 49.844,
+            "diff": 57.5028,
+            "tap": 2.1525,
+            "poly": 62.6916,
+            "licon": 7.7741,
+            "mcon": 3.7281,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 73.1588,
+            "psdm": 33.3708,
+            "lvtn": 12.1768,
+            "gate": 35.6664
+          }
+        },
+        "c22_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 49.844,
+            "diff": 57.5028,
+            "tap": 2.1525,
+            "poly": 62.6916,
+            "licon": 7.7741,
+            "mcon": 3.7281,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 72.8253,
+            "psdm": 33.3708,
+            "lvtn": 12.1768,
+            "gate": 35.6664
+          }
+        }
+      },
+      "seconds": 2.1
+    },
+    "c23": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 8,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 4,
+      "derived": {
+        "c23_arr:hier": {
+          "findings": {
+            "npc.2": [
+              [
+                7.39,
+                6.805,
+                7.6,
+                7.28,
+                0.21
+              ],
+              [
+                7.39,
+                4.0,
+                7.6,
+                4.475,
+                0.21
+              ],
+              [
+                7.39,
+                1.165,
+                7.6,
+                1.64,
+                0.21
+              ],
+              [
+                7.39,
+                9.64,
+                7.6,
+                10.115,
+                0.21
+              ]
+            ]
+          },
+          "area_um2": {
+            "nwell": 60.9812,
+            "diff": 70.8022,
+            "tap": 1.435,
+            "poly": 81.8604,
+            "licon": 6.647,
+            "mcon": 3.5836,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 66.9186,
+            "psdm": 52.8408,
+            "lvtn": 12.1768,
+            "gate": 49.1526
+          }
+        },
+        "c23_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 60.9812,
+            "diff": 70.8022,
+            "tap": 1.435,
+            "poly": 81.8604,
+            "licon": 6.647,
+            "mcon": 3.5836,
+            "via": 0.9,
+            "npc": 6.0388,
+            "nsdm": 66.9186,
+            "psdm": 52.8408,
+            "lvtn": 12.1768,
+            "gate": 49.1526
+          }
+        },
+        "c23_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 63.8232,
+            "diff": 70.8022,
+            "tap": 2.1525,
+            "poly": 81.8604,
+            "licon": 6.8493,
+            "mcon": 3.7281,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 67.8352,
+            "psdm": 52.3908,
+            "lvtn": 12.1768,
+            "gate": 49.1526
+          }
+        },
+        "c23_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 63.8232,
+            "diff": 70.8022,
+            "tap": 2.1525,
+            "poly": 81.8604,
+            "licon": 6.8493,
+            "mcon": 3.7281,
+            "via": 0.9,
+            "npc": 5.476,
+            "nsdm": 67.8352,
+            "psdm": 52.3908,
+            "lvtn": 12.1768,
+            "gate": 49.1526
+          }
+        }
+      },
+      "seconds": 2.2
+    },
+    "c24": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c24_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 75.0624,
+            "diff": 397.4032,
+            "tap": 1.435,
+            "poly": 359.118,
+            "licon": 26.5302,
+            "mcon": 3.4102,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 443.9878,
+            "psdm": 31.9984,
+            "lvtn": 184.1008,
+            "gate": 313.344
+          }
+        },
+        "c24_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 75.0624,
+            "diff": 397.4032,
+            "tap": 1.435,
+            "poly": 359.118,
+            "licon": 26.5302,
+            "mcon": 3.4102,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 443.3846,
+            "psdm": 31.9984,
+            "lvtn": 184.1008,
+            "gate": 313.344
+          }
+        },
+        "c24_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 77.4144,
+            "diff": 397.4032,
+            "tap": 2.1525,
+            "poly": 359.118,
+            "licon": 26.7325,
+            "mcon": 3.5547,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 443.9652,
+            "psdm": 32.9884,
+            "lvtn": 184.1008,
+            "gate": 313.344
+          }
+        },
+        "c24_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 77.4144,
+            "diff": 397.4032,
+            "tap": 2.1525,
+            "poly": 359.118,
+            "licon": 26.7325,
+            "mcon": 3.5547,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 443.362,
+            "psdm": 32.9884,
+            "lvtn": 184.1008,
+            "gate": 313.344
+          }
+        }
+      },
+      "seconds": 2.1
+    },
+    "c25": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c25_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 76.772,
+            "diff": 414.0474,
+            "tap": 1.435,
+            "poly": 369.285,
+            "licon": 28.8422,
+            "mcon": 3.4102,
+            "via": 1.08,
+            "npc": 8.66,
+            "nsdm": 464.7844,
+            "psdm": 32.3808,
+            "lvtn": 184.1008,
+            "gate": 322.971
+          }
+        },
+        "c25_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 76.772,
+            "diff": 414.0474,
+            "tap": 1.435,
+            "poly": 369.285,
+            "licon": 28.8422,
+            "mcon": 3.4102,
+            "via": 1.08,
+            "npc": 8.66,
+            "nsdm": 464.4277,
+            "psdm": 32.3808,
+            "lvtn": 184.1008,
+            "gate": 322.971
+          }
+        },
+        "c25_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 79.152,
+            "diff": 414.0474,
+            "tap": 2.1525,
+            "poly": 369.285,
+            "licon": 29.0445,
+            "mcon": 3.5547,
+            "via": 1.08,
+            "npc": 8.66,
+            "nsdm": 466.8664,
+            "psdm": 33.3708,
+            "lvtn": 184.1008,
+            "gate": 322.971
+          }
+        },
+        "c25_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 79.152,
+            "diff": 414.0474,
+            "tap": 2.1525,
+            "poly": 369.285,
+            "licon": 29.0445,
+            "mcon": 3.5547,
+            "via": 1.08,
+            "npc": 8.66,
+            "nsdm": 466.5097,
+            "psdm": 33.3708,
+            "lvtn": 184.1008,
+            "gate": 322.971
+          }
+        }
+      },
+      "seconds": 1.9
+    },
+    "c26": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c26_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 84.9732,
+            "diff": 457.6868,
+            "tap": 1.435,
+            "poly": 415.7876,
+            "licon": 29.767,
+            "mcon": 3.5836,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 510.2198,
+            "psdm": 32.1896,
+            "lvtn": 202.0966,
+            "gate": 364.5704
+          }
+        },
+        "c26_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 84.9732,
+            "diff": 457.6868,
+            "tap": 1.435,
+            "poly": 415.7876,
+            "licon": 29.767,
+            "mcon": 3.5836,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 509.1468,
+            "psdm": 32.1896,
+            "lvtn": 202.0966,
+            "gate": 364.5704
+          }
+        },
+        "c26_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 87.3392,
+            "diff": 457.6868,
+            "tap": 2.1525,
+            "poly": 415.7876,
+            "licon": 29.9693,
+            "mcon": 3.7281,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 509.5324,
+            "psdm": 33.1796,
+            "lvtn": 202.0966,
+            "gate": 364.5704
+          }
+        },
+        "c26_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 87.3392,
+            "diff": 457.6868,
+            "tap": 2.1525,
+            "poly": 415.7876,
+            "licon": 29.9693,
+            "mcon": 3.7281,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 508.4594,
+            "psdm": 33.1796,
+            "lvtn": 202.0966,
+            "gate": 364.5704
+          }
+        }
+      },
+      "seconds": 2.2
+    },
+    "c27": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c27_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 78.0224,
+            "diff": 449.609,
+            "tap": 1.435,
+            "poly": 402.9242,
+            "licon": 30.2294,
+            "mcon": 3.4102,
+            "via": 1.26,
+            "npc": 5.9416,
+            "nsdm": 500.5892,
+            "psdm": 31.8072,
+            "lvtn": 202.0966,
+            "gate": 354.9686
+          }
+        },
+        "c27_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 78.0224,
+            "diff": 449.609,
+            "tap": 1.435,
+            "poly": 402.9242,
+            "licon": 30.2294,
+            "mcon": 3.4102,
+            "via": 1.26,
+            "npc": 5.9416,
+            "nsdm": 500.5892,
+            "psdm": 31.8072,
+            "lvtn": 202.0966,
+            "gate": 354.9686
+          }
+        },
+        "c27_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 80.3604,
+            "diff": 449.609,
+            "tap": 2.1525,
+            "poly": 402.9242,
+            "licon": 30.4317,
+            "mcon": 3.5547,
+            "via": 1.26,
+            "npc": 5.9416,
+            "nsdm": 501.2324,
+            "psdm": 32.7972,
+            "lvtn": 202.0966,
+            "gate": 354.9686
+          }
+        },
+        "c27_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 80.3604,
+            "diff": 449.609,
+            "tap": 2.1525,
+            "poly": 402.9242,
+            "licon": 30.4317,
+            "mcon": 3.5547,
+            "via": 1.26,
+            "npc": 5.9416,
+            "nsdm": 501.2324,
+            "psdm": 32.7972,
+            "lvtn": 202.0966,
+            "gate": 354.9686
+          }
+        }
+      },
+      "seconds": 1.8
+    },
+    "c28": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c28_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 93.84,
+            "diff": 676.62,
+            "tap": 1.435,
+            "poly": 615.4572,
+            "licon": 37.6278,
+            "mcon": 3.6414,
+            "via": 1.44,
+            "npc": 6.4816,
+            "nsdm": 741.1144,
+            "psdm": 32.3808,
+            "lvtn": 309.3184,
+            "gate": 558.3648
+          }
+        },
+        "c28_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 93.84,
+            "diff": 676.62,
+            "tap": 1.435,
+            "poly": 615.4572,
+            "licon": 37.6278,
+            "mcon": 3.6414,
+            "via": 1.44,
+            "npc": 6.4816,
+            "nsdm": 741.1144,
+            "psdm": 32.3808,
+            "lvtn": 309.3184,
+            "gate": 558.3648
+          }
+        },
+        "c28_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 96.22,
+            "diff": 676.62,
+            "tap": 2.1525,
+            "poly": 615.4572,
+            "licon": 37.8301,
+            "mcon": 3.7859,
+            "via": 1.44,
+            "npc": 6.4816,
+            "nsdm": 741.4204,
+            "psdm": 33.3708,
+            "lvtn": 309.3184,
+            "gate": 558.3648
+          }
+        },
+        "c28_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 96.22,
+            "diff": 676.62,
+            "tap": 2.1525,
+            "poly": 615.4572,
+            "licon": 37.8301,
+            "mcon": 3.7859,
+            "via": 1.44,
+            "npc": 6.4816,
+            "nsdm": 741.4204,
+            "psdm": 33.3708,
+            "lvtn": 309.3184,
+            "gate": 558.3648
+          }
+        }
+      },
+      "seconds": 2.0
+    },
+    "c29": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c29_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 48.6972,
+            "diff": 127.3544,
+            "tap": 1.435,
+            "poly": 111.7636,
+            "licon": 15.4326,
+            "mcon": 3.4102,
+            "via": 1.08,
+            "npc": 6.8616,
+            "nsdm": 148.8031,
+            "psdm": 31.8072,
+            "lvtn": 51.714,
+            "gate": 82.7944
+          }
+        },
+        "c29_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 48.6972,
+            "diff": 127.3544,
+            "tap": 1.435,
+            "poly": 111.7636,
+            "licon": 15.4326,
+            "mcon": 3.4102,
+            "via": 1.08,
+            "npc": 6.8616,
+            "nsdm": 148.5393,
+            "psdm": 31.8072,
+            "lvtn": 51.714,
+            "gate": 82.7944
+          }
+        },
+        "c29_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 51.0352,
+            "diff": 127.3544,
+            "tap": 2.1525,
+            "poly": 111.7636,
+            "licon": 15.6349,
+            "mcon": 3.5547,
+            "via": 1.08,
+            "npc": 6.8616,
+            "nsdm": 149.3812,
+            "psdm": 32.7972,
+            "lvtn": 51.714,
+            "gate": 82.7944
+          }
+        },
+        "c29_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 51.0352,
+            "diff": 127.3544,
+            "tap": 2.1525,
+            "poly": 111.7636,
+            "licon": 15.6349,
+            "mcon": 3.5547,
+            "via": 1.08,
+            "npc": 6.8616,
+            "nsdm": 149.1173,
+            "psdm": 32.7972,
+            "lvtn": 51.714,
+            "gate": 82.7944
+          }
+        }
+      },
+      "seconds": 2.1
+    },
+    "c30": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c30_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 68.6816,
+            "diff": 262.4824,
+            "tap": 1.435,
+            "poly": 234.5044,
+            "licon": 22.831,
+            "mcon": 3.5836,
+            "via": 1.44,
+            "npc": 5.476,
+            "nsdm": 298.2191,
+            "psdm": 32.1896,
+            "lvtn": 110.0248,
+            "gate": 193.6984
+          }
+        },
+        "c30_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 68.6816,
+            "diff": 262.4824,
+            "tap": 1.435,
+            "poly": 234.5044,
+            "licon": 22.831,
+            "mcon": 3.5836,
+            "via": 1.44,
+            "npc": 5.476,
+            "nsdm": 297.6826,
+            "psdm": 32.1896,
+            "lvtn": 110.0248,
+            "gate": 193.6984
+          }
+        },
+        "c30_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 71.0476,
+            "diff": 262.4824,
+            "tap": 2.1525,
+            "poly": 234.5044,
+            "licon": 23.0333,
+            "mcon": 3.7281,
+            "via": 1.44,
+            "npc": 5.476,
+            "nsdm": 298.4404,
+            "psdm": 33.1796,
+            "lvtn": 110.0248,
+            "gate": 193.6984
+          }
+        },
+        "c30_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 71.0476,
+            "diff": 262.4824,
+            "tap": 2.1525,
+            "poly": 234.5044,
+            "licon": 23.0333,
+            "mcon": 3.7281,
+            "via": 1.44,
+            "npc": 5.476,
+            "nsdm": 297.9039,
+            "psdm": 33.1796,
+            "lvtn": 110.0248,
+            "gate": 193.6984
+          }
+        }
+      },
+      "seconds": 2.0
+    },
+    "c31": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c31_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 73.4812,
+            "diff": 313.4028,
+            "tap": 1.435,
+            "poly": 279.7116,
+            "licon": 25.6054,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 352.9318,
+            "psdm": 32.1896,
+            "lvtn": 128.9516,
+            "gate": 235.8384
+          }
+        },
+        "c31_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 73.4812,
+            "diff": 313.4028,
+            "tap": 1.435,
+            "poly": 279.7116,
+            "licon": 25.6054,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 352.5548,
+            "psdm": 32.1896,
+            "lvtn": 128.9516,
+            "gate": 235.8384
+          }
+        },
+        "c31_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 75.8472,
+            "diff": 313.4028,
+            "tap": 2.1525,
+            "poly": 279.7116,
+            "licon": 25.8077,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 353.3244,
+            "psdm": 33.1796,
+            "lvtn": 128.9516,
+            "gate": 235.8384
+          }
+        },
+        "c31_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 75.8472,
+            "diff": 313.4028,
+            "tap": 2.1525,
+            "poly": 279.7116,
+            "licon": 25.8077,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 352.9474,
+            "psdm": 33.1796,
+            "lvtn": 128.9516,
+            "gate": 235.8384
+          }
+        }
+      },
+      "seconds": 1.9
+    },
+    "c32": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c32_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 80.036,
+            "diff": 385.7028,
+            "tap": 1.435,
+            "poly": 347.67,
+            "licon": 28.3798,
+            "mcon": 3.5836,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 432.1141,
+            "psdm": 32.3808,
+            "lvtn": 165.633,
+            "gate": 299.9088
+          }
+        },
+        "c32_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 80.036,
+            "diff": 385.7028,
+            "tap": 1.435,
+            "poly": 347.67,
+            "licon": 28.3798,
+            "mcon": 3.5836,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 431.3688,
+            "psdm": 32.3808,
+            "lvtn": 165.633,
+            "gate": 299.9088
+          }
+        },
+        "c32_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 82.416,
+            "diff": 385.7028,
+            "tap": 2.1525,
+            "poly": 347.67,
+            "licon": 28.5821,
+            "mcon": 3.7281,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 431.9352,
+            "psdm": 33.3708,
+            "lvtn": 165.633,
+            "gate": 299.9088
+          }
+        },
+        "c32_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 82.416,
+            "diff": 385.7028,
+            "tap": 2.1525,
+            "poly": 347.67,
+            "licon": 28.5821,
+            "mcon": 3.7281,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 431.1899,
+            "psdm": 33.3708,
+            "lvtn": 165.633,
+            "gate": 299.9088
+          }
+        }
+      },
+      "seconds": 1.8
+    },
+    "c33": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c33_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 47.4432,
+            "diff": 93.8164,
+            "tap": 1.435,
+            "poly": 85.8724,
+            "licon": 11.7334,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 110.1864,
+            "psdm": 31.9984,
+            "lvtn": 35.9172,
+            "gate": 58.5016
+          }
+        },
+        "c33_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 47.4432,
+            "diff": 93.8164,
+            "tap": 1.435,
+            "poly": 85.8724,
+            "licon": 11.7334,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 109.647,
+            "psdm": 31.9984,
+            "lvtn": 35.9172,
+            "gate": 58.5016
+          }
+        },
+        "c33_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 49.7952,
+            "diff": 93.8164,
+            "tap": 2.1525,
+            "poly": 85.8724,
+            "licon": 11.9357,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 111.2668,
+            "psdm": 32.9884,
+            "lvtn": 35.9172,
+            "gate": 58.5016
+          }
+        },
+        "c33_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 49.7952,
+            "diff": 93.8164,
+            "tap": 2.1525,
+            "poly": 85.8724,
+            "licon": 11.9357,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 110.7274,
+            "psdm": 32.9884,
+            "lvtn": 35.9172,
+            "gate": 58.5016
+          }
+        }
+      },
+      "seconds": 1.9
+    },
+    "c34": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c34_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 47.4432,
+            "diff": 93.8164,
+            "tap": 1.435,
+            "poly": 85.8724,
+            "licon": 11.7334,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 110.1864,
+            "psdm": 31.9984,
+            "lvtn": 35.9172,
+            "gate": 58.5016
+          }
+        },
+        "c34_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 47.4432,
+            "diff": 93.8164,
+            "tap": 1.435,
+            "poly": 85.8724,
+            "licon": 11.7334,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 109.647,
+            "psdm": 31.9984,
+            "lvtn": 35.9172,
+            "gate": 58.5016
+          }
+        },
+        "c34_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 49.7952,
+            "diff": 93.8164,
+            "tap": 2.1525,
+            "poly": 85.8724,
+            "licon": 11.9357,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 111.2668,
+            "psdm": 32.9884,
+            "lvtn": 35.9172,
+            "gate": 58.5016
+          }
+        },
+        "c34_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 49.7952,
+            "diff": 93.8164,
+            "tap": 2.1525,
+            "poly": 85.8724,
+            "licon": 11.9357,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 110.7274,
+            "psdm": 32.9884,
+            "lvtn": 35.9172,
+            "gate": 58.5016
+          }
+        }
+      },
+      "seconds": 2.1
+    },
+    "c35": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c35_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 42.588,
+            "diff": 66.5972,
+            "tap": 1.435,
+            "poly": 62.4116,
+            "licon": 10.3462,
+            "mcon": 3.5836,
+            "via": 1.08,
+            "npc": 6.36,
+            "nsdm": 77.2608,
+            "psdm": 32.1896,
+            "lvtn": 21.8466,
+            "gate": 38.4104
+          }
+        },
+        "c35_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 42.588,
+            "diff": 66.5972,
+            "tap": 1.435,
+            "poly": 62.4116,
+            "licon": 10.3462,
+            "mcon": 3.5836,
+            "via": 1.08,
+            "npc": 6.36,
+            "nsdm": 77.2608,
+            "psdm": 32.1896,
+            "lvtn": 21.8466,
+            "gate": 38.4104
+          }
+        },
+        "c35_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.954,
+            "diff": 66.5972,
+            "tap": 2.1525,
+            "poly": 62.4116,
+            "licon": 10.5485,
+            "mcon": 3.7281,
+            "via": 1.08,
+            "npc": 6.36,
+            "nsdm": 78.4292,
+            "psdm": 33.1796,
+            "lvtn": 21.8466,
+            "gate": 38.4104
+          }
+        },
+        "c35_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.954,
+            "diff": 66.5972,
+            "tap": 2.1525,
+            "poly": 62.4116,
+            "licon": 10.5485,
+            "mcon": 3.7281,
+            "via": 1.08,
+            "npc": 6.36,
+            "nsdm": 78.4292,
+            "psdm": 33.1796,
+            "lvtn": 21.8466,
+            "gate": 38.4104
+          }
+        }
+      },
+      "seconds": 2.0
+    },
+    "c36": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c36_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 43.1528,
+            "diff": 72.2124,
+            "tap": 1.435,
+            "poly": 67.1844,
+            "licon": 10.3462,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 6.9876,
+            "nsdm": 83.3784,
+            "psdm": 31.8072,
+            "lvtn": 24.7632,
+            "gate": 42.4056
+          }
+        },
+        "c36_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 43.1528,
+            "diff": 72.2124,
+            "tap": 1.435,
+            "poly": 67.1844,
+            "licon": 10.3462,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 6.9876,
+            "nsdm": 83.3784,
+            "psdm": 31.8072,
+            "lvtn": 24.7632,
+            "gate": 42.4056
+          }
+        },
+        "c36_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 45.4908,
+            "diff": 72.2124,
+            "tap": 2.1525,
+            "poly": 67.1844,
+            "licon": 10.5485,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 6.9876,
+            "nsdm": 84.5268,
+            "psdm": 32.7972,
+            "lvtn": 24.7632,
+            "gate": 42.4056
+          }
+        },
+        "c36_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 45.4908,
+            "diff": 72.2124,
+            "tap": 2.1525,
+            "poly": 67.1844,
+            "licon": 10.5485,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 6.9876,
+            "nsdm": 84.5268,
+            "psdm": 32.7972,
+            "lvtn": 24.7632,
+            "gate": 42.4056
+          }
+        }
+      },
+      "seconds": 2.1
+    },
+    "c37": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c37_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.688,
+            "diff": 78.1296,
+            "tap": 1.435,
+            "poly": 73.7388,
+            "licon": 11.0398,
+            "mcon": 3.5836,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 91.7086,
+            "psdm": 31.9984,
+            "lvtn": 30.4336,
+            "gate": 48.096
+          }
+        },
+        "c37_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.688,
+            "diff": 78.1296,
+            "tap": 1.435,
+            "poly": 73.7388,
+            "licon": 11.0398,
+            "mcon": 3.5836,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 91.3142,
+            "psdm": 31.9984,
+            "lvtn": 30.4336,
+            "gate": 48.096
+          }
+        },
+        "c37_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 47.04,
+            "diff": 78.1296,
+            "tap": 2.1525,
+            "poly": 73.7388,
+            "licon": 11.2421,
+            "mcon": 3.7281,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 92.37,
+            "psdm": 32.9884,
+            "lvtn": 30.4336,
+            "gate": 48.096
+          }
+        },
+        "c37_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 47.04,
+            "diff": 78.1296,
+            "tap": 2.1525,
+            "poly": 73.7388,
+            "licon": 11.2421,
+            "mcon": 3.7281,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 91.9756,
+            "psdm": 32.9884,
+            "lvtn": 30.4336,
+            "gate": 48.096
+          }
+        }
+      },
+      "seconds": 2.2
+    },
+    "c38": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c38_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 51.0,
+            "diff": 112.9296,
+            "tap": 1.435,
+            "poly": 100.7628,
+            "licon": 14.5078,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 7.3476,
+            "nsdm": 130.6,
+            "psdm": 32.3808,
+            "lvtn": 41.3138,
+            "gate": 71.4912
+          }
+        },
+        "c38_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 51.0,
+            "diff": 112.9296,
+            "tap": 1.435,
+            "poly": 100.7628,
+            "licon": 14.5078,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 7.3476,
+            "nsdm": 130.6,
+            "psdm": 32.3808,
+            "lvtn": 41.3138,
+            "gate": 71.4912
+          }
+        },
+        "c38_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 53.38,
+            "diff": 112.9296,
+            "tap": 2.1525,
+            "poly": 100.7628,
+            "licon": 14.7101,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 7.3476,
+            "nsdm": 131.6516,
+            "psdm": 33.3708,
+            "lvtn": 41.3138,
+            "gate": 71.4912
+          }
+        },
+        "c38_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 53.38,
+            "diff": 112.9296,
+            "tap": 2.1525,
+            "poly": 100.7628,
+            "licon": 14.7101,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 7.3476,
+            "nsdm": 131.6516,
+            "psdm": 33.3708,
+            "lvtn": 41.3138,
+            "gate": 71.4912
+          }
+        }
+      },
+      "seconds": 2.1
+    },
+    "c39": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c39_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 51.7032,
+            "diff": 127.952,
+            "tap": 1.435,
+            "poly": 111.4868,
+            "licon": 15.895,
+            "mcon": 3.3524,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 151.7273,
+            "psdm": 31.8072,
+            "lvtn": 41.3138,
+            "gate": 81.1352
+          }
+        },
+        "c39_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 51.7032,
+            "diff": 127.952,
+            "tap": 1.435,
+            "poly": 111.4868,
+            "licon": 15.895,
+            "mcon": 3.3524,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 151.2807,
+            "psdm": 31.8072,
+            "lvtn": 41.3138,
+            "gate": 81.1352
+          }
+        },
+        "c39_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.0412,
+            "diff": 127.952,
+            "tap": 2.1525,
+            "poly": 111.4868,
+            "licon": 16.0973,
+            "mcon": 3.4969,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 153.8898,
+            "psdm": 32.7972,
+            "lvtn": 41.3138,
+            "gate": 81.1352
+          }
+        },
+        "c39_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.0412,
+            "diff": 127.952,
+            "tap": 2.1525,
+            "poly": 111.4868,
+            "licon": 16.0973,
+            "mcon": 3.4969,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 153.4432,
+            "psdm": 32.7972,
+            "lvtn": 41.3138,
+            "gate": 81.1352
+          }
+        }
+      },
+      "seconds": 1.9
+    },
+    "c40": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c40_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 53.8096,
+            "diff": 133.1608,
+            "tap": 1.435,
+            "poly": 118.8988,
+            "licon": 15.895,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 7.8684,
+            "nsdm": 154.7256,
+            "psdm": 32.1896,
+            "lvtn": 51.714,
+            "gate": 87.64
+          }
+        },
+        "c40_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 53.8096,
+            "diff": 133.1608,
+            "tap": 1.435,
+            "poly": 118.8988,
+            "licon": 15.895,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 7.8684,
+            "nsdm": 154.7256,
+            "psdm": 32.1896,
+            "lvtn": 51.714,
+            "gate": 87.64
+          }
+        },
+        "c40_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 56.1756,
+            "diff": 133.1608,
+            "tap": 2.1525,
+            "poly": 118.8988,
+            "licon": 16.0973,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 7.8684,
+            "nsdm": 155.7268,
+            "psdm": 33.1796,
+            "lvtn": 51.714,
+            "gate": 87.64
+          }
+        },
+        "c40_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 56.1756,
+            "diff": 133.1608,
+            "tap": 2.1525,
+            "poly": 118.8988,
+            "licon": 16.0973,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 7.8684,
+            "nsdm": 155.7268,
+            "psdm": 33.1796,
+            "lvtn": 51.714,
+            "gate": 87.64
+          }
+        }
+      },
+      "seconds": 2.2
+    },
+    "c41": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c41_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.876,
+            "diff": 166.5328,
+            "tap": 1.435,
+            "poly": 147.2916,
+            "licon": 16.8198,
+            "mcon": 3.179,
+            "via": 1.08,
+            "npc": 6.3376,
+            "nsdm": 191.614,
+            "psdm": 32.3808,
+            "lvtn": 71.7536,
+            "gate": 115.0392
+          }
+        },
+        "c41_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.876,
+            "diff": 166.5328,
+            "tap": 1.435,
+            "poly": 147.2916,
+            "licon": 16.8198,
+            "mcon": 3.179,
+            "via": 1.08,
+            "npc": 6.3376,
+            "nsdm": 191.614,
+            "psdm": 32.3808,
+            "lvtn": 71.7536,
+            "gate": 115.0392
+          }
+        },
+        "c41_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 57.256,
+            "diff": 166.5328,
+            "tap": 2.1525,
+            "poly": 147.2916,
+            "licon": 17.0221,
+            "mcon": 3.3235,
+            "via": 1.08,
+            "npc": 6.3376,
+            "nsdm": 192.5296,
+            "psdm": 33.3708,
+            "lvtn": 71.7536,
+            "gate": 115.0392
+          }
+        },
+        "c41_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 57.256,
+            "diff": 166.5328,
+            "tap": 2.1525,
+            "poly": 147.2916,
+            "licon": 17.0221,
+            "mcon": 3.3235,
+            "via": 1.08,
+            "npc": 6.3376,
+            "nsdm": 192.5296,
+            "psdm": 33.3708,
+            "lvtn": 71.7536,
+            "gate": 115.0392
+          }
+        }
+      },
+      "seconds": 1.9
+    },
+    "c42": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c42_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.264,
+            "diff": 160.6592,
+            "tap": 1.435,
+            "poly": 144.678,
+            "licon": 15.895,
+            "mcon": 3.179,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 185.6208,
+            "psdm": 32.3808,
+            "lvtn": 71.7536,
+            "gate": 112.6848
+          }
+        },
+        "c42_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.264,
+            "diff": 160.6592,
+            "tap": 1.435,
+            "poly": 144.678,
+            "licon": 15.895,
+            "mcon": 3.179,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 185.093,
+            "psdm": 32.3808,
+            "lvtn": 71.7536,
+            "gate": 112.6848
+          }
+        },
+        "c42_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 56.644,
+            "diff": 160.6592,
+            "tap": 2.1525,
+            "poly": 144.678,
+            "licon": 16.0973,
+            "mcon": 3.3235,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 185.9552,
+            "psdm": 33.3708,
+            "lvtn": 71.7536,
+            "gate": 112.6848
+          }
+        },
+        "c42_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 56.644,
+            "diff": 160.6592,
+            "tap": 2.1525,
+            "poly": 144.678,
+            "licon": 16.0973,
+            "mcon": 3.3235,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 185.4274,
+            "psdm": 33.3708,
+            "lvtn": 71.7536,
+            "gate": 112.6848
+          }
+        }
+      },
+      "seconds": 2.2
+    },
+    "c43": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c43_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 65.9776,
+            "diff": 278.8744,
+            "tap": 1.435,
+            "poly": 251.4468,
+            "licon": 22.3686,
+            "mcon": 3.4102,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 316.2919,
+            "psdm": 32.1896,
+            "lvtn": 128.9516,
+            "gate": 211.764
+          }
+        },
+        "c43_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 65.9776,
+            "diff": 278.8744,
+            "tap": 1.435,
+            "poly": 251.4468,
+            "licon": 22.3686,
+            "mcon": 3.4102,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 315.5466,
+            "psdm": 32.1896,
+            "lvtn": 128.9516,
+            "gate": 211.764
+          }
+        },
+        "c43_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 68.3436,
+            "diff": 278.8744,
+            "tap": 2.1525,
+            "poly": 251.4468,
+            "licon": 22.5709,
+            "mcon": 3.5547,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 316.1892,
+            "psdm": 33.1796,
+            "lvtn": 128.9516,
+            "gate": 211.764
+          }
+        },
+        "c43_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 68.3436,
+            "diff": 278.8744,
+            "tap": 2.1525,
+            "poly": 251.4468,
+            "licon": 22.5709,
+            "mcon": 3.5547,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 315.4439,
+            "psdm": 33.1796,
+            "lvtn": 128.9516,
+            "gate": 211.764
+          }
+        }
+      },
+      "seconds": 2.1
+    },
+    "c44": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c44_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 42.588,
+            "diff": 66.5972,
+            "tap": 1.435,
+            "poly": 62.4116,
+            "licon": 10.3462,
+            "mcon": 3.5836,
+            "via": 1.08,
+            "npc": 6.36,
+            "nsdm": 77.2608,
+            "psdm": 32.1896,
+            "lvtn": 21.8466,
+            "gate": 38.4104
+          }
+        },
+        "c44_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 42.588,
+            "diff": 66.5972,
+            "tap": 1.435,
+            "poly": 62.4116,
+            "licon": 10.3462,
+            "mcon": 3.5836,
+            "via": 1.08,
+            "npc": 6.36,
+            "nsdm": 77.2608,
+            "psdm": 32.1896,
+            "lvtn": 21.8466,
+            "gate": 38.4104
+          }
+        },
+        "c44_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.954,
+            "diff": 66.5972,
+            "tap": 2.1525,
+            "poly": 62.4116,
+            "licon": 10.5485,
+            "mcon": 3.7281,
+            "via": 1.08,
+            "npc": 6.36,
+            "nsdm": 78.4292,
+            "psdm": 33.1796,
+            "lvtn": 21.8466,
+            "gate": 38.4104
+          }
+        },
+        "c44_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 44.954,
+            "diff": 66.5972,
+            "tap": 2.1525,
+            "poly": 62.4116,
+            "licon": 10.5485,
+            "mcon": 3.7281,
+            "via": 1.08,
+            "npc": 6.36,
+            "nsdm": 78.4292,
+            "psdm": 33.1796,
+            "lvtn": 21.8466,
+            "gate": 38.4104
+          }
+        }
+      },
+      "seconds": 1.9
+    },
+    "c45": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c45_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 75.818,
+            "diff": 350.2716,
+            "tap": 1.435,
+            "poly": 314.3772,
+            "licon": 26.9926,
+            "mcon": 3.5836,
+            "via": 1.44,
+            "npc": 5.476,
+            "nsdm": 393.4072,
+            "psdm": 31.8072,
+            "lvtn": 147.6812,
+            "gate": 268.4304
+          }
+        },
+        "c45_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 75.818,
+            "diff": 350.2716,
+            "tap": 1.435,
+            "poly": 314.3772,
+            "licon": 26.9926,
+            "mcon": 3.5836,
+            "via": 1.44,
+            "npc": 5.476,
+            "nsdm": 392.8388,
+            "psdm": 31.8072,
+            "lvtn": 147.6812,
+            "gate": 268.4304
+          }
+        },
+        "c45_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 78.156,
+            "diff": 350.2716,
+            "tap": 2.1525,
+            "poly": 314.3772,
+            "licon": 27.1949,
+            "mcon": 3.7281,
+            "via": 1.44,
+            "npc": 5.476,
+            "nsdm": 393.5028,
+            "psdm": 32.7972,
+            "lvtn": 147.6812,
+            "gate": 268.4304
+          }
+        },
+        "c45_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 78.156,
+            "diff": 350.2716,
+            "tap": 2.1525,
+            "poly": 314.3772,
+            "licon": 27.1949,
+            "mcon": 3.7281,
+            "via": 1.44,
+            "npc": 5.476,
+            "nsdm": 392.9344,
+            "psdm": 32.7972,
+            "lvtn": 147.6812,
+            "gate": 268.4304
+          }
+        }
+      },
+      "seconds": 1.8
+    },
+    "c46": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c46_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 43.1528,
+            "diff": 72.2124,
+            "tap": 1.435,
+            "poly": 67.1844,
+            "licon": 10.3462,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 6.9876,
+            "nsdm": 83.3784,
+            "psdm": 31.8072,
+            "lvtn": 24.7632,
+            "gate": 42.4056
+          }
+        },
+        "c46_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 43.1528,
+            "diff": 72.2124,
+            "tap": 1.435,
+            "poly": 67.1844,
+            "licon": 10.3462,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 6.9876,
+            "nsdm": 83.3784,
+            "psdm": 31.8072,
+            "lvtn": 24.7632,
+            "gate": 42.4056
+          }
+        },
+        "c46_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 45.4908,
+            "diff": 72.2124,
+            "tap": 2.1525,
+            "poly": 67.1844,
+            "licon": 10.5485,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 6.9876,
+            "nsdm": 84.5268,
+            "psdm": 32.7972,
+            "lvtn": 24.7632,
+            "gate": 42.4056
+          }
+        },
+        "c46_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 45.4908,
+            "diff": 72.2124,
+            "tap": 2.1525,
+            "poly": 67.1844,
+            "licon": 10.5485,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 6.9876,
+            "nsdm": 84.5268,
+            "psdm": 32.7972,
+            "lvtn": 24.7632,
+            "gate": 42.4056
+          }
+        }
+      },
+      "seconds": 1.9
+    },
+    "c47": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c47_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 47.328,
+            "diff": 91.8096,
+            "tap": 1.435,
+            "poly": 82.2348,
+            "licon": 13.1206,
+            "mcon": 3.5836,
+            "via": 1.08,
+            "npc": 6.3616,
+            "nsdm": 107.34,
+            "psdm": 32.3808,
+            "lvtn": 30.4336,
+            "gate": 55.296
+          }
+        },
+        "c47_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 47.328,
+            "diff": 91.8096,
+            "tap": 1.435,
+            "poly": 82.2348,
+            "licon": 13.1206,
+            "mcon": 3.5836,
+            "via": 1.08,
+            "npc": 6.3616,
+            "nsdm": 107.34,
+            "psdm": 32.3808,
+            "lvtn": 30.4336,
+            "gate": 55.296
+          }
+        },
+        "c47_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 49.708,
+            "diff": 91.8096,
+            "tap": 2.1525,
+            "poly": 82.2348,
+            "licon": 13.3229,
+            "mcon": 3.7281,
+            "via": 1.08,
+            "npc": 6.3616,
+            "nsdm": 108.0556,
+            "psdm": 33.3708,
+            "lvtn": 30.4336,
+            "gate": 55.296
+          }
+        },
+        "c47_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 49.708,
+            "diff": 91.8096,
+            "tap": 2.1525,
+            "poly": 82.2348,
+            "licon": 13.3229,
+            "mcon": 3.7281,
+            "via": 1.08,
+            "npc": 6.3616,
+            "nsdm": 108.0556,
+            "psdm": 33.3708,
+            "lvtn": 30.4336,
+            "gate": 55.296
+          }
+        }
+      },
+      "seconds": 1.9
+    },
+    "c48": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 8,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c48_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 53.788,
+            "diff": 104.9138,
+            "tap": 1.435,
+            "poly": 95.3826,
+            "licon": 13.583,
+            "mcon": 4.2772,
+            "via": 1.44,
+            "npc": 6.1816,
+            "nsdm": 122.3167,
+            "psdm": 32.3808,
+            "lvtn": 30.4336,
+            "gate": 64.923
+          }
+        },
+        "c48_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 53.788,
+            "diff": 104.9138,
+            "tap": 1.435,
+            "poly": 95.3826,
+            "licon": 13.583,
+            "mcon": 4.2772,
+            "via": 1.44,
+            "npc": 6.1816,
+            "nsdm": 122.3167,
+            "psdm": 32.3808,
+            "lvtn": 30.4336,
+            "gate": 64.923
+          }
+        },
+        "c48_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 56.168,
+            "diff": 104.9138,
+            "tap": 2.1525,
+            "poly": 95.3826,
+            "licon": 13.7853,
+            "mcon": 4.4217,
+            "via": 1.44,
+            "npc": 6.1816,
+            "nsdm": 123.4688,
+            "psdm": 33.3708,
+            "lvtn": 30.4336,
+            "gate": 64.923
+          }
+        },
+        "c48_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 56.168,
+            "diff": 104.9138,
+            "tap": 2.1525,
+            "poly": 95.3826,
+            "licon": 13.7853,
+            "mcon": 4.4217,
+            "via": 1.44,
+            "npc": 6.1816,
+            "nsdm": 123.4688,
+            "psdm": 33.3708,
+            "lvtn": 30.4336,
+            "gate": 64.923
+          }
+        }
+      },
+      "seconds": 1.8
+    },
+    "c49": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 6,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c49_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 87.9756,
+            "diff": 606.4008,
+            "tap": 1.435,
+            "poly": 548.1972,
+            "licon": 36.2406,
+            "mcon": 3.4102,
+            "via": 1.08,
+            "npc": 6.85,
+            "nsdm": 669.9818,
+            "psdm": 31.8072,
+            "lvtn": 273.8394,
+            "gate": 493.7832
+          }
+        },
+        "c49_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 87.9756,
+            "diff": 606.4008,
+            "tap": 1.435,
+            "poly": 548.1972,
+            "licon": 36.2406,
+            "mcon": 3.4102,
+            "via": 1.08,
+            "npc": 6.85,
+            "nsdm": 669.6077,
+            "psdm": 31.8072,
+            "lvtn": 273.8394,
+            "gate": 493.7832
+          }
+        },
+        "c49_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 90.3136,
+            "diff": 606.4008,
+            "tap": 2.1525,
+            "poly": 548.1972,
+            "licon": 36.4429,
+            "mcon": 3.5547,
+            "via": 1.08,
+            "npc": 6.85,
+            "nsdm": 671.7498,
+            "psdm": 32.7972,
+            "lvtn": 273.8394,
+            "gate": 493.7832
+          }
+        },
+        "c49_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 90.3136,
+            "diff": 606.4008,
+            "tap": 2.1525,
+            "poly": 548.1972,
+            "licon": 36.4429,
+            "mcon": 3.5547,
+            "via": 1.08,
+            "npc": 6.85,
+            "nsdm": 671.3757,
+            "psdm": 32.7972,
+            "lvtn": 273.8394,
+            "gate": 493.7832
+          }
+        }
+      },
+      "seconds": 1.7
+    },
+    "c50": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c50_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 51.0,
+            "diff": 112.9296,
+            "tap": 1.435,
+            "poly": 100.7628,
+            "licon": 14.5078,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 7.3476,
+            "nsdm": 130.6,
+            "psdm": 32.3808,
+            "lvtn": 41.3138,
+            "gate": 71.4912
+          }
+        },
+        "c50_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 51.0,
+            "diff": 112.9296,
+            "tap": 1.435,
+            "poly": 100.7628,
+            "licon": 14.5078,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 7.3476,
+            "nsdm": 130.6,
+            "psdm": 32.3808,
+            "lvtn": 41.3138,
+            "gate": 71.4912
+          }
+        },
+        "c50_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 53.38,
+            "diff": 112.9296,
+            "tap": 2.1525,
+            "poly": 100.7628,
+            "licon": 14.7101,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 7.3476,
+            "nsdm": 131.6516,
+            "psdm": 33.3708,
+            "lvtn": 41.3138,
+            "gate": 71.4912
+          }
+        },
+        "c50_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 53.38,
+            "diff": 112.9296,
+            "tap": 2.1525,
+            "poly": 100.7628,
+            "licon": 14.7101,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 7.3476,
+            "nsdm": 131.6516,
+            "psdm": 33.3708,
+            "lvtn": 41.3138,
+            "gate": 71.4912
+          }
+        }
+      },
+      "seconds": 1.6
+    },
+    "c51": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c51_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 51.7032,
+            "diff": 127.952,
+            "tap": 1.435,
+            "poly": 111.4868,
+            "licon": 15.895,
+            "mcon": 3.3524,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 151.7273,
+            "psdm": 31.8072,
+            "lvtn": 41.3138,
+            "gate": 81.1352
+          }
+        },
+        "c51_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 51.7032,
+            "diff": 127.952,
+            "tap": 1.435,
+            "poly": 111.4868,
+            "licon": 15.895,
+            "mcon": 3.3524,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 151.2807,
+            "psdm": 31.8072,
+            "lvtn": 41.3138,
+            "gate": 81.1352
+          }
+        },
+        "c51_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.0412,
+            "diff": 127.952,
+            "tap": 2.1525,
+            "poly": 111.4868,
+            "licon": 16.0973,
+            "mcon": 3.4969,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 153.8898,
+            "psdm": 32.7972,
+            "lvtn": 41.3138,
+            "gate": 81.1352
+          }
+        },
+        "c51_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.0412,
+            "diff": 127.952,
+            "tap": 2.1525,
+            "poly": 111.4868,
+            "licon": 16.0973,
+            "mcon": 3.4969,
+            "via": 1.08,
+            "npc": 5.476,
+            "nsdm": 153.4432,
+            "psdm": 32.7972,
+            "lvtn": 41.3138,
+            "gate": 81.1352
+          }
+        }
+      },
+      "seconds": 1.8
+    },
+    "c52": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 4,
+      "derived": {
+        "c52_arr:hier": {
+          "findings": {
+            "npc.2": [
+              [
+                7.66,
+                10.184,
+                7.84,
+                10.736,
+                0.18
+              ],
+              [
+                7.66,
+                4.944,
+                7.84,
+                5.496,
+                0.18
+              ],
+              [
+                7.66,
+                2.344,
+                7.84,
+                2.896,
+                0.18
+              ],
+              [
+                7.66,
+                12.784,
+                7.84,
+                13.336,
+                0.18
+              ]
+            ]
+          },
+          "area_um2": {
+            "nwell": 52.08,
+            "diff": 123.0288,
+            "tap": 1.435,
+            "poly": 109.8252,
+            "licon": 14.5078,
+            "mcon": 3.5836,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 142.5562,
+            "psdm": 31.9984,
+            "lvtn": 46.5178,
+            "gate": 79.5168
+          }
+        },
+        "c52_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 52.08,
+            "diff": 123.0288,
+            "tap": 1.435,
+            "poly": 109.8252,
+            "licon": 14.5078,
+            "mcon": 3.5836,
+            "via": 1.26,
+            "npc": 6.244,
+            "nsdm": 142.5562,
+            "psdm": 31.9984,
+            "lvtn": 46.5178,
+            "gate": 79.5168
+          }
+        },
+        "c52_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.432,
+            "diff": 123.0288,
+            "tap": 2.1525,
+            "poly": 109.8252,
+            "licon": 14.7101,
+            "mcon": 3.7281,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 143.2436,
+            "psdm": 32.9884,
+            "lvtn": 46.5178,
+            "gate": 79.5168
+          }
+        },
+        "c52_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 54.432,
+            "diff": 123.0288,
+            "tap": 2.1525,
+            "poly": 109.8252,
+            "licon": 14.7101,
+            "mcon": 3.7281,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 143.2436,
+            "psdm": 32.9884,
+            "lvtn": 46.5178,
+            "gate": 79.5168
+          }
+        }
+      },
+      "seconds": 2.1
+    },
+    "c53": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c53_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 53.3064,
+            "diff": 138.0512,
+            "tap": 1.435,
+            "poly": 120.5492,
+            "licon": 15.895,
+            "mcon": 3.3524,
+            "via": 1.08,
+            "npc": 9.4228,
+            "nsdm": 162.6073,
+            "psdm": 31.8072,
+            "lvtn": 46.5178,
+            "gate": 89.1608
+          }
+        },
+        "c53_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 53.3064,
+            "diff": 138.0512,
+            "tap": 1.435,
+            "poly": 120.5492,
+            "licon": 15.895,
+            "mcon": 3.3524,
+            "via": 1.08,
+            "npc": 9.4228,
+            "nsdm": 162.2535,
+            "psdm": 31.8072,
+            "lvtn": 46.5178,
+            "gate": 89.1608
+          }
+        },
+        "c53_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 55.6444,
+            "diff": 138.0512,
+            "tap": 2.1525,
+            "poly": 120.5492,
+            "licon": 16.0973,
+            "mcon": 3.4969,
+            "via": 1.08,
+            "npc": 9.4228,
+            "nsdm": 164.8946,
+            "psdm": 32.7972,
+            "lvtn": 46.5178,
+            "gate": 89.1608
+          }
+        },
+        "c53_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 55.6444,
+            "diff": 138.0512,
+            "tap": 2.1525,
+            "poly": 120.5492,
+            "licon": 16.0973,
+            "mcon": 3.4969,
+            "via": 1.08,
+            "npc": 9.4228,
+            "nsdm": 164.5408,
+            "psdm": 32.7972,
+            "lvtn": 46.5178,
+            "gate": 89.1608
+          }
+        }
+      },
+      "seconds": 2.0
+    },
+    "c54": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 0,
+      "derived": {
+        "c54_arr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 62.0572,
+            "diff": 206.2792,
+            "tap": 1.435,
+            "poly": 182.4052,
+            "licon": 20.0566,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 235.9396,
+            "psdm": 31.8072,
+            "lvtn": 81.3888,
+            "gate": 145.4008
+          }
+        },
+        "c54_arr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 62.0572,
+            "diff": 206.2792,
+            "tap": 1.435,
+            "poly": 182.4052,
+            "licon": 20.0566,
+            "mcon": 3.3524,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 235.9396,
+            "psdm": 31.8072,
+            "lvtn": 81.3888,
+            "gate": 145.4008
+          }
+        },
+        "c54_tarr:hier": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 64.3952,
+            "diff": 206.2792,
+            "tap": 2.1525,
+            "poly": 182.4052,
+            "licon": 20.2589,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 236.8176,
+            "psdm": 32.7972,
+            "lvtn": 81.3888,
+            "gate": 145.4008
+          }
+        },
+        "c54_tarr:flat": {
+          "findings": {},
+          "area_um2": {
+            "nwell": 64.3952,
+            "diff": 206.2792,
+            "tap": 2.1525,
+            "poly": 182.4052,
+            "licon": 20.2589,
+            "mcon": 3.4969,
+            "via": 1.26,
+            "npc": 5.476,
+            "nsdm": 236.8176,
+            "psdm": 32.7972,
+            "lvtn": 81.3888,
+            "gate": 145.4008
+          }
+        }
+      },
+      "seconds": 1.9
+    },
+    "c55": {
+      "lvs": {
+        "last_line": "Circuits match uniquely.",
+        "property_error": false,
+        "strict_pass": true,
+        "devices": 7,
+        "devices_equal": true
+      },
+      "drc_abut_full": 0,
+      "drc_abut_full_messages": [],
+      "derived_findings": 64,
+      "derived": {
+        "c55_arr:hier": {
+          "findings": {
+            "npc.2": [
+              [
+                16.74,
+                14.0,
+                17.105,
+                14.015,
+                0.176
+              ],
+              [
+                16.835,
+                13.809,
+                17.01,
+                14.206,
+                0.176
+              ],
+              [
+                7.84,
+                16.345,
+                8.205,
+                16.36,
+                0.176
+              ],
+              [
+                16.835,
+                16.154,
+                17.01,
+                16.551,
+                0.176
+              ],
+              [
+                7.935,
+                16.154,
+                8.11,
+                16.551,
+                0.176
+              ],
+              [
+                16.74,
+                6.225,
+                17.105,
+                6.24,
+                0.176
+              ],
+              [
+                16.835,
+                6.034,
+                17.01,
+                6.431,
+                0.176
+              ],
+              [
+                7.84,
+                14.0,
+                8.205,
+                14.015,
+                0.176
+              ],
+              [
+                7.84,
+                6.225,
+                8.205,
+                6.24,
+                0.176
+              ],
+              [
+                7.935,
+                6.034,
+                8.11,
+                6.431,
+                0.176
+              ],
+              [
+                16.74,
+                3.88,
+                17.105,
+                3.895,
+                0.176
+              ],
+              [
+                16.74,
+                16.345,
+                17.105,
+                16.36,
+                0.176
+              ],
+              [
+                16.835,
+                3.689,
+                17.01,
+                4.086,
+                0.176
+              ],
+              [
+                7.935,
+                3.689,
+                8.11,
+                4.086,
+                0.176
+              ],
+              [
+                7.935,
+                13.809,
+                8.11,
+                14.206,
+                0.176
+              ],
+              [
+                7.84,
+                3.88,
+                8.205,
+                3.895,
+                0.176
+              ]
+            ]
+          },
+          "area_um2": {
+            "nwell": 64.512,
+            "diff": 225.3728,
+            "tap": 1.435,
+            "poly": 200.0948,
+            "licon": 21.4438,
+            "mcon": 3.5836,
+            "via": 1.44,
+            "npc": 7.2436,
+            "nsdm": 256.828,
+            "psdm": 31.9984,
+            "lvtn": 91.1392,
+            "gate": 161.708
+          }
+        },
+        "c55_arr:flat": {
+          "findings": {
+            "npc.2": [
+              [
+                16.74,
+                14.0,
+                17.105,
+                14.015,
+                0.176
+              ],
+              [
+                16.835,
+                13.809,
+                17.01,
+                14.206,
+                0.176
+              ],
+              [
+                7.84,
+                16.345,
+                8.205,
+                16.36,
+                0.176
+              ],
+              [
+                16.835,
+                16.154,
+                17.01,
+                16.551,
+                0.176
+              ],
+              [
+                7.935,
+                16.154,
+                8.11,
+                16.551,
+                0.176
+              ],
+              [
+                16.74,
+                6.225,
+                17.105,
+                6.24,
+                0.176
+              ],
+              [
+                16.835,
+                6.034,
+                17.01,
+                6.431,
+                0.176
+              ],
+              [
+                7.84,
+                14.0,
+                8.205,
+                14.015,
+                0.176
+              ],
+              [
+                7.84,
+                6.225,
+                8.205,
+                6.24,
+                0.176
+              ],
+              [
+                7.935,
+                6.034,
+                8.11,
+                6.431,
+                0.176
+              ],
+              [
+                16.74,
+                3.88,
+                17.105,
+                3.895,
+                0.176
+              ],
+              [
+                16.74,
+                16.345,
+                17.105,
+                16.36,
+                0.176
+              ],
+              [
+                16.835,
+                3.689,
+                17.01,
+                4.086,
+                0.176
+              ],
+              [
+                7.935,
+                3.689,
+                8.11,
+                4.086,
+                0.176
+              ],
+              [
+                7.935,
+                13.809,
+                8.11,
+                14.206,
+                0.176
+              ],
+              [
+                7.84,
+                3.88,
+                8.205,
+                3.895,
+                0.176
+              ]
+            ]
+          },
+          "area_um2": {
+            "nwell": 64.512,
+            "diff": 225.3728,
+            "tap": 1.435,
+            "poly": 200.0948,
+            "licon": 21.4438,
+            "mcon": 3.5836,
+            "via": 1.44,
+            "npc": 7.2436,
+            "nsdm": 256.5206,
+            "psdm": 31.9984,
+            "lvtn": 91.1392,
+            "gate": 161.708
+          }
+        },
+        "c55_tarr:hier": {
+          "findings": {
+            "npc.2": [
+              [
+                17.535,
+                16.154,
+                17.71,
+                16.551,
+                0.176
+              ],
+              [
+                17.44,
+                16.345,
+                17.805,
+                16.36,
+                0.176
+              ],
+              [
+                17.535,
+                3.689,
+                17.71,
+                4.086,
+                0.176
+              ],
+              [
+                7.935,
+                16.154,
+                8.11,
+                16.551,
+                0.176
+              ],
+              [
+                17.535,
+                6.034,
+                17.71,
+                6.431,
+                0.176
+              ],
+              [
+                17.44,
+                6.225,
+                17.805,
+                6.24,
+                0.176
+              ],
+              [
+                7.84,
+                3.88,
+                8.205,
+                3.895,
+                0.176
+              ],
+              [
+                7.84,
+                14.0,
+                8.205,
+                14.015,
+                0.176
+              ],
+              [
+                7.84,
+                6.225,
+                8.205,
+                6.24,
+                0.176
+              ],
+              [
+                7.935,
+                6.034,
+                8.11,
+                6.431,
+                0.176
+              ],
+              [
+                17.44,
+                14.0,
+                17.805,
+                14.015,
+                0.176
+              ],
+              [
+                7.84,
+                16.345,
+                8.205,
+                16.36,
+                0.176
+              ],
+              [
+                17.44,
+                3.88,
+                17.805,
+                3.895,
+                0.176
+              ],
+              [
+                17.535,
+                13.809,
+                17.71,
+                14.206,
+                0.176
+              ],
+              [
+                7.935,
+                3.689,
+                8.11,
+                4.086,
+                0.176
+              ],
+              [
+                7.935,
+                13.809,
+                8.11,
+                14.206,
+                0.176
+              ]
+            ]
+          },
+          "area_um2": {
+            "nwell": 66.864,
+            "diff": 225.3728,
+            "tap": 2.1525,
+            "poly": 200.0948,
+            "licon": 21.6461,
+            "mcon": 3.7281,
+            "via": 1.44,
+            "npc": 7.2436,
+            "nsdm": 257.4048,
+            "psdm": 32.9884,
+            "lvtn": 91.1392,
+            "gate": 161.708
+          }
+        },
+        "c55_tarr:flat": {
+          "findings": {
+            "npc.2": [
+              [
+                17.535,
+                16.154,
+                17.71,
+                16.551,
+                0.176
+              ],
+              [
+                17.44,
+                16.345,
+                17.805,
+                16.36,
+                0.176
+              ],
+              [
+                17.535,
+                3.689,
+                17.71,
+                4.086,
+                0.176
+              ],
+              [
+                7.935,
+                16.154,
+                8.11,
+                16.551,
+                0.176
+              ],
+              [
+                17.535,
+                6.034,
+                17.71,
+                6.431,
+                0.176
+              ],
+              [
+                17.44,
+                6.225,
+                17.805,
+                6.24,
+                0.176
+              ],
+              [
+                7.84,
+                3.88,
+                8.205,
+                3.895,
+                0.176
+              ],
+              [
+                7.84,
+                14.0,
+                8.205,
+                14.015,
+                0.176
+              ],
+              [
+                7.84,
+                6.225,
+                8.205,
+                6.24,
+                0.176
+              ],
+              [
+                7.935,
+                6.034,
+                8.11,
+                6.431,
+                0.176
+              ],
+              [
+                17.44,
+                14.0,
+                17.805,
+                14.015,
+                0.176
+              ],
+              [
+                7.84,
+                16.345,
+                8.205,
+                16.36,
+                0.176
+              ],
+              [
+                17.44,
+                3.88,
+                17.805,
+                3.895,
+                0.176
+              ],
+              [
+                17.535,
+                13.809,
+                17.71,
+                14.206,
+                0.176
+              ],
+              [
+                7.935,
+                3.689,
+                8.11,
+                4.086,
+                0.176
+              ],
+              [
+                7.935,
+                13.809,
+                8.11,
+                14.206,
+                0.176
+              ]
+            ]
+          },
+          "area_um2": {
+            "nwell": 66.864,
+            "diff": 225.3728,
+            "tap": 2.1525,
+            "poly": 200.0948,
+            "licon": 21.6461,
+            "mcon": 3.7281,
+            "via": 1.44,
+            "npc": 7.2436,
+            "nsdm": 257.0974,
+            "psdm": 32.9884,
+            "lvtn": 91.1392,
+            "gate": 161.708
+          }
+        }
+      },
+      "seconds": 1.8
+    }
+  }
+}

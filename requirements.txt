@@ -5,9 +5,11 @@
 #   pip install numpy==2.5.3 scipy==1.18.1 scikit-learn==1.9.1 matplotlib==3.11.2
 # E1-E4 and E6 also need ngspice (the runs used ngspice-42) on the PATH; it is not a
 # Python package and is installed separately. S4s also needs magic 8.3.105 and netgen
-# 1.5.133 on the PATH (Ubuntu 24.04 packages magic and netgen-lvs).
+# 1.5.133 on the PATH (Ubuntu 24.04 packages magic and netgen-lvs); its check of the layers
+# magic generates uses the Python package klayout (the runs used klayout 0.30.14).
 numpy>=2.5.3
 scipy>=1.18.1
 scikit-learn>=1.9.1
 matplotlib>=3.11.2
+klayout>=0.30.14  # S4s: check of the generated layers (sky130_layout/derived.py)
 tzdata  # time-zone data for zoneinfo on Windows (experiments/E0_2_independent_recompute.py)
