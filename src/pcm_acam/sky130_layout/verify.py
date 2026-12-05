@@ -1,7 +1,9 @@
-"""Route a variant, write it, run array DRC, extraction and LVS (used by the search and by tests)."""
+"""Route a variant, write it, run array DRC, the check of the generated layers, extraction and LVS (used by the
+search and by tests)."""
 import time
 from pathlib import Path
 
+from . import derived
 from . import magic_io as magio
 from .cell import assemble
 
@@ -26,7 +28,14 @@ def labels_for(res):
 
 
 def verify(tech, res, name, wd):
-    """DRC of the cell in a 3 x 2 mirrored array with tap columns, extraction and LVS. Returns a dict."""
+    """Checks of one layout (amendment 2 of the S4s protocol):
+    - DRC with drc(full) of two mirrored arrays of four rows: abutment (tap, cell, cell, tap) and taps (tap, cell,
+      tap, cell, tap);
+    - the layers magic generates (NPC, NSDM, PSDM, LVTN, contact cuts) in the GDS of both arrays, flattened and
+      hierarchical (derived.py); the flattened findings decide, the hierarchical ones are recorded;
+    - extraction and LVS: a unique match without property errors, and the extracted devices (model, W, L) equal to
+      the reference devices.
+    Returns a dict."""
     wd = Path(wd)
     wd.mkdir(parents=True, exist_ok=True)
     t = time.time()
@@ -38,12 +47,19 @@ def verify(tech, res, name, wd):
     bb, tb = magio.mag_bbox(shapes), magio.mag_bbox(tap)
     magio.write_array(wd, name + "_arr", name, res["w"], res["h"], bb, name + "_tap", tb)
     magio.write_array(wd, name + "_tarr", name, res["w"], res["h"], bb, name + "_tap", tb, taps_between=True)
-    n1, e1, _ = magio.run_drc(tech, wd, name + "_arr", style="fast")
+    n1, e1, _ = magio.run_drc(tech, wd, name + "_arr", style="full")
     n2, e2, _ = magio.run_drc(tech, wd, name + "_tarr", style="full")
     n_drc, errs = n1 + n2, e1 + e2
+    _, der = derived.check_arrays(tech, wd, [name + "_arr", name + "_tarr"])
+    flat = {k: sorted(v["findings"]) for k, v in der.items() if k.endswith(":flat") and v["findings"]}
+    hier = {k: sorted(v["findings"]) for k, v in der.items() if k.endswith(":hier") and v["findings"]}
+    count = lambda part: sum(len(x) for k, v in der.items() if k.endswith(part) for x in v["findings"].values())  # noqa: E731
     sp, _ = magio.run_extract(tech, wd, name)
     ref = magio.reference_netlist(name, res["devices"])
     (wd / f"{name}_ref.spice").write_text(ref)
     ok, log, rep = magio.run_lvs(wd, name, f"{name}.spice", f"{name}_ref.spice")
-    return {"drc_errors": n_drc, "drc_abut_fast": n1, "drc_taps_full": n2, "drc_list": errs[:20], "lvs_match": ok,
-            "seconds": round(time.time() - t, 1)}
+    same = magio.spice_devices(sp) == magio.spice_devices(ref)
+    return {"drc_errors": n_drc, "drc_abut": n1, "drc_taps": n2, "drc_list": errs[:20],
+            "derived_flat": count(":flat"), "derived_hier": count(":hier"), "derived_flat_rules": flat,
+            "derived_hier_rules": hier, "lvs_unique_no_property_error": ok, "devices_equal": same,
+            "lvs_match": ok and same, "seconds": round(time.time() - t, 1)}

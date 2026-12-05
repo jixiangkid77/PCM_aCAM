@@ -8,7 +8,10 @@ arrays and with netgen LVS against its netlist, and compares the cell areas.
 
 The generator (src/pcm_acam/sky130_layout) and its search are described in experiments/S4s_protocol.md. Per cell it
 enumerates the variants of one floorplan family, routes them in the order of their device-placement area and keeps
-the smallest layout that passes both checks. U and M cells go through the same code with the same settings.
+the smallest layout that passes the checks. U and M cells go through the same code with the same settings.
+Amendment 2 of the protocol: both DRC arrays use drc(full); the layers magic generates are checked in the GDS of both
+arrays (sky130_layout/derived.py; the flattened GDS decides, the hierarchical GDS is the sensitivity S2); LVS passes on
+a unique match without property errors and with the extracted sizes equal to the reference; control R5.
 
 Usage (from the repository root):
     python3 experiments/S4s_layout.py --out results/S4s_<YYYYMMDD_HHMM> [--smoke] [--work DIR] [--jobs 2]
@@ -30,7 +33,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "experiments"))
 
 from pcm_acam.io_utils import environment_info, make_logger, now_jst, sha256_file, write_json  # noqa: E402
-from pcm_acam.sky130_layout import geom, magic_io, plot, search  # noqa: E402
+from pcm_acam.sky130_layout import derived, geom, magic_io, plot, search  # noqa: E402
 import S4r_posthoc_area as AREA  # noqa: E402
 
 CFG_PATH = ROOT / "experiments" / "S4s_config.json"
@@ -99,7 +102,7 @@ def gds_and_plot(name: str, src_dir: Path, dst_dir: Path, res: dict, title: str)
         shutil.copy(src_dir / f, dst_dir / f)
     magic_io.run_magic(TECH, dst_dir, "gds.tcl")
     for f in (f"{name}.spice", f"{name}_ref.spice", "lvs_report.txt", "lvs_setup.tcl", f"drc_{name}_arr.tcl",
-              f"drc_{name}_tarr.tcl", f"drc_{name}_arr.log", f"drc_{name}_tarr.log", "ext.log"):
+              f"drc_{name}_tarr.tcl", f"drc_{name}_arr.log", f"drc_{name}_tarr.log", "ext.log", "derived.json"):
         if (src_dir / f).exists():
             shutil.copy(src_dir / f, dst_dir / f)
     plot.draw(res["shapes"], res["w"], res["h"], dst_dir / f"{name}.png", title)
@@ -119,6 +122,18 @@ def cell_job(args):
     rec.update({"clean": True, "variant": best["key"], "variant_fields": best["variant"], "w_nm": res["w"],
                 "h_nm": res["h"], "area_um2": res["w"] * res["h"] / 1e6, "dir": best["dir"],
                 "drawn": drawn_vs_design(res, sizes)})
+    chk = best["check"]
+    rec["checks_of_kept_layout"] = {k: chk[k] for k in ("drc_abut", "drc_taps", "derived_flat", "derived_hier",
+                                                        "derived_hier_rules", "lvs_unique_no_property_error",
+                                                        "devices_equal")}
+    if chk["derived_hier"]:
+        # S2: the same search, with the hierarchical GDS of both arrays also required to be clean
+        b2, tried2, _, sec2 = search.best_layout(sizes, str(TECH), str(Path(work) / "S2"), name,
+                                                 max_routed=CFG["search"]["max_routed"], hier=True)
+        rec["S2"] = {"clean": b2 is not None, "tried": tried2, "seconds": round(sec2, 1)}
+        if b2 is not None:
+            rec["S2"].update({"variant": b2["key"], "w_nm": b2["res"]["w"], "h_nm": b2["res"]["h"],
+                              "area_um2": b2["res"]["w"] * b2["res"]["h"] / 1e6})
     res["_dir"] = best["dir"]
     rec["controls"] = controls(name, res, Path(work) / "controls")
     return rec, res
@@ -143,7 +158,7 @@ def plant_site(res: dict):
 
 def controls(name: str, res: dict, work: Path) -> dict:
     """R3, R4 for one layout: the checks find a planted error. R3 plants a li square 0.10 um from a li shape and runs
-    the DRC of the abutment array; R4 swaps X and Y at one divider in the reference netlist and runs LVS."""
+    the DRC (drc(full)) of the abutment array; R4 swaps X and Y at one divider in the reference netlist and runs LVS."""
     from pcm_acam.sky130_layout.verify import labels_for
     out = {}
     d3 = work / "control_drc"
@@ -156,7 +171,7 @@ def controls(name: str, res: dict, work: Path) -> dict:
     magic_io.write_cell(TECH, d3, name + "_tap", tap, [])
     magic_io.write_array(d3, name + "_arr", name, res["w"], res["h"], magic_io.mag_bbox(shapes), name + "_tap",
                          magic_io.mag_bbox(tap))
-    n, errs, _ = magic_io.run_drc(TECH, d3, name + "_arr", style="fast")
+    n, errs, _ = magic_io.run_drc(TECH, d3, name + "_arr", style="full")
     out["R3_drc_planted_errors"] = n
     out["R3_messages"] = sorted({e[1] for e in errs})
     out["R3"] = bad is not None and n > 0 and any("li.3" in m for m in out["R3_messages"])
@@ -173,6 +188,37 @@ def controls(name: str, res: dict, work: Path) -> dict:
     out["R4_lvs_match_with_planted_swap"] = ok
     out["R4"] = not ok
     return out
+
+
+# R5 (amendment 2): in the stored layouts of the first amended main run, the check of the generated layers finds what the
+# post hoc checks of that run found (results/S4s_20261205_2250/posthoc_checks).
+R5_CELLS = ROOT / "results" / "S4s_20261205_2250" / "cells"
+R5_EXPECT = {"c55": [("c55_arr:flat", "npc.2"), ("c55_tarr:flat", "npc.2")],
+             "c17": [("c17_tarr:flat", "n/psd.1:NSDM")],
+             "c23": [("c23_arr:hier", "npc.2")]}
+
+
+def derived_control(work: Path) -> dict:
+    """R5: NPC spacing in c55 (flattened GDS of both arrays), the NSDM sliver in the tap array of c17 (flattened) and
+    NPC spacing across the cell boundary of c23 (hierarchical abutment array) are found again."""
+    out = {}
+    for name, expect in R5_EXPECT.items():
+        wd = work / "control_derived" / name
+        wd.mkdir(parents=True, exist_ok=True)
+        for f in (f"{name}.mag", f"{name}_tap.mag", f"{name}_arr.mag", f"{name}_tarr.mag"):
+            shutil.copy(R5_CELLS / name / f, wd / f)
+        _, res = derived.check_arrays(TECH, wd, [name + "_arr", name + "_tarr"])
+        out[name] = {"expected": [f"{a} {r}" for a, r in expect],
+                     "found": {k: sorted(v["findings"]) for k, v in res.items() if v["findings"]},
+                     "pass": all(r in res[a]["findings"] for a, r in expect)}
+    return out
+
+
+def area_s2(rec: dict):
+    """Area of a cell under S2: the S2 layout where the kept layout has hierarchical findings, else the kept one."""
+    if "S2" not in rec:
+        return rec["area_um2"]
+    return rec["S2"]["area_um2"] if rec["S2"]["clean"] else None
 
 
 def main() -> int:
@@ -193,7 +239,7 @@ def main() -> int:
     sha = inputs_sha256()
     write_json(out / "run_info.json", {"experiment": "S4s", "smoke": a.smoke, "start_jst": now_jst().isoformat(
         timespec="seconds"), "environment": environment_info(), "tools": tool_versions(), "sha256": sha,
-        "work_dir": str(work)})
+        "work_dir_name": work.name})
     shutil.copy(CFG_PATH, out / "config_used.json")
 
     # Checks before the layouts
@@ -220,11 +266,16 @@ def main() -> int:
         log("checks R1/R2 failed; no layouts")
         return 1
 
+    ctl5 = derived_control(work)
+    checks["R5"] = all(v["pass"] for v in ctl5.values())
+    checks["R5_detail"] = ctl5
+    log(f"R5 {checks['R5']} " + str({n: v["found"] for n, v in ctl5.items()}))
+
     if a.smoke:
         cells = [c for c in cells if c in CFG["smoke_cells"]]
     names = {ks: f"c{k:02d}" for k, ks in enumerate(sorted({g[r] for g in groups for r in ("U", "M")}))}
     jobs = [(names[ks], ks, sizes_nm(ks, inv), str(work / names[ks])) for ks in cells]
-    log(f"{len(jobs)} cells, {a.jobs} jobs, work {work}")
+    log(f"{len(jobs)} cells, {a.jobs} jobs, work directory {work.name}")
     records, layouts = {}, {}
     with ProcessPoolExecutor(max_workers=a.jobs) as ex:
         for rec, res in ex.map(cell_job, jobs):
@@ -232,7 +283,8 @@ def main() -> int:
             if res is not None:
                 layouts[rec["cell"]] = res
             log(f"{rec['name']} {rec['cell']}: clean={rec['clean']} area={rec.get('area_um2')} "
-                f"{rec.get('variant')} routed {len(rec['tried'])} of {rec['variants']} ({rec['seconds']} s)")
+                f"{rec.get('variant')} routed {len(rec['tried'])} of {rec['variants']} ({rec['seconds']} s)"
+                + (f"; S2 area={rec['S2'].get('area_um2')} {rec['S2'].get('variant')}" if "S2" in rec else ""))
 
     # Controls on every layout (amendment 1)
     ctl = {ks: records[ks]["controls"] for ks in cells if records[ks].get("clean")}
@@ -242,7 +294,7 @@ def main() -> int:
     checks["R4_failed_cells"] = [names[k] for k, c in ctl.items() if not c["R4"]]
     log(f"controls on {len(ctl)} layouts: R3 {checks['R3']} {checks['R3_failed_cells']}; "
         f"R4 {checks['R4']} {checks['R4_failed_cells']}")
-    checks_pass = checks["R1"]["pass"] and checks["R2"]["pass"] and checks["R3"] and checks["R4"]
+    checks_pass = checks["R1"]["pass"] and checks["R2"]["pass"] and checks["R3"] and checks["R4"] and checks["R5"]
 
     # Outputs of the chosen layouts
     cdir = out / "cells"
@@ -275,9 +327,12 @@ def main() -> int:
             continue
         lr = m["area_um2"] / u["area_um2"]
         tr = m["area_with_taps_um2"] / u["area_with_taps_um2"]
+        u2, m2 = area_s2(u), area_s2(m)
+        r2 = m2 / u2 if (u2 is not None and m2 is not None) else None
         grows.append({"set": g["set"], "group": g["group"], "U": g["U"], "M": g["M"], "footprint_ratio": g["ratio"],
                       "layout_ratio": lr, "layout_ratio_with_taps": tr, "footprint_le": g["ratio"] <= thr,
-                      "layout_le": lr <= thr, "with_taps_le": tr <= thr})
+                      "layout_le": lr <= thr, "with_taps_le": tr <= thr, "layout_ratio_S2": r2,
+                      "S2_le": (r2 <= thr) if r2 is not None else None})
     write_json(out / "groups.json", {"groups": grows})
     dec = {"checks": checks, "checks_pass": bool(checks_pass)}
     missing = [ks for ks in cells if not records[ks].get("clean")]
@@ -298,6 +353,13 @@ def main() -> int:
         q2[s]["S1_with_taps_range"] = [min(r["layout_ratio_with_taps"] for r in rows),
                                        max(r["layout_ratio_with_taps"] for r in rows)]
         q2[s]["S1_changes_against_layout"] = tchanged
+        s2 = [r["layout_ratio_S2"] for r in rows if r["layout_ratio_S2"] is not None]
+        q2[s]["S2_range"] = [min(s2), max(s2)] if s2 else None
+        q2[s]["S2_missing"] = [r["group"] for r in rows if r["layout_ratio_S2"] is None]
+        q2[s]["S2_ratio_differs"] = [r["group"] for r in rows if r["layout_ratio_S2"] is not None
+                                     and r["layout_ratio_S2"] != r["layout_ratio"]]
+        q2[s]["S2_changes_against_layout"] = [r["group"] for r in rows if r["S2_le"] is not None
+                                              and r["S2_le"] != r["layout_le"]]
     dec["Q2"] = q2
     dec["decided"] = bool(checks_pass) and not a.smoke
     write_json(out / "decision.json", dec)

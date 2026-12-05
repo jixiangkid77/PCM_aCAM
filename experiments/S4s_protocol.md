@@ -176,3 +176,37 @@ The decisions are made only if R1-R4 pass.
 - **Across temperatures (C and G at 0.2-0.3 LSB).** 47 of 48 groups stay at or below 0.80 (0.40-0.77). In the failing group the co-design cell becomes larger than the baseline (1.029).
 - **0.1 LSB.** The isothermal grid-read groups move above 0.80 (0.83-0.87), and the linear-read groups stay above 1.
 - **Scope.** These are the layouts of one generator, the same for both cells. A hand layout may pack the long devices of the M cells better than this family, which would lower the ratios. The numbers above are what this generator, checked by DRC and LVS, gives.
+
+### Audit of the amended run (two independent reviews; each finding checked)
+- Review A (code, design rules, verification) and review B (blind recomputation, then interpretation) read the repository at commit 00eccfc and changed no file. B hashed its blind results (SHA-256 d2854e9b460c232dd32a4e9c69c151b660560df26e816fb315f8e9940078e593) before it opened the outputs of the run.
+- Both reproduced every number of `decision.json`, `groups.json` and `cells.json` (B bit for bit). B also re-ran magic on all 56 layouts (abutment array with drc(fast) and drc(full), tap array with drc(full)): no error, and the re-extraction gave the stored netlists.
+- Each finding was checked here, the checks with `experiments/S4s_posthoc_checks.py` (`results/S4s_20261205_2250/posthoc_checks`, commit 8a60491):
+
+| Finding | Check | Effect on run 2250 |
+|---|---|---|
+| The LVS pass test is the text "Circuits match uniquely", which netgen also prints with property errors. The W and L tolerance `{w 0.001} {l 0.001}` is relative (0.1 %), not 1 nm as "What is done" 5, the config and `magic_io.py` say. | All 56 reports end with "Circuits match uniquely." and have no property error. In all 56 cells the extracted devices (model, W, L) equal the reference devices. | None |
+| drc(fast) on the abutment array also leaves out the hole and wide-metal rules, not only taps and latch-up. | drc(full) on the 56 abutment arrays: no error. | None |
+| The deck does not check the layers magic generates when it writes GDS: NPC, NSDM, PSDM, LVTN. | Own KLayout check (`sky130_layout/derived.py`) of these layers and the contact cuts against the SkyWater periphery rules, in the hierarchical and the flattened GDS of both arrays. 52 cells: no finding. c55: NPC spacing 0.176 um (npc.2, 0.27 um) in all four GDS. c17: an NSDM sliver 5 nm wide (n/psd.1) where the cell meets the n+ tap of the tap column, in the tap array, both GDS. c23 and c52: NPC 0.21 and 0.18 um apart across the boundary of two cells, in the hierarchical abutment array only. The flattened GDS merges them. Cuts: no finding. | Q1 holds for the deck, but c55 and c17 break these rules: amendment 2. |
+| The Reading: "fixed overhead" does not explain why the six ratios above 1 also rise; "the I25 W14 groups at 0.2 LSB" is overstated; the 0.1 LSB bullet is incomplete; the Scope bullet is one-sided; the margins to 0.80 and the number of distinct cell pairs behind the side changes are missing. | Confirmed against the numbers. | Reading of amendment 2 |
+| Amendment 1, "Known": the first run's Q2 lines equal the placement table in every set. G's upper end is 0.598 in both runs against 0.597 in the table (c22). | Confirmed. | None |
+| "Every length is exact" holds against the length snapped to 5 nm. c54 (1.1225 um) is drawn 1.120 um, a tie rounded to even. | Confirmed. | None |
+| The docstring of `verify.py` says "3 x 2 mirrored array" (the arrays have four rows). The config's `layout.rails` distances are between line centres. | Confirmed. | None |
+| Via spacing within one routed path and diagonal notch fills hold through the DRC, not by construction (c22). | Already in the Record. | None |
+| Latent: a one-finger pMOS tab assumes L >= 0.33 um (an assert). | Every pMOS here has L >= 4 um. | None |
+
+### Amendment 2 (2026-12-06, after the audit; before any rerun)
+- **Why.** Q1 states that every cell has a layout that is clean under the sky130 rules. The deck does not check the layers magic generates. Two kept layouts (c55, c17) break those rules in the flattened arrays, the same geometry the DRC checks. The frozen checks therefore did not establish what Q1 states. The LVS pass test and the DRC style of the abutment array are tightened at the same time; neither changed a result of run 2250.
+- **Change.** Only the checks change. The plan, generator, router, search order, settings and criteria stay as they are.
+  1. A layout passes only if, in addition, the layers magic generates and the contact cuts (`derived.py`, 28 rules) have no finding in the flattened GDS of both arrays.
+  2. Both arrays use drc(full), and so does R3.
+  3. LVS passes only if netgen's report ends with "Circuits match uniquely." without property errors, and the extracted devices (model, W, L) equal the reference devices.
+  4. **R5** (control): in the stored layouts of run 2250 the check finds npc.2 in c55 (flattened GDS, both arrays), n/psd.1 in the tap array of c17 (flattened) and npc.2 in the hierarchical abutment array of c23. The decisions are made only if R1-R5 pass.
+  5. **S2** (sensitivity; no decision): where a kept layout has findings in the hierarchical GDS only, the cell is searched again with the hierarchical GDS of both arrays also clean. S2 reports the group ratios with those areas.
+  6. The run information records the name of the work directory, not its path.
+- **Why the flattened GDS decides.** The DRC runs on the flattened arrays, and the flattened GDS is a mask that magic writes for these layouts. The hierarchical findings come from magic generating NPC cell by cell: two NPC regions of neighbouring cells that are closer than 0.27 um are merged in the flattened GDS, as npc.3 asks, but not in the hierarchical GDS. S2 shows what requiring the hierarchical GDS would change.
+- **Known before the rerun.**
+  - From the post hoc checks above: with the amended checks, the kept layouts of c55 and c17 fail and every other kept layout passes; c23 and c52 go to S2. Their next variants are not known.
+  - A kept area can only grow, or the cell has no layout. Every smaller layout either failed a weaker check or has a lower bound above the old kept area.
+  - c55 is the U of one G group (0.428), and c17 the M of two I25 0.1 LSB groups (1.408, 1.456). A larger c55 lowers that G ratio, and a larger c17 raises those two, so no decision can change unless a cell has no layout.
+  - In S2: c23 is the M of 50 groups (S4me 0.643, C at 0.3 LSB 0.710, I25 model 0.648), and c52 is the U of two C groups (0.582). A larger c23 raises those ratios, and a larger c52 lowers them.
+- **Rerun.** A smoke run and a main run of the amended script; the hashes are in their `run_info.json`. Run 2250 stays in `results/` as the record of this audit.

@@ -34,8 +34,9 @@ def lower_bounds(sizes):
     return out
 
 
-def best_layout(sizes, tech, workdir, name, max_routed=40, log=None):
-    """Route and verify variants in order of their lower bound; return the smallest DRC- and LVS-clean layout.
+def best_layout(sizes, tech, workdir, name, max_routed=40, log=None, hier=False):
+    """Route and verify variants in order of their lower bound; return the smallest layout that passes the DRC, the
+    check of the generated layers in the flattened GDS (with hier=True also in the hierarchical GDS) and LVS.
     Stops when the next lower bound is not below the best verified area or after max_routed variants."""
     t0 = time.time()
     lbs = lower_bounds(sizes)
@@ -62,11 +63,13 @@ def best_layout(sizes, tech, workdir, name, max_routed=40, log=None):
             area = res["w"] * res["h"]
             chk = verify(tech, res, name, f"{workdir}/{name}_v{len(tried)}")
             rec.update({"gap_extra": gap, "area_um2": area / 1e6, **{k2: chk[k2] for k2 in
-                        ("drc_errors", "drc_abut_fast", "drc_taps_full", "lvs_match")}})
-            if chk["drc_errors"] == 0 and chk["lvs_match"]:
+                        ("drc_errors", "drc_abut", "drc_taps", "derived_flat", "derived_hier", "derived_flat_rules",
+                         "derived_hier_rules", "lvs_unique_no_property_error", "devices_equal", "lvs_match")}})
+            if (chk["drc_errors"] == 0 and chk["derived_flat"] == 0 and (chk["derived_hier"] == 0 or not hier)
+                    and chk["lvs_match"]):
                 if best is None or area < best["area"]:
                     best = {"area": area, "res": res, "variant": v.as_dict(), "key": v.key(),
-                            "dir": f"{workdir}/{name}_v{len(tried)}"}
+                            "dir": f"{workdir}/{name}_v{len(tried)}", "check": chk}
                 rec["clean"] = True
             else:
                 rec["clean"] = False

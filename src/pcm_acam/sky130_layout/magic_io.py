@@ -179,7 +179,8 @@ def reference_netlist(name, devices):
 
 
 NETGEN_SETUP = """# LVS setup for the 6T2M cell: the three MOSFET subcircuits are leaf devices whose source and drain may be
-# swapped; width and length must agree within 1 nm (both sides are drawn on the 5 nm grid).
+# swapped; width and length must agree within netgen's tolerance, which is relative (0.1 %). The exact sizes are
+# compared outside netgen (devices_equal).
 set cells1 [cells list -all -circuit1]
 set cells2 [cells list -all -circuit2]
 foreach dev {sky130_fd_pr__nfet_01v8 sky130_fd_pr__nfet_01v8_lvt sky130_fd_pr__pfet_01v8} {
@@ -201,5 +202,32 @@ def run_lvs(workdir, name, layout_sp, ref_sp):
                         str(out)], cwd=workdir, capture_output=True, text=True, timeout=600)
     log = p.stdout + p.stderr
     rep = out.read_text() if out.exists() else ""
-    ok = "Circuits match uniquely" in log or "Circuits match uniquely" in rep
-    return ok, log, rep
+    return lvs_pass(rep), log, rep
+
+
+def lvs_pass(rep):
+    """A unique match without property errors: netgen's report ends with "Circuits match uniquely." and reports no
+    property error (netgen prints the match line also when it finds property errors)."""
+    lines = [ln.strip() for ln in rep.splitlines() if ln.strip()]
+    return bool(lines) and lines[-1] == "Circuits match uniquely." and "property error" not in rep.lower()
+
+
+def spice_devices(text):
+    """(model, W nm, L nm) of every subcircuit instance of a netlist, sorted; continuation lines joined. Both the
+    extracted and the reference netlist write sizes as 420000u for 0.42 um."""
+    lines = []
+    for ln in text.splitlines():
+        if ln.startswith("+") and lines:
+            lines[-1] += " " + ln[1:]
+        else:
+            lines.append(ln)
+    devs = []
+    for ln in lines:
+        if not ln.upper().startswith("X"):
+            continue
+        tok = ln.split()
+        model = next(t for t in tok[1:] if t.startswith("sky130_fd_pr__"))
+        par = dict(t.split("=", 1) for t in tok if "=" in t)
+        devs.append((model, int(round(float(par["w"].rstrip("u")) / 1000)),
+                     int(round(float(par["l"].rstrip("u")) / 1000))))
+    return sorted(devs)
