@@ -13,7 +13,7 @@ experiments/    frozen plans (E*_config.json), run, analysis and figure scripts,
 results/        one folder per run, never overwritten
 logs/           console logs of the main runs and of two independent-check reruns;
                 freeze records (SHA-256) of E2-E6
-figures/        figures of each step (PDF and PNG), made by experiments/E*_figures.py
+figures/        figures of each step (PDF and PNG), made by experiments/*_figures.py
 third_party/    sky130 device-model subsets for ngspice and the layout view (LEF) of one
                 sky130 standard cell (see THIRD_PARTY_NOTICES.md)
 ```
@@ -54,7 +54,7 @@ Plans and scripts are in `experiments/`, runs in `results/`. A run of record wit
 | E5 | Reliability metrics of the E4 bound errors (shares beyond 1 LSB, tail quantiles, programming failures, time until an error budget is exceeded) and the error and resolution required of the compensation itself (replica count, gain error, converter bits); no new SPICE | `E5_config.json` | `E5_reliability_cost.py` | `E5_20261024_0210` | `E5_independent_check_20261024_0328` |
 | E6 | Circuit cost of the two nodes with nominal devices: settling time after a data-line step, static search power and energy, data-line and match-line energy, area and update counts | `E6_config.json` | `E6_cost.py` | `E6_20261024_1032` | `E6_independent_check_20261024_0936` |
 
-Most steps also have analysis and figure scripts (`E*_analysis.py`, `E*_figures.py`) that take a run folder; E0.1, E0.2 and E3c have no analysis script. E5 and E6 have table scripts (`E5_tables.py`, `E6_tables.py`) and post-hoc diagnostics that were not part of their plans (`E5_posthoc_failures.py`, `E6_posthoc_settling.py`). Three further post-hoc analyses of the stored records, not part of any plan, were added for the revised manuscript: `E5_posthoc_budget.py` (time to an rms budget as a function of the budget, from the E5 curves), `E2_posthoc_bootstrap.py` (bootstrap intervals of the Monte Carlo rms errors of E1, the E2 calibration, E2, E3a and E3b, and the spread of the pull-down offsets between the draws) and `E4_posthoc_datasets.py` (node difference of E4 for each dataset). Each first reproduces the stored values it starts from (check R1) and stops if it cannot.
+Most steps also have analysis and figure scripts (`E*_analysis.py`, `E*_figures.py`) that take a run folder; E0.1, E0.2 and E3c have no analysis script. E5 and E6 have table scripts (`E5_tables.py`, `E6_tables.py`) and post-hoc diagnostics that were not part of their plans (`E5_posthoc_failures.py`, `E6_posthoc_settling.py`). Three further post-hoc analyses of the stored records are not part of any plan: `E5_posthoc_budget.py` (time to an rms budget as a function of the budget, from the E5 curves), `E2_posthoc_bootstrap.py` (bootstrap intervals of the Monte Carlo rms errors of E1, the E2 calibration, E2, E3a and E3b, and the spread of the pull-down offsets between the draws) and `E4_posthoc_datasets.py` (node difference of E4 for each dataset). Each first reproduces the stored values it starts from (check R1) and stops if it cannot.
 
 ### Outcomes
 
@@ -76,7 +76,7 @@ Classes and gates are those of the frozen plans; the full records are in each ru
 
 ## Co-design experiments (P0-S1)
 
-The co-design and sign-off experiments of the revised manuscript use the E-series laws as a cost model. Each has a plan (`experiments/<step>_config.json`), a written protocol in the repository (`experiments/<step>_protocol.md`; a "Record" section with the run, corrections, decisions, audit findings and post hoc analyses was appended after each run, nothing above it was changed) and a main script; the hashes of plan, protocol and code are recorded in the `run_info*.json` of every phase. Post hoc scripts (`*_posthoc_*.py`) and design-model explorations (`*_explore_*.py`) are not part of any plan.
+The co-design and sign-off experiments use the E-series laws as a cost model. Each has a plan (`experiments/<step>_config.json`), a written protocol in the repository (`experiments/<step>_protocol.md`; a "Record" section with the run, corrections, decisions, audit findings and post hoc analyses was appended after each run, nothing above it was changed) and a main script; the hashes of plan, protocol and code are recorded in the `run_info*.json` of every phase. Post hoc scripts (`*_posthoc_*.py`) and design-model explorations (`*_explore_*.py`) are not part of any plan.
 
 | step | question | main script | run of record |
 |---|---|---|---|
@@ -98,7 +98,7 @@ The co-design and sign-off experiments of the revised manuscript use the E-serie
 | S4q, post hoc | what limits the S4q selections, and how the failing group (C, W14, nonlinear read, 0.2 LSB) responds to the comparison rules and to the model accuracy (`posthoc_failure.json` in the S4q run); which limit sizes the selected cells under each sign-off (`posthoc_binding.json`); a design-model exploration of a finer co-design divider grid for that group with a device-pool check of its smallest cell (`NOTE_post_hoc.txt` in its folder); not part of any plan | `S4q_posthoc_failure.py`, `S4q_posthoc_binding.py`; `S4q_explore_grid.py`, `S4q_explore_energy.py`, `S4q_explore_select.py`, `S4q_explore_confirm.py` | `S4q_20261202_2158`, `S4q_grid_20261204_1555` |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
-The decisions of every step are in its `decision.json` and in the Record of its protocol. All eight figures of the manuscript are drawn from the stored records only by `python experiments/paper_figures.py` (output `figures/paper/`; `python experiments/paper_figures.py 2 3` draws selected figures): figure 1 is a drawing (its schematic panel needs `schemdraw`, `pip install schemdraw`; the runs used 0.23), figures 2-3 read the E1/E2/E3a/E3b records and figures 4-8 the S-series records.
+The decisions of every step are in its `decision.json` and in the Record of its protocol.
 
 ## Frozen plans and records
 
