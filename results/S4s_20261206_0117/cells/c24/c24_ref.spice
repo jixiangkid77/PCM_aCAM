@@ -1,0 +1,8 @@
+.subckt c24 DL ML VGND VPWR VPB VNB X Y SLLO SLHI
+XM0 X DL VGND VNB sky130_fd_pr__nfet_01v8 w=5040000u l=1800000u
+XM1 Y DL VGND VNB sky130_fd_pr__nfet_01v8 w=5040000u l=1800000u
+XM2 ML X VGND VNB sky130_fd_pr__nfet_01v8_lvt w=5040000u l=1800000u
+XM3 ML Z VGND VNB sky130_fd_pr__nfet_01v8_lvt w=5040000u l=1800000u
+XM4 Z Y VGND VNB sky130_fd_pr__nfet_01v8 w=4000000u l=300000u
+XM5 Z Y VPWR VPB sky130_fd_pr__pfet_01v8 w=420000u l=4000000u
+.ends

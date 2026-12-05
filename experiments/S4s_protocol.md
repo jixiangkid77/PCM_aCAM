@@ -315,3 +315,87 @@ The decisions are made only if R1-R4 pass.
   - A2's re-search with licon.13 added (its copy of the code of amendment 2): c14 and c15 15.82 um^2 (+6.3 %), c52 28.02 um^2 (+1.4 %, its S2 layout), c53 +0.14 %, c01 +0.13 %, c03 +0.12 %, c25 +0.09 %. If the rerun gives the same, C W14\|linear\|0.3 and I25 model W14\|linear\|0.2 move from 0.765 to 0.813: C becomes LAYOUT_CHANGES_SIDE_1 and I25 model LAYOUT_CHANGES_SIDE_2. S4md linear 0.2 LSB moves from 0.852 to 0.906; its label stays. These changes go against the co-design.
   - The rules were added because they apply to these layers, whatever their effect; the rerun decides.
 - **Rerun.** A smoke run and a main run of the amended script; the hashes are in their `run_info.json`.
+
+### Run (amendment 3)
+- Smoke run `results/S4s_20261206_0116_smoke`, then the main run `results/S4s_20261206_0117` (2026-12-06 01:17-01:31 JST, 2 workers, 1426 s of cell searches and 45 s of S2 searches), with the code frozen in commit 1c36241; the hashes in `run_info.json` are unchanged at the end of the run. `config_used.json` is the frozen plan; the amendments supersede its descriptions of the checks.
+- R1-R5 pass. In all 56 layouts the controls found the planted li error and rejected the planted swap; R5 found its seven expected entries in six cells.
+- 49 cells have the same variant, W and H as in run 0007. Seven failed licon.13 with their earlier variants and kept a later one, with the areas that A2's re-search had found:
+
+| Cell | Role | Run 0007 (um^2) | Run 0117 (um^2) | Change | Variants routed |
+|---|---|---|---|---|---|
+| c14, c15 | M | 14.88 | 15.82 (5.86 x 2.70 um) | +6.30 % | 11 |
+| c52 | U | 27.64 | 28.02 (its S2 layout of run 0007) | +1.39 % | 3 |
+| c53 | U | 30.87 | 30.91 | +0.14 % | 3 |
+| c01 | M | 29.24 | 29.28 | +0.13 % | 5 |
+| c03 | M | 29.44 | 29.48 | +0.12 % | 7 |
+| c25 | U | 74.98 | 75.05 | +0.09 % | 5 |
+
+- Every kept layout: no DRC error in either array (drc(full)), no finding of the 50 rules in the flattened GDS, an LVS result that ends with "Circuits match uniquely." without property errors and with equivalent pin lists, and the extracted devices equal to the reference devices.
+- Findings in the hierarchical GDS remain in c23 only (npc.2 across the cell boundary of the abutment array). Its S2 layout is the same as in run 0007 (20.17 um^2) and is stored in `cells/c23/S2/`.
+
+### Decisions (amendment 3; the run of record)
+- **Q1**: LAYOUTS_CLEAN.
+- **Q2** (ratio M/U; counts are groups <= 0.80):
+
+| Set | Groups | Footprint | <= 0.80 | Layout | <= 0.80 | Label |
+|---|---|---|---|---|---|---|
+| S4md | 4 | 0.753-0.785 | 4 | 0.876-0.920 | 0 | LAYOUT_CHANGES_SIDE_4 |
+| S4me | 20 | 0.621 | 20 | 0.643 | 20 | LAYOUT_SAME_SIDE |
+| I25 model | 24 | 0.601-0.761 | 24 | 0.648-0.876 | 22 | LAYOUT_CHANGES_SIDE_2 |
+| C | 24 | 0.469-0.956 | 23 | 0.565-1.031 | 22 | LAYOUT_CHANGES_SIDE_1 |
+| G | 24 | 0.304-0.516 | 24 | 0.403-0.598 | 24 | LAYOUT_SAME_SIDE |
+| C 0.1 LSB | 12 | 0.389-0.525 | 12 | 0.469-0.607 | 12 | LAYOUT_SAME_SIDE |
+| G 0.1 LSB | 2 | 0.470-0.521 | 2 | 0.580-0.636 | 2 | LAYOUT_SAME_SIDE |
+| I25 0.1 LSB | 24 | 0.564-1.491 | 20 | 0.668-1.692 | 2 | LAYOUT_CHANGES_SIDE_18 |
+| I45 0.1 LSB | 12 | 0.543-2.130 | 10 | 0.628-2.257 | 1 | LAYOUT_CHANGES_SIDE_9 |
+
+  - Against run 0007: I25 model W14|linear|0.2 and C W14|linear|0.3, both the pair c46/c15, move from 0.765 to 0.813 (footprint 0.705). I25 model becomes LAYOUT_CHANGES_SIDE_2 and C LAYOUT_CHANGES_SIDE_1. S4md linear 0.2 LSB moves from 0.852 to 0.906, inside its label.
+  - The other ratios that changed move by at most 0.008: C W14 and W15 linear 0.2 LSB 0.582 -> 0.574, the failing C group 1.029 -> 1.031, G W14 nonlinear 0.2 LSB 0.566 -> 0.567, I45 0.1 LSB W14 nonlinear 0.628 -> 0.628, I25 0.1 LSB W15 linear (model) 1.412 -> 1.410.
+  - Every change of side is from <= 0.80 to > 0.80.
+
+### Reported (amendment 3)
+- **Cells.**
+  - Area: U 17.47-113.97 um^2, M 15.31-69.15 um^2.
+  - Footprint / area: U 0.673-0.827, median 0.737 over the 32 U keys and 0.766 over the 27 distinct U layouts; M 0.584-0.714, median 0.624 over the 24 M keys and 0.647 over the 19 distinct M layouts.
+  - 46 cells have the smallest device placement of the family. c01, c03, c14, c15, c17, c22, c25, c52, c53 and c55 kept a later variant. Every kept layout routed at the smallest pMOS height of its variant.
+  - Variants and drawn against design: as in run 0007.
+- **Ratios.** Every ratio is higher in layout than in footprint, by 0.018-0.201 (a factor 1.025-1.327); this includes the six groups above 1 in footprint (seven are above 1 in layout). By set: S4md +0.115 to +0.152, S4me +0.023, I25 model +0.047 to +0.115, C +0.018 to +0.108, G +0.062 to +0.127, C 0.1 LSB +0.080 to +0.088, G 0.1 LSB +0.110 to +0.115, I25 0.1 LSB +0.097 to +0.201, I45 0.1 LSB +0.084 to +0.158.
+- **Pairs** (U/M, um^2, footprint -> layout ratio):
+  - S4md linear 0.2 LSB: c44/c14, 17.47/15.82, 0.753 -> 0.906.
+  - S4md 0.3 LSB: c35/c07, 17.47/16.07, 0.785 -> 0.920.
+  - S4md nonlinear 0.2 LSB: c33/c00, 22.77/19.95, 0.761 -> 0.876.
+  - S4me: c39/c23, 29.85/19.20, 0.621 -> 0.643.
+  - C W14 linear 0.3 LSB and I25 model W14 linear 0.2 LSB: c46/c15, 19.47/15.82, 0.705 -> 0.813.
+  - The failing C group: c29/c03, 28.60/29.48, 0.956 -> 1.031.
+- **C and G at 0.2-0.3 LSB.** 46 of 48 groups are <= 0.80 (0.403-0.761). Above 0.80: C W14 linear 0.3 LSB (0.813) and the failing group (1.031). C at 0.3 LSB: 0.710-0.813.
+- **Isothermal 0.1 LSB (I25, I45).** No ratio changes its side of 1: those below 1 go from 0.543-0.768 to 0.628-0.865, those above from 1.242-2.130 to 1.410-2.257.
+- **S1** (tap columns: 2-5 cells per column, widest cell 13.97 um). Ratios move by at most 0.0063, and no group changes side against its layout ratio.
+- **S2** (hierarchical GDS also required). c23 (M) 19.20 -> 20.17 um^2 (+5.1 %). 50 groups move: S4me 0.643 -> 0.676 (20 groups), I25 model W15 0.648 -> 0.681 (20), C W15 0.3 LSB 0.710 -> 0.745 (10). No group changes side.
+- **Side changes and margins.** The 34 groups that change side use 7 cell pairs. These are 6 distinct designs: c33/c00 and c34/c04 are the same cells written with different number formats. 27 of the changes, all at 0.1 LSB, share the M cell c06. The table lists every pair within 15 % of 0.80: the change of the M area, at a fixed U, that puts the pair on the other side of 0.80.
+
+| Pair (U/M) | Groups | Layout ratio | Change of M |
+|---|---|---|---|
+| c46/c15 | C W14 linear 0.3 LSB, I25 model W14 linear 0.2 LSB | 0.813 | -1.6 % |
+| c36/c11 | I25 model W14 linear and nonlinear 0.3 LSB | 0.786 | +1.7 % |
+| c26/c06 | I45 0.1 LSB, 9 W15 groups | 0.830 | -3.6 % |
+| c37/c11 | C W14 nonlinear 0.3 LSB | 0.761 | +5.1 % |
+| c27/c06 | I25 0.1 LSB, 18 W15 groups | 0.865 | -7.5 % |
+| c33/c00, c34/c04 | S4md and I25 model W14, nonlinear 0.2 LSB | 0.876 | -8.7 % |
+| c44/c14 | S4md linear 0.2 LSB | 0.906 | -11.7 % |
+| c38/c23 | C W15 0.3 LSB, 10 groups | 0.710 | +12.7 % |
+| c35/c07 | S4md 0.3 LSB | 0.920 | -13.0 % |
+
+### Reading (amendment 3; replaces the Readings above)
+- **Footprint against layout.** The footprint is 0.58-0.71 of the layout area for the M cells and 0.67-0.83 for the U cells. In all 35 pairs the U cell packs better than its M cell (median utilisation 0.737 against 0.624 over the cell keys, 0.766 against 0.647 over the distinct layouts). The layout ratio is the footprint ratio times the utilisation of U over that of M, so every ratio rises, by a factor 1.03-1.33, the groups above 1 included. Among the U cells larger cells pack better (rank correlation 0.95); among the M cells only weakly (0.62). At equal area the M cells mostly pack worse (near 29 um^2: U c29 0.721 against M c01 0.600 and c03 0.669), with exceptions (M c23 0.687 against U c36 and c46 0.673). The run does not show which feature of the M cells costs the area; the limitation stated in advance pointed to their long dividers and pMOS.
+- **Level 15 not programmed.** S4md (all four groups) rises to 0.876-0.920, above 0.80. Of the four I25 model W14 groups, nonlinear 0.2 LSB (the same pair of designs as S4md nonlinear 0.2 LSB) rises to 0.876 and linear 0.2 LSB to 0.813; the two 0.3 LSB groups stay at 0.786.
+- **All 16 levels programmed.** S4me 0.643 and I25 model W15 0.648 (S2: 0.676 and 0.681).
+- **Across temperatures (C and G at 0.2-0.3 LSB).** 46 of 48 groups stay at or below 0.80 (0.403-0.761). Above 0.80 are C W14 linear 0.3 LSB (0.813) and the failing group, in which the co-design cell is larger than the baseline (1.031).
+- **0.1 LSB.** The isothermal W15 grid-read groups move above 0.80 (I25 0.865, I45 0.830). The isothermal W14 nonlinear groups (I25 0.668, I45 0.628) and C and G at 0.1 LSB (0.469-0.636) stay at or below 0.80. The isothermal linear-read groups stay above 1 (1.410-2.257).
+- **Margins.** Every margin in the table (1.6-13.0 %) is smaller than the packing difference between U and M in this family (19 % in median utilisation). The closest pairs are c46/c15, which would return to 0.80 with c15 1.6 % smaller (0.25 um^2), and c36/c11, which would cross 0.80 with c11 1.7 % larger (0.27 um^2, about 45 nm of its height). The check of the generated layers alone moved c15 by 6.3 %, and S2 moved c23 by 5.1 %. The labels near 0.80 are therefore not robust to a change of rules or of layout of that size.
+- **Which GDS decides.** The hierarchical GDS is also a mask that magic writes; which one reaches a mask depends on whether the array is flattened before it is written. The flattened GDS deciding is a choice frozen before the run of amendment 2. S2 gives the other choice: c23 +5.1 %, no change of side.
+- **Scope.**
+  - Each area is an upper bound on the smallest layout of that cell that passes these checks, given by one generator. The ratio of two upper bounds can move either way: a denser layout of the M cells would lower the ratios, a denser layout of the U cells would raise them.
+  - 46 of the 56 areas equal the smallest device placement of the family. The run shows that these placements route and pass the checks; it does not explore other layout styles.
+  - The 34 side changes rest on six distinct designs. 27 of them share the M cell c06: c06 3.6 % smaller would move the 9 I45 groups back, 7.5 % smaller all 27.
+  - The PCM devices are not drawn. If they set a common floor F to the cell area, ratios below 1 can only rise. F >= 15.58 um^2 (0.27 um^2 above the smallest cell, c11) moves c36/c11 above 0.80, and F >= 16.09 um^2 also c37/c11. No change of side found here can be undone this way.
+  - Not in these numbers: parasitics (neither extracted nor simulated) and the array periphery. "Clean" means the 2020 magic deck in drc(full) and the 50 rules of `derived.py` on the flattened GDS, not a foundry sign-off deck.
