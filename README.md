@@ -204,7 +204,7 @@ PYTHONPATH=src python -m pcm_acam.sky130_models ../skywater-pdk-libs-sky130_fd_p
 
 This reproduces the three subsets byte for byte; `MANIFEST.json` in each lists the source commit and the SHA-256 of the original and of every written file. The 8 µm divider of E1 lies on a model bin edge (4-8 and 8-20 µm); ngspice-42 uses the 8-20 µm bin, and the other choice moves the nominal bounds by at most 0.11 mV, about 0.002 LSB (`results/E1_independent_check_20261014_0206/bin_probe.json`).
 
-S4s also needs magic 8.3.105 and netgen 1.5.133 on the PATH (Ubuntu 24.04: `apt install magic netgen-lvs`) and the Python package klayout. The magic technology file in `third_party/sky130A_magic_tech_c9b68fa/` is rebuilt from open_pdks, whose `sky130/magic/sky130.tech` is read as text (nothing of open_pdks is run); `MANIFEST.json` lists the SHA-256 of the source and of the result. Then a smoke run (two cells), the main run (about 11 min with 2 processes) and the post hoc checks of the first amended run (about 1 min):
+S4s also needs magic 8.3.105 and netgen 1.5.133 on the PATH (Ubuntu 24.04: `apt install magic netgen-lvs`) and the Python package klayout. The magic technology file in `third_party/sky130A_magic_tech_c9b68fa/` is rebuilt from open_pdks, whose `sky130/magic/sky130.tech` is read as text (nothing of open_pdks is run); `MANIFEST.json` lists the SHA-256 of the source and of the result. Then a smoke run (two cells), the main run (about 15 min with 2 processes) and the post hoc checks of the first amended run (about 1 min):
 
 ```
 git clone https://github.com/RTimothyEdwards/open_pdks ../open_pdks
