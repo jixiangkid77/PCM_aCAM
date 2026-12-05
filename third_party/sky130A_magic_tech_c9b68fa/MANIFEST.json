@@ -1,0 +1,12 @@
+{
+ "source": "https://github.com/RTimothyEdwards/open_pdks",
+ "commit": "c9b68faba3e95462bb1da035cbb01de957f9cb5b",
+ "commit_date": "2020-12-30",
+ "path": "sky130/magic/sky130.tech",
+ "copyright": "Copyright (c) 2020 R. Timothy Edwards; Apache License 2.0 (the file header and LICENSE of the source repository; the repository has no NOTICE file at this commit)",
+ "why_this_commit": "the newest revision of the file that magic 8.3.105 (Ubuntu 24.04 package) accepts; the next revision (26ab496, 2021-01-03) asks for magic 8.3.107",
+ "modification": "conditional blocks resolved and TECHNAME and REVISION substituted by src/pcm_acam/sky130_layout/tech.py (TECHNAME=sky130A, REVISION=1.0.98, METAL5, MIM, REDISTRIBUTION); no other change",
+ "sha256_source": "609e0415ef5fff4b39932ef33f3316f942a3ff4077845947899283aab20f3286",
+ "sha256_sky130A.tech": "e2644a51f08ddeafea0cd6029cdeb7418b6d65da09a4bf442d30d124adde0e09",
+ "make": "PYTHONPATH=src python3 -m pcm_acam.sky130_layout.tech <open_pdks checkout> third_party/sky130A_magic_tech_c9b68fa/sky130A.tech"
+}
