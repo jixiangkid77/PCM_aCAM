@@ -111,8 +111,7 @@ The decisions of every step are in its `decision.json` and in the Record of its 
 - Before a freeze, only smoke runs (code checks with small sizes), nominal feasibility scans and, for E2, the calibration on the in-sample E1 design points were run. Two smoke runs changed a model before the freeze: the λ_b factor of the crosstalk law (E3c) and the per-instance leakage of the row model (E4). Smoke runs also changed checks or settings before the freeze (for example the C4 tolerance of E1, the x grid of E2, check C4 of E3b and check T1 of E3c); the NOTE file of each superseded smoke run says what changed. The E4 plan also records how its row model reproduced the E3c data before the freeze and that the number of device seeds was chosen from the run time of a smoke run.
 - Three main runs were repeated without a change of the decision rules or settings: `E0_1_20261012_1650` stopped at check 2 before any result was computed (the check was corrected in plan 1.1), `E1_20261014_0151` stopped at a secondary design point whose nominal input map left the 1.8 V sweep range (code fix), and `E6_20261024_0901` stopped after its settling part at a coding error in check C4 (plan 1.1 fixed the check and limited ngspice to one OpenMP thread, which changes only the speed; the settling outputs of the two runs are identical, see its `NOTE_crashed.txt`).
 - Some comments say "pre-registered" or "not pre-registered". This means part of the frozen plan or not; the plans were fixed and hashed before the runs, not registered on a public platform.
-- Plans, scripts, freeze records and some notes refer to written protocols and result records in `docs/`. These working documents are not part of this repository; the plans carry the settings, checks and decision rules. Two independent checks hash protocol files and stop with a missing-file error without them: `E3b_independent/e3b_independent_check.py` at the start (after creating its empty results folder), and `E0_2_independent_recompute.py` at the end, after its CSV files and `gates.json` are written.
-- Independent checks: for every step, a separate re-implementation written from the written protocol, the plan file and a short task description, without reading the main code, recomputed selected cases and compared them with the run of record. The E4 check reused the forest construction (`trees.py`) and the noise draws (`make_draws` in `acam.py`). The checks of E2-E4 compare with the runs of record through paths fixed in their scripts. Each `E*_independent/` folder has a README with its method.
+- Independent checks: for every step, a separate re-implementation written from the plan file and a description of the step, without reading the main code, recomputed selected cases and compared them with the run of record. The E4 check reused the forest construction (`trees.py`) and the noise draws (`make_draws` in `acam.py`). The checks of E2-E4 compare with the runs of record through paths fixed in their scripts. Each `E*_independent/` folder has a README with its method.
 - The scripts of the E0.1 and E0.2 checks in `experiments/` differ from the copies that ran only in their file paths (each says so in a comment), so the script SHA-256 in those checks' `run_info.json` differ; the E1 and E2 checks were rerun after the same change (`_rerun` folders, same results).
 
 ## Results folders
@@ -133,7 +132,6 @@ pip install -r requirements.txt
 python experiments/E0_1_acam_magnitude.py                    # about 5 min
 python experiments/E0_1_independent_recompute.py
 python experiments/E0_2_mismatch_coupling.py                 # about 7 min
-python experiments/E0_2_independent_recompute.py             # needs docs/E0_*_protocol.md at the end (see above)
 
 python experiments/E1_spice_bound.py                         # about 5 min
 mkdir results/E1_independent_check_repeat
@@ -150,7 +148,6 @@ python experiments/E3a_pcm_nonlinearity.py --phase mc --predictions results/E3a_
 python experiments/E3a_independent/e3a_independent_check.py
 python experiments/E3b_upper_branch.py --phase predict
 python experiments/E3b_upper_branch.py --phase mc --predictions results/E3b_predict_20261014_0532/predictions.json
-python experiments/E3b_independent/e3b_independent_check.py  # needs docs/E3b_protocol.md (see above)
 python experiments/E3c_ml_transient.py --phase predict                # about 6 min
 python experiments/E3c_ml_transient.py --phase sim --predictions results/E3c_predict_20261014_1543/predictions.json   # about 15 min
 python experiments/E3c_independent/e3c_independent_check.py           # about 5 min
@@ -231,9 +228,8 @@ The five datasets are loaded at run time: iris, wine, breast cancer (Wisconsin, 
 
 - No measured device or chip data. In E0.1, E0.2 and E4 the PCM follows the AIHWKit PCM model (programming noise, drift with a state-dependent exponent, read noise); E1-E3c use a uniform drift factor (exponent 0.049) with ideal tracking. In SPICE the PCM is a linear conductance, or a sinh-type element in E3a.
 - Transistors are the sky130 models, with the PDK's mismatch model in E1-E3b and E4 (E3c and E6 use nominal devices); apart from the S4s cell layouts, which are drawn and checked but neither extracted for parasitics nor simulated, there is no layout and no parasitic extraction (no source and drain diffusion geometry in the simulations; E6 adds an assumed capacitance at the divider node), and the match line is a lumped capacitance. Converters, adjustable supplies, look-up tables and the replica readout are not designed at transistor level; E6 counts them and estimates the storage area of the tables from standard-cell flip-flops (without read multiplexers and write logic).
-- Temperature enters only through the transistor models (E2: −40 and 85 °C); the PCM model has no temperature dependence.
-- The PCM read nonlinearity is studied in E3a only; E4 uses a linear read characteristic.
-- The written protocols and reports of the steps are working documents and are not included.
+- Temperature enters only through the transistor models (E2: −40 and 85 °C; the PVT points of S4h-S4r; programming and read at different temperatures in S4p-S4r); the PCM model has no temperature dependence.
+- The PCM read nonlinearity is studied in E3a and in the nonlinear-read groups of S4h-S4r; E4 uses a linear read characteristic.
 
 ## License
 
