@@ -144,4 +144,4 @@ The decisions are made only if R1t passes; they are final only if R2t and R3t pa
   - The co-design cells allow about 7-9 K (0.2 LSB) and 11-13 K (0.3 LSB) between programming and read temperature around 27 C, cold side.
   - The baselines allow 0.9-4.1 K (0.2 LSB) and 2.8-13 K (0.3 LSB).
   - The CMOS errors are kept at the grid's temperatures, so these spans are lower bounds.
-- Baseline nodes: 13 of the 74 U0 cells (0.1-0.3 LSB, both scenarios) are at the supply node, which cannot follow a level dependence of the mean Ea; that dependence is not modelled.
+- Baseline nodes: 9 of the 62 U0 cells (0.1-0.3 LSB, both scenarios, groups with U and M at sigma 0) are at the supply node, which cannot follow a level dependence of the mean Ea; that dependence is not modelled.
