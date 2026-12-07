@@ -129,3 +129,19 @@ The decisions are made only if R1t passes; they are final only if R2t and R3t pa
 - The level dependence of the mean Ea is not modelled at the supply node; all co-design cells selected here are at the input remap, and the supply-node baselines are therefore favoured.
 - No device-pool confirmation of the new selections.
 - No temperature dependence of the drift exponent.
+
+### After the run (post hoc, not part of the plan)
+- Tolerance to the spread at equal area (`S4t_posthoc_isoarea.py`, `posthoc_isoarea.json`):
+  - For each group, the baseline of record U0 (sigma 0) sets the area and energy E'.
+  - Candidates are the co-design cells that S4t selected at any sigma (all with the S4q clipping rule) that fit in that area and energy; the one tolerating the largest spread is taken.
+  - Tolerance is continuous: the largest sigma_Ea with sqrt(e_p^2 + (sigma t_p)^2) <= limit at every error pair of the scenario.
+  - U0 is evaluated at its own limit (1.10 g r*).
+- Results at 0.2 and 0.3 LSB:
+  - The co-design cell tolerates the larger spread in 38 of 48 groups: C 0.2 LSB 12/12 (1.17-5.6 times), G 0.2 LSB 12/12 (2.2-7.3), G 0.3 LSB 12/12 (2.3-4.9), C 0.3 LSB 2/12 (2.5 times for W14; the ten W15 groups 0.85 times, U0 2.37 meV against 2.00 meV).
+  - Its area is 0.50-0.99 of U0's.
+  - At 0.1 LSB: 14/14 groups (1.2-3.0 times).
+- In temperature, at the literature spread of 15 meV:
+  - The co-design cells allow about 7-9 K (0.2 LSB) and 11-13 K (0.3 LSB) between programming and read temperature around 27 C, cold side.
+  - The baselines allow 0.9-4.1 K (0.2 LSB) and 2.8-13 K (0.3 LSB).
+  - The CMOS errors are kept at the grid's temperatures, so these spans are lower bounds.
+- Baseline nodes: 13 of the 74 U0 cells (0.1-0.3 LSB, both scenarios) are at the supply node, which cannot follow a level dependence of the mean Ea; that dependence is not modelled.
