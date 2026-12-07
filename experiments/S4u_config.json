@@ -1,0 +1,52 @@
+{
+  "experiment": "S4u",
+  "name": "S4u_drift_share_and_tolerance",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4u",
+  "plan_version": "1.0",
+  "title": "How much of the cross-temperature error the PCM drift compensation causes, and how much PCM activation-energy spread each design tolerates within the baseline's area",
+  "why": "Part A: verify-programmed analog CAMs of any device see a programming-read temperature change; only a drifting device such as PCM needs the global compensation (factor a) that moves the operating point at one temperature too. The share of the error that the drift compensation causes tells what is specific to PCM. Part B: S4t (post hoc) found that within the baseline's area a co-design cell tolerates a larger PCM activation-energy spread in 38 of 48 groups; Part B decides this over all candidate rows, against the best baseline row of the same area and energy, with the S4q clipping rule.",
+  "reuse": {
+    "s4q_run": "results/S4q_20261202_2158",
+    "s4q_config": "experiments/S4q_config.json",
+    "s4t_config": "experiments/S4t_config.json",
+    "what": "S4q spaces, plan, selections, energies and Monte Carlo records (and those S4q reuses); S4q pair_values, Selector clip rule and jobs; S4t PCM term"
+  },
+  "part_A": {
+    "cells": "every distinct U, M and Mplus row of the S4q final selections (Monte Carlo rule) of the scenarios C and G at 0.2 and 0.3 LSB",
+    "combo": "the corner and supply of the cell's binding pair in S4q (largest e / limit over its roles)",
+    "pairs": "all nine (T_P, T_R) of -40, 27, 85 C at that combo",
+    "drift_factors": {"none": 1.0, "1d": "models a['1d']", "30d": "models a['30d']", "1y": "models a['1y']"},
+    "meaning_of_none": "a = 1: a verify-programmed memory without systematic drift, read without drift compensation; the references track the nominal devices at R as in S4q",
+    "values": "S4q pair_values (all error columns) at each pair and drift factor; per role, the largest e / limit over the role's scenario pairs at that combo"
+  },
+  "part_B": {
+    "scenarios": ["C", "G"],
+    "groups": "S4q groups with a U and an M at sigma 0 (0.1-0.3 LSB)",
+    "U0": "the S4q final U of the group; A_U0 its area, E_U0 its worst-case E' over the scenario's energy points",
+    "tolerance": "sigma_max(i) = min over the scenario's error pairs of sqrt(limit^2 - e^2) / t (t: PCM term per meV, S4t); pairs with t = 0 require e <= limit; sigma_max = 0 if e >= limit at a pair with t > 0",
+    "M_star": "family M, limit g r*, area <= A_U0, model clipping <= M cutoff, feasible; in decreasing sigma_max (ties: smaller area, then key): the first row whose E' <= E_U0 and that passes the S4q clipping rule",
+    "U_star": "family U, limit 1.10 g r*, the same area, energy and clipping conditions with the U cutoff",
+    "energy_and_mc": "stored records first; new energies and Monte Carlo records with the S4q jobs and seeds",
+    "max_new_mc_cellpoints": 60,
+    "max_new_energy_rows": 6000,
+    "budget_rule": "if a budget would be exceeded, the pending groups stay undecided and are reported"
+  },
+  "checks": {
+    "R1u": "Part A at a['1y'] reproduces the stored S4q space values of every pair and column within 1e-9 relative (or 1e-12 absolute)",
+    "R2u": "Part A at a = 1 and T_P = T_R gives zero error in every linear column (below 1e-9 LSB)",
+    "R3u": "independent check (experiments/S4u_independent/s4u_independent_check.py, from this plan without reading S4u_drift_tolerance.py): sigma_max of M_star and U_star recomputed from the raw S4q space files; every M_star and U_star meets area, energy (stored records) and model-clipping conditions; no row with a larger sigma_max and the same conditions passes the model cutoff while having a stored passing Monte Carlo decision or model clipping below the band",
+    "gate": "decisions only if R1u and R2u pass; final only if R3u passes"
+  },
+  "criteria": {
+    "Q1u": "per scenario: over the 0.2 and 0.3 LSB roles, the ratio e(a = 1) / e(a['1y']) of the largest e / limit at the binding combo; DRIFT_MAJOR_<scn> if the median is <= 0.6, DRIFT_MINOR_<scn> if >= 0.9, else DRIFT_PARTIAL_<scn>; median and range reported",
+    "Q2u": "per scenario: ROLES_WITHIN_LIMIT_WITHOUT_DRIFT_<scn>_<n>/<N>: roles whose largest e / limit at a = 1 is at most 0.5 (reported with the 1d and 30d values)",
+    "Q3u": "per scenario: TOLERANCE_ADVANTAGE_<scn> if sigma_max(M_star) > sigma_max(U_star) in at least 75 % of the decided 0.2 and 0.3 LSB groups; TOLERANCE_MIXED_<scn> otherwise; ratios and the areas of M_star and U_star reported",
+    "reported": "0.1 LSB groups; U0's own sigma_max; temperature spans at 15 meV (as S4t post hoc); new energies and Monte Carlo records"
+  },
+  "smoke": {"part_A_cells": 2, "groups": ["W15|linear|0.3"], "max_new_mc_cellpoints": 0, "max_new_energy_rows": 30},
+  "workers": 2,
+  "known_before": "S4t post hoc: within U0's area, the co-design tolerates a larger spread in 38 of 48 groups (only among S4t selections); a test of pair_values on one cell (M remap D 0.15 V k4 INV_Sn2 0.84/4, tt 27 -> 85 C): e15 0.1117 at a['1y'], 0.0597 at a = 1; at a = 1 and P = R the error is zero to 7e-15; a['1y'] = 0.497",
+  "not_modelled": "a non-drifting device's own non-idealities (relaxation, read noise, its own temperature dependence); re-selection without drift (Part A evaluates the cells selected with drift); device pools",
+  "freeze": "config, code and protocol frozen before the smoke run; hashes in every run_info"
+}
