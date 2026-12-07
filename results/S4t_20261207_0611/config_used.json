@@ -1,0 +1,118 @@
+{
+  "experiment": "S4t",
+  "name": "S4t_pcm_temperature_spread",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4t",
+  "plan_version": "1.0",
+  "title": "Temperature sign-off with the device-to-device spread of the PCM activation energy as an untracked error",
+  "why": "S4q treats the PCM conductance and drift as temperature independent. In PCM the conductance follows an Arrhenius law whose activation energy varies with the programmed state and from device to device; Giannopoulos et al. (IEDM 2018) assume Ea ~ N(0.2 eV, 15 meV) from measured data and state that the spread cannot be compensated at array level. A factor common to all cells is removed by the replica estimate like drift; the device-to-device spread is tracked by no reference. This experiment adds that spread to the S4q temperature sign-off and repeats the S4q selections.",
+  "reuse": {
+    "s4q_run": "results/S4q_20261202_2158",
+    "s4q_config": "experiments/S4q_config.json",
+    "what": "spaces (all candidate rows, all 45 points and temperature pairs), plan, energies and Monte Carlo records of S4q and of the runs S4q reuses; the S4q Selector, Store and job code (experiments/S4q_noniso.py) unchanged"
+  },
+  "pcm_temperature": {
+    "model": "G_i(T) = G_i(T_P) exp(-(Ea_i / k) (1/T - 1/T_P)); Ea_i = Ea_mean + sigma_Ea z_i, z_i standard normal, independent of every transistor parameter and between devices",
+    "tracked": "the common factor exp(-(Ea_mean / k)(1/T_R - 1/T_P)) is taken into the replica estimate a_hat like drift (ideal replica); a level dependence of Ea_mean is assumed known and taken into the input map; neither is an error here",
+    "error": "relative conductance error at read zeta_i = -(sigma_Ea z_i / k)(1/T_R - 1/T_P); threshold error dx = (G(theta)/dG) zeta_i to first order (the gain-error form of S1); per level it adds (G(theta)/dG)^2 sigma_zeta^2 to the mean square of each bound (x units), independent of the CMOS terms",
+    "cell_error": "every stored S4q error column is a maximum over the two bounds of the rms over the encoding's levels; both bounds get the same term, so e' = sqrt(e^2 + T_enc^2) with T_enc = 15 sigma_zeta rms_levels(G/dG): 16 levels for W15 columns (e15, e15|<read>), 15 levels for W14 columns (e14, e14_nl)",
+    "window_uS": [
+      2.5,
+      22.5
+    ],
+    "k_eV_per_K": 8.617333262e-05,
+    "kelvin_offset": 273.15,
+    "temperatures_C": "from the S4q point tags; the term is zero where P and R have the same temperature",
+    "sigma_Ea_meV": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      3.0,
+      15.0
+    ]
+  },
+  "selection": {
+    "scenarios": [
+      "C",
+      "G"
+    ],
+    "groups": "the S4q groups (W14 linear and nonlinear, W15 linear and nine nonlinear reads; targets 0.1, 0.2, 0.3 LSB)",
+    "rule": "S4q Selector unchanged on the errors e': U at 1.10 g r*, M and Mplus at g r* within U's E'; clipping as S4q (model cutoff, Monte Carlo in the band with stored or new records, S4q seeds); ties as S4q",
+    "model_only": "the same selections with the clipping model alone are reported for every sigma",
+    "order": "sigma values in increasing order, one shared store",
+    "max_new_mc_cellpoints": 60,
+    "max_new_energy_rows": 6000,
+    "budget_rule": "a sigma whose selection would exceed a budget stops with status budget_exceeded; its decided groups are reported, its pending groups are not decided; the next sigma continues with the records so far"
+  },
+  "predictions": {
+    "what": "analytic, before the run: the PCM term alone at the scenario's worst temperature pair equals the limit at sigma_crit = limit / (15 rms_levels |1/T_R - 1/T_P| / k); above it no row can meet the limit",
+    "C_worst_pair": "27 -> -40 C",
+    "G_worst_pair": "-40 -> 85 C and 85 -> -40 C",
+    "LSB_per_meV": {
+      "C_W14": 0.1097,
+      "C_W15": 0.1161,
+      "G_W14": 0.1715,
+      "G_W15": 0.1815
+    },
+    "sigma_crit_meV_M_g1": {
+      "C_W14_0.2": 1.82,
+      "C_W14_0.3": 2.74,
+      "C_W15_0.2": 1.72,
+      "C_W15_0.3": 2.58,
+      "G_W14_0.2": 1.17,
+      "G_W14_0.3": 1.75,
+      "G_W15_0.2": 1.1,
+      "G_W15_0.3": 1.65
+    },
+    "sigma_crit_meV_U": {
+      "C_W14_0.2": 2.01,
+      "C_W14_0.3": 3.01,
+      "C_W15_0.2": 1.9,
+      "C_W15_0.3": 2.84,
+      "G_W14_0.2": 1.28,
+      "G_W14_0.3": 1.92,
+      "G_W15_0.2": 1.21,
+      "G_W15_0.3": 1.82
+    },
+    "note": "g = 1.00 (input remap) for M; supply-node rows have g = 0.91 and lower sigma_crit; the selections reach no-design before sigma_crit wherever the remaining CMOS budget sqrt(limit^2 - T^2) is below the smallest error in the space"
+  },
+  "checks": {
+    "R1t": "sigma 0 reproduces the S4q selections (selections.json) of C and G: status, U, M and Mplus rows of every group, with Monte Carlo",
+    "R2t": "independent check (experiments/S4t_independent/s4t_independent_check.py, written from this plan without reading S4t_pcm_temperature.py): T_enc recomputed for every pair and column type; e' recomputed from the raw S4q space files for 500 sampled (row, pair, column) within 1e-12 relative",
+    "R3t": "independent check: every decided U, M and Mplus at every sigma meets e' <= its limit at every error pair of its scenario and has model clipping at or below its family's cutoff, recomputed from the raw files",
+    "gate": "the decisions are made only if R1t passes; they are final only if R2t and R3t pass"
+  },
+  "criteria": {
+    "targets_lsb": [
+      0.2,
+      0.3
+    ],
+    "ratio_max": 0.8,
+    "Q1t": "per scenario: DESIGNS_EXIST_UP_TO_<sigma>_<scn> with <sigma> the largest grid value at which every 0.2 and 0.3 LSB group has a U and an M (Monte Carlo rule); NO_DESIGN_AT_0_<scn> if already sigma 0 fails",
+    "Q2t": "per scenario: ADVANTAGE_HOLDS_WHILE_DESIGNS_EXIST_<scn> if at every sigma up to the Q1t value every 0.2 and 0.3 LSB group with U and M has M/U <= 0.80, except groups that already exceed 0.80 at sigma 0; otherwise ADVANTAGE_FAILS_<scn>_<sigma:group:ratio,...>",
+    "Q3t": "at 15 meV: NO_DESIGN_AT_LITERATURE_SPREAD_<scn> if no 0.2 or 0.3 LSB group has a U and an M; otherwise DESIGNS_AT_LITERATURE_SPREAD_<scn>_<groups>",
+    "Q4t": "per scenario and group: the largest sigma with a U and an M against the predicted sigma_crit (reported, with the binding pair and the share of the limit taken by the PCM term)",
+    "reported": "per sigma, scenario and group: status, U, M, Mplus, areas, ratios, binding pairs, e' / limit, model-only selections; 0.1 LSB groups; new energies and Monte Carlo records"
+  },
+  "smoke": {
+    "sigma_Ea_meV": [
+      0,
+      1.0
+    ],
+    "groups": [
+      "W15|linear|0.3",
+      "W14|linear|0.2"
+    ],
+    "max_new_mc_cellpoints": 0,
+    "max_new_energy_rows": 20
+  },
+  "workers": 2,
+  "known_before": "the analytic sigma_crit above; the S4q selections at sigma 0 (S4q, S4r); that the PCM term does not change clipping (it acts after verify) or energy",
+  "not_modelled": "temperature dependence of drift (nu); a level dependence of Ea_mean at the supply node (the single supply cannot follow it); replica noise; correlation of Ea with the programmed conductance within a level; the S4r follow-up exclusion",
+  "freeze": "config, code (S4t_pcm_temperature.py) and protocol are frozen before the smoke run; hashes in run_info of every phase"
+}

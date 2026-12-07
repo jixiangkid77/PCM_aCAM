@@ -66,3 +66,66 @@ The decisions are made only if R1t passes; they are final only if R2t and R3t pa
 - Replica noise; a correlation of Ea with the conductance within a level.
 - Device-pool confirmation of the new selections (S4q, S4r did it at sigma 0).
 - The S4r follow-up exclusion.
+
+## Record (after the freeze)
+
+### Run
+- Frozen 2026-12-07 06:09 JST: config a05a06d6, S4t_pcm_temperature.py 19b66cb6, protocol 771ebeb8; the S4q files as in S4q. All seven run_info files of the smoke and main runs carry the same 79 hashes.
+- Before the freeze, the code was run once on the smoke settings in a scratch folder outside the repository (same result as the smoke run of record).
+- Smoke run results/S4t_20261207_0609_smoke (sigma 0 and 1 meV, two groups, no new Monte Carlo): R1t passed; sigma 1 stopped at the Monte Carlo budget of the smoke settings as expected, so its labels are not interpreted.
+- Main run results/S4t_20261207_0611, in two segments on the same folder:
+  - Segment 1, 06:11:37-08:10: sigma 0, 0.25 and 0.5 decided. The background process reached its 2-hour limit in the first Monte Carlo round of sigma 0.75; no selections.json was written.
+  - Segment 2 started at 15:22:50 (run_info_select_152250.json; a line in run.log marks it). It found the stored energies and Monte Carlo records and repeated sigma 0-0.5 without new jobs (1 s each), then decided sigma 0.75-15.
+  - elapsed_s in selections.json counts from the segment-2 start.
+  - In total 87 new energy rows and 212 new Monte Carlo records at 26 new cell-points (budget 60); no energy conflict, no duplicate record; no sigma reached a budget.
+- Decide 16:29:40 (decision.json, table.json). Independent check 2026-12-07 on the main run (independent_check.json).
+
+### Checks
+- R1t passes: sigma 0 reproduces the S4q selections of C and G (72 selections; status, U, M and Mplus).
+- R2t passes:
+  - T_enc per meV: 27 <-> -40 C 0.10967 / 0.11607 LSB (15 / 16 levels); -40 <-> 85 C 0.17147 / 0.18148; 27 <-> 85 C 0.06180 / 0.06541.
+  - e' recomputed in two ways for 500 sampled (row, pair, column) at the ten sigmas: largest relative deviation 4.0e-16.
+- R3t passes: 724 decided selections, 2132 roles; the largest relative deviation of e'/limit from the stored binding value is 2.5e-16; no role above its limit or its clipping cutoff.
+- With a sigma relabelled in a scratch copy, R3t reported 62 failures (fault test of the check).
+
+### Decisions (0.2 and 0.3 LSB groups, Monte Carlo rule)
+- Q1t_C DESIGNS_EXIST_UP_TO_1.5_C. Q1t_G DESIGNS_EXIST_UP_TO_0.75_G.
+- Q2t_C ADVANTAGE_FAILS_C_1.25:W14|linear|0.2:0.846,1.5:W14|linear|0.2:0.846 (the W14 nonlinear group, same cells, also 0.846; the group that fails at sigma 0 is excluded by the rule). Q2t_G ADVANTAGE_HOLDS_WHILE_DESIGNS_EXIST_G.
+- Q3t_C NO_DESIGN_AT_LITERATURE_SPREAD_C. Q3t_G NO_DESIGN_AT_LITERATURE_SPREAD_G.
+- Q4t, largest sigma with a U and an M, against the predicted sigma_crit (M, g = 1.00):
+  - C: 1.5 meV at 0.2 LSB (sigma_crit 1.72-1.82); 2.0 meV at 0.3 LSB (2.58-2.74).
+  - G: 1.0 meV at 0.2 LSB for W14 and 0.75 meV for W15 (1.10-1.17); 1.5 meV at 0.3 LSB (1.65-1.75).
+  - 0.1 LSB (reported): C 0.5 meV; G only at sigma 0, two groups.
+
+### Reported
+- M/U of the 24 groups per scenario at 0.2 and 0.3 LSB:
+
+| sigma_Ea (meV) | C, 0.2 LSB | C, 0.3 LSB | G, 0.2 LSB | G, 0.3 LSB |
+|---|---|---|---|---|
+| 0 | 0.469-0.956 (11/12 <= 0.80) | 0.689-0.705 | 0.304-0.500 | 0.381-0.516 |
+| 0.25 | 0.453-0.956 (11/12) | 0.689-0.705 | 0.339-0.464 | 0.381-0.516 |
+| 0.5 | 0.439-0.944 (11/12) | 0.689-0.705 | 0.321-0.552 | 0.381-0.500 |
+| 0.75 | 0.399-0.557 | 0.689-0.705 | 0.396-0.524 | 0.345-0.489 |
+| 1.0 | 0.542-0.557 | 0.689-0.692 | W14 0.813; W15 no M (U 83.0 um^2) | 0.386-0.478 |
+| 1.25 | 0.542-0.846 (10/12) | 0.641-0.694 | no U | 0.331-0.497 |
+| 1.5 | 0.767-0.846 (10/12) | 0.692-0.694 | no U | W14 0.456; W15 1.191 |
+| 2.0 | no U | 0.623-0.697 | no U | no U |
+| 3.0, 15 | no U | no U | no U | no U |
+
+- Share of the M limit taken by the PCM term at M's binding pair: G 0.2 LSB 0.21-0.23 (0.25 meV) to 0.86 (1.0 meV); G 0.3 LSB 0.86-0.91 at 1.5 meV; C 0.2 LSB 0.82-0.87 at 1.5 meV.
+- Where the PCM term takes more than about 0.8 of the limit, the co-design loses its advantage:
+  - G at 0.2 LSB and 1.0 meV: W15 has a U (83.0 um^2) but no M; W14 0.813.
+  - G at 0.3 LSB and 1.5 meV: W15 1.191 (M 59.4, U 49.8 um^2).
+  - C at 0.2 LSB, 1.25 and 1.5 meV: W14 0.846.
+  - The baseline's 10 % wider limit (1.10 g r*) is then the larger share of the remaining CMOS budget.
+- The failing group of S4q (C, W14 nonlinear, 0.2 LSB, 0.956 at sigma 0) is 0.557 at 0.75 and 1.0 meV, where the PCM term makes the baseline larger, and 0.846 at 1.25 and 1.5 meV.
+- The model-only selections give the same picture: C 23/24 groups <= 0.80 at 0-0.5 meV, 24/24 at 0.75-1.0, 22/24 at 1.25-1.5, 12/12 at 2.0; G 24/24 at 0-0.75 meV, 12/14 at 1.0, 12/12 at 1.25, 2/12 at 1.5.
+- Post hoc (analytic): only sigma_Ea |1/T_R - 1/T_P| enters the PCM term, so at the literature spread of 15 meV the PCM term equals it at the largest sigma with designs when |1/T_R - 1/T_P| is 15 times smaller than in this grid.
+  - C at 0.2 / 0.3 LSB: about 8-9 / 11-12 K between programming and read temperature around 27 C (1.5 and 2.0 meV over 27 -> -40 C).
+  - G at 0.2 / 0.3 LSB: about 7 / 13-14 K (0.75 and 1.5 meV over -40 <-> 85 C).
+  - The CMOS part at such small spans is smaller than at the grid's temperatures, so these spans are lower bounds.
+
+### Limitations (as in the protocol)
+- The level dependence of the mean Ea is not modelled at the supply node; all co-design cells selected here are at the input remap, and the supply-node baselines are therefore favoured.
+- No device-pool confirmation of the new selections.
+- No temperature dependence of the drift exponent.
