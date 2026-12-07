@@ -100,6 +100,7 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S4q, post hoc | what limits the S4q selections, and how the failing group (C, W14, nonlinear read, 0.2 LSB) responds to the comparison rules and to the model accuracy (`posthoc_failure.json` in the S4q run); which limit sizes the selected cells under each sign-off (`posthoc_binding.json`); a design-model exploration of a finer co-design divider grid for that group with a device-pool check of its smallest cell (`NOTE_post_hoc.txt` in its folder); not part of any plan | `S4q_posthoc_failure.py`, `S4q_posthoc_binding.py`; `S4q_explore_grid.py`, `S4q_explore_energy.py`, `S4q_explore_select.py`, `S4q_explore_confirm.py` | `S4q_20261202_2158`, `S4q_grid_20261204_1555` |
 | S4s | sky130 layouts of the 56 distinct U and M cells of the S4r area groups, drawn by one generator for both (the PCM devices are not drawn) and kept only if they pass magic's DRC in two mirrored arrays, a check of the layers magic generates (NPC, implants, LVTN, contact cuts) and netgen LVS; the layout area ratios against 0.80, with tap columns (S1) and with the hierarchical GDS also checked (S2); the post hoc checks of the first amended run that led to amendment 2; amendments 2 and 3 and the reviews that led to them are in the Record (`S4s_posthoc_checks.py`, `posthoc_checks/` in `S4s_20261205_2250`); after the review of amendment 3, a test of each of the 50 rules of the generated-layer check at its value and with a planted error (`S4s_rule_test.py`, `S4s_rule_test_20261206_0215`) and a post hoc check that every LVS pin is paired with the pin of the same name and every drawn contact area holds a cut (`S4s_posthoc_pins_cuts.py`, `posthoc_pins_cuts/` in `S4s_20261206_0117`) | `S4s_layout.py` | `S4s_20261206_0117` |
 | S4t | the S4q temperature sign-off with the device-to-device spread of the PCM activation energy as an error that no reference tracks (sigma_Ea 0-15 meV; e' = sqrt(e^2 + T^2) on the stored S4q errors); the S4q selections of C and G repeated with the S4q rules; the largest spread at which every group still has a baseline and a co-design cell, the area ratios up to it, and the result at the literature spread of 15 meV ; after the run, the spread each design tolerates at no more than the baseline's area and energy (`S4t_posthoc_isoarea.py`, `posthoc_isoarea.json`) | `S4t_pcm_temperature.py` | `S4t_20261207_0611` |
+| S4u | (A) the S4q final cells evaluated with the S4q two-point model without drift (a = 1) and after 1 day, 30 days and 1 year of drift: the share of the cross-temperature error that the PCM drift compensation causes; (B) over all candidate rows, the PCM activation-energy spread tolerated by the best co-design row and the best baseline row within the baseline-of-record's area and energy, with the S4q clipping rule | `S4u_drift_tolerance.py` | `S4u_20261207_1911` |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -230,6 +231,15 @@ python experiments/S4t_pcm_temperature.py select --run results/S4t_<stamp> --wor
 python experiments/S4t_pcm_temperature.py decide --run results/S4t_<stamp>
 python experiments/S4t_independent/s4t_independent_check.py results/S4t_<stamp>
 python experiments/S4t_posthoc_isoarea.py --run results/S4t_<stamp>          # post hoc, about 2 min
+```
+
+S4u reads the same S4q run. Part A takes about 10 min, Part B several hours of Monte Carlo (up to 60 new cell-points); `run` can be started again on the same folder and reuses what is stored:
+
+```
+python experiments/S4u_drift_tolerance.py init [--smoke]                # prints results/S4u_<stamp>
+python experiments/S4u_drift_tolerance.py run --run results/S4u_<stamp> --workers 2
+python experiments/S4u_drift_tolerance.py decide --run results/S4u_<stamp>
+python experiments/S4u_independent/s4u_independent_check.py results/S4u_<stamp>
 ```
 
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.
