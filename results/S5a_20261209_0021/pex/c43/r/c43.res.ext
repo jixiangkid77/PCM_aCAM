@@ -1,0 +1,99 @@
+scale 1000 1 500000
+rnode "SLLO" 0 0 39 831 0
+rnode "SLHI" 0 0 39 679 0
+rnode "VNB" 0 0 7 35 0
+rnode "VPB" 0 0 7 1002 0
+rnode "DL.n0" 0 -0 388 925 0
+rnode "DL.n1" 0 0 395 925 0
+rnode "DL.t0" 0 0 578 458 0
+rnode "DL.t1" 0 0 228 458 0
+rnode "DL.n2" 0 0 395 925 0
+rnode "DL.n3" 0 0 395 925 0
+rnode "DL.n4" 0 0 388 946 0
+rnode "DL.n5" 0 0 388 946 0
+rnode "DL.n6" 0 0 388 946 0
+rnode "DL" 0 0 399 39 0
+resist "DL.n5" "DL.n4" 0.00103402
+resist "DL.n6" "DL.n0" 0.0109507
+resist "DL.n5" "DL.n1" 0.013
+resist "DL.n6" "DL.n5" 1.12021
+resist "DL" "DL.n6" 3.86276
+resist "DL.n4" "DL.n3" 6.88449
+resist "DL.n3" "DL.n2" 8.41508
+resist "DL.n2" "DL.t0" 175.018
+resist "DL.n2" "DL.t1" 180.717
+rnode "ML.t0" 0 0 1179 458 0
+rnode "ML.t1" 0 0 1235 458 0
+rnode "ML.n0" 0 0 1207 458 0
+rnode "ML" 0 0 39 455 0
+resist "ML.n0" "ML.t0" 4.082
+resist "ML.n0" "ML.t1" 4.082
+resist "ML" "ML.n0" 85.7012
+rnode "X.t1" 0 0 1032 458 0
+rnode "X.t0" 0 0 81 458 0
+rnode "X.n0" 0 0 844 848 0
+rnode "X" 0 0 827 831 0
+resist "X" "X.n0" 0.624746
+resist "X.n0" "X.t0" 131.774
+resist "X.n0" "X.t1" 188.815
+rnode "VPWR.t0" 0 0 931 1073 0
+rnode "VPWR" 0 0 39 1163 0
+resist "VPWR" "VPWR.t0" 176.131
+killnode "a_1235_21#"
+rnode "a_1235_21.t2" 0 0 1382 458 0
+rnode "a_1235_21.t0" 0 0 1731 1073 0
+rnode "a_1235_21.n0" 0 0 1759 1079 0
+rnode "a_1235_21.t1" 0 0 1731 330 0
+resist "a_1235_21.t1" "a_1235_21.n0" 29.8313
+resist "a_1235_21.n0" "a_1235_21.t0" 75.8254
+resist "a_1235_21.n0" "a_1235_21.t2" 307.169
+rnode "VGND.t4" 0 0 1689 330 0
+rnode "VGND.t0" 0 0 1529 458 0
+rnode "VGND.n0" 0 0 1557 0 0
+rnode "VGND.t2" 0 0 885 458 0
+rnode "VGND.n1" 0 0 857 0 0
+rnode "VGND.t3" 0 0 375 458 0
+rnode "VGND.t1" 0 0 431 458 0
+rnode "VGND.n2" 0 0 403 458 0
+rnode "VGND.n3" 0 0 403 0 0
+rnode "VGND" 0 0 39 -1 0
+resist "VGND" "VGND.n3" 0.758
+resist "VGND.n3" "VGND.n1" 0.945
+resist "VGND.n1" "VGND.n0" 1.458
+resist "VGND.n2" "VGND.t3" 4.082
+resist "VGND.n2" "VGND.t1" 4.082
+resist "VGND.n0" "VGND.t4" 200.564
+resist "VGND.n3" "VGND.n2" 240.341
+resist "VGND.n0" "VGND.t0" 244.423
+resist "VGND.n1" "VGND.t2" 244.423
+rnode "Y.n0" 0 0 1684 967 0
+rnode "Y.n1" 0 0 1691 967 0
+rnode "Y.t2" 0 0 1331 1073 0
+rnode "Y.n2" 0 0 1691 967 0
+rnode "Y.n3" 0 0 1684 988 0
+rnode "Y.n4" 0 0 1684 988 0
+rnode "Y.n5" 0 0 1684 988 0
+rnode "Y.n6" 0 0 1684 689 0
+rnode "Y.t0" 0 0 725 458 0
+rnode "Y.t1" 0 0 1710 330 0
+rnode "Y.n7" 0 0 1671 668 0
+rnode "Y.n8" 0 0 1687 668 0
+rnode "Y" 0 0 1671 679 0
+resist "Y.n4" "Y.n3" 0.00103402
+resist "Y.n8" "Y.n7" 0.00176151
+resist "Y.n5" "Y.n0" 0.0109507
+resist "Y.n4" "Y.n1" 0.013
+resist "Y" "Y.n6" 0.015
+resist "Y.n6" "Y.n5" 1.05776
+resist "Y.n5" "Y.n4" 1.12021
+resist "Y" "Y.n8" 1.14844
+resist "Y.n3" "Y.n2" 6.88449
+resist "Y.n7" "Y.t0" 105.27
+resist "Y.n2" "Y.t2" 197.588
+resist "Y.n7" "Y.t1" 406.075
+device mosfet sky130_fd_pr__nfet_01v8 81 47 82 48  294 823 "(null)" "DL.t1" 588 0 "X.t0" 823 0 "VGND.t3" 823 0
+device mosfet sky130_fd_pr__nfet_01v8 431 47 432 48  294 823 "(null)" "DL.t0" 588 0 "VGND.t1" 823 0 "Y.t0" 823 0
+device mosfet sky130_fd_pr__nfet_01v8_lvt 1235 47 1236 48  294 823 "(null)" "a_1235_21.t2" 588 0 "ML.t1" 823 0 "VGND.t0" 823 0
+device mosfet sky130_fd_pr__nfet_01v8_lvt 885 47 886 48  294 823 "(null)" "X.t1" 588 0 "VGND.t2" 823 0 "ML.t0" 823 0
+device mosfet sky130_fd_pr__pfet_01v8 931 1031 932 1032  800 84 "(null)" "Y.t2" 1600 0 "VPWR.t0" 84 0 "a_1235_21.t0" 84 0
+device mosfet sky130_fd_pr__nfet_01v8 1689 47 1690 48  42 566 "(null)" "Y.t1" 84 0 "VGND.t4" 566 0 "a_1235_21.t1" 566 0

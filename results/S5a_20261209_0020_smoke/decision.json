@@ -1,0 +1,174 @@
+{
+ "gate": {
+  "R1a": {
+   "pass": true,
+   "max_dev_nm": 0.0
+  },
+  "R2a": {
+   "pass": true,
+   "max_lsb": 3.291629563013008e-05,
+   "upper_same_point_max_lsb": 8.1312643246367e-05,
+   "upper_same_point_jobs": 2,
+   "upper_other_max_lsb": 0.017193025890140254
+  },
+  "R3a": {
+   "pass": true,
+   "unsettled": [],
+   "final_dev_lo_max_lsb": 7.873208906453062e-06,
+   "final_dev_up_max_lsb": 2.4124114759372288e-05
+  }
+ },
+ "R5a_reported": {
+  "cells": [
+   {
+    "n_r": 55,
+    "r_max_ohm": 322.114,
+    "r_sum_ohm": 3050.945,
+    "cell": "c03",
+    "key": "M|dac_remap|0.15|4|INV_Sx2|1.68|2",
+    "area_um2": 29.4768,
+    "c_max_f": 2.5e-15,
+    "tau_bound_s": 8.052849999999999e-13
+   },
+   {
+    "n_r": 41,
+    "r_max_ohm": 449.719,
+    "r_sum_ohm": 2768.818,
+    "cell": "c29",
+    "key": "U|dac_remap|0.15|32|INV_Sn2|2.3759|0.8485",
+    "area_um2": 28.6006,
+    "c_max_f": 4.04e-15,
+    "tau_bound_s": 1.81686476e-12
+   }
+  ],
+  "settle_min_positive_s": 5.420839117346382e-09,
+  "tau_bound_over_settle_min": 0.00033516301086784414,
+  "pcm_r_min_ohm": 44444.444444444445
+ },
+ "labels": {
+  "Q1a": "SETTLE_M_LE_U_1/1",
+  "Q2a": "SEARCH_TIME_M_LE_U_1/1",
+  "Q3a": "ENERGY_M_LE_U_1/1",
+  "Q4a": "ML_LOAD_M_LE_U_1/1",
+  "Q5a": "LEAK_WEIGHT_M_WITHIN_5PCT_OF_U_1/1"
+ },
+ "labels_if_gate_passed": {
+  "Q1a": "SETTLE_M_LE_U_1/1",
+  "Q2a": "SEARCH_TIME_M_LE_U_1/1",
+  "Q3a": "ENERGY_M_LE_U_1/1",
+  "Q4a": "ML_LOAD_M_LE_U_1/1",
+  "Q5a": "LEAK_WEIGHT_M_WITHIN_5PCT_OF_U_1/1"
+ },
+ "pairs": [
+  {
+   "pair": "p00",
+   "U": "U|dac_remap|0.15|32|INV_Sn2|2.3759|0.8485",
+   "M": "M|dac_remap|0.15|4|INV_Sx2|1.68|2",
+   "groups": [
+    "C:W14|nonlinear|0.2"
+   ],
+   "ratio_M_over_U": {
+    "settle_max_s": {
+     "max": 0.8109439058146404,
+     "min": 0.6704510380333218
+    },
+    "t_search_s": {
+     "max": 0.8601666040938503,
+     "min": 0.8018894883817187
+    },
+    "e_search_j": {
+     "max": 0.8628064631694384,
+     "min": 0.8147205852409746
+    },
+    "c_ml_cell_f": {
+     "max": 0.8318988123160865,
+     "min": 0.8318988123160865
+    },
+    "t_s_s": {
+     "max": 0.9247357758609922,
+     "min": 0.9247357758609922
+    },
+    "leak_weight": {
+     "max": 1.0036160307143194,
+     "min": 1.0035012816968194
+    }
+   },
+   "U_cell": "c29",
+   "M_cell": "c03"
+  }
+ ],
+ "per_cell": [
+  {
+   "key": "M|dac_remap|0.15|4|INV_Sx2|1.68|2",
+   "cell": "c03",
+   "cond": "tt27",
+   "a_name": "a1",
+   "settle_max_s": 2.508517968538222e-07,
+   "settle_lo_max_s": 1.1592097086338384e-07,
+   "settle_up_max_s": 2.508517968538222e-07,
+   "t_s_s": 3.70193e-07,
+   "t_search_s": 6.210447968538222e-07,
+   "e_static_j": 1.7290698791274662e-12,
+   "e_dl_j": 3.231261544721992e-15,
+   "e_ml_j": 1.0676321746867162e-14,
+   "e_search_j": 1.7429774624190553e-12,
+   "c_ml_cell_f": 3.2951610329836915e-15,
+   "leak_max_a": 2.232796663668924e-07,
+   "leak_weight": 0.7974273798817585
+  },
+  {
+   "key": "M|dac_remap|0.15|4|INV_Sx2|1.68|2",
+   "cell": "c03",
+   "cond": "tt27",
+   "a_name": "a1y",
+   "settle_max_s": 4.258544165677938e-07,
+   "settle_lo_max_s": 2.2392302481217648e-07,
+   "settle_up_max_s": 4.258544165677938e-07,
+   "t_s_s": 3.70193e-07,
+   "t_search_s": 7.960474165677939e-07,
+   "e_static_j": 1.2400344386933656e-12,
+   "e_dl_j": 2.7015212817446072e-15,
+   "e_ml_j": 1.0676321746867162e-14,
+   "e_search_j": 1.2534122817219773e-12,
+   "c_ml_cell_f": 3.2951610329836915e-15,
+   "leak_max_a": 2.2335659444128367e-07,
+   "leak_weight": 0.7977021230045844
+  },
+  {
+   "key": "U|dac_remap|0.15|32|INV_Sn2|2.3759|0.8485",
+   "cell": "c29",
+   "cond": "tt27",
+   "a_name": "a1",
+   "settle_max_s": 3.7415378994663394e-07,
+   "settle_lo_max_s": 2.3424955412779852e-07,
+   "settle_up_max_s": 3.7415378994663394e-07,
+   "t_s_s": 4.00323e-07,
+   "t_search_s": 7.74476789946634e-07,
+   "e_static_j": 2.1250697130844986e-12,
+   "e_dl_j": 1.4527191430277874e-15,
+   "e_ml_j": 1.2833678313764209e-14,
+   "e_search_j": 2.1393561105412905e-12,
+   "c_ml_cell_f": 3.961011825235867e-15,
+   "leak_max_a": 2.220331906908977e-07,
+   "leak_weight": 0.7946451035253181
+  },
+  {
+   "key": "U|dac_remap|0.15|32|INV_Sn2|2.3759|0.8485",
+   "cell": "c29",
+   "cond": "tt27",
+   "a_name": "a1y",
+   "settle_max_s": 5.251342460487427e-07,
+   "settle_lo_max_s": 3.914567343979239e-07,
+   "settle_up_max_s": 5.251342460487427e-07,
+   "t_s_s": 4.00323e-07,
+   "t_search_s": 9.254572460487427e-07,
+   "e_static_j": 1.438584447037033e-12,
+   "e_dl_j": 1.2973273333251704e-15,
+   "e_ml_j": 1.2833678313764209e-14,
+   "e_search_j": 1.4527154526841224e-12,
+   "c_ml_cell_f": 3.961011825235867e-15,
+   "leak_max_a": 2.2208429426909477e-07,
+   "leak_weight": 0.7948280005420234
+  }
+ ]
+}

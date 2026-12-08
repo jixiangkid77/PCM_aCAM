@@ -104,6 +104,10 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S4v | the cross-temperature sign-off over the whole drift range, from programming (a = 1) to one year (a(1y)), on a grid of drift factors at all corners, supplies and temperature pairs: (A) the S4q, S4t and S4u cells checked over the range; (B) the S4q selections of C and G repeated with the range condition; after the run, the S4r follow-up cells of G W14 nonlinear 0.2 LSB over the range (`S4v_posthoc_s4r_followup.py`) | `S4v_drift_range.py` | `S4v_20261208_1431` |
 | S4w | the S4t selections (PCM activation-energy spread 0-15 meV) repeated with the S4v range condition; after the run, the S4u lower bounds of the pending groups over the range (`S4w_posthoc_s4u_bounds.py`) | `S4w_pcm_range.py` | `S4w_20261208_1921` |
 | S4x | layouts of the five cells that the S4v selections add, with the S4s generator, search and checks unchanged, and the layout ratios of the C and G groups under the S4v selections | `S4x_layout_new_cells.py` | `S4x_20261208_1920` |
+| S5a | post-layout settling, search time, energy per search, match-line load and leakage weight of the final cells (extracted layouts, three corners and temperatures, both drift ends) | `S5a_postlayout_ppa.py`, `S5_pex.py` | `S5a_20261209_0021` |
+| S5b | first-order settling model (DC operating point and small-signal poles) against S5a | `S5b_delay_model.py` | `S5b_20261209_0300` |
+| S5c | array-level area ratio with the periphery that does not scale with the cell | `S5c_array.py` | `S5c_20261209_0025` |
+| S5d | Monte Carlo of the extracted cells of one group against the error model, and the match-line decision at the DC bound | `S5d_mc.py` | `S5d_20261209_0145` |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -259,6 +263,20 @@ python experiments/S4w_pcm_range.py decide --run results/S4w_<stamp>
 python experiments/S4w_independent/s4w_independent_check.py --run results/S4w_<stamp> --workers 2
 python experiments/S4w_posthoc_s4u_bounds.py                             # post hoc, seconds
 python3 experiments/S4x_layout_new_cells.py --out results/S4x_<YYYYMMDD_HHMM> [--smoke] --jobs 2   # about 1 min
+export OMP_NUM_THREADS=1 OMP_WAIT_POLICY=PASSIVE                       # S5: one ngspice process at a time
+python3 experiments/S5a_postlayout_ppa.py init [--smoke]                # prints results/S5a_<stamp>
+python3 experiments/S5a_postlayout_ppa.py run --run results/S5a_<stamp> --workers 1      # about 70 min
+python3 experiments/S5a_postlayout_ppa.py extend --run results/S5a_<stamp>               # amendment 1
+python3 experiments/S5a_postlayout_ppa.py decide --run results/S5a_<stamp>
+python3 experiments/S5a_independent/s5a_independent_check.py --run results/S5a_<stamp>
+python3 experiments/S5b_delay_model.py predict --s5a results/S5a_<stamp> --out results/S5b_<stamp> --workers 1 --amendment 1
+python3 experiments/S5b_delay_model.py validate --out results/S5b_<stamp>
+python3 experiments/S5c_array.py --out results/S5c_<stamp>             # seconds
+python3 experiments/S5c_independent/s5c_independent_check.py --run results/S5c_<stamp>
+python3 experiments/S5d_mc.py init [--smoke]                            # prints results/S5d_<stamp>
+python3 experiments/S5d_mc.py run --run results/S5d_<stamp> --workers 1             # about 70 min
+python3 experiments/S5d_mc.py decide --run results/S5d_<stamp>
+python3 experiments/S5d_independent/s5d_independent_check.py --run results/S5d_<stamp>
 ```
 
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.
