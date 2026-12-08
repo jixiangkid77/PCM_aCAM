@@ -1,0 +1,35 @@
+{
+  "experiment": "S4x",
+  "name": "S4x_layout_new_cells",
+  "project": "PCM_aCAM",
+  "title": "Layouts of the cells that the drift-range selections (S4v) add, and the layout ratios of the C and G groups under those selections",
+  "why": "S4v changed the co-design cell of 24 C groups (12 at 0.2 LSB, 12 at 0.1 LSB). Five of the new cells have no layout in S4s. The layout ratios of the C and G groups are recomputed with the S4v selections.",
+  "inputs": {
+    "s4v_run": "results/S4v_20261208_1431",
+    "s4s_run": "results/S4s_20261206_0117"
+  },
+  "generator": "the frozen S4s generator, search, checks and settings of amendment 3 (experiments/S4s_layout.py, its config and src/pcm_acam/sky130_layout), called unchanged",
+  "s4r_followup": {
+    "G|W14|nonlinear|0.2": {"U": "U|dac_remap|0.15|80|INV_Sn8|3.7566|1.3416", "M": "M|dac_remap|0.15|4|INV_Sn2|0.84|4", "ratio": 0.4400888906889085,
+      "why": "S4r replaced the S4q selection of this group (its U exceeded the limit in device pools) and S4s laid out the follow-up cells; S4v changed nothing in G, and the follow-up cells meet the limit over the drift range (S4v post hoc, posthoc_s4r_followup.json)"}
+  },
+  "sets": {"C|0.2": "C", "C|0.3": "C", "G|0.2": "G", "G|0.3": "G", "C|0.1": "C 0.1 LSB", "G|0.1": "G 0.1 LSB"},
+  "set_order": ["C", "G", "C 0.1 LSB", "G 0.1 LSB"],
+  "expected_new_cells": 5,
+  "checks": {
+    "R1x": "the S4v groups of the four sets with U and M; the footprint ratio rebuilt from devices() equals the S4v ratio within 1e-12; the cells not in S4s are exactly 5; every cell taken from S4s is clean there",
+    "R2": "magic 8.3.105 and netgen 1.5.133; the technology file hash as S4s",
+    "R3": "as S4s amendment 3, on every new layout: the planted li error is found (li.3, drc(full))",
+    "R4": "as S4s, on every new layout: LVS rejects the X and Y swap at one divider",
+    "R5": "as S4s amendment 3: the stored findings of the S4s control layouts are found again",
+    "gate": "decisions only if R1x, R2, R3, R4 and R5 pass"
+  },
+  "criteria": {
+    "Q1x": "LAYOUTS_CLEAN if every new cell has a verified layout; otherwise LAYOUTS_MISSING_<cells>",
+    "Q2x": "per set: LAYOUT_SAME_SIDE if no group's ratio lies on the other side of 0.80 in layout than in footprint; otherwise LAYOUT_CHANGES_SIDE_<n>; with the footprint and layout ranges and counts <= 0.80, S1 (tap columns) and S2 (hierarchical GDS) as in S4s",
+    "reported": "per new cell: W, H, area, footprint, utilisation, variant; per group: footprint and layout ratios against S4s"
+  },
+  "smoke_cells": 1,
+  "known_before": "S4v: the new M cells and footprint ratios (C 0.2 LSB: W14 and W15 linear 0.575 with M dac_remap 0.2 V k2 INV_S 0.84/2 and 0.3 V k2 INV_S 0.84/2, the latter laid out in S4s as c21, 19.29 um^2; nine W15 nonlinear 0.542 with M dac_remap 0.2 V k8 INV_Sn2 0.84/2); C 0.1 LSB: 0.461, 0.760, 1.245; S4s layout ratios of the replaced cells (C 0.2 LSB 0.565-0.582)",
+  "freeze": "config, code and protocol frozen before the smoke run; hashes in run_info"
+}
