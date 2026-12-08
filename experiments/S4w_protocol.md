@@ -112,4 +112,4 @@ As S4t and S4v.
 
 ### Limitations
 - As in the protocol.
-- The S4t post hoc analysis and the S4u Part B lower bounds rest on S4t cells. Over the drift range, S4v Part A found their 0.2-0.3 LSB tolerances unchanged.
+- The S4t post hoc analysis and the lower bounds of the 28 pending S4u Part B groups rest on S4t cells, which this run does not re-evaluate. Over the drift range, S4v Part A found the decided S4u stars (U0, M_star, U_star) unchanged at 0.2-0.3 LSB.
