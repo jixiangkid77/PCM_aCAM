@@ -101,6 +101,9 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S4s | sky130 layouts of the 56 distinct U and M cells of the S4r area groups, drawn by one generator for both (the PCM devices are not drawn) and kept only if they pass magic's DRC in two mirrored arrays, a check of the layers magic generates (NPC, implants, LVTN, contact cuts) and netgen LVS; the layout area ratios against 0.80, with tap columns (S1) and with the hierarchical GDS also checked (S2); the post hoc checks of the first amended run that led to amendment 2; amendments 2 and 3 and the reviews that led to them are in the Record (`S4s_posthoc_checks.py`, `posthoc_checks/` in `S4s_20261205_2250`); after the review of amendment 3, a test of each of the 50 rules of the generated-layer check at its value and with a planted error (`S4s_rule_test.py`, `S4s_rule_test_20261206_0215`) and a post hoc check that every LVS pin is paired with the pin of the same name and every drawn contact area holds a cut (`S4s_posthoc_pins_cuts.py`, `posthoc_pins_cuts/` in `S4s_20261206_0117`) | `S4s_layout.py` | `S4s_20261206_0117` |
 | S4t | the S4q temperature sign-off with the device-to-device spread of the PCM activation energy as an error that no reference tracks (sigma_Ea 0-15 meV; e' = sqrt(e^2 + T^2) on the stored S4q errors); the S4q selections of C and G repeated with the S4q rules; the largest spread at which every group still has a baseline and a co-design cell, the area ratios up to it, and the result at the literature spread of 15 meV ; after the run, the spread each design tolerates at no more than the baseline's area and energy (`S4t_posthoc_isoarea.py`, `posthoc_isoarea.json`) | `S4t_pcm_temperature.py` | `S4t_20261207_0611` |
 | S4u | (A) the S4q final cells evaluated with the S4q two-point model without drift (a = 1) and after 1 day, 30 days and 1 year of drift: the share of the cross-temperature error that the PCM drift compensation causes; (B) over all candidate rows, the PCM activation-energy spread tolerated by the best co-design row and the best baseline row within the baseline-of-record's area and energy, with the S4q clipping rule | `S4u_drift_tolerance.py` | `S4u_20261207_1911` |
+| S4v | the cross-temperature sign-off over the whole drift range, from programming (a = 1) to one year (a(1y)), on a grid of drift factors at all corners, supplies and temperature pairs: (A) the S4q, S4t and S4u cells checked over the range; (B) the S4q selections of C and G repeated with the range condition; after the run, the S4r follow-up cells of G W14 nonlinear 0.2 LSB over the range (`S4v_posthoc_s4r_followup.py`) | `S4v_drift_range.py` | `S4v_20261208_1431` |
+| S4w | the S4t selections (PCM activation-energy spread 0-15 meV) repeated with the S4v range condition; after the run, the S4u lower bounds of the pending groups over the range (`S4w_posthoc_s4u_bounds.py`) | `S4w_pcm_range.py` | `S4w_20261208_1921` |
+| S4x | layouts of the five cells that the S4v selections add, with the S4s generator, search and checks unchanged, and the layout ratios of the C and G groups under the S4v selections | `S4x_layout_new_cells.py` | `S4x_20261208_1920` |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -242,6 +245,22 @@ python experiments/S4u_drift_tolerance.py decide --run results/S4u_<stamp>
 python experiments/S4u_independent/s4u_independent_check.py results/S4u_<stamp>
 ```
 
+S4v reads the S4q, S4t and S4u runs. Part A (about 3 h with 2 processes) evaluates the stored cells over the drift range; Part B repeats the selections (under 1 h; no new Monte Carlo was needed). S4w reads S4v and repeats the S4t selections (about 1 h). `run` can be started again on the same folder and reuses the stored range values, energies and Monte Carlo records. The independent checks take about 1 and 2 h:
+
+```
+python experiments/S4v_drift_range.py init [--smoke]                    # prints results/S4v_<stamp>
+python experiments/S4v_drift_range.py run --run results/S4v_<stamp> --workers 2
+python experiments/S4v_drift_range.py decide --run results/S4v_<stamp>
+python experiments/S4v_independent/s4v_independent_check.py --run results/S4v_<stamp> --workers 2
+python experiments/S4v_posthoc_s4r_followup.py                           # post hoc, about 10 min
+python experiments/S4w_pcm_range.py init [--smoke]                      # prints results/S4w_<stamp>
+python experiments/S4w_pcm_range.py run --run results/S4w_<stamp> --workers 2
+python experiments/S4w_pcm_range.py decide --run results/S4w_<stamp>
+python experiments/S4w_independent/s4w_independent_check.py --run results/S4w_<stamp> --workers 2
+python experiments/S4w_posthoc_s4u_bounds.py                             # post hoc, seconds
+python3 experiments/S4x_layout_new_cells.py --out results/S4x_<YYYYMMDD_HHMM> [--smoke] --jobs 2   # about 1 min
+```
+
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.
 
 `S4s_posthoc_checks.py` and `S4s_posthoc_pins_cuts.py` read only the `cells/` folder of a run and write `posthoc_checks/` or `posthoc_pins_cuts/` into it; they stop if that folder exists, hence the copies. S4s runs on Linux (magic and netgen).
@@ -254,7 +273,7 @@ The five datasets are loaded at run time: iris, wine, breast cancer (Wisconsin, 
 
 - No measured device or chip data. In E0.1, E0.2 and E4 the PCM follows the AIHWKit PCM model (programming noise, drift with a state-dependent exponent, read noise); E1-E3c use a uniform drift factor (exponent 0.049) with ideal tracking. In SPICE the PCM is a linear conductance, or a sinh-type element in E3a.
 - Transistors are the sky130 models, with the PDK's mismatch model in E1-E3b and E4 (E3c and E6 use nominal devices); apart from the S4s cell layouts, which are drawn and checked but neither extracted for parasitics nor simulated, there is no layout and no parasitic extraction (no source and drain diffusion geometry in the simulations; E6 adds an assumed capacitance at the divider node), and the match line is a lumped capacitance. Converters, adjustable supplies, look-up tables and the replica readout are not designed at transistor level; E6 counts them and estimates the storage area of the tables from standard-cell flip-flops (without read multiplexers and write logic).
-- Temperature enters only through the transistor models (E2: −40 and 85 °C; the PVT points of S4h-S4r; programming and read at different temperatures in S4p-S4t); the PCM model has no temperature dependence, except the device-to-device spread of the activation energy added as an untracked error in S4t.
+- Temperature enters only through the transistor models (E2: −40 and 85 °C; the PVT points of S4h-S4r; programming and read at different temperatures in S4p-S4w); the PCM model has no temperature dependence, except the device-to-device spread of the activation energy added as an untracked error in S4t.
 - The PCM read nonlinearity is studied in E3a and in the nonlinear-read groups of S4h-S4r; E4 uses a linear read characteristic.
 
 ## License
