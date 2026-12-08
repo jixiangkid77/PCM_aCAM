@@ -59,3 +59,57 @@ Decisions only if R1w and R2w pass; final only if R3w passes.
 
 ## Not modelled
 As S4t and S4v.
+
+## Record (after the freeze)
+
+### Run
+- Frozen 2026-12-08 at commit 75f9efb; independent check at commit c79c4df, written without reading `S4w_pcm_range.py` or `S4v_drift_range.py`.
+- Before the freeze, the code was run once on the smoke settings in a scratch folder outside the repository (see Known before the freeze).
+- Smoke run `results/S4w_20261208_1921_smoke`: R1w and R2w pass. Its selections are identical to the scratch run.
+- Main run `results/S4w_20261208_1921`, in one segment (19:21-20:08 JST, 2 workers):
+  - all ten sigma values decided;
+  - range values of rows not in S4v evaluated and stored in range.json;
+  - 1 new energy row, no new Monte Carlo, no energy conflict.
+
+### Checks
+- R1w passes: without the range condition, 362 S4t selections at all ten sigma values are reproduced.
+- R2w passes: sigma 0 reproduces the 72 S4v Part B selections.
+- R3w passes (independent_check.json, 6237 s):
+  - 362 selections and 1066 designers;
+  - the range with the PCM term recomputed on its own grid equals the stored value within 2.3e-16;
+  - 11880 PCM terms equal PCMSpaces.term within 2.6e-16;
+  - 9628 rows ahead examined, none meets all conditions, none undecidable.
+  - It also passed on the smoke run.
+
+### Decisions
+- Q1w: DESIGNS_EXIST_UP_TO_1.5_C and DESIGNS_EXIST_UP_TO_0.75_G (as S4t).
+- Q2w: ADVANTAGE_HOLDS_WHILE_DESIGNS_EXIST_C and _G (as S4t).
+- Q3w: NO_DESIGN_AT_LITERATURE_SPREAD_C and _G (as S4t).
+- Q4w: AREA_ADVANTAGE_AT_0.75_48/48 (as S4t).
+
+### Reported
+- M/U at 0.2-0.3 LSB, against S4t (Monte Carlo rule; groups with U and M):
+
+| sigma (meV) | C (S4w) | C (S4t) | G (S4w = S4t) |
+|---|---|---|---|
+| 0 | 0.542-0.956 (24, 23 <= 0.80) | 0.469-0.956 | 0.304-0.516 (24) |
+| 0.25 | 0.542-0.956 (24, 23) | 0.453-0.956 | 0.339-0.516 (24) |
+| 0.5 | 0.538-0.944 (24, 23) | 0.439-0.944 | 0.321-0.552 (24) |
+| 0.75 | 0.489-0.705 (24, 24) | 0.399-0.705 | 0.345-0.524 (24) |
+| 1.0 | 0.542-0.692 (24, 24) | same | 0.386-0.813 (14, 12) |
+| 1.25 | 0.542-0.694 (24, 24) | 0.542-0.846 | 0.331-0.497 (12) |
+| 1.5 | 0.672-0.767 (24, 24) | 0.692-0.846 | 0.456-1.191 (12, 2) |
+| 2.0 | 0.623-0.697 (12, 12) | same | none |
+| 3.0, 15 | none | none | none |
+
+- **Changed selections:**
+  - Up to 0.75 meV, the M of the 11 C groups at 0.2 LSB that S4v changed (the nine W15 nonlinear groups, W15 linear and W14 linear).
+  - At 1.25 and 1.5 meV, C W14 linear and nonlinear at 0.2 LSB: the S4t U (dac_remap 0.15 V k40 INV_Sn2) exceeds its limit at a = 1 and is replaced:
+    - 1.25 meV: U dac_remap 0.2 V k40 INV_Sn4, M dac_remap 0.2 V k2 INV_Sx2 0.84/2, M/U 0.846 -> 0.599;
+    - 1.5 meV: U dac_remap 0.3 V k48 INV_S, M dac_remap 0.2 V k2 INV_Sn2 0.84/4, M/U 0.846 -> 0.672.
+  - No G selection changed.
+- The largest sigma with U and M per group (0.1-0.3 LSB) is the same as in S4t for every group.
+
+### Limitations
+- As in the protocol.
+- The S4t post hoc analysis and the S4u Part B lower bounds rest on S4t cells. Over the drift range, S4v Part A found their 0.2-0.3 LSB tolerances unchanged.

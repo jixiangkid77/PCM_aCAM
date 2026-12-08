@@ -1,0 +1,80 @@
+{
+  "experiment": "S4w",
+  "name": "S4w_pcm_spread_drift_range",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4w",
+  "plan_version": "1.0",
+  "title": "The S4t selections with the PCM activation-energy spread, signed off over the whole drift range",
+  "why": "S4v found that the S4q cross-temperature sign-off at a(1y) misses errors at a = 1 (right after programming) and repeated the S4q selections with the range condition. Part A of S4v also evaluated the S4t selections over the range: in C, 22 of 72 roles at 0.75 meV and 2 baseline roles at 1.25-1.5 meV exceed their limit. This experiment repeats the S4t selections with the same range condition.",
+  "reuse": {
+    "s4q_run": "results/S4q_20261202_2158",
+    "s4q_config": "experiments/S4q_config.json",
+    "s4t_run": "results/S4t_20261207_0611",
+    "s4t_config": "experiments/S4t_config.json",
+    "s4u_run": "results/S4u_20261207_1911",
+    "s4v_run": "results/S4v_20261208_1431",
+    "s4v_config": "experiments/S4v_config.json",
+    "what": "S4q spaces, plan, Selector rules and jobs; S4t PCM term (PCMSpaces), sigma grid and criteria; S4v range values (range.json, read only), range job, range grid and the selection with the range condition (select_range); energies and Monte Carlo records of S4q (and those S4q reuses), S4t, S4u and S4v"
+  },
+  "selection": {
+    "scenarios": [
+      "C",
+      "G"
+    ],
+    "groups": "all S4q groups (0.1, 0.2, 0.3 LSB)",
+    "sigma_Ea_meV": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      3.0,
+      15.0
+    ],
+    "rule": "the S4t selection (S4q Selector on e' = sqrt(e^2 + T^2), Monte Carlo rule) with the S4v range condition: sqrt(e_range^2 + T^2) <= limit at every error pair of the scenario, where e_range is the S4v range error of the S4q column and T the S4t PCM term of the pair (independent of a)",
+    "model_only": "not repeated",
+    "order": "sigma values in increasing order, one shared store",
+    "max_new_mc_cellpoints": 120,
+    "max_new_energy_rows": 6000,
+    "budget_rule": "a sigma whose selection would exceed a budget stops; its pending groups are reported and larger sigma values are not run"
+  },
+  "range_values": "read from the S4v run; rows not evaluated there are evaluated with the S4v range job and stored in this run's range.json",
+  "checks": {
+    "R1w": "the selection code with the range condition switched off reproduces the S4t selections (Monte Carlo rule: status, U, M, Mplus) of every C and G group at every sigma of S4t that S4t decided, from stored records only",
+    "R2w": "sigma 0 reproduces the S4v Part B selections (status, U, M, Mplus) of every C and G group",
+    "R3w": "independent check (experiments/S4w_independent/s4w_independent_check.py, from this plan and the protocol without reading S4w_pcm_range.py or S4v_drift_range.py): for every decided selection at every sigma, the range error recomputed with S4q pair_values on its own grid and the PCM term recomputed from the S4t formula meet the limit; area, energy, clipping and stored Monte Carlo decision meet the conditions; no smaller-area row, and no row of the same level with a smaller E', meets all conditions with stored records",
+    "gate": "decisions only if R1w and R2w pass; final only if R3w passes"
+  },
+  "criteria": {
+    "targets_lsb": [
+      0.2,
+      0.3
+    ],
+    "ratio_max": 0.8,
+    "Q1w": "per scenario: DESIGNS_EXIST_UP_TO_<sigma>_<scn>, the largest grid value at which every 0.2 and 0.3 LSB group has a U and an M; NO_DESIGN_AT_0_<scn> if sigma 0 fails",
+    "Q2w": "per scenario: ADVANTAGE_HOLDS_WHILE_DESIGNS_EXIST_<scn> if at every sigma up to the Q1w value every 0.2 and 0.3 LSB group with U and M has M/U <= 0.80, except groups above 0.80 at sigma 0; otherwise ADVANTAGE_FAILS_<scn>_<sigma:group:ratio,...>",
+    "Q3w": "at 15 meV: NO_DESIGN_AT_LITERATURE_SPREAD_<scn>, or the groups with a design",
+    "Q4w": "at 0.75 meV: AREA_ADVANTAGE_AT_0.75_<n>/<N>, the 0.2 and 0.3 LSB groups of C and G with M/U <= 0.80",
+    "reported": "per sigma and group the U, M and Mplus rows, areas, ratios and the S4t selection they replace; the largest sigma with U and M per group (0.1-0.3 LSB); new energies and Monte Carlo records"
+  },
+  "smoke": {
+    "sigma_Ea_meV": [
+      0,
+      0.75
+    ],
+    "groups": [
+      "W15|linear|0.2",
+      "W14|linear|0.3"
+    ],
+    "max_new_mc_cellpoints": 0,
+    "max_new_energy_rows": 20
+  },
+  "workers": 2,
+  "continuation": "a run stopped by the time limit of a background process is started again on the same folder; stored range values, energies and Monte Carlo records are reused, and run.log marks each start",
+  "known_before": "S4v (decided): the range condition changes 12 C groups at 0.2 LSB and 12 C groups at 0.1 LSB at sigma 0, keeps 23 of 24 C and 24 of 24 G groups at M/U <= 0.80 (C 0.54-0.96, G 0.30-0.52), and needs no new Monte Carlo; S4v Part A over the S4t selections: C roles above the limit 46/108 at 0 and 0.25 meV, 22/108 at 0.5, 22/72 at 0.75, 0/72 at 1.0, 2/72 at 1.25 and 1.5 (U), 0/36 at 2.0; G none at any sigma",
+  "not_modelled": "as S4t and S4v; the S4t model-only selections and the S4t post hoc analysis are not repeated",
+  "freeze": "config, code and protocol frozen before the smoke run; hashes in every run_info"
+}
