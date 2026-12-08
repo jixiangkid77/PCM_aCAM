@@ -112,4 +112,10 @@ As S4t and S4v.
 
 ### Limitations
 - As in the protocol.
-- The S4t post hoc analysis and the lower bounds of the 28 pending S4u Part B groups rest on S4t cells, which this run does not re-evaluate. Over the drift range, S4v Part A found the decided S4u stars (U0, M_star, U_star) unchanged at 0.2-0.3 LSB.
+- The S4t post hoc analysis is not repeated. Over the drift range, S4v Part A found the decided S4u stars (U0, M_star, U_star) unchanged at 0.2-0.3 LSB; the post hoc below covers the 28 pending groups.
+
+### Post hoc (after the decisions)
+- `experiments/S4w_posthoc_s4u_bounds.py` -> `posthoc_s4u_bounds.json`.
+- For the 28 groups at 0.2-0.3 LSB that S4u Part B left pending, it recomputes over the drift range the tolerated sigma_max of the S4t-selected co-design cell (the S4u lower bound) and of U_star.
+- It uses the stored range values of S4v and S4w; every row had them.
+- The values are the same as at a(1y). The co-design cell tolerates 1.17-5.61 times U_star's spread in all 28 groups, as in S4u.
