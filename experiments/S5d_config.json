@@ -1,0 +1,63 @@
+{
+ "experiment": "S5d",
+ "title": "Monte Carlo of the extracted cells: threshold verify at P, read at R, DC bound error of the full cell against the two-point model, and the match-line decision at the DC bound",
+ "inputs": {
+  "s4v_run": "results/S4v_20261208_1431",
+  "s4s_run": "results/S4s_20261206_0117",
+  "s4x_run": "results/S4x_20261208_1920",
+  "s5a_config": "experiments/S5a_config.json"
+ },
+ "group": {
+  "scenario": "C",
+  "group": "W15|v1_b+0|0.2"
+ },
+ "cells": [
+  "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+  "M|dac_remap|0.2|8|INV_Sn2|0.84|2"
+ ],
+ "pairs": "the S4v binding pair of each of the two cells (U: ff 27 -> 85 C at 1.62 V; M: sf 27 -> 85 C at 1.98 V), each cell at both pairs; drift factor a(1y) (the S4v range maximum of both cells)",
+ "instances": 100,
+ "seed": [
+  2026,
+  12,
+  9,
+  5
+ ],
+ "draws": "one standard-normal draw per role (div_x, div_y, pd_lo, pd_up, inv_n, inv_p) and mismatch parameter (vth0, toxe, voff, nfactor) per instance, the same at P and R and in both pairs; fingers of a role fully correlated (S5_pex.subckt_mm)",
+ "procedure": {
+  "switching": "at P and at R, per instance in the extracted cell: V_sw,lo = X at which the match-line current (Y forced to VDD) exceeds its value at X = 0 by 100 nA W/L of the lower pull-down; V_sw,up likewise with Z forced and X at 0; V_Y* = Y at which the inverter output Z (Y forced, X at 0) equals V_sw,up",
+  "verify": "at P, threshold verify per instance and level j: data line at the nominal map of P at theta_j, X forced to V_sw,lo,i(P), divider current I_lo; G_lo = I_lo / (V_sw,nom(P) + D - V_sw,lo,i(P)); upper likewise with Y forced to V_Y*,i(P) and V_Y*,nom(P) + D; no programming window (G unbounded)",
+  "read": "at R, PCM conductances a G (0.5 fF electrode capacitance), supplies V_sw,nom(R) + D and V_Y*,nom(R) + D, the data line swept around the nominal map of R at theta_j (+-2 LSB); lower bound: input at which X = V_sw,lo,i(R); upper bound: input at which Z = V_sw,up,i(R); the input from the data line through the inverse nominal map of R",
+  "error": "bound minus theta_j in LSB, per instance, level and branch; per branch the rms over instances per level and the rms of these over the 16 levels",
+  "sweep": "data line linear in 2001 points over the +-2 LSB window of each level; X, Y, Z sweeps 0..VDD in 0.5 mV",
+  "model": "S4q pair_values of the cell at the pair and a (per-level rms of the linear read, both branches), with the S4q models of the two temperatures (S4q_noniso.J.model_at)"
+ },
+ "transient": {
+  "what": "match-line decision of the extracted mismatched cell at the DC bound +- delta: lower branch with Y forced to VDD (upper pull-down off), upper branch with X forced to 0",
+  "instances": 20,
+  "delta_lsb": [
+   0.02,
+   0.05
+  ],
+  "match_line": "lumped capacitance C_ML,row - C_ML,cell of the nominal extracted cell at R (S5a precharge method) and the cell under test; precharged to VDD (.ic), released at t = 0; mismatch if V_ML < VDD / 2 at t_s",
+  "t_s": "sense time of the nominal extracted cell with its lower pull-down gate at V_sw,nom(R) and the same lumped capacitance (S5a definition, one cell on the line)",
+  "expected": "outside the bound (lower: theta_b - delta; upper: theta_b + delta) mismatch, inside match"
+ },
+ "criteria": {
+  "Q1d": "MODEL_AGREES_<n>/8: (cell, pair, branch) whose Monte Carlo rms over levels lies within max(15 %, 0.02 LSB) of the model",
+  "Q2d": "DECISION_AGREES_AT_<delta>_<k>/<K>: transient decisions equal to the expected decision, per delta",
+  "reported": "per-level rms of Monte Carlo and model; mean errors; the share of instances whose bound left the +-2 LSB window; decisions per level and branch; nominal-instance checks",
+  "Q3d": "MODEL_CONSERVATIVE_<n>/8: (cell, pair, branch) whose Monte Carlo rms over levels is at most the model's plus max(15 %, 0.02 LSB)"
+ },
+ "checks": {
+  "R1d": "the nominal instance (all draws 0): V_sw,lo and V_Y* of the cell equal the device-level characterization (S5a) within 1 mV at P and R, and a nominal cell read at P with a = 1 has every bound within 0.001 LSB of theta",
+  "R2d": "every bound found inside its sweep window for at least 99 % of instance-levels per (cell, pair, branch); instance-levels outside are reported and excluded",
+  "R3d": "independent check (experiments/S5d_independent/s5d_independent_check.py, written from this plan and the protocol without reading S5d_mc.py): for a fixed sample (instances 0-4, levels 0, 7, 15, both branches, both cells at their own pair) the bound errors re-simulated with its own netlists from the stored subcircuits and draws within 0.002 LSB"
+ },
+ "smoke": {
+  "instances": 4,
+  "transient_instances": 2,
+  "cases": "each cell at its own binding pair"
+ },
+ "seed_note": "the dev runs used [2026, 12, 8, 5]; the frozen runs use a new seed, so no main-run instance was seen before the freeze"
+}

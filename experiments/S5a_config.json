@@ -1,0 +1,137 @@
+{
+ "experiment": "S5a",
+ "name": "S5a_postlayout_ppa",
+ "project": "PCM_aCAM",
+ "plan_version": "1.0",
+ "title": "Post-layout transient settling, search time, energy per search, match-line load and leakage weight of the final cells",
+ "why": "The co-design selects long, narrow dividers and small pull-downs under an error, clipping, static-energy and area cost model; it has no delay term. A reader can ask whether the area advantage is bought with search delay or search energy. S5a measures both designs of every representative group from their drawn layouts with extracted parasitics, at the slow and fast corners of the sign-off and at both ends of the drift range.",
+ "inputs": {
+  "s4s_run": "results/S4s_20261206_0117",
+  "s4x_run": "results/S4x_20261208_1920"
+ },
+ "pairs": {
+  "s4x_run": [
+   "C",
+   "G"
+  ],
+  "s4s_run": [
+   "S4me",
+   "S4md"
+  ]
+ },
+ "targets": [
+  "0.2",
+  "0.3"
+ ],
+ "tech": "third_party/sky130A_magic_tech_c9b68fa/sky130A.tech",
+ "models": {
+  "dir": "third_party/sky130_fd_pr_subset_skew",
+  "pattern": "sky130_subset_{corner}.lib.spice"
+ },
+ "extraction": "S5_pex.py: magic ngspice(orig) style, coupling and substrate capacitances without threshold, source and drain areas from the diffusion of each net, no wire resistance; body of nMOS at VNB and pMOS at VPB",
+ "conditions": [
+  {
+   "name": "tt27",
+   "corner": "tt",
+   "t_p": 27,
+   "t_r": 27,
+   "vdd": 1.8
+  },
+  {
+   "name": "ss27_m40_v162",
+   "corner": "ss",
+   "t_p": 27,
+   "t_r": -40,
+   "vdd": 1.62
+  },
+  {
+   "name": "ff27_85_v198",
+   "corner": "ff",
+   "t_p": 27,
+   "t_r": 85,
+   "vdd": 1.98
+  }
+ ],
+ "drift": {
+  "nu": 0.049,
+  "t0_s": 20,
+  "t_life_s": 31536000,
+  "ends": "a = 1 (right after programming) and a(1y)"
+ },
+ "levels": 16,
+ "pcm": {
+  "g_lo_us": 2.5,
+  "g_hi_us": 22.5,
+  "c_electrode_f": 5e-16,
+  "model": "linear conductance from the SL wire of the cell to its divider node, programmed by nominal threshold verify at P (S4q, E6); at R the conductance is a G, the supplies V_sp,nom(R) + D (input remap) or + D / a (supply node), the input map that of the nominal lower divider at R"
+ },
+ "settle": {
+  "x_prev": [
+   0.0,
+   1.0
+  ],
+  "tolerance_lsb": 0.01,
+  "definition": "both bounds programmed at the same level; the data line steps from M(x_prev) to M(theta) at t_edge over t_rise; settling time of a branch = last exit of its decision node (lower: X; upper: inverter output Z) from the band of its DC values at theta - 0.01 LSB and theta + 0.01 LSB, after the edge (E6)",
+  "t_edge_s": 1e-09,
+  "t_rise_s": 1e-10,
+  "t_step_s": 1e-11,
+  "t_max_step_s": 1e-10,
+  "t_stop_s": 1.2e-06,
+  "t_stop_long_s": 6e-06,
+  "rerun_rule": "a job with any unsettled case is run again once with t_stop_long_s",
+  "spice_options": ".options reltol=1e-6 vntol=1e-9 abstol=1e-15"
+ },
+ "ml": {
+  "n_cells": 16,
+  "c_sa_f": 5e-14,
+  "v_ref_frac": 0.5,
+  "t_max_s": 2e-05,
+  "sense_time": "16 extracted cells on one match line with the sense-amplifier capacitance; cell under test with its lower pull-down gate at V_sw(R), every other pull-down gate off (X at 0, Y at VDD); time for the match line to fall from VDD to VDD / 2 (E3c, E6)",
+  "precharge": "charge drawn while the match line ramps 0 -> VDD in 10 ns with every pull-down off; per cell (Q / VDD - C_SA) / 16",
+  "leakage": "DC current into the match line (held at VDD) of a matched cell with the lower bound at level j, the upper bound at level j + 2 and the input at level j + 1 (one LSB inside both bounds), j = 0..13; largest over j",
+  "sense_time_passes": "coarse pass over t_max_s (step t_max_s / 4000), then a fine pass over 1.5 times the coarse sense time (step / 4000 of that window)"
+ },
+ "energy": {
+  "static": "mean over 16 x 16 (level, input level) DC points of V_SL,lo I_SL,lo + V_SL,hi I_SL,hi + VDD I_VPWR, times the search time",
+  "search_time": "largest settling time of the cell (both branches, all levels, both x_prev) at the condition and drift factor plus t_s of its match line",
+  "data_line": "mean over the transient cases of VDD times the charge the data-line source delivers (0 for a falling data line)",
+  "match_line": "C_ML,cell x VDD^2 (every search discharges the line; an upper bound)"
+ },
+ "checks": {
+  "R1a": "every extracted device equals the drawn device of the LVS-verified layout (S4s, S4x cells.json): width, length and finger count; tolerance r1_tol_nm",
+  "R2a": "DC: the lower-branch decision node at theta equals V_sw(R) within r2_tol_lsb in every job (the lower bound of a nominal cell is exact with tracking references); the upper decision node Z at theta equals V_sw,up(R) within r2_tol_lsb in the jobs with P = R and a = 1 (elsewhere the nominal upper bound carries the two-point residual of the input map; its largest value is reported)",
+  "R3a": "every transient case settled at its stop time, and the lower-branch decision node at the stop time equals its DC value at theta within r3_tol_lsb",
+  "R4a": "independent check (experiments/S5a_independent/s5a_independent_check.py, written from this plan and the protocol without reading S5a_postlayout_ppa.py): a fixed sample of jobs re-simulated with its own netlists from the stored extraction subcircuits; settling times within 3 % (or 0.5 ns), static power and leakage within 1 %, t_s and C_ML within 1 %",
+  "r1_tol_nm": 1.0,
+  "r2_tol_lsb": 0.001,
+  "r3_tol_lsb": 0.001,
+  "gate": "decisions only if R1a, R2a and R3a pass; final only if R4a passes",
+  "R5a": "reported, not gating: wire resistances (magic extresist, tolerance 0) of the cells with the largest and the smallest layout area: count, largest value, the bound R_max x C_max (largest extracted net capacitance of the cell) against the shortest positive settling time, and against the smallest PCM resistance (1 / G_hi)"
+ },
+ "criteria": {
+  "Q1a": "SETTLE_M_LE_U_<n>/<N>: pairs whose co-design settling time (largest over levels, x_prev and both branches) is at most the baseline's at every condition and drift factor",
+  "Q2a": "SEARCH_TIME_M_LE_U_<n>/<N>: the same for settling time plus t_s",
+  "Q3a": "ENERGY_M_LE_U_<n>/<N>: the same for the energy per search (static over the search time, data line, match line)",
+  "Q4a": "ML_LOAD_M_LE_U_<n>/<N>: the same for the match-line capacitance per cell",
+  "Q5a": "LEAK_WEIGHT_M_WITHIN_5PCT_OF_U_<n>/<N>: pairs whose co-design leakage weight is at most 1.05 times the baseline's at every condition and drift factor. Leakage weight: the largest DC match-line current of a matched cell one LSB inside both bounds (lower at level j, upper at j + 2, input at j + 1, j = 0..13) over the switching current 100 nA W/L of its lower pull-down; it is the weight of a matched bound in the row model of the forest system (inverse-time additivity), which already contains this leakage. The 5 % margin: the weight is set by D, the level spacing and the pull-down's subthreshold slope rather than by the sizes (dev run: 0.797 and 0.795 for M and U at tt)",
+  "reported": "all ratios with their worst condition; absolute settling, search time, energy components, C_ML, t_s, leakage and leakage weight per cell; the extracted node capacitances"
+ },
+ "smoke": {
+  "pairs": [
+   "p00"
+  ],
+  "conditions": [
+   "tt27"
+  ]
+ },
+ "workers": 1,
+ "not_modelled": "wire resistance in the simulations (bounded by check R5a); the PCM device itself beyond a linear conductance and 0.5 fF; the data-line driver and its wire (the data-line load is reported as a charge); array periphery (S5c); PCM read noise",
+ "freeze": "config, code and protocol frozen before the smoke run; hashes in every run_info",
+ "segment": {
+  "job_s_estimate": 200,
+  "ml_job_s_estimate": 120,
+  "rule": "the main run is started in planned segments (run --budget-min 80): a segment runs match-line jobs and then cell jobs within budget x workers of estimated job time, then ends; the next segment resumes from results.jsonl; each start is recorded in run.log and run_info_run_*.json"
+ },
+ "leak_margin": 1.05,
+ "characterization": "from the extracted nominal cell itself (fingers as drawn): V_sw, V_sw,up and V_Y* by DC sweeps of the cell, divider curves with X held at V_sw and Y at V_Y*; the merged-device values (one device per role, the convention of the S4 models) are reported beside them"
+}

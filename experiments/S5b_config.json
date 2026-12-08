@@ -1,0 +1,32 @@
+{
+ "experiment": "S5b",
+ "title": "First-order settling model from a DC operating point and a small-signal pole, validated against the post-layout transients of S5a",
+ "inputs": {
+  "s5a_run": "given on the command line: the S5a main run (extraction subcircuits, characterization, results.jsonl)"
+ },
+ "model": {
+  "nodes": "lower branch: the divider node X (the lower pull-down gate); upper branch: the divider node Y and the inverter output Z (the upper pull-down gate)",
+  "tau": "tau_n = 1 / (2 pi f3), f3 the first frequency at which the driving-point impedance |Z_n(f)| of node n (AC current injected into n, all sources held) falls below its low-frequency value / sqrt(2); extracted cell at the DC operating point of input theta, both bounds programmed at level j (as S5a); one AC run per node with 16 copies (levels 0..15)",
+  "initial": "dV0 = |V_node,DC(x_prev) - V_node,DC(theta)|, both DC with the bounds of level j",
+  "band": "h = |V_node,DC(theta + 0.01 LSB) - V_node,DC(theta - 0.01 LSB)| / 2",
+  "prediction": "t_n = tau_n ln(dV0_n / h_n) if dV0_n > h_n, else 0; lower branch t_lo = t_X; upper branch t_up = max(t_Y, t_Z); the cell's settling time is the largest over levels 0..15, x_prev 0 and 1 and both branches",
+  "ac": "ac dec 40 1e3 1e11",
+  "settings": "as S5a: programming at P, read at R, drift factor a at the cell's node, references tracking the nominal devices at R, 0.5 fF PCM electrode capacitance, the S5a spice options",
+  "upper": "max",
+  "not_modelled": "capacitive coupling between the branches inside the cell (the lower node X is disturbed while Z moves; seen in the dev run, where X settles 5-50 times later than t_X but before Z); slewing; both bounds programmed at the same level"
+ },
+ "validation": {
+  "against": "the S5a settling maxima per (cell, condition, drift factor) and the S5a M/U ratios per pair (largest over conditions and drift factors)",
+  "factor": 1.5,
+  "rank_margin": 0.1
+ },
+ "criteria": {
+  "Q1b": "MODEL_WITHIN_FACTOR_1.5_<n>/<N>: (cell, condition, drift) with 1/1.5 <= predicted / S5a settling maximum <= 1.5",
+  "Q2b": "RANK_AGREES_<n>/<m>: pairs whose S5a M/U settling ratio is outside [0.9, 1.1] and whose predicted ratio lies on the same side of 1",
+  "reported": "per case (level, x_prev, branch) the predicted and S5a times; tau per level; the ratio distribution; the case that sets each maximum in the model and in S5a"
+ },
+ "checks": {
+  "R1b": "the settings reproduce S5a: at theta the lower decision node equals V_sw(R) within 0.001 LSB (S5a check R2a) in every job, and the job set (cells, conditions, drift factors) equals that of S5a",
+  "R2b": "every f3 found inside the sweep, and the low-frequency impedance flat within 1 % over the first decade"
+ }
+}

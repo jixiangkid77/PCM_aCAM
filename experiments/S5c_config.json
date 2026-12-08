@@ -1,0 +1,33 @@
+{
+ "experiment": "S5c",
+ "title": "Array-level area ratio of the final C and G groups with the periphery that does not scale with the cell",
+ "inputs": {
+  "s4x_run": "results/S4x_20261208_1920",
+  "s4s_run": "results/S4s_20261206_0117",
+  "e6_run": "results/E6_20261024_1032"
+ },
+ "sets": ["C", "G"],
+ "targets_lsb": [0.2, 0.3],
+ "cell_area": "layout area of the clean S4s / S4x cell (area_um2); with well taps (area_with_taps_um2) reported as well",
+ "arrays": "the five E6 forest datasets: cells = mean rows x features (E6 overhead.csv), one array per dataset",
+ "periphery": {
+  "lut": "input remap only: one rewritable look-up table of the E6 size (2^8 entries x b_DL bits, sky130_fd_sc_hd__dfxtp_1 flip-flops); smallest and largest of the E6 designs (P1, P3)",
+  "lut_copies": {"shared": 1, "per_feature_column": "features"},
+  "supply_node": "no look-up table; its two adjustable divider supplies per cell set are not sized and are counted as zero",
+  "common": "data-line converters and drivers, sense amplifiers, precharge, replica read-out and control are the same for U and M of a group (same array, same input code, same match-line count) and are not sized; they enter only through the break-even fraction f"
+ },
+ "formulas": {
+  "r_eff": "(N A_M + P_M) / (N A_U + P_U), N cells of the array, A the cell area, P the look-up-table area of the design's node (0 at the supply node)",
+  "break_even_f": "with P_U = P_M = P = f N A_U (any common periphery): r_eff = (r + f) / (1 + f) <= 0.80 iff f <= (0.80 - r) / 0.20; reported per group",
+  "break_even_cells": "for a group with both designs at the input remap and a look-up table of area P: r_eff <= 0.80 iff N >= P / (f* A_U), f* the break-even fraction"
+ },
+ "criteria": {
+  "Q1c": "per set, look-up-table bound (shared, per feature column) and dataset: the number of groups with r_eff <= 0.80",
+  "Q2c": "per set: the smallest break-even fraction f* over the groups with r <= 0.80, ARRAY_ADVANTAGE_UP_TO_f_<value>"
+ },
+ "checks": {
+  "R1c": "the per-group layout ratio r recomputed from the cell areas equals the S4x layout_ratio within 1e-9",
+  "R2c": "the cell counts and look-up-table areas equal E6 overhead.csv",
+  "R3c": "independent check (experiments/S5c_independent/s5c_independent_check.py), written from the protocol and this plan without reading S5c_array.py: recomputes every r_eff, f* and N* within 1e-9 relative"
+ }
+}
