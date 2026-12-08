@@ -73,3 +73,39 @@ Decisions only if R1d and R2d pass; final only if R3d passes.
 - Wire resistance.
 - Monte Carlo of the settling (S5a is nominal).
 - Other groups.
+
+## Record (after the freeze)
+
+### Run
+- Frozen at commit 40141a0; independent check at commit 44c9102, written without reading `S5d_mc.py`, `S5a_postlayout_ppa.py` or `S5_pex.py`.
+- The draw layout (instances x 6 roles x 4 parameters in the role and key order of the plan, instance 0 nominal) was given to the checker in writing. It is the layout the plan's text describes.
+- Smoke run `results/S5d_20261209_0142_smoke` (4 instances, the own pairs): R1d and R2d pass; decisions 256/256 at both deltas.
+- Main run `results/S5d_20261209_0145` (01:45-02:57 JST, one worker): 4 cases with 100 instances, 80 transient jobs.
+
+### Checks
+- R1d passes:
+  - the nominal switching points from the S5d sweeps equal the S5a characterization within 1.1e-16 V;
+  - the nominal read at P with a = 1 is within 4.4e-5 LSB of theta.
+- R2d passes: every bound found inside its window (100 %).
+- R3d passes (independent_check.json): 60 values, largest deviation 3.3e-5 LSB (tolerance 0.002).
+
+### Decisions
+- Q1d: MODEL_AGREES_8/8. Monte Carlo / model rms over levels (LSB):
+
+| cell | pair | lower | upper |
+|---|---|---|---|
+| U (c41) | ff 27->85 C, 1.62 V | 0.192 / 0.197 (0.98) | 0.205 / 0.203 (1.01) |
+| U (c41) | sf 27->85 C, 1.98 V | 0.193 / 0.198 (0.98) | 0.204 / 0.202 (1.01) |
+| M (x03) | ff 27->85 C, 1.62 V | 0.175 / 0.174 (1.01) | 0.190 / 0.180 (1.06) |
+| M (x03) | sf 27->85 C, 1.98 V | 0.178 / 0.177 (1.00) | 0.193 / 0.182 (1.06) |
+
+- Q2d: DECISION_AGREES_AT_0.02_5120/5120 and DECISION_AGREES_AT_0.05_5120/5120.
+- Q3d: MODEL_CONSERVATIVE_8/8.
+
+### Reported
+- Per level, the Monte Carlo rms is within 7.1 % of the model at every level.
+- Monte Carlo means are at most 0.046 LSB in magnitude.
+- The 40-instance dev run (other seed) had the upper branch at 0.81-0.83 of the model. With 100 new instances it is 1.01-1.06, so the dev deviation was sampling.
+
+### Limitations
+- As in the protocol; one group, one drift factor.

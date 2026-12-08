@@ -41,3 +41,42 @@ Decisions only if R1c and R2c pass; final only if R3c passes.
 ## Not modelled
 - Common periphery (only through f), the area of the adjustable supplies, an SRAM or computed remap instead of flip-flops, routing between cell and periphery, and energy and delay of the periphery.
 - Arrays mixing designs, and re-selection with the periphery in the cost (a selection question, not done here).
+
+## Record (after the freeze)
+
+### Run
+- Frozen at commit 40141a0; run `results/S5c_20261209_0025` (arithmetic on stored records only).
+- Independent check written at commit 44c9102, without reading `S5c_array.py`.
+
+### Checks
+- R1c passes: the per-group ratio r equals the S4x layout ratio (largest deviation 0).
+- R2c passes: five datasets and two table sizes from E6 overhead.csv.
+- R3c passes (independent_check.json):
+  - 48 groups and 5132 values compared, 1136 of them r, f*, N* and r_eff;
+  - largest relative deviation 0;
+  - the check failed as it should on a perturbed copy.
+
+### Decisions
+- Q1c (groups with r_eff <= 0.80; iris, wine, breast cancer, synthetic, digits; the two table sizes give the same counts except one G entry):
+
+| set | table copies | iris | wine | breast cancer | synthetic | digits |
+|---|---|---|---|---|---|---|
+| C | one shared table | 0/24 | 0/24 | 19/24 | 22/24 | 22/24 |
+| C | one per feature column | 0/24 | 0/24 | 0/24 | 0/24 | 0/24 |
+| G | one shared table | 9/24 | 20/24 | 22/24 | 24/24 | 24/24 |
+| G | one per feature column | 0/24 | 0/24 | 0/24 | 11/24 | 9-10/24 |
+
+- Q2c: ARRAY_ADVANTAGE_UP_TO_f_0.194 (C), ARRAY_ADVANTAGE_UP_TO_f_1.012 (G).
+
+### Reported
+- The flip-flop table is 46.1-51.2 k um^2, the area of about 900-2600 baseline cells.
+- With both designs at the input remap and one shared table, the array ratio stays at or below 0.80 from N* cells:
+  - C: 2.3 k-13.1 k cells;
+  - G: 0.49 k-1.09 k cells.
+- Mixed-node groups: in 3 C and 4 G groups the baseline uses the supply node and the co-design the input remap. Only the co-design then pays for a table, so for small arrays the array ratio exceeds 1 (iris: 2.7-6.0).
+- Common periphery: the co-design keeps r_eff <= 0.80 while the common periphery is at most 0.194 (C) or 1.012 (G) times the baseline cell array.
+
+### Limitations
+- As in the protocol.
+- The table is counted as flip-flops (an upper bound on its area); an SRAM or a computed remap would be smaller.
+- The selection does not see the periphery. A periphery-aware selection would keep the baseline's node, or charge the table to the cost, in the mixed-node groups.

@@ -1,0 +1,9 @@
+{
+  "amendment": 1,
+  "experiment": "S5b",
+  "date_jst": "2026-12-09",
+  "reason": "R2b failed in results/S5b_20261209_0131: every pole was found, but the low-frequency impedance fell by up to 2.2 % over the first decade (1-10 kHz); the inverter-output poles of the slow baselines at ss -40 C lie near 50 kHz, so the sweep did not start far enough below them",
+  "change": "the small-signal sweep starts at 10 Hz (ac dec 40 10 1e11); the model, nodes, bands, prediction rule and criteria are unchanged; the predictions are repeated in a new folder and hashed before validation",
+  "ac": "ac dec 40 10 1e11",
+  "seen_before": "the S5a main results and the first S5b validation (177/192 within 1.5, ranking 14/15, ratio 0.65-2.26), made with the 1 kHz sweep"
+}

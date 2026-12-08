@@ -51,3 +51,34 @@ Decisions only if R1b and R2b pass.
 - Capacitive coupling between the branches inside the cell.
 - Slewing.
 - Programming of the two bounds at different levels.
+
+## Record (after the freeze)
+
+### Run
+- Frozen at commit 40141a0 with S5a.
+- Predictions `results/S5b_20261209_0131`, written and hashed before the S5a results were read (192 jobs).
+- Validation: R1b passed and R2b failed. Every pole was found, but the low-frequency impedance fell by up to 2.2 % over the first decade, because the slow baseline poles at ss -40 C lie near 50 kHz.
+  - Labels if the gate had passed: 177/192 within 1.5, ranking 14/15.
+- Amendment 1 (`experiments/S5b_amendment_1.json`, commit 5841cb6): sweep from 10 Hz, everything else unchanged.
+  - Predictions repeated in `results/S5b_20261209_0300` (written and hashed before validation).
+  - The S5a results, including amendment 1 of S5a, were known at that point; the model and rule were not changed.
+
+### Checks (amendment 1)
+- R1b passes: lower node at theta within 4.9e-5 LSB of V_sw(R) in every job; same jobs as S5a.
+- R2b passes.
+
+### Decisions
+- Q1b: MODEL_WITHIN_FACTOR_1.5_179/192 (predicted / S5a settling maximum 0.58-2.25, median 0.96).
+- Q2b: RANK_AGREES_14/15.
+
+### Reported
+- All 13 misses are baseline cells:
+  - 8 over-predictions at tt and ff, 1.54-2.25 (mostly the level-0 upper case);
+  - 5 under-predictions, 0.58-0.66 (three of them at ss -40 C, level 14).
+- Every co-design cell is within 1.5.
+- The disagreeing pair is p06 (S5a M/U 0.84, predicted 1.06).
+- The model reproduces the microsecond settling of the cold slow corner, from the inverter-output pole of Z (tau 1-3 us).
+
+### Use
+- The model qualifies as a first-order delay cost: 93 % of the maxima within 1.5, and the M/U direction right in 14 of 15 pairs.
+- A delay-constrained re-selection is not part of this record; see S5a for the pairs where the co-design is slower.
