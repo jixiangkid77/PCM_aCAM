@@ -339,7 +339,7 @@ def job(arg: dict) -> dict:
             cases.append((j, xp, i))
             i += 1
     lines += [".save " + " ".join(saves), stc["spice_options"],
-              f".tran {stc['t_step_s']:.6g} {t_stop:.6g} 0 {stc['t_max_step_s']:.6g}", ".end"]
+              f".tran {stc['t_step_s']:.6g} {t_stop:.6g} 0 {arg.get('t_max_step', stc['t_max_step_s']):.6g}", ".end"]
     tv = run_spice("\n".join(lines) + "\n")
     t = tv["time"]
     rows = []
@@ -534,6 +534,49 @@ def phase_run(args) -> int:
     return 0
 
 
+def phase_extend(args) -> int:
+    """Amendment 1: jobs whose last record is unsettled are run again with the amendment's stop time and a maximum
+    step of stop / 12000; the new record is appended (the last record of a job wins in decide)."""
+    cfg = load_cfg()
+    am = json.loads((ROOT / "experiments" / "S5a_amendment_1.json").read_text())
+    run = ROOT / args.run
+    log = make_logger(run / "run.log")
+    write_json(run / f"run_info_extend_{now_jst().strftime('%H%M%S')}.json",
+               {"start_jst": now_jst().isoformat(timespec="seconds"), "sha256": hashes(cfg),
+                "amendment_sha256": sha256_file(ROOT / "experiments" / "S5a_amendment_1.json")})
+    res = [json.loads(x) for x in (run / "results.jsonl").read_text().splitlines()]
+    last = {}
+    for r in res:
+        if r["kind"] == "cell":
+            last[(r["key"], r["cond"], r["a_name"])] = r
+    todo = [k for k, r in last.items() if any(not math.isfinite(x[f"settle_{b}_s"]) for x in r["rows"]
+                                              for b in ("lo", "up"))]
+    log(f"amendment 1: {len(todo)} unsettled jobs, stop {am['t_stop_s']:.3g} s")
+    ext = {c["key"]: c for c in json.loads((run / "extraction.json").read_text())["cells"]}
+    chars = {(c["key"], c["corner"], c["temp"], c["vdd"]): c for c in
+             json.loads((run / "characterization.json").read_text())}
+    for ks, cond_name, an in todo:
+        cond = next(c for c in cfg["conditions"] if c["name"] == cond_name)
+        e = ext[ks]
+        f = key_fields(ks)
+        sub_path = str(run / "pex" / e["cell"] / f"{e['cell']}_sub.spice")
+        cell = {"name": e["cell"], "key": ks, "node": f["node"], "d": f["d"], "sub": f"cell_{e['cell']}",
+                "sizes": e["sizes"], "sub_path": sub_path}
+        ch_p = characterize(cfg, cell, cond["corner"], cond["t_p"], cond["vdd"])
+        ch_r = characterize(cfg, cell, cond["corner"], cond["t_r"], cond["vdd"])
+        for pt, ch in (("t_p", ch_p), ("t_r", ch_r)):
+            stored = chars[(ks, cond["corner"], cond[pt], cond["vdd"])]
+            assert abs(stored["vsw"] - ch["vsw"]) < 1e-9 and abs(stored["vy"] - ch["vy"]) < 1e-9, "characterization"
+        a = 1.0 if an == "a1" else a_1y(cfg)
+        r = job({"cfg": cfg, "cell": cell, "cond": cond, "a": a, "a_name": an, "ch_p": ch_p, "ch_r": ch_r,
+                 "sub_path": sub_path, "t_stop": am["t_stop_s"], "t_max_step": am["t_stop_s"] / 12000})
+        with open(run / "results.jsonl", "a") as fo:
+            fo.write(json.dumps(dict(r, kind="cell", amendment=1)) + "\n")
+        log(f"amendment 1: {r['cell']} {r['cond']} {r['a_name']} done ({r['elapsed_s']} s)")
+    log("amendment 1: done")
+    return 0
+
+
 def phase_decide(args) -> int:
     cfg = load_cfg()
     run = ROOT / args.run
@@ -545,7 +588,20 @@ def phase_decide(args) -> int:
     cellr = {}
     for r in res:
         if r["kind"] == "cell":
-            cellr[(r["key"], r["cond"], r["a_name"])] = r      # the last record wins (reruns)
+            k = (r["key"], r["cond"], r["a_name"])
+            if r.get("amendment") == 1 and k in cellr:
+                # amendment 1: the extended record supplies only the cases unsettled in the earlier record
+                old = cellr[k]
+                rows = []
+                for xo, xn in zip(old["rows"], r["rows"]):
+                    x = dict(xo)
+                    for b in ("lo", "up"):
+                        if not math.isfinite(xo[f"settle_{b}_s"]):
+                            x[f"settle_{b}_s"] = xn[f"settle_{b}_s"]
+                            x[f"final_dev_{b}_lsb"] = xn[f"final_dev_{b}_lsb"]
+                    rows.append(x)
+                r = dict(old, rows=rows, t_stop_amended=r["t_stop"], amendment=1)
+            cellr[k] = r      # otherwise the last record wins (reruns)
     mlr = {(r["cell"], r["cond"]): r for r in res if r["kind"] == "ml"}
     name_of = {k: v["cell"] for k, v in ext.items()}
     # checks
@@ -620,13 +676,13 @@ def main() -> int:
     sub = ap.add_subparsers(dest="phase", required=True)
     a = sub.add_parser("init")
     a.add_argument("--smoke", action="store_true")
-    for name in ("run", "decide"):
+    for name in ("run", "decide", "extend"):
         b = sub.add_parser(name)
         b.add_argument("--run", required=True)
         b.add_argument("--workers", type=int, default=2)
         b.add_argument("--budget-min", type=float, default=0.0)
     args = ap.parse_args()
-    return {"init": phase_init, "run": phase_run, "decide": phase_decide}[args.phase](args)
+    return {"init": phase_init, "run": phase_run, "decide": phase_decide, "extend": phase_extend}[args.phase](args)
 
 
 if __name__ == "__main__":

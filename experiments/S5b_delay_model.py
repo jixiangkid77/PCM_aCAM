@@ -31,6 +31,7 @@ from pcm_acam.spice_iv import SPICEINIT  # noqa: E402
 
 CFG_PATH = ROOT / "experiments" / "S5b_config.json"
 CFG = json.loads(CFG_PATH.read_text())
+AC_CARD = [CFG["model"]["ac"]]       # replaced by amendment 1 (--amendment 1)
 MODEL_UP = (lambda ty, tz: ty + tz) if CFG["model"]["upper"] == "sum" else (lambda ty, tz: max(ty, tz))
 
 
@@ -44,7 +45,7 @@ def ac_f3(lines: list, nodes: list) -> dict:
     """Run an AC sweep and return {node: (f3, gain_lf, flat_rel)}."""
     with tempfile.TemporaryDirectory(prefix="pcm_acam_s5b_") as td:
         (Path(td) / ".spiceinit").write_text(SPICEINIT)
-        ctrl = [".control", f"{CFG['model']['ac']}", "wrdata ac.txt " + " ".join(f"vm({n})" for n in nodes),
+        ctrl = [".control", AC_CARD[0], "wrdata ac.txt " + " ".join(f"vm({n})" for n in nodes),
                 "quit", ".endc", ".end"]
         (Path(td) / "net.sp").write_text("\n".join(lines + ctrl) + "\n")
         res = subprocess.run(["ngspice", "-b", "net.sp"], cwd=td, capture_output=True, text=True, timeout=3600)
@@ -149,6 +150,11 @@ def phase_predict(args) -> int:
     write_json(out / "run_info.json", {"experiment": "S5b", "start_jst": now_jst().isoformat(timespec="seconds"),
                                        "s5a_run": args.s5a, "environment": environment_info(), "sha256": hashes()})
     write_json(out / "config_used.json", CFG)
+    if args.amendment == 1:
+        am = json.loads((ROOT / "experiments" / "S5b_amendment_1.json").read_text())
+        AC_CARD[0] = am["ac"]
+        write_json(out / "amendment_used.json", am)
+        log(f"amendment 1: {am['ac']}")
     ext = json.loads((s5a / "extraction.json").read_text())["cells"]
     smoke = s5a.name.endswith("_smoke")
     conds = [c for c in cfg["conditions"] if not smoke or c["name"] in cfg["smoke"]["conditions"]]
@@ -249,6 +255,7 @@ def main() -> int:
     a.add_argument("--s5a", required=True)
     a.add_argument("--out", required=True)
     a.add_argument("--workers", type=int, default=2)
+    a.add_argument("--amendment", type=int, default=0)
     b = sub.add_parser("validate")
     b.add_argument("--out", required=True)
     args = ap.parse_args()

@@ -1,0 +1,10 @@
+{
+ "amendment": 1,
+ "experiment": "S5a",
+ "date_jst": "2026-12-09",
+ "reason": "R3a failed in the main run results/S5a_20261209_0021: 10 jobs (U cells c30, c41, c43, c54, c55 at ss27_m40_v162, both drift ends) still had unsettled upper-branch cases at the rerun stop time of 6 us; their last deviation was 0.010-0.013 LSB against a band of 0.01 LSB, still approaching",
+ "change": "the jobs whose last record is unsettled are run once more with stop 60 us and a maximum step of stop / 12000 (5 ns); in decide the new record supplies only the cases that were unsettled, all other cases keep their original values",
+ "t_stop_s": 6e-05,
+ "unchanged": "plan, criteria, tolerances, all other jobs",
+ "seen_before": "the main-run gate, the unsettled list, and the M/U ratios per pair (with NaN where U was unsettled); the S5b predictions for these jobs (5-13 us) were written and hashed before the S5a results were read"
+}
