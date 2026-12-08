@@ -1,0 +1,256 @@
+{
+ "run": "S4v_20261208_1402_smoke",
+ "script": "experiments/S4v_independent/s4v_independent_check.py",
+ "pass": true,
+ "failures": [],
+ "n_failures": 0,
+ "checked": {
+  "selections": 2,
+  "designers": 6,
+  "designers_null": 0,
+  "statuses": {
+   "decided": 2
+  },
+  "rows_ahead_examined": 6,
+  "rows_ahead_energy_above_cap": 0,
+  "rows_ahead_mc_fail": 0,
+  "rows_ahead_range_evaluated": 6,
+  "rows_ahead_range_fail": 2,
+  "rows_ahead_range_fail_mc_missing": 4,
+  "rows_ahead_meeting_all": 0,
+  "undecidable_energy": 0,
+  "undecidable_mc": 0,
+  "ties_same_E2": 0,
+  "range_rows": 6,
+  "range_row_pairs": 450,
+  "max_rel_dev_a1y_vs_space": 5.655750188682155e-16,
+  "max_rel_dev_range_vs_stored": 0.0,
+  "grid_points_per_combo": {
+   "tt_v180": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "sf_v180": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "ff_v180": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "ff_v198": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "ss_v198": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "sf_v198": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "tt_v198": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "fs_v198": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "ff_v162": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "ss_v162": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "ss_v180": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "fs_v180": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "tt_v162": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "sf_v162": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   },
+   "fs_v162": {
+    "1y": 0.49694569483461226,
+    "1d": 0.6635235948439212,
+    "30d": 0.5616712452216459,
+    "n_grid": 103
+   }
+  },
+  "undecidable": [],
+  "n_undecidable": 0,
+  "designers_detail": [
+   {
+    "scenario": "C",
+    "group": "W15|linear|0.2",
+    "designer": "U",
+    "ks": "U|supply|0.3|28|INV_Sn4|2.2224|0.7937",
+    "range_over_limit": 0.9914683873234096,
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "a": 0.49694569483461226,
+    "stored_range_over_limit": 0.9914683873234096,
+    "stored_range_a": 0.49694569483461226,
+    "rows_ahead_range_evaluated": 0,
+    "stored_a_in_grid": true,
+    "rel_diff_to_stored": 0.0,
+    "rows_ahead_meeting_all": 0
+   },
+   {
+    "scenario": "C",
+    "group": "W15|linear|0.2",
+    "designer": "M",
+    "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+    "range_over_limit": 0.6808971423915176,
+    "pair": [
+     "fs27_v198",
+     "fsm40_v198"
+    ],
+    "a": 0.49694569483461226,
+    "stored_range_over_limit": 0.6808971423915176,
+    "stored_range_a": 0.49694569483461226,
+    "rows_ahead_range_evaluated": 3,
+    "stored_a_in_grid": true,
+    "rel_diff_to_stored": 0.0,
+    "rows_ahead_meeting_all": 0
+   },
+   {
+    "scenario": "C",
+    "group": "W15|linear|0.2",
+    "designer": "Mplus",
+    "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+    "range_over_limit": 0.6808971423915176,
+    "pair": [
+     "fs27_v198",
+     "fsm40_v198"
+    ],
+    "a": 0.49694569483461226,
+    "stored_range_over_limit": 0.6808971423915176,
+    "stored_range_a": 0.49694569483461226,
+    "rows_ahead_range_evaluated": 3,
+    "stored_a_in_grid": true,
+    "rel_diff_to_stored": 0.0,
+    "rows_ahead_meeting_all": 0
+   },
+   {
+    "scenario": "G",
+    "group": "W15|linear|0.2",
+    "designer": "U",
+    "ks": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+    "range_over_limit": 0.9501489230152577,
+    "pair": [
+     "ff85_v162",
+     "ffm40_v162"
+    ],
+    "a": 0.49694569483461226,
+    "stored_range_over_limit": 0.9501489230152577,
+    "stored_range_a": 0.49694569483461226,
+    "rows_ahead_range_evaluated": 0,
+    "stored_a_in_grid": true,
+    "rel_diff_to_stored": 0.0,
+    "rows_ahead_meeting_all": 0
+   },
+   {
+    "scenario": "G",
+    "group": "W15|linear|0.2",
+    "designer": "M",
+    "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+    "range_over_limit": 0.9732420591415515,
+    "pair": [
+     "sf85_v198",
+     "sfm40_v198"
+    ],
+    "a": 0.49694569483461226,
+    "stored_range_over_limit": 0.9732420591415515,
+    "stored_range_a": 0.49694569483461226,
+    "rows_ahead_range_evaluated": 0,
+    "stored_a_in_grid": true,
+    "rel_diff_to_stored": 0.0,
+    "rows_ahead_meeting_all": 0
+   },
+   {
+    "scenario": "G",
+    "group": "W15|linear|0.2",
+    "designer": "Mplus",
+    "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+    "range_over_limit": 0.9732420591415515,
+    "pair": [
+     "sf85_v198",
+     "sfm40_v198"
+    ],
+    "a": 0.49694569483461226,
+    "stored_range_over_limit": 0.9732420591415515,
+    "stored_range_a": 0.49694569483461226,
+    "rows_ahead_range_evaluated": 0,
+    "stored_a_in_grid": true,
+    "rel_diff_to_stored": 0.0,
+    "rows_ahead_meeting_all": 0
+   }
+  ],
+  "notes": [],
+  "energy_records_new_by_source": {
+   "S4q+reused": 20076,
+   "S4t": 3015,
+   "S4u": 2063,
+   "S4v": 0
+  },
+  "energy_conflicts_S4q_store": 0,
+  "energy_conflicts_later_sources": [],
+  "mc_records_by_source": {
+   "S4q+reused": 1142,
+   "S4t": 212,
+   "S4u": 496,
+   "S4v": 0
+  },
+  "mc_duplicates": 104,
+  "mc_duplicates_different": 0,
+  "timing_s": {
+   "load": 6.2,
+   "range": 428.7,
+   "total": 435.0
+  }
+ },
+ "pending_skipped": 0
+}

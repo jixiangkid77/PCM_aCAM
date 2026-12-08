@@ -84,3 +84,63 @@ Decisions only if R1v, R2v and R3v pass; final only if R4v passes.
 - Device pools of new cells.
 - Layouts of new cells.
 - Re-selection of S4t and S4u (Part A reports the effect on their cells).
+
+## Record (after the freeze)
+
+### Run
+- Frozen 2026-12-08 at commit acc5951. Independent check at commit ca68809, written without reading `S4v_drift_range.py`.
+- Before the freeze, the code was run once on the smoke settings in a scratch folder outside the repository (see Known before the freeze).
+- Smoke run `results/S4v_20261208_1402_smoke`: R1v (12240 comparisons, identical), R2v and R3v pass.
+- Main run `results/S4v_20261208_1431`, in two segments on the same folder:
+  - Segment 1 started 14:31; R3v passed (72 groups). Part A had evaluated 10 of 15 combos when it ended at the 2-hour limit of a background process (16:31).
+  - The stored files were checked to parse and the folder was copied outside the repository. Segment 2 started at 16:40 (marked in run.log) and reused the stored range values.
+  - Part A finished at 17:38 (95 cells over all 15 combos).
+  - Part B finished at 18:12: status decided, 50 rounds, 46 new energy rows, no new Monte Carlo, no energy conflict.
+  - Decide at 18:12.
+
+### Checks
+- R1v passes: 160560 comparisons at a(1y) with the stored S4q spaces, identical.
+- R2v passes: at a = 1 and T_P = T_R, at most 1.9e-14 LSB.
+- R3v passes: without the range condition, the selection code reproduces the S4q selections of all 72 C and G groups.
+- R4v passes (independent_check.json, 3608 s):
+  - 62 decided selections and 186 designers;
+  - the range recomputed on its own grid (103 points per combo) equals the stored value (relative deviation 0); at a(1y) it matches the space within 5.7e-16;
+  - 2539 rows ahead examined (energy above cap 2135, Monte Carlo fail 208, range fail 156 plus 40 without stored Monte Carlo); none meets all conditions, and none is undecidable.
+  - It also passed on the smoke run.
+
+### Decisions
+- Q1v: RANGE_SIGNOFF_FAILS_C_22/72 and RANGE_SIGNOFF_HOLDS_G.
+- Q2v: ADVANTAGE_FAILS_C_W14|nonlinear|0.2:0.956, the group that already failed in S4q. The other 23 C groups are <= 0.80.
+- Q3v: CO_DESIGN_ADVANTAGE_HOLDS_G.
+- Q4v: INTERIOR_MAX_0/1252.
+
+### Reported
+- **Part A, S4q final roles** (largest e / limit over the range, at all 15 combos):
+  - C at 0.2-0.3 LSB: U 0.851-0.991; M and Mplus 0.732-1.437.
+  - The 22 roles above 1 (C, 0.2 LSB, M and Mplus) are those S4u found at the binding combos (1.19-1.44). The other 14 combos add none.
+  - G: U 0.941-0.997, M and Mplus 0.755-0.979.
+  - C at 0.1 LSB (reported): 24 of 36 roles above 1, up to 1.916 (M dac_remap 0.2 V k8 INV_Sn8 0.84/4).
+  - Every maximum above the limit lies at a = 1, at sf, 1.98 V, 27 -> 85 C.
+  - No role has its maximum inside the range: the sign-off over the range equals that at its two ends.
+- **Part A, S4t final roles**: in C, roles above 1 are 46/108 at 0 and 0.25 meV, 22/108 at 0.5, 22/72 at 0.75, 0/72 at 1.0, 2/72 at 1.25 and 1.5 (both U), and 0/36 at 2.0. No G role is above 1.
+- **Part A, S4u Part B**: at 0.2-0.3 LSB, the tolerated sigma_max of U0, M_star and U_star is the same over the range as at a(1y). At 0.1 LSB, the M_star of C W14 linear and nonlinear (0.497 meV) has no tolerance over the range.
+- **Part B, selections that changed** (all C, M and Mplus; U unchanged everywhere):
+
+| Groups | Old M (S4q) | New M | M/U old -> new | New M range / limit |
+|---|---|---|---|---|
+| W15 nonlinear 0.2 LSB (9) | dac_remap 0.3 V k2 INV_Sx2 0.42/2 | dac_remap 0.2 V k8 INV_Sn2 0.84/2 | 0.484 -> 0.542 | 0.910 |
+| W15 linear 0.2 LSB | dac_remap 0.3 V k2 INV_S 0.42/2 | dac_remap 0.3 V k2 INV_S 0.84/2 | 0.469 -> 0.575 | 0.681 |
+| W14 linear 0.2 LSB | dac_remap 0.3 V k2 INV_S 0.42/2 | dac_remap 0.2 V k2 INV_S 0.84/2 | 0.469 -> 0.575 | 0.892 |
+| W15 nonlinear 0.1 LSB (9) | dac_remap 0.2 V k8 INV_Sn8 0.84/4 | dac_remap 0.15 V k8 INV_Sn4 1.68/8 | 0.389 -> 0.760 | 0.909 |
+| W15 linear 0.1 LSB | dac_remap 0.2 V k8 INV_Sn8 0.84/4 | dac_remap 0.3 V k2 INV_S 1.68/4 | 0.425 -> 0.461 | 0.946 |
+| W14 linear and nonlinear 0.1 LSB | dac_remap 0.2 V k2 INV_Sx4 0.84/4 | dac_remap 0.15 V k4 INV_Sx8 1.68/8 | 0.525 -> 1.245 | 0.591 |
+
+- **M/U at 0.2-0.3 LSB**: C 0.542-0.956 (23 of 24 <= 0.80; previously 0.469-0.956); G 0.304-0.516 (24 of 24, unchanged).
+- The G 0.1 LSB W15 groups have no U, as in S4q.
+- **Post hoc** (`experiments/S4v_posthoc_s4r_followup.py` -> `posthoc_s4r_followup.json`): the S4r follow-up cells of G W14|nonlinear|0.2, which S4s laid out, over the range:
+  - U 0.976 and M 0.835 of the limit, both at a(1y);
+  - at a(1y) they reproduce the S4q spaces within 3.1e-16.
+
+### Limitations
+- As in the protocol.
+- Part B starts from the S4q selections, not from the S4r follow-up of G W14|nonlinear|0.2; that follow-up is checked post hoc.

@@ -1,0 +1,70 @@
+{
+  "experiment": "S4v",
+  "name": "S4v_drift_range_signoff",
+  "project": "PCM_aCAM",
+  "run_prefix": "S4v",
+  "plan_version": "1.0",
+  "title": "Cross-temperature sign-off over the whole drift range from programming to one year, and the selections under it",
+  "why": "S4q signed off the cross-temperature error at the drift factor of one year, a(1y) = 0.497. S4u Part A evaluated the final cells at a = 1, a(1 day), a(30 days) and a(1 year) at their binding corner and supply: 22 roles (11 groups of the scenario C at 0.2 LSB, M and Mplus, two distinct cells) exceed their limit at a = 1, by up to 1.44, while they meet it at a(1y). A PCM read right after programming has a = 1, so the cell must meet its limit at every drift factor between a(1y) and 1. Part A checks the stored final cells over this range at all corners, supplies and temperature pairs; Part B repeats the S4q selections with the range condition added.",
+  "reuse": {
+    "s4q_run": "results/S4q_20261202_2158",
+    "s4q_config": "experiments/S4q_config.json",
+    "s4t_run": "results/S4t_20261207_0611",
+    "s4t_config": "experiments/S4t_config.json",
+    "s4u_run": "results/S4u_20261207_1911",
+    "records": "energies and Monte Carlo records of S4q (and those S4q reuses), S4t and S4u; all were made with the S4q jobs and seeds",
+    "what": "S4q spaces, plan, selections, pair_values, Selector rules (feasibility, error limit, clipping rule, energy cap, order), jobs; S4t PCM term and selections; S4u Part B stars"
+  },
+  "drift_range": {
+    "grid": "a_k = 1 - k (1 - a(1y)) / 50 for k = 0..50 (both ends exact), plus a(1d) and a(30d); a from the models at 27 C of each combo, as S4u",
+    "lifetime": "programming (a = 1) to one year (a(1y)), as S4q",
+    "range_error": "e_range(row, pair, col) = max over the grid of the S4q pair_values column; e_range of a role = max over the scenario's error pairs (all 15 corner-supply combos) of e_range / limit"
+  },
+  "part_A": {
+    "items": [
+      "S4q final selections (Monte Carlo rule) of C and G at 0.1, 0.2 and 0.3 LSB: U (limit 1.10 g r*), M and Mplus (g r*)",
+      "S4t final selections (not model-only) of C and G at every sigma_Ea, with the S4t PCM term added at each pair: e' = sqrt(e(a)^2 + T^2)",
+      "S4u Part B: U0, M_star and U_star of every decided group: the tolerated sigma_max recomputed over the drift range"
+    ],
+    "values": "per role: e_range / limit, the pair, combo and a where it is largest, and the values at a = 1 and a(1y)"
+  },
+  "part_B": {
+    "scenarios": [
+      "C",
+      "G"
+    ],
+    "groups": "all S4q groups (0.1, 0.2, 0.3 LSB; 0.1 reported only)",
+    "rule": "the S4q selection rule (U: family U, limit 1.10 g r*; M: family M, limit g r*, energy cap E'(U); Mplus: families M and U, limit g r*, energy cap E'(U); pool: feasible at every point of the scenario, error at a(1y) within the limit at every error pair, model clipping within the family cutoff; rows in increasing area, the first area level with a passing row, then the smallest E'), with one more condition for every designer: e_range <= limit at every error pair",
+    "order_of_checks": "within an area level: stored energy, energy cap, range condition, clipping rule (Monte Carlo last); the selection does not depend on this order",
+    "max_new_mc_cellpoints": 120,
+    "max_new_energy_rows": 6000,
+    "budget_rule": "if a budget would be exceeded, the pending groups stay undecided and are reported"
+  },
+  "checks": {
+    "R1v": "every evaluated row reproduces at a(1y) the stored S4q space values of every pair and column within 1e-9 relative (or 1e-12 absolute)",
+    "R2v": "at a = 1 and T_P = T_R every linear column is below 1e-9 LSB",
+    "R3v": "the Part B selection code with the range condition switched off reproduces the S4q final selections (U, M, Mplus) of every C and G group",
+    "R4v": "independent check (experiments/S4v_independent/s4v_independent_check.py, from this plan and the protocol without reading S4v_drift_range.py): for every decided Part B selection, the range error recomputed with S4q pair_values on its own grid, area, energy (stored records), model clipping and stored Monte Carlo decision meet the conditions; no row of a smaller area level, and no row of the same level with a smaller E', meets all conditions with stored records",
+    "gate": "decisions only if R1v, R2v and R3v pass; final only if R4v passes"
+  },
+  "criteria": {
+    "Q1v": "per scenario, over the S4q final roles at 0.2 and 0.3 LSB: RANGE_SIGNOFF_HOLDS_<scn> if every role has e_range / limit <= 1; otherwise RANGE_SIGNOFF_FAILS_<scn>_<n>/<N>",
+    "Q2v": "C, Part B at 0.2 and 0.3 LSB: CO_DESIGN_ADVANTAGE_HOLDS_C if M/U <= 0.80 in every group; otherwise ADVANTAGE_FAILS_C_<groups:ratio>, or NO_DESIGN_C_<groups>",
+    "Q3v": "G: the same",
+    "Q4v": "grid: INTERIOR_MAX_<n>/<N>, the roles of Part A whose largest range error lies strictly between a(1y) and 1 and exceeds the larger end value by more than 1 %",
+    "reported": "0.1 LSB; Mplus; the selections that changed, with the old and new cells, areas, energies and ratios; S4t roles over the range (per sigma) and S4u tolerances over the range; new energies and Monte Carlo records"
+  },
+  "smoke": {
+    "part_A_items": 3,
+    "groups": [
+      "W15|linear|0.2"
+    ],
+    "max_new_mc_cellpoints": 0,
+    "max_new_energy_rows": 30
+  },
+  "workers": 2,
+  "continuation": "a run stopped by the time limit of a background process is started again on the same folder; stored range values, energies and Monte Carlo records are reused, and run.log marks each start",
+  "known_before": "S4u Part A (binding combos only): 22 of 144 roles above the limit at a = 1 (C, 0.2 LSB, M and Mplus; cells M dac_remap 0.3 V k2 INV_Sx2 0.42/2 and INV_S 0.42/2; 1.19-1.44), all baselines and all G roles within it; isothermal pairs monotone in a at the four factors (1200 of 1200 columns). Timing: a model takes about 7 s to load; after that a pair of a row takes about 0.05 s and each further a about 0.5 ms.",
+  "not_modelled": "drift beyond one year; a temperature-dependent drift; device pools of new cells; S4t and S4u re-selections (Part A reports the effect on their cells)",
+  "freeze": "config, code and protocol frozen before the smoke run; hashes in every run_info"
+}
