@@ -47,3 +47,46 @@ Decisions only if R1x, R2, R3, R4 and R5 pass.
 
 ## Limitations
 As S4s.
+
+## Record (after the freeze)
+
+### Run
+- Frozen 2026-12-08 at commit 75f9efb.
+- Before the freeze, the code was run on the smoke settings in a scratch folder outside the repository. A first attempt there stopped at R1x (seven new cells): the S4r follow-up of G W14|nonlinear|0.2 was missing from the plan. It was added before the freeze (config `s4r_followup`, What is done); the second attempt passed R1x with five new cells.
+- Smoke run `results/S4x_20261208_1920_smoke` (one cell), then the main run `results/S4x_20261208_1920` (19:20-19:21 JST, 2 workers).
+
+### Checks
+- R1x passes: 62 groups, 34 cells, 5 new, the footprint ratios rebuilt within 1e-12.
+- R2 passes: magic 8.3.105, netgen 1.5.133, technology file hash.
+- R3, R4 pass on all five new layouts; R5 passes.
+
+### Decisions
+- Q1x: LAYOUTS_CLEAN. Each new cell kept the first variant it routed, at the smallest pMOS height: DRC drc(full) clean in both arrays, no finding of the 50 rules in the flattened GDS, and an LVS unique match. No hierarchical finding, so no S2 search.
+- Q2x (ratio M/U; counts are groups <= 0.80):
+
+| Set | Groups | Footprint | <= 0.80 | Layout | <= 0.80 | Label |
+|---|---|---|---|---|---|---|
+| C | 24 | 0.542-0.956 | 23 | 0.672-1.031 | 22 | LAYOUT_CHANGES_SIDE_1 (W14 linear 0.3 LSB, 0.705 -> 0.813, as in S4s) |
+| G | 24 | 0.304-0.516 | 24 | 0.403-0.598 | 24 | LAYOUT_SAME_SIDE |
+| C 0.1 LSB | 12 | 0.461-1.245 | 10 | 0.593-1.280 | 1 | LAYOUT_CHANGES_SIDE_9 (the nine W15 nonlinear groups, 0.760 -> 0.900) |
+| G 0.1 LSB | 2 | 0.470-0.521 | 2 | 0.580-0.636 | 2 | LAYOUT_SAME_SIDE |
+
+### Reported
+- New cells:
+
+| Cell | Key | Area (um^2) | Footprint / area |
+|---|---|---|---|
+| x00 | M dac_remap 0.15 V k4 INV_Sx8 1.68/8 | 75.76 | 0.771 |
+| x01 | M dac_remap 0.15 V k8 INV_Sn4 1.68/8 | 64.39 | 0.669 |
+| x02 | M dac_remap 0.2 V k2 INV_S 0.84/2 | 19.29 | 0.611 |
+| x03 | M dac_remap 0.2 V k8 INV_Sn2 0.84/2 | 22.88 | 0.618 |
+| x04 | M dac_remap 0.3 V k2 INV_S 1.68/4 | 38.77 | 0.616 |
+
+- C at 0.2 LSB against S4s:
+  - the nine W15 nonlinear groups move from 0.565 to 0.672;
+  - W14 and W15 linear move from 0.574 to 0.688.
+  - The 0.3 LSB groups and the failing group (1.031) are unchanged.
+- S1 (tap columns): C 0.669-1.032, G 0.403-0.599; no group changes side against its layout ratio. S2 changes no side.
+
+### Limitations
+As S4s.

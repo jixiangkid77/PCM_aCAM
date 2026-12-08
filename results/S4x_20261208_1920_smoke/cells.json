@@ -1,0 +1,170 @@
+{
+  "cells": [
+    {
+      "name": "x00",
+      "cell": "M|dac_remap|0.15|4|INV_Sx8|1.68|8",
+      "sizes_nm": {
+        "wd": 1680,
+        "ld": 8000,
+        "wp": 840,
+        "lp": 300,
+        "wn": 5655,
+        "ln": 425,
+        "wpp": 1190,
+        "lpp": 11315
+      },
+      "variants": 4320,
+      "tried": [
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DPN pm=center gap+0 w+0",
+          "lower_bound_um2": 75.762,
+          "gap_extra": 0,
+          "area_um2": 75.762,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 8.8,
+      "clean": true,
+      "variant": "D=stack N=2 P=1 PM=1 order=DPN pm=center gap+0 w+0",
+      "variant_fields": {
+        "d": "stack",
+        "nf": 2,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "D",
+          "P",
+          "N"
+        ],
+        "pm_pos": "center",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 12420,
+      "h_nm": 6100,
+      "area_um2": 75.762,
+      "dir": "/tmp/S4x_work_wlqobzim/x00/x00_v0",
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              8000
+            ],
+            "l_design": 8000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              8000
+            ],
+            "l_design": 8000
+          },
+          "N:Y": {
+            "fingers": 2,
+            "w_drawn": 5660,
+            "w_design": 5655,
+            "l_drawn": [
+              425
+            ],
+            "l_design": 425
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              300
+            ],
+            "l_design": 300
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              300
+            ],
+            "l_design": 300
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 1190,
+            "w_design": 1190,
+            "l_drawn": [
+              11315
+            ],
+            "l_design": 11315
+          }
+        },
+        "max_abs_dw_nm": 5,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          4670,
+          4055,
+          4840,
+          4225,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_x00_arr.log",
+        "drc_x00_arr.tcl",
+        "drc_x00_tarr.log",
+        "drc_x00_tarr.tcl",
+        "ext.log",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl",
+        "x00.gds",
+        "x00.mag",
+        "x00.png",
+        "x00.spice",
+        "x00_arr.mag",
+        "x00_ref.spice",
+        "x00_tap.mag",
+        "x00_tarr.mag"
+      ],
+      "footprint_um2": 58.3896309,
+      "utilisation": 0.770698119109844,
+      "cells_per_tap_column": 2,
+      "area_with_taps_um2": 77.89699999999999
+    }
+  ]
+}
