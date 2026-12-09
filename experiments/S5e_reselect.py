@@ -345,6 +345,17 @@ def select_e(sel: S.Selector, rng: V.Range, delay: Delay, lay: Layouts, scn: str
             need["rng"].setdefault(ks, set()).update(nxt)
             waiting = True
         if waiting:
+            # amendment 2 (run time only): first-combo screening of the next pool rows with stored energies within
+            # the cap and no evaluated pair yet
+            n_pf = 0
+            for i in idx[j:]:
+                if n_pf >= CFG["rule"]["screen_prefetch_rows"]:
+                    break
+                ks = sel.sp.keys[i]
+                if sel.e2_missing(i, scn) or sel.e2_wc(i, scn) > cap or ks in rng.vals:
+                    continue
+                need["rng"].setdefault(ks, set()).update(next_combo_pairs(rng, rng.missing(ks, ent), 0))
+                n_pf += 1
             return "pending"
         cand = [c for c in cand if c[0] not in failed_rng]
         rinfo = {i: rng.role_max(sel.sp.keys[i], ent, col) for i, *_ in cand}
@@ -554,7 +565,7 @@ def phase_run(args) -> int:
                     rng.add(r_)
                     rng.save()
             log(f"round {rounds}: range of {len(need['rng'])} rows ({time.time() - t1:.0f} s)")
-            continue
+        # amendment 2 (run time only): every kind of pending work of a round is done in that round
         if need["e2"]:
             ne2: Dict[int, set] = {}
             for i, tgs in need["e2"]:
@@ -578,7 +589,6 @@ def phase_run(args) -> int:
                 store.save_e2()
             S.run_pool(S.energy_job, jobs, 1, on_e)
             log(f"round {rounds}: energies of {len(jobs)} rows")
-            continue
         if need["mc"]:
             nmc = {}
             for hw, tg, b, ch, p, n in need["mc"]:
@@ -597,7 +607,6 @@ def phase_run(args) -> int:
             jobs.sort(key=lambda x: (x["branch"] != "upper", -x["n"]))
             S.run_pool(S.mc_job, jobs, 1, store.add_mc)
             log(f"round {rounds}: {len(jobs)} Monte Carlo jobs")
-            continue
         if need["delay"]:
             n_new = len(delay.own)
             todo = sorted(need["delay"])
@@ -617,6 +626,7 @@ def phase_run(args) -> int:
                 rec = evaluate_cell(ks, lay.idx[ks], sub_run, log)
                 delay.add(ks, rec)
                 log(f"round {rounds}: delay of {rec['cell']} {ks} ({time.time() - t1:.0f} s, {len(delay.own)} new)")
+        if need["rng"] or need["e2"] or need["mc"] or need["delay"]:
             continue
         break
     out = {"status": status, "rounds": rounds, "n_e2_rows_new": len(store.e2_new), "n_mc_new": len(store.mc_new),

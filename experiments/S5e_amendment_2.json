@@ -1,0 +1,10 @@
+{
+ "amendment": 2,
+ "experiment": "S5e",
+ "date_jst": "2026-12-09",
+ "kind": "run time only",
+ "reason": "in segments 1-2 a round did only one kind of pending work (range before energies before Monte Carlo before delay), so searches waiting for energies or delay cells waited while another search stepped through range screening one row per round",
+ "change": "(1) every kind of pending work found in a round is done in that round (range, then energies, Monte Carlo, delay); (2) when a search waits for range values, the first-combo screening of up to 4 further pool rows (stored energy within the cap, no evaluated pair yet) is computed ahead (config rule.screen_prefetch_rows = 4). Range values, energies, Monte Carlo records and delay metrics are deterministic per row, so the selections are unchanged",
+ "applies_from": "segment 3 of the main run",
+ "seen_before": "the run logs of segments 1-2 (progress lines only)"
+}
