@@ -1,0 +1,10 @@
+{
+ "amendment": 1,
+ "experiment": "S5e",
+ "date_jst": "2026-12-09",
+ "kind": "run time only",
+ "reason": "in the first main segment the range rows of one round mostly needed the same combo, so one combo job held all rows and only one of the two processes worked (about 23 s per row and combo)",
+ "change": "each combo job is split into two row chunks, one per process; the values of a row and pair do not depend on which job computes them, so selections and records are unchanged",
+ "applies_from": "segment 2 of the main run",
+ "seen_before": "the run log of segment 1 (progress lines only; no selection was decided yet)"
+}

@@ -539,7 +539,15 @@ def phase_run(args) -> int:
                 status = "budget_exceeded_range"
                 log("range budget exceeded; stopping")
                 break
-            jobs = rng.jobs_for(need["rng"])
+            jobs = []
+            for jb in rng.jobs_for(need["rng"]):
+                # amendment 1 (run time only): a combo job is split into row chunks so that both processes work
+                k = CFG["range_workers"]
+                rows_ = jb["rows"]
+                for c in range(k):
+                    part = rows_[c::k]
+                    if part:
+                        jobs.append(dict(jb, rows=part))
             t1 = time.time()
             with ProcessPoolExecutor(max_workers=CFG["range_workers"]) as ex:
                 for r_ in ex.map(V.range_job, jobs):
