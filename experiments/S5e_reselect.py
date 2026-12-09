@@ -229,6 +229,11 @@ class Delay:
     def get(self, ks: str) -> Optional[dict]:
         return self.own.get(ks) or self.base.get(ks)
 
+    def failed(self, ks: str) -> bool:
+        """Amendment 3: a cell whose ngspice run failed is not evaluable."""
+        r = self.get(ks)
+        return bool(r and r.get("failed"))
+
     def add(self, ks: str, rec: dict) -> None:
         self.own[ks] = rec
         tmp = self.path.with_suffix(".tmp")
@@ -386,6 +391,9 @@ def select_e(sel: S.Selector, rng: V.Range, delay: Delay, lay: Layouts, scn: str
                 if p["ks"] in lay.failed:
                     rejected.append({"ks": p["ks"], "reason": "unbuildable"})
                     continue
+                if delay.failed(p["ks"]):
+                    rejected.append({"ks": p["ks"], "reason": "not_evaluable"})
+                    continue
                 c = delay.compare(p["ks"], ref)
                 p["delay"] = c
                 if c["pass"]:
@@ -419,6 +427,8 @@ def select_group(sel, rng, delay, lay, scn, g, need) -> dict:
         if is_rec(u):
             if u["ks"] in lay.failed:
                 u = {"status": "unbuildable", "ks": u["ks"]}
+            elif delay.failed(u["ks"]):
+                u = {"status": "unbuildable", "ks": u["ks"], "reason": "not_evaluable"}
             elif delay.get(u["ks"]) is None:
                 need["delay"].add(u["ks"])
                 pending = True
@@ -623,7 +633,12 @@ def phase_run(args) -> int:
                     if not lay.make(ks, log):
                         continue
                 t1 = time.time()
-                rec = evaluate_cell(ks, lay.idx[ks], sub_run, log)
+                try:
+                    rec = evaluate_cell(ks, lay.idx[ks], sub_run, log)
+                except RuntimeError as e_:
+                    # amendment 3: an ngspice failure makes the cell not evaluable (it fails the delay condition)
+                    rec = {"source": "S5e", "cell": lay.idx[ks]["name"], "failed": str(e_)[-1500:], "metrics": {}}
+                    log(f"round {rounds}: {rec['cell']} {ks} not evaluable (ngspice failed)")
                 delay.add(ks, rec)
                 log(f"round {rounds}: delay of {rec['cell']} {ks} ({time.time() - t1:.0f} s, {len(delay.own)} new)")
         if need["rng"] or need["e2"] or need["mc"] or need["delay"]:
@@ -659,14 +674,15 @@ def phase_decide(args) -> int:
     r3_rows = {"layouts": len(lay.new), "clean": len(new_clean),
                "controls": all(c["controls"]["R3"] and c["controls"]["R4"] for c in new_clean),
                "unbuildable": sorted(lay.failed)}
-    own = delay.own
+    own = {k: v for k, v in delay.own.items() if not v.get("failed")}
+    r3_rows_failed = sorted(f"{v['cell']} {k}" for k, v in delay.own.items() if v.get("failed"))
     r3_rows["extraction_max_dev_nm"] = max([v["max_dev_nm"] for v in own.values()] or [0.0])
     r3_rows["r2_lower_max_lsb"] = max([m["r2_lsb_max"] for v in own.values() for m in v["metrics"].values()] or [0.0])
     r3_rows["unsettled"] = [f"{v['cell']} {k}" for v in own.values() for k, m in v["metrics"].items()
                             if not m["settled"]]
     r3 = {"pass": r3_rows["controls"] and r3_rows["extraction_max_dev_nm"] <= 1.0
           and r3_rows["r2_lower_max_lsb"] <= ACFG["checks"]["r2_tol_lsb"] and not r3_rows["unsettled"],
-          **r3_rows}
+          "not_evaluable": r3_rows_failed, **r3_rows}
     gate = bool(r1["pass"]) and bool(r2["pass"]) and r3["pass"] and sel["status"] == "decided"
     # array choice
     s5c = json.loads((ROOT / CFG["reuse"]["s5c_run"] / "array.json").read_text())

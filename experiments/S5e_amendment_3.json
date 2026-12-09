@@ -1,0 +1,10 @@
+{
+ "amendment": 3,
+ "experiment": "S5e",
+ "date_jst": "2026-12-09",
+ "kind": "rule for a case the plan did not cover",
+ "reason": "segment 9 stopped with an ngspice error in the delay evaluation of the new cell e053 (M|supply|0.15|16|INV_Sx12|0.84|2): at ss27_m40_v162, a(1y), the 1.2 us settling transient fails at its initial time point ('Timestep too small; initial timepoint: trouble with node vml31#branch'); a separate re-run of its jobs reproduced the error, and showed that its ss27_m40_v162, a = 1 job is still unsettled in 30 cases at 6 us. The plan has no rule for a cell whose simulation fails",
+ "change": "a cell whose ngspice run fails in the delay evaluation is recorded as not evaluable in delay.json (with the error) and is treated like a row without a clean layout: a co-design candidate fails the delay condition (rejected as not_evaluable, counted in the delay budget of the search), and a baseline is not available. The simulation settings are not changed for any cell",
+ "applies_from": "segment 10 of the main run; no cell before e053 had a failure",
+ "seen_before": "the run logs of segments 1-9 and a read-only listing of the pending searches made between segments 8 and 9"
+}
