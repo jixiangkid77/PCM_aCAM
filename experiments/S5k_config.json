@@ -1,0 +1,33 @@
+{
+  "title": "S5k: what the final cells tolerate - update threshold, activation-energy spread in the cell budget, PCM temperature factor",
+  "s5i_run": "results/S5i_20261211_0436",
+  "s5i_smoke_run": "results/S5i_20261211_0430_smoke",
+  "s5f_run": "results/S5f_20261210_1835",
+  "update_thresholds_r": [0.0025, 0.005, 0.011, 0.02],
+  "amendment_2_counts": {"0.011": [13, 1.0106], "0.005": [2, 1.0005], "0.0025": [0, 0.9997]},
+  "pcm_temperature": {
+    "k_eV_per_K": 8.617333262e-5,
+    "kelvin_offset": 273.15,
+    "literature_sigma_meV": 15.0,
+    "s4t_lsb_per_mev": {"sf27_v198>sfm40_v198": 0.1161, "sf85_v198>sfm40_v198": 0.1815},
+    "options": {
+      "projected_coefficient": {"alpha_per_K": -3e-3, "t0_c": 27.0,
+                                "source": "Giannopoulos et al., IEDM 2018: projection material, R(T) = rho (1 + alpha (T - T0)), alpha = -3.0e-3 per K for all states; shown for 25-55 C; T0 is not given there and is set to 27 C here"},
+      "arrhenius_0.2eV": {"ea_eV": 0.2,
+                          "source": "Giannopoulos et al., IEDM 2018: mean activation energy assumed for unprojected PCM in simulation"}
+    },
+    "factor_grid": [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0],
+    "share_drop_allowed": 0.005,
+    "v_margin": 0.05,
+    "sl_full_scale_v": 1.8,
+    "dlnG_dT_per_K": {"projected_coefficient": 0.003, "arrhenius_0.2eV": "Ea / (k T_R^2)"}
+  },
+  "workers": 2,
+  "smoke": {"max_conditions": 6},
+  "checks": {
+    "R1k": "with the update threshold of the S5i run the budget values equal the stored ones within 1e-9; the budget at the tolerated threshold and at the tolerated spread equals L within 1e-9 L; on the S5f records the counts of S5i amendment 2 are reproduced",
+    "R2k": "the activation-energy term per meV, through the tag parsing of this plan, equals the S4t values (16 levels) within 1e-3 LSB",
+    "R3k": "with factor 1 the pool error equals the stored one of S5i within 1e-12 LSB; at the factor of the projected coefficient the pool evaluation equals cell_levels_2 of S4p for every linear-read condition within 1e-9 LSB; the data-line term from the nominal curve of the read pool at factor 1 is within 2 % of the stored one",
+    "R4k": "independent check, written without reading S5k_sensitivity.py"
+  }
+}
