@@ -115,3 +115,8 @@ The stored numbers follow these readings; the others are listed with their effec
 ### Limitations
 - As in the protocol ("What the intervals are, and are not").
 - The simulation is zero-delay. Timing, glitches on the latch enables of T_lo and hold margins are not checked.
+
+### Correction (2026-12-11, after the decisions)
+- "Known before the freeze" says that the earlier DAC outline of 15 770 um^2 could not be traced. It can: the author's repository RTimothyEdwards/sky130_ef_ip__rdac3v_8bit (commit 73f0e42) holds a LEF of the same macro name with SIZE 129.695 x 121.595 um = 15 770.3 um^2. It is now pinned in `third_party/sky130_ef_ip_rdac3v_8bit_lef_rte`.
+- The two repositories therefore publish different outlines of this DAC (13 221.5 and 15 770.3 um^2). Which one is the later layout is not known.
+- With the larger outline S_hi would be 126 162 um^2 instead of 105 772 um^2. S5h post hoc repeats its classes with that value.

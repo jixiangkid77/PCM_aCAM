@@ -118,3 +118,8 @@ The labels are written only if R1h and R2h pass. They stand only if R3h passes.
 ### Limitations
 - As in the protocol and in S5g: the box is made of two concrete table netlists, a multiplexer ROM and the outline of a published DAC layout. It is not a bound of every implementation, and a decision called robust here is robust over this box only.
 - The selections are those of S5f. A search with the periphery in the cost could choose other cells.
+
+### Post hoc (after the decisions; not part of the plan)
+- **The other published outline of the DAC** (`S5h_posthoc_dac_outline.py`, `posthoc_dac_outline.json`).
+  - The author's repository of the 8-bit DAC holds a LEF with a larger outline than the copy pinned for S5g (15 770.3 against 13 221.5 um^2; see the S5g Record).
+  - With S_hi = 2 x 4 x 15 770.3 = 126 162 um^2 and the rest of the box unchanged, the script first reproduces the 480 S5h classes of the full box, and then finds no class that changes: the robust and possible counts of Q1h are the same.
