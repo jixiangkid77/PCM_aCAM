@@ -1,0 +1,10 @@
+{
+ "amendment": 4,
+ "experiment": "S5i",
+ "date_jst": "2026-12-11",
+ "kind": "reporting (no decision changes)",
+ "reason": "The decide phase counted the rows of every round for Q1i, Q3i, the reported ranges and the pool count of R2i. A condition carried over from an earlier round, and a pool used in two rounds, were therefore counted once per round. The protocol says 'all evaluated conditions'. Found by the independent check on the third smoke run (stored 80/80 and 10/20 against 44/44 and 5/11 for distinct conditions).",
+ "change": "Q1i, Q3i and the reported ranges count each evaluated condition once (rows marked as carried over from an earlier round are left out); R2i counts each pool once. Q2i (the conditions of the last round), the exclusions, the rounds and the gates are unchanged.",
+ "made": "during the first segment of the main run results/S5i_20261211_0436, before any decide phase of that run; only the function phase_decide was edited",
+ "known_before": "the main run was building the pools of round 0; no condition of the main run had been evaluated"
+}

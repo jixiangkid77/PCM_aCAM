@@ -578,18 +578,17 @@ def phase_decide(args) -> int:
     r1 = json.loads((run / "r1i.json").read_text())
     confs = [json.loads((run / f"confirm_r{r}.json").read_text()) for r in range(st["round"] + 1)
              if (run / f"confirm_r{r}.json").exists()]
-    r2 = {"pools": 0, "failed": []}
     r3 = 0.0
+    pools = {}
     for c in confs:
-        for name, v in c["pools"].items():
-            r2["pools"] += 1
-            if not v["pass"]:
-                r2["failed"].append(name)
+        pools.update(c["pools"])
         r3 = max([r3] + [r["r3i_max_dev_lsb"] for r in c["rows"]])
+    # amendment 4: a pool and a condition are counted once, also when a later round reuses them
+    r2 = {"pools": len(pools), "failed": sorted(name for name, v in pools.items() if not v["pass"])}
     r2["pass"] = not r2["failed"]
     gate = bool(r1["pass"] and r2["pass"] and r3 <= 1e-9 and st["status"] == "confirmed")
     last = confs[-1]["rows"] if confs else []
-    allr = [r for c in confs for r in c["rows"]]
+    allr = [r for c in confs for r in c["rows"] if not r.get("from_earlier_round")]
     pts = [p for r in allr for p in r["points"].values()]
     n_hold = sum(p["model_within_tolerance"] for p in pts)
     ms = [p["model_over_sys"] for p in pts if p["model_over_sys"] is not None and p["e_sys"] > 0.02]
