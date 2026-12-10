@@ -1,0 +1,78 @@
+{
+ "title": "S5i: the S5f selections with the update staleness in the budget, signed off in device pools",
+ "s5f_run": "results/S5f_20261210_1835",
+ "s5f_smoke_run": "results/S5f_20261210_1724_smoke",
+ "pool_sources": [
+  "results/S4q_20261202_2158/pools",
+  "results/S4r_20261204_1636/pools"
+ ],
+ "range_runs": [
+  "results/S4v_20261208_1431",
+  "results/S4w_20261208_1921",
+  "results/S5e_20261209_1410",
+  "results/S5f_20261210_1835"
+ ],
+ "plan_run": "results/S4q_20261202_2158",
+ "n_instances": 2000,
+ "drift_points": [
+  "1",
+  "1d",
+  "30d",
+  "1y"
+ ],
+ "bootstrap": {
+  "replicates": 2000,
+  "within": 0.05,
+  "base_seed": 20261211
+ },
+ "loop": {
+  "arrays": 64,
+  "base_seed": 20261211,
+  "sl_full_scale_v": 1.8
+ },
+ "tolerance_model": {
+  "rel": 0.15,
+  "abs_lsb": 0.02
+ },
+ "max_rounds": 6,
+ "pool_workers": 2,
+ "copy": [
+  "budget.json",
+  "cells.json",
+  "cells",
+  "config_used.json",
+  "delay.json",
+  "edl.json",
+  "energy.json",
+  "mc.json",
+  "r1f.json",
+  "r4f.json",
+  "range.json",
+  "s5a",
+  "selections.json",
+  "terms.json"
+ ],
+ "smoke": {
+  "n_instances": 100,
+  "arrays": 8,
+  "bootstrap_replicates": 200,
+  "force_exceed_first": true,
+  "max_rounds": 1,
+  "s5f_budgets": {
+   "max_new_mc_cellpoints": 6,
+   "max_new_delay_cells": 14,
+   "max_new_exact_rows": 150
+  }
+ },
+ "checks": {
+  "R1i": "before the staleness term is added, and with no exclusion, the selection code reproduces the S5f selections from the copied records without new work",
+  "R2i": "every pool: nominal switching points equal the model's within 1e-6 V (the S4q pool check)",
+  "R3i": "the evaluation function of this plan equals S4p cell_levels_2 for the linear read (both nodes) on every evaluated condition, and S4r_posthoc_sinh levels for the nonlinear read at the input remap, to 1e-9 LSB",
+  "R4i": "independent check without reading S5i_poolsignoff.py: e_sys, budget values and decisions from the stored pools"
+ },
+ "staleness": {
+  "update_threshold_r": 0.011,
+  "source": "E5 e52_limits.csv update_fraction_r (0.0110-0.0115; 61-64 updates in the first year)",
+  "law": "the compensation holds the estimate of its last update, centred in the step: relative error uniform in [-r/2, r/2], added to the replica term as q' = sqrt(q^2 + r^2 / 12)"
+ }
+}
