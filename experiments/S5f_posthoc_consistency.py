@@ -192,6 +192,9 @@ def main() -> int:
                         rej = [y for y in (fr or {}).get("rejected_before", []) if y.get("ks") == ks] \
                             if isinstance(fr, dict) else []
                         reason = None
+                        u_e = x["U"].get(slot.split(">")[0]) if role == "M" else None
+                        u_f = fx["U"].get(slot.split(">")[0]) if role == "M" else None
+                        u_changed = role == "M" and key(u_e) != key(u_f)
                         if ex and max(ex)[0] > L:
                             reason = "budget (exact)"
                             s["budget_over_L"], s["pair"] = max(ex)[0] / L, max(ex)[1]
@@ -199,18 +202,49 @@ def main() -> int:
                             b_, h_, p_ = max(lo)
                             reason = "budget (lower bound" + (", with e_DL)" if h_ else ", without e_DL)")
                             s["budget_over_L"], s["pair"] = b_ / L, p_
-                        elif rej and role == "M":
-                            reason = "delay against U_u of S5f"
-                            s["u_changed"] = key(x["U"].get(slot.split(">")[0])) != key(fx["U"].get(slot.split(">")[0]))
+                        elif u_changed and isinstance(u_f, dict) and "e2_wc" in u_f \
+                                and er["e2_wc"] > u_f["e2_wc"]:
+                            # the M search of a node pair uses the energy of U_u as its cap
+                            reason = "energy cap of the S5f U_u"
+                            s["e2_over_cap"] = er["e2_wc"] / u_f["e2_wc"]
+                        elif u_changed and rej:
+                            reason = "delay against the S5f U_u"
+                        elif u_changed and isinstance(fr, dict) and "ks" in fr \
+                                and (fr["area"], fr["ks"]) < (er["area"], ks):
+                            # an earlier row of the search order qualifies with the cap and delay reference of the
+                            # S5f U_u; it did not with those of the S5e U_u
+                            reason = "earlier row qualifies under the S5f U_u"
+                            s["earlier_row_e2_over_s5e_cap"] = fr["e2_wc"] / u_e["e2_wc"]
+                        elif fr is None and not (isinstance(u_f, dict) and "ks" in u_f
+                                                 and u_f.get("status") != "unbuildable"):
+                            reason = "no S5f U_u (the slot is not searched)"
+                        s["u_changed"] = u_changed
                         s["reason"] = reason
                         if reason is None:
                             problems.append(f"changed slot without a reason: {scn} {grp} {slot} {ks}")
+                    elif s["changed"]:
+                        # S5e had no record in this slot
+                        u_e = x["U"].get(slot.split(">")[0]) if role == "M" else None
+                        u_f = fx["U"].get(slot.split(">")[0]) if role == "M" else None
+                        s["u_changed"] = role == "M" and key(u_e) != key(u_f)
+                        if fr is None and role == "M" and not (isinstance(u_f, dict) and "ks" in u_f):
+                            s["reason"] = "no S5f U_u (the slot is not searched)"
+                        elif s["u_changed"]:
+                            s["reason"] = "S5e had no record; the S5f U_u differs (cap and delay reference)"
+                        else:
+                            s["reason"] = None
+                            problems.append(f"changed slot without a reason: {scn} {grp} {slot} {ke} -> {kf}")
                     slots.append(s)
         exceed_a2 = {(x["scenario"], x["group"], x["role"], x["ks"]) for x in rows_a if x["A2_budget_over_L"] > 1}
         for scn, grp, role, ks in sorted(exceed_a2):
             hit = [s for s in slots if (s["scenario"], s["group"], s["role"], s["s5e"]) == (scn, grp, role, ks)]
             if not hit or any(not s["changed"] for s in hit):
                 problems.append(f"S5e record over budget but slot unchanged: {scn} {grp} {role} {ks}")
+        e_slots = {(x["scenario"], x["group"], t, k) for x in e_sel["selections"] for t in ("U", "M") for k in x[t]}
+        f_only = sorted(f"{x['scenario']} {x['group']} {t} {k}" for x in f_sel["selections"] for t in ("U", "M")
+                        for k in x[t] if (x["scenario"], x["group"], t, k) not in e_slots)
+        out_b["slots_s5f"] = sum(len(x["U"]) + len(x["M"]) for x in f_sel["selections"])
+        out_b["slots_only_in_s5f"] = f_only
         ch = [s for s in slots if s["changed"]]
         out_b.update({
             "slots": len(slots), "changed": len(ch),

@@ -109,6 +109,7 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S5c | array-level area ratio with the periphery that does not scale with the cell | `S5c_array.py` | `S5c_20261209_0025` |
 | S5d | Monte Carlo of the extracted cells of one group against the error model, and the match-line decision at the DC bound | `S5d_mc.py` | `S5d_20261209_0145` |
 | S5e | the C and G selections at 0.2 and 0.3 LSB repeated with the post-layout delay and the array periphery in the rule: baselines and co-designs per node (input remap, supply), co-designs no slower and no costlier per search than their baseline at the S5a conditions, new cells laid out with the S4s generator and extracted as in S5a, and the cheapest array per dataset and table bound; amendments 1-3 are in the Record; after the run, the array choice with an area charged to the supply node's adjustable supplies (`S5e_posthoc_supply_periphery.py`, `posthoc_supply_periphery.json`), and the chosen cells against the S1 compensation budget (`S5e_posthoc_compensation_budget.py`, `posthoc_compensation_budget.json`) | `S5e_reselect.py` | `S5e_20261209_1410` (smoke: `S5e_20261209_1306_smoke`) |
+| S5f | the S5e selections repeated with the S1 compensation budget in the sign-off: at every drift factor of the S4v grid and every error pair, (e/g)^2 + e_rep^2 + e_DL^2 + e_SL^2 <= L^2 with the S1 reference setting (replica term from the S1 Monte Carlo at every grid time), new cells laid out and evaluated as in S5e, and the provisional array choice with an 8-bit table (10-bit alongside); after the run, the consistency with S5e and its post hoc (`S5f_posthoc_consistency.py`, `posthoc_consistency.json`) and the binding term of every chosen cell (`S5f_report_terms.py`, `binding_terms.json`) | `S5f_reselect.py`, `S5f_terms.py` | `S5f_20261210_1835` (smoke: `S5f_20261210_1724_smoke`) |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -285,6 +286,13 @@ python3 experiments/S5e_independent/s5e_independent_check.py --run results/S5e_<
 python3 experiments/S5a_independent/s5a_independent_check.py --run results/S5e_<stamp>/s5a
 python3 experiments/S5e_posthoc_supply_periphery.py                     # post hoc, seconds
 python3 experiments/S5e_posthoc_compensation_budget.py                  # post hoc, about a minute
+python3 experiments/S5f_reselect.py init [--smoke]                      # prints results/S5f_<stamp>
+python3 experiments/S5f_reselect.py run --run results/S5f_<stamp> --budget-min 60     # one segment; repeat until decided (about 4 h in all)
+python3 experiments/S5f_reselect.py decide --run results/S5f_<stamp>
+python3 experiments/S5f_independent/s5f_independent_check.py --run results/S5f_<stamp>
+python3 experiments/S5a_independent/s5a_independent_check.py --run results/S5f_<stamp>/s5a
+python3 experiments/S5f_posthoc_consistency.py                          # post hoc, about a minute
+python3 experiments/S5f_report_terms.py                                 # report, about a minute
 ```
 
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.

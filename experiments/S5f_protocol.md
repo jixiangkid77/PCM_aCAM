@@ -106,3 +106,113 @@ The labels are written only if R1f-R5f pass and every group is decided. They sta
 - The periphery is sized in S5g.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit 9953094. The independent check (a) was written at commit 1a8b42d without reading `S5f_reselect.py` or `S5f_terms.py`.
+- Smoke run `results/S5f_20261210_1724_smoke` (W15|linear|0.2, C and G):
+  - R1f-R5f pass; both groups were decided in 8 rounds (38 rows with exact values, 136 with data-line terms, 4 new layouts, 4 delay cells), as in the dev smoke. R4f had no pair to compare.
+  - The independent check (a) passes: 12 searches (10 chosen, 2 none), 191 rows ahead proved failing.
+- Main run `results/S5f_20261210_1835`: 4 planned segments of 60 min, 2026-12-10 18:36 to 22:41 JST (`run.log`, `run_info_run_*.json`).
+  - The segment budget was 60 min (the config text names 80). The shorter budget keeps a round started near the end of a segment within the 2-hour limit of a background process.
+  - Segment 1 (18:36-19:46): the replica Monte Carlo at the 53 grid points (761 s), R2f, R3f, R1f, 2 rounds.
+  - Segment 2 (19:46-20:58): 2 rounds; 29 of 48 groups decided.
+  - Segment 3 (20:59-22:01): 3 rounds; 40 of 48.
+  - Segment 4 (22:01-22:41): 7 rounds, the last without new work; 48 of 48.
+  - Segments 1-3 ended at their budget. No error and no restart.
+  - Decisions at 22:41.
+- New records:
+  - 18 layouts (f000-f017), all clean;
+  - 18 delay cells, all evaluable;
+  - 20 energy rows, no Monte Carlo cell-point;
+  - 152 rows with exact budget values, 454 rows with data-line terms.
+  - Every budget was respected (300 delay cells, 6000 energy rows, 200 Monte Carlo cell-points, 1500 exact rows).
+- Correction to the independent check (found on 2026-12-10 before its run on the main run, commit 4d17a60):
+  - Its informational field `e_rep_nondecreasing_in_t` reversed the grid order, which is already ascending in t, and so tested the opposite direction. It read `false` on the smoke run.
+  - It now tests the grid order for each level set. The field has no effect on the pass.
+  - On the stored terms, e_rep does not decrease in t at any of the 53 points, for 16 and for 15 levels. The claim under "Known before the freeze" holds.
+
+### Checks
+- R1f passes: with e_add = 0 the code reproduces all 48 S5e selections without new work.
+- R2f passes.
+- R3f passes: 18 terms, deviation 0.
+- R4f passes: 304 exact values (19 pairs of 8 supply-node rows; U 96, M 208) had stored S4v-format values.
+  - The recomputed values equal the stored ones, and lower bound <= B <= upper bound in all 304.
+  - B equals the lower bound in all 304 (largest difference 2.8e-17). The upper bound is at least 8.3e-4 above B.
+- R5f passes:
+  - controls R3 and R4 pass on the 18 new layouts;
+  - extraction equals the drawing (largest deviation 4.5e-13 nm);
+  - the lower node at theta is within 5.2e-5 LSB of V_sw(R);
+  - every case of every new cell settled.
+- R6f (a) passes (`independent_check.json`, 84 s):
+  - 254 searches checked, none pending: 175 chosen, 62 none, 17 none within budget.
+  - 3211 rows ahead of the outcomes, all proved failing. By first condition: cap 2698, delay 195, clipping 169, budget 131, not evaluable 11, unbuildable 7. None is undecidable, and none meets all conditions.
+  - The 131 budget failures are decided by the lower bound without e_DL (106), by the lower bound with the stored e_DL (17) and by exact values (8).
+  - All 175 chosen rows pass the budget.
+  - Terms:
+    - the 53 grid points and times;
+    - 106 e_rep values;
+    - 2544 e_DL values (24 sampled entries);
+    - the replica Monte Carlo rerun at a = 1 and at grid point 25 is identical;
+    - R3f's 18 terms.
+  - R4f: the 304 values, and 34288 own bound checks.
+  - 540 delay values; 480 array choices and 60 labels.
+  - Largest relative deviation 2.2e-16.
+  - Budget reading: the outcome is the same under the level-wise and the row-by-row reading in all 254 searches. Two stored rejected lists match the level-wise reading only: as in S5e, they hold a 9th rejection from the level that reached 8.
+- R6f (b) passes (`s5a/independent_check.json`): the S5a independent check on the new cells f000 (U|dac_remap|0.2|40|INV_S|2.6563|0.9487) and f005 (M|dac_remap|0.15|8|INV_Sn4|0.84|4). 846 values, none failed; largest deviation 0.054 of its tolerance.
+
+### Decisions
+- Q1f: CO_DESIGN_EXISTS_24/24 and DELAY_SAFE_24/24 for C and G at every dataset and table bound.
+  - Every chosen co-design meets the delay condition against its baseline (largest ratio of any quantity 0.44-0.99).
+  - The protocol writes DELAY_SAFE_k/24; the code writes k over the number of groups with a co-design, as S5e did. That number is 24 in every label, so the two readings agree.
+- Q2f (A(M*) / A(U*) <= 0.80): C 22-23/24, G 22-24/24. S5e had the same ranges.
+  - C one shared table: 23/24 (S5e 22) for wine, breast cancer, synthetic and digits; 22/24 (S5e 23) for iris.
+  - C one table per feature column: 22/24 (S5e 23).
+  - G: unchanged, except one shared table, wine: 24/24 (S5e 22).
+- Q3f (provisional; r_eff <= 0.80 with the 8-bit table, supply node 0). In brackets: the 10-bit table, then S5e.
+
+| set | table copies | iris | wine | breast cancer | synthetic | digits |
+|---|---|---|---|---|---|---|
+| C | one shared | 8/24 (8; 8) | 8/24 (8; 8) | 14/24 (14; 13) | 16/24 (16; 15) | 15/24 (16; 15) |
+| C | one per feature column | 8/24 (8; 8) | 8/24 (8; 8) | 8/24 (8; 8) | 8/24 (8; 8) | 8/24 (8; 8) |
+| G | one shared | 7/24 (7; 11) | 20/24 (18; 16) | 24/24 (23; 23) | 24/24 (24; 24) | 24/24 (24; 24) |
+| G | one per feature column | 6/24 (6; 6) | 6/24 (6; 6) | 6/24 (6; 6) | 13/24 (13; 12) | 13/24 (13; 12) |
+
+### Reported
+- **Records.**
+  - U_n and M_{u,n} with their budget values are in `selections.json` and `decision.json`: `budget_over_L`, `budget_pair`, and `budget_exact` (exact value, or upper bound where the bounds decided).
+  - Array choices with both tables are in `decision.json` (`choices`).
+- **Changes against S5e** (`S5f_posthoc_consistency.py`, `posthoc_consistency.json`, part B).
+  - 64 of the 258 S5e slots changed, in 27 groups:
+    - U input remap 14, U supply 16;
+    - M_{remap,remap} 14, M_{supply,supply} 12, M_{supply,remap} 8.
+  - Four M slots are gone, because G W14 nonlinear 0.2 and G W15 v1_b+0.5 0.2 have no supply-node baseline any more. No slot is new.
+  - Reasons:
+    - 51: the S5e key fails the budget (1 by its exact value, 50 by the lower bound with the S5f data-line terms);
+    - 13: the U_u of the slot changed. In 1 the S5e key exceeds the energy cap of the new U_u. In 6 an earlier row of the search order qualifies under the new U_u. In 3 S5e had no record. In 3 there is no S5f U_u.
+  - All 39 records that exceed in S5e post hoc 2 sit in changed slots.
+  - Array choices: 222 of 480 changed with the 10-bit table (C 71/240, G 151/240), in 26 groups; 225 with the 8-bit table.
+  - Supply node:
+    - a supply-node baseline exists in 17 C and 14 G groups (S5e 17, 16);
+    - a supply-node co-design exists in 9 C and 8 G groups (S5e 8, 8).
+  - G with one shared table, iris (11 -> 7):
+    - lost: five W15 v1 and v0.6 groups at 0.2 LSB had r_eff 0.796 in S5e. Their U at the input remap (0.3 V, k 96, INV_Sn2) fails the budget, and the new pair (U 0.2 V, k 96, INV_Sn4; M|dac_remap|0.15|8|INV_Sn4|0.84|4) has r_eff 0.821. W15 v1_b+0 0.3 loses its supply-node co-design (budget) and moves to the input remap (2.108).
+    - gained: W14 nonlinear 0.2 (1.061 -> 0.753) and W15 v2_b+0.5 0.3 (0.968 -> 0.643).
+- **Binding term** (`S5f_report_terms.py`, `binding_terms.json`).
+  - Method: for each of the 175 chosen records, the budget value at the five stored drift factors (the lower bound of the protocol) is taken over the pairs of the scenario and decomposed at its largest point.
+  - Where S5f did not evaluate the pair exactly, B lies between this value and the recorded upper bound. Where it did, R4f found the two equal.
+  - Results:
+    - largest value 0.9994 L (a U at the supply node), median 0.953 L; 97 records above 0.95 L;
+    - e_add^2 is 0.8-11.9 % of the squared value (median 4.3 %);
+    - e_rep is the largest of the three terms in 174 records. e_SL is the largest in 1, an M at the supply node bound at a = 1;
+    - the largest point is a(1y) in 159 records and a = 1 in 16 (15 M at the input remap, 1 M at the supply node).
+- **S5e post hoc 2 under the S5f terms** (`posthoc_consistency.json`, part A).
+  - S5e post hoc 2 used 16 levels for every column and set e_add = 0 at a = 1. Its script gives as the reason that programming sits on a code of the supply-line DAC. That does not hold: D = 0.15 / 0.2 / 0.3 V are 85.25 / 113.67 / 170.5 steps of 1.8/1023 V.
+  - With the S5f terms (the first 15 levels for e14 columns, e_rep and e_SL at a = 1), the same 39 of the 144 records exceed, in the same 24 groups, and no record changes side. The 24 e14 records move by at most 0.36 %.
+  - With the S5f lower bound (five stored points, e_DL where S5f computed it), 44 exceed.
+- Part B of `S5f_posthoc_consistency.py` was extended after its first run on the decided records. That run left 8 changed M slots without a listed reason. The extension adds the reasons that come from a changed U_u (its energy cap and search order) and from a missing U_u, and it also lists slots that exist only in S5f (none).
+
+### Limitations
+- As in the protocol and S5e.
+- The array choice remains provisional: the table is counted as flip-flop cells only; the supply node's adjustable supply is counted as zero area; the drivers are not sized (S5g).
+- The `changed_vs_s5e` field of `decision.json` compares the 10-bit choice with S5e. 3 choices change with the 8-bit table but not with the 10-bit one.
+- The binding term is the decomposition of the lower bound (see above), not of B, where B was not evaluated.
