@@ -219,6 +219,6 @@ Decisions only if R1e, R2e and R3e pass and every group is decided; final only i
 ### Limitations
 - As in the protocol.
 - The supply node's adjustable supplies are counted as zero area. This favours supply-node choices, above all for small arrays.
-- The table is counted as flip-flops (upper bound).
+- The table is counted as E6's flip-flop area (2^8 entries x b_DL bits of sky130_fd_sc_hd__dfxtp_1, 20.0192 um^2 each: cells only, without write decoder, read multiplexer or routing). It is neither an upper nor a lower bound of a laid-out table (corrected after the decisions; an earlier line of this Record called it an upper bound).
 - The delay condition uses the nominal cell (no mismatch).
 - One group per scenario and target in the paper's sense; the 0.1 LSB groups are not repeated.
