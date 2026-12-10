@@ -226,3 +226,8 @@ Decisions only if R1e, R2e and R3e pass and every group is decided; final only i
 - The table is counted as E6's flip-flop area (2^8 entries x b_DL bits of sky130_fd_sc_hd__dfxtp_1, 20.0192 um^2 each: cells only, without write decoder, read multiplexer or routing). It is neither an upper nor a lower bound of a laid-out table (corrected after the decisions; an earlier line of this Record called it an upper bound).
 - The delay condition uses the nominal cell (no mismatch).
 - One group per scenario and target in the paper's sense; the 0.1 LSB groups are not repeated.
+
+### Later note (2026-12-11)
+- "Why" says that the co-design is slower or costs more per search in 5 of 19 S5a pairs. The S5a records give 6: p00, p04, p05, p08, p11 and p12 (5 is the count for the search time alone).
+- The array counts of Q1e use one table area (51 249 um^2) and no area at the supply node. They are not points of the S5g box; S5h classifies the decisions over it.
+- The selections of this step do not meet the S1 compensation budget (post hoc 2); S5f replaces them.

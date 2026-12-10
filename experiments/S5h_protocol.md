@@ -84,7 +84,7 @@ The labels are written only if R1h and R2h pass. They stand only if R3h passes.
   - the stored worst and best values differ from the exact ones by at most 1.9e-9 um^2;
   - the check fails as it should on a perturbed copy (one class and one label changed).
 - Nearest to the boundary (value relative to the baseline array cost at the point): 2.9e-4.
-  - G W15 linear 0.3, synthetic, one shared table: not robust by +176 um^2 at (T_hi, M0 = 37 344, S = 0), in the region of the supply-node baseline.
+  - G W15 linear 0.3, synthetic, one shared table: not robust by +176 um^2 at T_hi with M0 + S = 37 344 um^2, in the region of the supply-node baseline. With one table copy M0 and S have the same weight, so the point is not unique: `decision.json` stores (T_hi, 0, 37 344) and the independent check (T_hi, 37 344, 0).
   - No value is exactly 0, so the inclusive threshold decides no case.
 
 ### Decisions

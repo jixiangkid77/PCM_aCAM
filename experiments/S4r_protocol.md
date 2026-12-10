@@ -161,3 +161,7 @@ Review B (blind recomputation, then interpretation):
 - The linear-PCM pools are exact for the nonlinear reads only isothermally. Across temperatures the read changes e_sys by up to +0.47 %, and one co-design cell reaches 1.001 of its limit under its own read; its successor keeps that group far below 0.80 (0.318).
 - The cells sit at the edge of their limits (several at 0.99-1.00 in device pools; one baseline exceeded, 1.0055, and was replaced), so the sign-off leaves no margin for effects outside the model (PCM temperature dependence, reference errors, supply changes, aging).
 - With programming at any temperature the re-exposed error sizes every baseline; programmed at 27 C, clipping still sizes the level-15 baselines at 0.3 LSB and acts jointly in 10 more groups; isothermally, clipping sizes all but one. The co-design cells are mostly held by the energy cap.
+
+### Later note (2026-12-11)
+- "Every final cell of the 48 groups ... has been evaluated in device pools at its binding pair" refers to the S4q and S4r selections.
+- It does not hold for the later selections (S4v, S5e, S5f): 15 of the 51 cells chosen in S5f appear in the confirmation records of S4q and S4r, and those were evaluated at one year and at the S4q pairs only.

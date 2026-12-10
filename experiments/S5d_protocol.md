@@ -109,3 +109,6 @@ Decisions only if R1d and R2d pass; final only if R3d passes.
 
 ### Limitations
 - As in the protocol; one group, one drift factor.
+
+### Later note (2026-12-11)
+- The two cells of this step are also S5f cells, with the same binding pairs. They are 2 of the 51 S5f cells; no supply-node cell and no record that binds at a = 1 is covered.

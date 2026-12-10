@@ -80,3 +80,7 @@ Decisions only if R1c and R2c pass; final only if R3c passes.
 - As in the protocol.
 - The table is counted as flip-flops (an upper bound on its area); an SRAM or a computed remap would be smaller.
 - The selection does not see the periphery. A periphery-aware selection would keep the baseline's node, or charge the table to the cost, in the mixed-node groups.
+
+### Later note (2026-12-11)
+- The limitation above calls the flip-flop table an upper bound. It is not: S5g builds the table with its write decoder and read multiplexer, and its interval (50.5-145.3 k um^2) lies above the flip-flop sum.
+- The counts of Q1c are for the S4x cells, one table area and no area at the supply node. S5e and S5f repeat the selections; S5h gives the decisions that hold over the periphery intervals of S5g.

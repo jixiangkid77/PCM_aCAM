@@ -66,3 +66,9 @@ U: e_cell <= guard x sqrt((1.10 r*)^2 - e_add^2); M: e_cell <= guard x sqrt(r*^2
 - The four first-order terms describe the E5 measurements; the frozen check failed on the sampling of the E5 reference, not on the laws.
 - With the replica estimate and both DACs in the budget, the 0.2/0.3 LSB selections at tt and over the 25 points are unchanged at the reference setting and change only for M over the 25 points at 0.2 LSB with 256 replicas (ratio 0.645). These are post hoc readings, since the gate failed.
 - A full-scale data-line DAC needs 1-2 more bits for the uniformly upsized cell than for the equal-divider cell, because the divider sizing sets the span of the input map.
+
+### Later note (2026-12-11)
+- The statement that the budget does not bind at 0.2 and 0.3 LSB (margins 42-98 %), and that the selections are unchanged at the reference setting, holds for the cells of this step (S4j/S4l selections, tt and 25 isothermal points).
+- It does not hold for the cross-temperature selections signed off over the drift range: S5e post hoc 2 finds at least 39 of 144 S5e cell records over this budget, and S5f repeats the selections with the budget in the sign-off.
+- S5f uses the terms of this step although gate B0 failed; the Audit and the post hoc above give the reason for that failure (sampling of the E5 reference).
+- S5g counts two supply-line DACs per array (E6: one adjustable supply per branch type). The term e_SL of this step is the error of one bound, which sees the DAC of its own branch type, so the number of DACs does not change it.

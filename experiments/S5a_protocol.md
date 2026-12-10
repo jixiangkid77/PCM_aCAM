@@ -155,3 +155,8 @@ Decisions only if R1a-R3a pass; final only if R4a passes.
 - Settling of the nominal cell only (mismatch in S5d).
 - Both bounds at the same level.
 - The periphery's delay and energy are not included.
+
+### Later note (2026-12-11)
+- "Final cells" in this step are the S4v/S4x selections and the S4md/S4me cells (19 pairs). S5e and S5f replaced most of them: 5 of the 19 pairs (p07, p09, p13, p14, p15) are S5f pairs.
+- The labels Q1a-Q5a therefore describe those 19 pairs. In S5e and S5f the delay condition is part of the selection.
+- The co-design is slower or costs more per search than its baseline in 6 of the 19 pairs: p00, p04, p05, p08, p11 and p12 (settling 4, search time 5, energy 4).

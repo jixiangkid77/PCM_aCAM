@@ -204,3 +204,7 @@ Review B (blind recomputation from the stored files with its own code, then comp
 - The isothermal 45-point selections equal the 25-point ones at 0.2 and 0.3 LSB, so the 1.62 V and 1.98 V points add nothing there; what changes the cells is the temperature between programming and read.
 - In the system the G cells reach 0.91-1.00 of their limits; with eight 95 % intervals containing the limit, the sign-off has no margin left for effects outside the model: PCM temperature dependence, reference errors, supply changes between programming and read, and aging.
 - The Monte Carlo sign-off over 45 points cost 122 cell-points (26 CPU h) because the co-design cells clip at 4-5 % at many points; a sign-off rule that needs Monte Carlo at every point in the band scales with the number of points, and the budget should be set from an estimate on the actual grid.
+
+### Later note (2026-12-11)
+- "Final cells" in this Record are the S4q selections. Later steps replaced them: S4v (sign-off over the whole drift range) changed 11 C groups, S5e added the delay condition and per-node baselines, and S5f the compensation budget.
+- Of the S5f cells, 9 of 27 baselines and 6 of 24 co-design cells are S4q cells. The ratios and the count of 47 of 48 groups given here describe the S4q rule only.
