@@ -411,6 +411,8 @@ def apply_staleness(run: Path, log) -> None:
     """The update staleness enters the replica term of the copied terms: q' = sqrt(q^2 + r^2 / 12). Budget values
     computed with the S5f terms are removed; the stored range values and data-line terms do not depend on q."""
     sd = sel_dir(run)
+    if (sd / "terms_s5f.json").exists():           # amendment 1: never applied twice
+        raise SystemExit("the staleness was already applied to this run")
     td = json.loads((sd / "terms.json").read_text())
     shutil.copy2(sd / "terms.json", sd / "terms_s5f.json")
     r = float(CFG["staleness"]["update_threshold_r"])
@@ -460,6 +462,7 @@ def run_selection(run: Path, st: dict, budget_min: float, log) -> bool:
     if st["phase"] == "r1i":
         apply_staleness(run, log)
         st["phase"] = "rounds"
+        save_state(run, st)                        # amendment 1: the phase is stored before the next selection starts
         return run_selection(run, st, budget_min, log) if budget_min == 0.0 or budget_min > 2 else False
     st["selected_round"] = st["round"]
     return True

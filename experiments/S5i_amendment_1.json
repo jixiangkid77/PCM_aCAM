@@ -1,0 +1,10 @@
+{
+ "amendment": 1,
+ "experiment": "S5i",
+ "date_jst": "2026-12-11",
+ "kind": "run time only",
+ "reason": "the first smoke run (results/S5i_20261211_0212_smoke) was cut by a container restart at 02:43 JST, during the selection that follows the staleness step. The run state on disk still named the phase before that step, because the state was saved only after the selection. A resumed run would have applied the staleness a second time and compared the new selection with S5f under R1i.",
+ "change": "the phase is saved right after the staleness is written into the terms, and the staleness step stops if it finds its own backup of the S5f terms. Rule, terms, evaluation and decisions are unchanged.",
+ "applies_from": "the second smoke run; the interrupted smoke folder is kept and not resumed",
+ "seen_before": "the log of the interrupted smoke up to its selection round 7 (R1i passed; no pool was built, no condition evaluated)"
+}
