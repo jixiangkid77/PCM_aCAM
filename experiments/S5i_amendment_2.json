@@ -1,0 +1,16 @@
+{
+ "amendment": 2,
+ "experiment": "S5i",
+ "date_jst": "2026-12-11",
+ "kind": "rule",
+ "update_threshold_r": 0.0025,
+ "reason": [
+  "The frozen plan took r = 0.011 from E5 so that the update counts of E5 and E6 would stay valid. E5 derived that value from an allowance of 0.1 LSB for the staleness alone. In a budget of 0.2 LSB whose other compensation terms sum to about 0.05 LSB this makes the staleness (0.033 LSB) the largest term a designer controls, at no saving: an update re-reads the replicas and rewrites a table or two DAC codes.",
+  "With r = 0.0025 (an update whenever the time since programming has grown by about 5 %; 280 updates in the first year instead of 64) the staleness is 0.0076 LSB and does not bind.",
+  "Cost seen in the second smoke run (results/S5i_20261211_0246_smoke): with r = 0.011 the selection of the smoke groups moved to candidates that need the Monte Carlo clipping sign-off at many PVT points. One candidate used 6 cell-points (54 records, about 80 minutes) without being decided, and the run stopped at the smoke budget. This cost counted in the decision; it is not the only reason."
+ ],
+ "known_before": "arithmetic on the S5f records (lower bound at the binding point of each of the 175 chosen records, staleness added): r = 0.011: 13 records (11 cells) exceed, the largest by 1.06 %; r = 0.005: 2 records, largest 0.05 %; r = 0.0025: none, largest 0.9997 L. No pool was built and no condition evaluated before this amendment.",
+ "change": "update_threshold_r = 0.0025 replaces 0.011 in the staleness term q' = sqrt(q^2 + r^2 / 12). Everything else is as frozen. The statements of the protocol about r = 0.011 and the E5 counts no longer describe the run; the first-year update count is 280.",
+ "applies_from": "the third smoke run and the main run; the two earlier smoke folders are kept and not resumed",
+ "follow_up": "the case r = 0.011 is reported from the arithmetic above and, at the level of the design model, in a later step"
+}

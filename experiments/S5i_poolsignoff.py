@@ -38,6 +38,10 @@ Q = F.S                       # S4q_noniso
 N, P = Q.N, Q.P               # S4n_system_pvt, S4p_nonisothermal
 E4 = N.E4
 CFG = json.loads((ROOT / "experiments" / "S5i_config.json").read_text())
+_A2 = ROOT / "experiments" / "S5i_amendment_2.json"
+if _A2.exists():                                   # amendment 2: the update threshold of the staleness term
+    CFG["staleness"]["update_threshold_r"] = json.loads(_A2.read_text())["update_threshold_r"]
+    CFG["staleness"]["amendment"] = 2
 TEMPS = (-40, 27, 85)
 TOL = 1e-12
 LSB = N.LSB
@@ -86,6 +90,14 @@ def save_state(run: Path, st: dict) -> None:
     tmp = run / "state.tmp"
     write_json(tmp, st, indent=1)
     tmp.replace(run / "state.json")
+
+
+_RUN_POOL = Q.run_pool
+
+
+def run_pool_mc2(fn, jobs: list, workers: int, on_result) -> None:
+    """Amendment 3: the Monte Carlo clipping jobs of the selection in two processes."""
+    _RUN_POOL(fn, jobs, CFG["pool_workers"] if fn is Q.mc_job else workers, on_result)
 
 
 class BudgetX(F.Budget):
@@ -440,6 +452,7 @@ def run_selection(run: Path, st: dict, budget_min: float, log) -> bool:
     sd = sel_dir(run)
     BudgetX.excluded = {(e[0], e[1], e[2], round(float(e[3]), 9)) for e in st["excluded"]}
     F.Budget = BudgetX
+    Q.run_pool = run_pool_mc2
     if is_smoke(run):                                  # the smoke budgets of S5f allow no Monte Carlo and 6 delay cells
         F.CFG["smoke"].update(CFG["smoke"]["s5f_budgets"])
     before = json.loads((sd / "selections.json").read_text())

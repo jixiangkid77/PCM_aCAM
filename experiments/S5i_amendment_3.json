@@ -1,0 +1,9 @@
+{
+ "amendment": 3,
+ "experiment": "S5i",
+ "date_jst": "2026-12-11",
+ "kind": "run time only",
+ "reason": "the selection code runs the Monte Carlo clipping jobs in one process (as S5e and S5f); the machine has two processors, and these jobs are DC sweeps like the pool, range and data-line jobs, which already use two processes",
+ "change": "Monte Carlo clipping jobs of the selection run in two processes. Every record is defined by its seed, so the records do not depend on the number of processes or on their order of completion.",
+ "applies_from": "the third smoke run and the main run"
+}
