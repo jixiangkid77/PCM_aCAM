@@ -72,15 +72,42 @@ INTERPRETATION = {
     "delay_condition": "M meets the delay condition if at all three conditions and both drift ends each of settle "
                        "max, search time and energy of M is <= that of u (exact comparison of the recomputed "
                        "values); one stored point where M > u proves failure; missing metrics make it undecidable",
+    "not_evaluable": "amendment 3: a key whose delay.json entry has a non-empty 'failed' field (and empty metrics) "
+                     "is not evaluable: as a co-design candidate it fails the delay condition with reason "
+                     "not_evaluable and counts toward the 8-row budget; as a baseline it is not available (no M "
+                     "searches against it, not a U* candidate). Checked: its metrics are empty, it has a clean "
+                     "layout, and the stored S5a-format records do not hold settled metrics at all six points. The "
+                     "ngspice error itself cannot be re-derived from stored records and is reported only",
     "layout": "a row has a clean layout if a clean entry of its key (normalised) exists in S4s, S4x or the run's "
               "cells.json; if only an entry of the same hardware at the other node exists, that layout is used "
               "(the layout does not depend on the node) and this is counted; a row with a layout entry that is "
               "not clean and no clean one is unbuildable (fails the delay condition); a row with no entry at all "
-              "leaves the delay condition undecidable",
-    "delay_budget": "for a chosen co-design, the rows ahead of it in the search order that meet every condition "
-                    "except the delay condition (delay fail or unbuildable) must be fewer than 8; for "
-                    "none_within_budget, walking the search order, 8 such rows must occur before any row meeting "
-                    "all conditions",
+              "leaves the delay condition undecidable unless it fails another condition. A baseline is available "
+              "if it has a clean layout and is not marked not evaluable",
+    "delay_budget": "level-wise reading (used for the verdict). The plan examines rows area level by area level: "
+                    "'within an area level the order of checks is: stored energy, cap, model clipping, range, Monte "
+                    "Carlo, delay; the first area level with a row meeting everything gives the row with the "
+                    "smallest E'' (S5e_protocol.md). The delay check is therefore a stage applied to the rows of a level that pass "
+                    "the earlier stages, and the level's outcome is known only when that stage is complete. So the "
+                    "budget ('a search that has rejected 8 rows by delay stops') is applied at the end of a level: "
+                    "if a level has a row meeting everything, its smallest-E' row is chosen whatever the count; "
+                    "otherwise the level's rejections (delay, unbuildable, not evaluable) are added, and a "
+                    "co-design search whose count has reached 8 stops with NONE_WITHIN_BUDGET. The row-by-row "
+                    "reading (rows in (area, E', key) order, stop right after the 8th rejection) is also computed "
+                    "and each search reports whether its outcome is the same under both readings",
+    "rejected_lists": "stored rejected lists (rejected_before of a chosen co-design; rejected of none / "
+                      "none_within_budget) are compared as sets with the recomputed rejections. Level-wise: every "
+                      "rejection in the levels before the final level is required; in the final level, for a "
+                      "chosen row the rejections with smaller E' are required and those with larger E' are "
+                      "optional (whether they were evaluated is not fixed by the plan), for NONE_WITHIN_BUDGET all "
+                      "rejections of the stop level are required; for NONE all rejections of the pool. A list that "
+                      "fails this but equals the row-by-row list is accepted only when the search outcome is the "
+                      "same under both readings (reported as a note). Every stored entry must be a recomputed "
+                      "rejection with the same reason; for reason 'delay' the worst ratios (1e-9 relative) and the "
+                      "set of failing quantities must match",
+    "verdict": "pass if there is no failure, no undecidable row among the rows examined before each outcome and no "
+               "undecidable row that could change an outcome; the stored outcome of every search must equal the "
+               "recomputed level-wise outcome",
     "array_cost": "cost = N x layout area_um2 + copies x 51249.152 um^2 at dac_remap, + 0 at supply; copies = 1 "
                   "(shared) or the dataset's feature count (per_feature_column); U* = cheapest available U_n "
                   "(baseline found and with a clean layout), M* = cheapest decided M_{U*,n}; ties broken by node "
@@ -247,6 +274,16 @@ class Records:
         for name, p in (("S5a", ROOT / ru["s5a_run"] / "results.jsonl"), ("run", run / "s5a" / "results.jsonl")):
             if p.exists():
                 self._load_s5a(p, name)
+        # amendment 3: cells whose ngspice run failed are recorded in delay.json with "failed" (not evaluable)
+        self.failed = {}
+        dp = run / "delay.json"
+        if dp.exists():
+            for ks, ent in jload(dp).items():
+                if ent.get("failed"):
+                    lines = [x.strip() for x in str(ent["failed"]).splitlines() if x.strip()]
+                    hit = [x for x in lines if any(w in x.lower() for w in ("error", "too small", "trouble"))]
+                    self.failed[nkey(ks)] = {"cell": ent.get("cell"), "metrics_empty": not ent.get("metrics"),
+                                             "error_head": (hit or lines or [""])[0][:200]}
         print(f"records loaded ({time.time() - t0:.0f} s)", flush=True)
 
     # ------------------------------------------------------------------ S5a metrics
@@ -311,6 +348,11 @@ class Records:
             return "unclean", None
         return "missing", None
 
+    def available_baseline(self, ks: str) -> bool:
+        """A baseline is available with a clean layout and not marked not evaluable (amendment 3)."""
+        k = nkey(ks)
+        return self.layout_of(k)[0] == "clean" and k not in self.failed
+
 
 # --------------------------------------------------------------------------------------------- conditions
 class Checker:
@@ -368,7 +410,9 @@ class Checker:
     def delay_cond(self, k: tuple, u: tuple):
         lay, ent = self.R.layout_of(k)
         if lay == "unclean":
-            return "fail", {"unbuildable": True, "failing": ["unbuildable"]}
+            return "fail", {"reason": "unbuildable", "failing": ["unbuildable"]}
+        if k in self.R.failed:
+            return "fail", {"reason": "not_evaluable", "failing": ["not_evaluable"]}
         mk, mu = self.R.metrics.get(k, {}), self.R.metrics.get(u, {})
         worst = {q: -math.inf for q in DELAY_QTY}
         failing, missing = [], 0
@@ -382,8 +426,8 @@ class Checker:
                 worst[q] = max(worst[q], r)
                 if a[q] > b[q]:
                     failing.append(f"{q}@{pt}")
-        info = {"worst": {q: (v if math.isfinite(v) else None) for q, v in worst.items()}, "failing": failing,
-                "points_missing": missing, "layout": lay}
+        info = {"reason": "delay", "worst": {q: (v if math.isfinite(v) else None) for q, v in worst.items()},
+                "failing": failing, "points_missing": missing, "layout": lay}
         if failing:
             return "fail", info
         if missing or lay == "missing":
@@ -421,6 +465,79 @@ class Checker:
 
 
 # --------------------------------------------------------------------------------------------- searches
+def walk_search(C: Checker, scn: str, g: dict, factor: float, cap: float, u_key, idx: list) -> dict:
+    """Evaluate the pool and derive the search outcome under the two readings of the delay budget.
+
+    B (level-wise, the reading used for the verdict): the rows of an area level are examined together; the first
+    level with a row meeting every condition gives its row with the smallest E'; otherwise the rows of the level
+    rejected by delay (delay, unbuildable, not evaluable) are added to the count, and a co-design search whose count
+    has reached 8 at the end of a level stops (NONE_WITHIN_BUDGET).
+    A (row by row): rows in the order (area, E', key); the search stops right after the 8th rejection.
+    """
+    budget = C.R.cfg5["rule"]["delay_budget_per_search"]
+    use_budget = u_key is not None
+    levels = []
+    for j in idx:
+        if levels and abs(C.sp.area[j] - C.sp.area[levels[-1][0]]) <= AREA_TOL:
+            levels[-1].append(j)
+        else:
+            levels.append([j])
+    ev = {}
+
+    def E(j):
+        if j not in ev:
+            ev[j] = C.evaluate(j, scn, g, factor, cap, u_key)
+        return ev[j]
+
+    def e2key(j):
+        e = E(j)["e2"]
+        return (math.inf if e is None else e, C.sp.keys[j])
+
+    # reading B
+    B = {"status": "none", "row": None, "level": None, "uncertain": [], "required": [], "optional": [],
+         "examined": [], "rejections": 0}
+    cum = 0
+    for L, lev in enumerate(levels):
+        meets = [j for j in lev if E(j)["overall"] == "meets"]
+        und = [j for j in lev if E(j)["overall"] == "undecidable"]
+        rej = [j for j in lev if E(j)["delay_rejected"]]
+        if meets:
+            best = min(meets, key=e2key)
+            B.update(status="chosen", row=best, level=L)
+            B["uncertain"] += [j for j in und if e2key(j) < e2key(best)]
+            B["required"] += [j for j in rej if e2key(j) < e2key(best)]
+            B["optional"] += [j for j in rej if e2key(j) > e2key(best)]
+            B["examined"] += [j for j in lev if j != best and e2key(j) < e2key(best)]
+            B["rejections"] = cum + len([j for j in rej if e2key(j) < e2key(best)])
+            break
+        B["uncertain"] += und
+        B["required"] += rej
+        B["examined"] += lev
+        cum += len(rej)
+        B["rejections"] = cum
+        if use_budget and cum >= budget:
+            B.update(status="none_within_budget", level=L)
+            break
+    # reading A
+    A = {"status": "none", "row": None, "uncertain": [], "required": [], "examined": []}
+    n = 0
+    for j in idx:
+        e = E(j)
+        if e["overall"] == "meets":
+            A.update(status="chosen", row=j)
+            break
+        A["examined"].append(j)
+        if e["overall"] == "undecidable":
+            A["uncertain"].append(j)
+        if e["delay_rejected"]:
+            n += 1
+            A["required"].append(j)
+            if use_budget and n >= budget:
+                A["status"] = "none_within_budget"
+                break
+    return {"A": A, "B": B, "E": E, "levels": len(levels)}
+
+
 def check_search(C: Checker, scn: str, g: dict, label: str, fam: str, node: str, cap: float, u_key, stored: dict,
                  rep: Report) -> dict:
     where = f"{scn}|{g['name']}|{label}"
@@ -431,37 +548,61 @@ def check_search(C: Checker, scn: str, g: dict, label: str, fam: str, node: str,
     if status in (None, "pending"):
         out["result"] = "pending (not checked)"
         return out
+    if status not in ("chosen", "none", "none_within_budget"):
+        rep.fail(where, f"unknown stored status {status}")
+        out["result"] = "fail"
+        return out
     idx, em, cmax, lim_arr = C.pool(scn, g, fam, factor, node)
     out["pool_size"] = len(idx)
+    W = walk_search(C, scn, g, factor, cap, u_key, idx)
+    A, B, E = W["A"], W["B"], W["E"]
+    ks_of = (lambda j: None if j is None else C.sp.keys[j])
+    out["outcome_B"] = {"status": B["status"], "ks": ks_of(B["row"]), "rejections": B["rejections"]}
+    out["outcome_A"] = {"status": A["status"], "ks": ks_of(A["row"]), "rejections": len(A["required"])}
+    same_outcome = (A["status"], A["row"]) == (B["status"], B["row"])
+    out["outcome_same_under_both_readings"] = same_outcome
+    stored_row = C.sp.index.get(nkey(stored["ks"])) if status == "chosen" else None
+    if status == "chosen" and stored_row is None:
+        rep.fail(where, f"chosen row {stored['ks']} not in the S4q space")
+    mismatch = (status, stored_row) != (B["status"], B["row"])
+    if mismatch:
+        extra = " (it equals the outcome under the row-by-row reading)" if (status, stored_row) == \
+            (A["status"], A["row"]) else ""
+        rep.fail(where, f"stored outcome {status} {stored.get('ks', '')} vs recomputed {B['status']} "
+                        f"{ks_of(B['row']) or ''}{extra}")
+    if B["uncertain"]:
+        rep.notes.append(f"{where}: {len(B['uncertain'])} undecidable rows could change the outcome")
+    # counts over the rows examined before the outcome (reading B)
     counts = {"meets": 0, "proved_failing": 0, "undecidable": 0}
-    by_reason = {}
-    undecidable_rows = []
-    violations = []
-
-    def tally(i, ev):
-        if ev["overall"] == "meets":
+    by_reason, undecidable_rows, violations = {}, [], []
+    for j in B["examined"]:
+        e = E(j)
+        if e["overall"] == "meets":
             counts["meets"] += 1
-            violations.append(C.sp.keys[i])
-        elif ev["overall"] == "fail":
+            violations.append(C.sp.keys[j])
+        elif e["overall"] == "fail":
             counts["proved_failing"] += 1
-            first = next(c for c, v in ev["conds"].items() if v == "fail")
+            first = next(c for c, v in e["conds"].items() if v == "fail")
+            if first == "delay":
+                first = f"delay:{e['info']['delay']['reason']}"
             by_reason[first] = by_reason.get(first, 0) + 1
         else:
             counts["undecidable"] += 1
-            undecidable_rows.append({"ks": C.sp.keys[i],
-                                     "undecidable": [c for c, v in ev["conds"].items() if v == "undecidable"]})
-
-    delay_rejected = []
-    if status == "chosen":
+            undecidable_rows.append({"ks": C.sp.keys[j],
+                                     "undecidable": [c for c, v in e["conds"].items() if v == "undecidable"]})
+    out["rows_examined"] = len(B["examined"])
+    out["counts"] = counts
+    out["proved_failing_by_first_condition"] = by_reason
+    out["undecidable_rows"] = undecidable_rows
+    if violations and status != "none_within_budget":
+        rep.fail(where, f"rows ahead meeting all conditions: {violations[:5]}")
+    # the stored row
+    if status == "chosen" and stored_row is not None:
+        i = stored_row
         k = nkey(stored["ks"])
-        i = C.sp.index.get(k)
-        if i is None:
-            rep.fail(where, f"chosen row {stored['ks']} not in the S4q space")
-            out["result"] = "fail"
-            return out
         if i not in set(idx):
             rep.fail(where, f"chosen row {stored['ks']} not in the pool")
-        ev = C.evaluate(i, scn, g, factor, cap, u_key)
+        ev = E(i)
         out["chosen"] = {"ks": stored["ks"], "conds": ev["conds"]}
         if ev["overall"] != "meets":
             rep.fail(where, f"chosen row does not meet all conditions: {ev['conds']}")
@@ -472,10 +613,11 @@ def check_search(C: Checker, scn: str, g: dict, label: str, fam: str, node: str,
         rep.dev("clip_model_max", float(cmax[i]), stored.get("clip_model_max"), where)
         rep.dev("range_over_limit", ev["info"]["range_over_limit"], stored.get("range_over_limit"), where)
         if "range_pair" in stored and stored["range_pair"] != ev["info"]["range_pair"]:
-            # equal values at two pairs would make the pair ambiguous: accept if the stored pair has the same value
+            # equal values at two pairs make the pair ambiguous: accept if the stored pair has the same value
             sp_ = stored["range_pair"]
             ent = C.R.range.get(k, {}).get(f"{sp_[0]}>{sp_[1]}")
-            if ent is None or rel_dev(float(ent[0][g["col"]][0]) / ev["lim"], ev["info"]["range_over_limit"]) > REL_TOL:
+            if ent is None or rel_dev(float(ent[0][g["col"]][0]) / ev["lim"],
+                                      ev["info"]["range_over_limit"]) > REL_TOL:
                 rep.fail(where, f"range_pair {sp_} vs recomputed {ev['info']['range_pair']}")
         if "range_a" in stored:
             rep.dev("range_a", ev["info"]["range_a"], stored.get("range_a"), where)
@@ -497,77 +639,60 @@ def check_search(C: Checker, scn: str, g: dict, label: str, fam: str, node: str,
                 rep.fail(where, "stored delay.pass is not true for the chosen row")
             for q in DELAY_QTY:
                 rep.dev(f"delay_ratio_{q}", d["worst"][q], sd.get("worst", {}).get(q), where)
-        a0, e0 = float(C.sp.area[i]), ev["e2"]
-        ahead = [j for j in idx if (C.sp.area[j] < a0 - AREA_TOL) or
-                 (abs(C.sp.area[j] - a0) <= AREA_TOL and j != i and C.e2(j, scn) is not None and C.e2(j, scn) < e0)]
-        ties = [C.sp.keys[j] for j in idx if j != i and abs(C.sp.area[j] - a0) <= AREA_TOL and
-                C.e2(j, scn) is not None and e0 is not None and C.e2(j, scn) == e0]
-        none_e2_level = [j for j in idx if abs(C.sp.area[j] - a0) <= AREA_TOL and j != i and C.e2(j, scn) is None]
-        for j in none_e2_level:                     # same level, E' unknown: could be smaller
-            ahead.append(j)
-        for j in ahead:
-            ev2 = C.evaluate(j, scn, g, factor, cap, u_key)
-            tally(j, ev2)
-            if ev2["delay_rejected"]:
-                delay_rejected.append({"ks": C.sp.keys[j], "failing": ev2["info"]["delay"]["failing"]})
-        if ties:
-            for t in ties:
-                ev2 = C.evaluate(C.sp.index[nkey(t)], scn, g, factor, cap, u_key)
-                if ev2["overall"] == "meets":
-                    rep.notes.append(f"{where}: row {t} has the same area and E' as the chosen row and also meets "
-                                     f"all conditions (tie)")
-        out["rows_ahead"] = len(ahead)
-        if u_key is not None and len(delay_rejected) >= C.R.cfg5["rule"]["delay_budget_per_search"]:
-            rep.fail(where, f"{len(delay_rejected)} rows ahead rejected by delay: the search should have stopped")
-    else:  # none / none_within_budget
-        budget = C.R.cfg5["rule"]["delay_budget_per_search"]
-        n_rej, stop_at = 0, None
-        for pos, j in enumerate(idx):
-            ev2 = C.evaluate(j, scn, g, factor, cap, u_key)
-            if status == "none_within_budget" and stop_at is None:
-                if ev2["overall"] == "meets":
-                    tally(j, ev2)
-                    continue
-                if ev2["delay_rejected"]:
-                    n_rej += 1
-                    delay_rejected.append({"ks": C.sp.keys[j], "failing": ev2["info"]["delay"]["failing"]})
-                    if n_rej == budget:
-                        stop_at = pos
-                tally(j, ev2)
-                continue
-            if status == "none_within_budget":
-                continue                                    # rows after the stop are not part of the claim
-            tally(j, ev2)
-            if ev2["delay_rejected"]:
-                delay_rejected.append({"ks": C.sp.keys[j], "failing": ev2["info"]["delay"]["failing"]})
-        if status == "none_within_budget":
-            out["delay_rejections_before_stop"] = n_rej
-            if stop_at is None:
-                rep.fail(where, f"none_within_budget but only {n_rej} rows rejected by delay in the pool")
-        elif status != "none":
-            rep.fail(where, f"unknown stored status {status}")
-    out["counts"] = counts
-    out["proved_failing_by_first_condition"] = by_reason
-    out["undecidable_rows"] = undecidable_rows
-    out["delay_rejected_ahead"] = delay_rejected
-    if violations:
-        rep.fail(where, f"rows ahead meeting all conditions: {violations[:5]}")
-    if undecidable_rows:
-        rep.notes.append(f"{where}: {len(undecidable_rows)} undecidable rows ahead")
-    # stored list of rejected rows (by delay / unbuildable)
+        for j in idx:
+            if j != i and abs(C.sp.area[j] - C.sp.area[i]) <= AREA_TOL and E(j)["e2"] == ev["e2"] and \
+                    E(j)["overall"] == "meets":
+                rep.notes.append(f"{where}: row {C.sp.keys[j]} has the same area and E' as the chosen row and "
+                                 f"also meets all conditions (tie)")
+    # stored list of rejected rows (delay, unbuildable, not evaluable)
     srej = stored.get("rejected_before", stored.get("rejected"))
+    out["delay_rejected_B_required"] = [ks_of(j) for j in B["required"]]
+    out["delay_rejected_B_optional"] = [ks_of(j) for j in B["optional"]]
+    out["delay_rejected_A"] = [ks_of(j) for j in A["required"]]
     if isinstance(srej, list):
-        sk = set()
+        s_ent = {}
         for x in srej:
             ks = x.get("ks") if isinstance(x, dict) else x
             if ks:
-                sk.add(kstr(nkey(ks)))
-        mine = {kstr(nkey(x["ks"])) for x in delay_rejected}
-        out["stored_rejected"] = sorted(sk)
-        if sk != mine:
-            rep.fail(where, f"stored rejected rows {sorted(sk)} vs recomputed delay rejections {sorted(mine)}")
-    out["result"] = "pass" if not violations and counts["undecidable"] == 0 else (
-        "fail" if violations else "undecidable rows")
+                s_ent[kstr(nkey(ks))] = x if isinstance(x, dict) else {"ks": ks}
+        S = set(s_ent)
+        req = {kstr(nkey(ks_of(j))) for j in B["required"]}
+        opt = {kstr(nkey(ks_of(j))) for j in B["optional"]}
+        a_set = {kstr(nkey(ks_of(j))) for j in A["required"]}
+        ok_b = req <= S <= (req | opt)
+        ok_a = S == a_set
+        out["stored_rejected"] = sorted(S)
+        out["stored_rejected_matches"] = ("both readings" if ok_a and ok_b else "level-wise reading" if ok_b else
+                                          "row-by-row reading" if ok_a else "neither reading")
+        if not ok_b and not (ok_a and same_outcome):
+            rep.fail(where, f"stored rejected rows {sorted(S)} vs recomputed (level-wise) required {sorted(req)}, "
+                            f"optional {sorted(opt)}; row-by-row {sorted(a_set)}")
+        elif not ok_b:
+            rep.notes.append(f"{where}: stored rejected rows follow the row-by-row reading; the outcome is the same "
+                             f"under both readings")
+        # reasons and delay values of every stored rejection
+        for ks, x in s_ent.items():
+            j = C.sp.index.get(nkey(ks))
+            if j is None:
+                rep.fail(where, f"rejected row {ks} not in the S4q space")
+                continue
+            e = E(j)
+            if not e["delay_rejected"]:
+                rep.fail(where, f"rejected row {ks} is not rejected by delay in the recomputation: {e['conds']}")
+                continue
+            d = e["info"]["delay"]
+            if "reason" in x and x["reason"] != d["reason"]:
+                rep.fail(where, f"rejected row {ks}: reason {x['reason']} vs recomputed {d['reason']}")
+            if d["reason"] == "delay":
+                for q in DELAY_QTY:
+                    if q in x.get("worst", {}):
+                        rep.dev(f"rejected_ratio_{q}", d["worst"][q], x["worst"][q], f"{where} {ks}")
+                if "failing" in x:
+                    mine = sorted({f.split("@")[0] for f in d["failing"]})
+                    if sorted(set(x["failing"])) != mine:
+                        rep.fail(where, f"rejected row {ks}: failing {x['failing']} vs recomputed {mine}")
+    out["result"] = ("fail" if mismatch or (violations and status != "none_within_budget") else
+                     "undecidable rows" if (undecidable_rows or B["uncertain"]) else "pass")
     return out
 
 
@@ -576,10 +701,26 @@ def check_delay(R: Records, run: Path, rep: Report) -> dict:
     out = {"compared": 0, "keys": 0, "issues": list(R.metric_issues)}
     p = run / "delay.json"
     stored = jload(p) if p.exists() else {}
+    out["not_evaluable"] = []
     for ks, ent in stored.items():
         k = nkey(ks)
         out["keys"] += 1
         mine = R.metrics.get(k)
+        if ent.get("failed"):
+            # amendment 3: not evaluable; metrics must be empty, the cell must have a clean layout, and the stored
+            # S5a-format records must not hold a complete settled set (which would contradict the failure)
+            pts = sorted(pt for pt, v in (mine or {}).items() if v["settled"])
+            lay = R.layout_of(k)[0]
+            rec = {"key": ks, "cell": ent.get("cell"), "metrics_empty": not ent.get("metrics"), "layout": lay,
+                   "settled_points_in_records": pts, "error_head": R.failed[k]["error_head"]}
+            out["not_evaluable"].append(rec)
+            if ent.get("metrics"):
+                rep.fail(f"delay {ks}", "not evaluable but metrics stored")
+            if lay != "clean":
+                rep.fail(f"delay {ks}", f"not evaluable cell without a clean layout ({lay})")
+            if len(pts) == len(R.points):
+                rep.fail(f"delay {ks}", "marked failed but the records give settled metrics at every point")
+            continue
         if mine is None:
             rep.fail(f"delay {ks}", "no S5a-format records for this key")
             continue
@@ -646,10 +787,8 @@ def check_arrays(C: Checker, R: Records, run: Path, sels: list, rep: Report) -> 
         provisional = s.get("status") != "decided"
         U = {}
         for n, x in (s.get("U") or {}).items():
-            if isinstance(x, dict) and "ks" in x:
-                lay, ent = R.layout_of(nkey(x["ks"]))
-                if lay == "clean":
-                    U[n] = (x["ks"], ent[0])
+            if isinstance(x, dict) and "ks" in x and R.available_baseline(x["ks"]):
+                U[n] = (x["ks"], R.layout_of(nkey(x["ks"]))[1][0])
         nodes = list(R.cfg5["nodes"])
         mine = {}
         for d in ds:
@@ -795,7 +934,10 @@ def main() -> int:
         Ms = s.get("M") or {}
         for u in nodes:
             ux = Us.get(u)
-            avail = isinstance(ux, dict) and "ks" in ux and R.layout_of(nkey(ux["ks"]))[0] == "clean"
+            avail = isinstance(ux, dict) and "ks" in ux and R.available_baseline(ux["ks"])
+            if isinstance(ux, dict) and "ks" in ux and not avail:
+                rep.notes.append(f"{scn}|{gname}: baseline U {u} {ux['ks']} not available (no clean layout or "
+                                 f"not evaluable)")
             for n in nodes:
                 lab = f"{u}>{n}"
                 x = Ms.get(lab)
@@ -820,8 +962,20 @@ def main() -> int:
               "rows_proved_failing": sum(x.get("counts", {}).get("proved_failing", 0) for x in checked),
               "rows_undecidable": sum(x.get("counts", {}).get("undecidable", 0) for x in checked),
               "rows_meeting_all_ahead": sum(x.get("counts", {}).get("meets", 0) for x in checked),
-              "rows_delay_rejected": sum(len(x.get("delay_rejected_ahead", [])) for x in checked)}
-    passed = not rep.failures and totals["rows_undecidable"] == 0
+              "rows_delay_rejected": sum(len(x.get("delay_rejected_B_required", [])) for x in checked),
+              "outcome_uncertain_searches": sum(1 for x in checked if x.get("result") == "undecidable rows"),
+              "outcome_same_under_both_readings": sum(1 for x in checked
+                                                      if x.get("outcome_same_under_both_readings")),
+              "outcome_differs_between_readings": [f"{x['scenario']}|{x['group']}|{x['search']}: level-wise "
+                                                   f"{x['outcome_B']}, row-by-row {x['outcome_A']}"
+                                                   for x in checked if x.get("outcome_same_under_both_readings")
+                                                   is False],
+              "stored_rejected_lists_match": {}}
+    for x in checked:
+        m = x.get("stored_rejected_matches")
+        if m:
+            totals["stored_rejected_lists_match"][m] = totals["stored_rejected_lists_match"].get(m, 0) + 1
+    passed = not rep.failures and totals["rows_undecidable"] == 0 and totals["outcome_uncertain_searches"] == 0
     out = {"check": "S5e R4e (a)", "run": str(run), "pass": passed,
            "complete": totals["pending"] == 0 and sj.get("status") == "decided",
            "run_status": sj.get("status"),
@@ -845,8 +999,12 @@ def main() -> int:
     for x in searches:
         c = x.get("counts", {})
         print(f"  {x['scenario']} {x['group']} {x['search']}: {x.get('stored_status', '')} -> {x['result']}"
-              + (f" (pool {x.get('pool_size')}, ahead {x.get('rows_ahead', '-')}, fail {c.get('proved_failing')}, "
+              + (f" (pool {x.get('pool_size')}, examined {x.get('rows_examined', '-')}, fail {c.get('proved_failing')}, "
                  f"undecidable {c.get('undecidable')}, by {x.get('proved_failing_by_first_condition')})" if c else ""))
+    print(f"  budget readings: outcome same in {totals['outcome_same_under_both_readings']} of {totals['checked']} "
+          f"searches; differs: {totals['outcome_differs_between_readings'] or 'none'}; stored rejected lists match: "
+          f"{totals['stored_rejected_lists_match']}")
+    print(f"  not evaluable cells: {[(x['cell'], x['key']) for x in delay.get('not_evaluable', [])]}")
     print(f"  delay: {delay['keys']} keys, {delay['compared']} values vs delay.json; "
           f"{delay['s5a_per_cell_compared']} vs S5a per_cell; issues {len(delay['issues'])}")
     print(f"  arrays: {arrays['choices_compared']} choices compared, {arrays['labels_compared']} labels")

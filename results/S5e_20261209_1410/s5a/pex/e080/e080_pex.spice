@@ -1,0 +1,73 @@
+* NGSPICE file created from e080.ext - technology: sky130A
+
+.option scale=5000u
+
+.subckt e080 VGND VPWR ML DL X Y SLLO SLHI VPB VNB
+M1000 a_1223_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=231 l=104
++  ad=38808 pd=1722 as=82278 ps=3896
+M1001 VGND a_1223_47# ML VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=0 pd=0 as=18816 ps=896
+M1002 ML a_1223_47# VGND VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=0 pd=0 as=0 ps=0
+M1003 VGND X ML VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=0 pd=0 as=0 ps=0
+M1004 VGND Y a_1223_47# VNB sky130_fd_pr__nfet_01v8 w=231 l=104
++  ad=0 pd=0 as=0 ps=0
+M1005 a_1223_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=231 l=104
++  ad=0 pd=0 as=0 ps=0
+M1006 VGND Y a_1223_47# VNB sky130_fd_pr__nfet_01v8 w=231 l=104
++  ad=0 pd=0 as=0 ps=0
+M1007 ML X VGND VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=0 pd=0 as=0 ps=0
+M1008 VGND Y a_1223_47# VNB sky130_fd_pr__nfet_01v8 w=231 l=104
++  ad=0 pd=0 as=0 ps=0
+M1009 Y DL VGND VNB sky130_fd_pr__nfet_01v8 w=84 l=400
++  ad=4452 pd=274 as=0 ps=0
+M1010 a_1223_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=231 l=104
++  ad=0 pd=0 as=0 ps=0
+M1011 VGND DL X VNB sky130_fd_pr__nfet_01v8 w=84 l=400
++  ad=0 pd=0 as=4452 ps=274
+M1012 a_1223_47# Y VPWR VPB sky130_fd_pr__pfet_01v8 w=291 l=2771
++  ad=15423 pd=688 as=15423 ps=688
+C0 DL Y 0.21fF
+C1 X ML 0.97fF
+C2 a_1223_47# VPB 0.00fF
+C3 ML a_1223_47# 1.95fF
+C4 X a_1223_47# 1.24fF
+C5 SLLO DL 0.02fF
+C6 VPWR Y 0.46fF
+C7 VGND ML 2.04fF
+C8 X VGND 0.56fF
+C9 VGND a_1223_47# 1.18fF
+C10 Y SLHI 0.46fF
+C11 SLLO SLHI 2.98fF
+C12 VPWR DL 0.02fF
+C13 Y ML 0.19fF
+C14 Y X 0.32fF
+C15 Y a_1223_47# 0.29fF
+C16 SLLO X 0.45fF
+C17 SLLO a_1223_47# 0.19fF
+C18 Y VGND 0.30fF
+C19 DL SLHI 0.02fF
+C20 SLLO VGND 0.06fF
+C21 DL ML 0.31fF
+C22 DL X 0.13fF
+C23 DL a_1223_47# 0.01fF
+C24 VPWR VPB 0.01fF
+C25 VPWR ML 0.22fF
+C26 VPWR X 0.23fF
+C27 VPWR a_1223_47# 0.16fF
+C28 DL VGND 0.25fF
+C29 SLLO Y 0.22fF
+C30 VPWR VGND 0.18fF
+C31 VPB SLHI 0.00fF
+C32 a_1223_47# SLHI 0.05fF
+C33 SLLO VNB 0.16fF
+C34 SLHI VNB 0.09fF
+C35 VGND VNB 0.14fF
+C36 X VNB 0.28fF
+C37 VPWR VNB 0.13fF
+C38 Y VNB 0.34fF
+C39 VPB VNB 0.26fF
+C40 a_1223_47# VNB 0.23fF
+.ends

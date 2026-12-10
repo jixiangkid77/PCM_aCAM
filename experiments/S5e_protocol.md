@@ -81,3 +81,107 @@ Decisions only if R1e, R2e and R3e pass and every group is decided; final only i
 - As S5a and S5c: periphery other than the table (common periphery is the same for U and M), the area of the adjustable supplies, an SRAM table, the periphery's delay and energy.
 - Mismatch in the delay (S5d).
 - The 0.1 LSB groups.
+
+## Record (after the freeze)
+
+### Run
+- Frozen at commit a34d3ee. The independent check (a) was written at commit be8540e without reading `S5e_reselect.py` or `S4v_drift_range.py`. It was then updated from the texts of amendments 1-3, still without reading the code.
+- Smoke run `results/S5e_20261209_1306_smoke` (W15|linear|0.2, C and G): R1e-R3e pass. It stopped at the smoke budget of 6 delay cells (`budget_exceeded_delay`, 1 of 2 groups decided). The independent check (a) on it agrees on the 11 decided searches (1 pending).
+- Main run `results/S5e_20261209_1410`: 19 planned segments, 2026-12-09 14:10 to 2026-12-10 13:45 JST (`run.log`, `run_info_run_*.json`).
+  - Segment budgets: 100 min for segment 1, 80 min for segments 2-16, 60 min from segment 17. The shorter budget keeps a round started near the end of a segment within the 2-hour limit of a background process.
+  - Segment 2 was stopped by hand to apply amendment 2.
+  - Segment 9 stopped on the ngspice error that led to amendment 3.
+  - Segment 15 was cut short by a container restart. The stored records were intact, and segment 16 resumed from them.
+  - All other segments ended at their budget. The last segment found every group decided.
+- Amendments:
+  - 1 (`S5e_amendment_1.json`, run time only): a range job is split into row chunks.
+  - 2 (`S5e_amendment_2.json`, run time only): every kind of pending work of a round is done in that round, and the first-combo screening of up to 4 further rows is prefetched.
+  - 3 (`S5e_amendment_3.json`): a cell whose ngspice run fails is not evaluable and fails the delay condition. This applied to two cells:
+    - e053 M|supply|0.15|16|INV_Sx12|0.84|2 at ss27_m40_v162, a(1y), as the amendment records;
+    - e080 M|supply|0.15|16|INV_Sx12|0.42|2, with the same ngspice message ("Timestep too small"). Its stored record holds the error text but not the failing condition.
+  - The date field of amendment 3 reads 2026-12-09. It was written and committed on 2026-12-10 at 02:17 JST (commit d5979e5).
+- New records:
+  - 89 layouts, 85 clean. The 4 unclean ones are unbuildable: M|supply|0.15|16|INV_Sx12|1.68|4, M|supply|0.2|16|INV_Sx12|1.68|4, M|supply|0.2|8|INV_Sn4|0.42|1, M|supply|0.3|8|INV_Sn4|0.42|1.
+  - 86 delay cells, of which 2 are not evaluable.
+  - 398 energy rows, 278 range rows, 45 Monte Carlo cell-points (390 records).
+  - Every budget was respected.
+
+### Checks
+- R1e passes: 48 groups reproduce the S4v Part B U and M.
+- R2e passes: c29 and c03 re-evaluated equal the S5a metrics (settling deviation 1e-16 s, energy 2e-11 relative).
+- R3e passes:
+  - controls R3 and R4 pass on all 85 clean new layouts;
+  - extraction equals the drawing (largest deviation 9e-13 nm);
+  - the lower node at theta is within 5.0e-5 LSB of V_sw(R);
+  - every case of every evaluable new cell settled.
+- R4e (a) passes (`independent_check.json`):
+  - 258 searches checked: 178 chosen, 61 none, 19 none within budget.
+  - 3205 rows ahead of the outcomes, all proved failing: cap 2774, delay 224, clipping 155, range 33, unbuildable 10, not evaluable 9. None is undecidable and none meets all conditions.
+  - 243 rejections with the same reasons and ratios.
+  - 2520 delay values (deviation 1.9e-16); 960 values against the S5a per-cell table (3.7e-12).
+  - 480 array choices and 60 labels match exactly.
+  - Budget reading: the plan's level-wise reading and a row-by-row reading give the same outcome in all 258 searches. Two stored rejected lists hold a 9th rejection from the level that reached 8.
+- R4e (b) passes (`s5a/independent_check.json`): the S5a independent check on the new cells e013 (U) and e000 (M). 846 values, none failed; largest settling deviation 0.14 of its tolerance.
+
+### Decisions
+- Q2e: CO_DESIGN_EXISTS_24/24 and DELAY_SAFE_24/24 for C and G at every dataset and table bound. Every chosen co-design meets the delay condition against its baseline (largest ratio of any quantity 0.46-0.99).
+- Q1e (groups with r_eff <= 0.80; S5c count of the S4v/S4x selections in brackets):
+
+| set | table copies | iris | wine | breast cancer | synthetic | digits |
+|---|---|---|---|---|---|---|
+| C | one shared | 8/24 (0) | 8/24 (0) | 13/24 (19) | 15/24 (22) | 15/24 (22) |
+| C | one per feature column | 8/24 (0) | 8/24 (0) | 8/24 (0) | 8/24 (0) | 8/24 (0) |
+| G | one shared | 11/24 (9) | 16/24 (20) | 23/24 (22) | 24/24 (24) | 24/24 (24) |
+| G | one per feature column | 6/24 (0) | 6/24 (0) | 6/24 (0) | 12/24 (11) | 12/24 (9) |
+
+- Q3e (A(M*) / A(U*) <= 0.80): C 22-23/24, G 22-24/24.
+
+### Reported
+- **Records.** U_n and M_{u,n} with areas, E', margins, delay ratios and rejections are in `decision.json`. Leakage weight and C_ML per cell, condition and drift end are in `delay.json` for new cells and in the S5a records for reused cells. Array choices are in `decision.json` (`choices`).
+- **Supply node.**
+  - A supply-node baseline exists in 17 C and 16 G groups. There is none in the six W15 v0.6 groups, C W15 v1_b-0.5 0.2, G W15 v1_b-0.5 0.2 and G W15 v1_b+0 0.2.
+  - A supply-node co-design exists in 8 C and 8 G groups, always against the supply-node baseline.
+  - The other groups with a supply-node baseline have no supply-node co-design (C 9, G 8):
+    - delay rejections in C 6 and G 3 (with unbuildable rows in some);
+    - only an unbuildable row in G 1;
+    - no row meeting the cap, clipping and range conditions in C 3 and G 4.
+- **Small arrays** (iris and wine, one shared table):
+  - U* is at the supply node in C 15-17 and G 14-16 groups.
+  - Where M* is at the supply node (8 C and 8 G groups), U* is too, so r_eff = r_cell.
+    - C: 0.629-0.798.
+    - G: 0.601-1.008. Six of the 8 are <= 0.80; the exceptions are W15 linear 0.2 (1.008) and W15 v2_b+0.5 0.3 (0.968).
+  - Elsewhere M* is at the input remap.
+    - Against a supply-node U*, r_eff is 1.692-6.049 (C iris), 0.823-2.235 (C wine), 1.061-4.323 (G iris) and 0.805-1.580 (G wine).
+    - Against an input-remap U*, r_eff is 0.608-1.035.
+  - Against S5c: C 0 -> 8 groups <= 0.80 (8 gained, none lost); G iris 9 -> 11 (6 gained, 4 lost); G wine 20 -> 16 (1 gained, 5 lost).
+- **Large arrays** (synthetic and digits, one shared table):
+  - U* is at the input remap in C 17 and G 18-19 groups; M* is at the input remap in all 24.
+  - r_eff: C 0.631-1.066; G 0.385-0.688.
+  - C: 22 -> 15 groups <= 0.80 for both datasets, 7 lost and none gained.
+    - C W15 v1 and v0.6 at 0.3 LSB (6 groups, in breast cancer too): the delay condition rejected the first three input-remap co-design rows (largest ratios 1.049, 1.011 and 1.017). The chosen M|dac_remap|0.2|8|INV_Sn4|0.42|2 has r_cell 0.798. Digits r_eff: 0.805, against 0.720 in S5c.
+    - C W14 nonlinear 0.3: M|dac_remap|0.2|2|INV_S|0.84|1 was rejected (settling 1.219). The chosen M|dac_remap|0.2|2|INV_S|0.42|2 has digits r_eff 0.809, against 0.773 in S5c.
+  - C W15 linear and v2 at 0.3 LSB: U* is at the supply node, and M* is M|dac_remap|0.3|2|INV_S|0.42|2 (r_cell 0.594). Digits r_eff: 0.631, against 0.720 in S5c.
+  - G: 24/24, as in S5c.
+- **Breast cancer** (one shared table): C 19 -> 13 (the six C W15 v1/v0.6 0.3 groups lost); G 22 -> 23 (W15 linear 0.3 gained).
+- **One table per feature column:**
+  - r_eff <= 0.80 where U* and M* are both at the supply node: C 8 groups at every dataset (0.629-0.798); G 6 of 8.
+  - G synthetic and digits: also 6 groups with an input-remap M* (0.705-0.730).
+  - All other choices are above 0.80: C 0.873-21.7, G 0.811-15.6.
+- **Delay rejections:** 224 records, 101 distinct baseline/co-design pairs.
+  - 177 records are in supply-node searches and 47 in input-remap searches.
+  - Above the baseline: settling in 222 records, search time in 186, energy in 163 (all three in 161).
+  - The largest failing ratio is at ff27_85_v198 in 194 records, at ss27_m40_v162 in 23, and at tt27 in 7.
+  - 222 of the 224 settle more slowly than the baseline at ff27_85_v198.
+- **Unbuildable and not evaluable:** 10 rejection records come from the 4 unbuildable layouts, and 9 from the 2 cells that are not evaluable.
+- **Changes against S4v/S4x** (groups whose (U*, M*) differs from the S5c pair; iris, wine, breast cancer, synthetic, digits):
+  - C shared: 18, 17, 13, 13, 13.
+  - C per feature column: 18 each.
+  - G shared: 17, 16, 14, 11, 11.
+  - G per feature column: 17, 17, 17, 16, 17.
+
+### Limitations
+- As in the protocol.
+- The supply node's adjustable supplies are counted as zero area. This favours supply-node choices, above all for small arrays.
+- The table is counted as flip-flops (upper bound).
+- The delay condition uses the nominal cell (no mismatch).
+- One group per scenario and target in the paper's sense; the 0.1 LSB groups are not repeated.

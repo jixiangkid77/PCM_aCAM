@@ -1,0 +1,14 @@
+* NGSPICE file created from e042.ext - technology: sky130A
+
+.subckt e042 VGND VPWR ML DL X Y SLLO SLHI VPB VNB
+X0 a_1982_47# Y VPWR VPB sky130_fd_pr__pfet_01v8 w=1.19e+06u l=1.1315e+07u
+X1 VGND Y a_1982_47# VNB sky130_fd_pr__nfet_01v8 w=1.415e+06u l=425000u
+X2 a_1982_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=1.415e+06u l=425000u
+X3 VGND a_1982_47# ML VNB sky130_fd_pr__nfet_01v8_lvt w=1.68e+06u l=600000u
+X4 ML X VGND VNB sky130_fd_pr__nfet_01v8_lvt w=1.68e+06u l=600000u
+X5 Y DL VGND VNB sky130_fd_pr__nfet_01v8 w=1.68e+06u l=4e+06u
+X6 VGND Y a_1982_47# VNB sky130_fd_pr__nfet_01v8 w=1.415e+06u l=425000u
+X7 VGND DL X VNB sky130_fd_pr__nfet_01v8 w=1.68e+06u l=4e+06u
+X8 a_1982_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=1.415e+06u l=425000u
+.ends
+

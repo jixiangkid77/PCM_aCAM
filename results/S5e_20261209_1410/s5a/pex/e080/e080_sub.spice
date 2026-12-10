@@ -1,0 +1,56 @@
+.subckt cell_e080 DL ML VGND VPWR VPB VNB X Y Z SLLO SLHI
+x0 Z Y VGND VNB sky130_fd_pr__nfet_01v8 w=1.155 l=0.52 ad=0.1617 as=0.213457 pd=1.435 ps=2.02151
+x1 VGND Z ML VNB sky130_fd_pr__nfet_01v8_lvt w=0.84 l=0.6 ad=0.155242 as=0.1176 pd=1.47019 ps=1.12
+x2 ML Z VGND VNB sky130_fd_pr__nfet_01v8_lvt w=0.84 l=0.6 ad=0.1176 as=0.155242 pd=1.12 ps=1.47019
+x3 VGND X ML VNB sky130_fd_pr__nfet_01v8_lvt w=0.84 l=0.6 ad=0.155242 as=0.1176 pd=1.47019 ps=1.12
+x4 VGND Y Z VNB sky130_fd_pr__nfet_01v8 w=1.155 l=0.52 ad=0.213457 as=0.1617 pd=2.02151 ps=1.435
+x5 Z Y VGND VNB sky130_fd_pr__nfet_01v8 w=1.155 l=0.52 ad=0.1617 as=0.213457 pd=1.435 ps=2.02151
+x6 VGND Y Z VNB sky130_fd_pr__nfet_01v8 w=1.155 l=0.52 ad=0.213457 as=0.1617 pd=2.02151 ps=1.435
+x7 ML X VGND VNB sky130_fd_pr__nfet_01v8_lvt w=0.84 l=0.6 ad=0.1176 as=0.155242 pd=1.12 ps=1.47019
+x8 VGND Y Z VNB sky130_fd_pr__nfet_01v8 w=1.155 l=0.52 ad=0.213457 as=0.1617 pd=2.02151 ps=1.435
+x9 Y DL VGND VNB sky130_fd_pr__nfet_01v8 w=0.42 l=2 ad=0.1113 as=0.0776208 pd=1.37 ps=0.735094
+x10 Z Y VGND VNB sky130_fd_pr__nfet_01v8 w=1.155 l=0.52 ad=0.1617 as=0.213457 pd=1.435 ps=2.02151
+x11 VGND DL X VNB sky130_fd_pr__nfet_01v8 w=0.42 l=2 ad=0.0776208 as=0.1113 pd=0.735094 ps=1.37
+x12 Z Y VPWR VPB sky130_fd_pr__pfet_01v8 w=1.455 l=13.855 ad=0.385575 as=0.385575 pd=3.44 ps=3.44
+c0 DL Y 2.1e-16
+c1 X ML 9.7e-16
+c2 Z VPB 0
+c3 ML Z 1.95e-15
+c4 X Z 1.24e-15
+c5 SLLO DL 2e-17
+c6 VPWR Y 4.6e-16
+c7 VGND ML 2.04e-15
+c8 X VGND 5.6e-16
+c9 VGND Z 1.18e-15
+c10 Y SLHI 4.6e-16
+c11 SLLO SLHI 2.98e-15
+c12 VPWR DL 2e-17
+c13 Y ML 1.9e-16
+c14 Y X 3.2e-16
+c15 Y Z 2.9e-16
+c16 SLLO X 4.5e-16
+c17 SLLO Z 1.9e-16
+c18 Y VGND 3e-16
+c19 DL SLHI 2e-17
+c20 SLLO VGND 6e-17
+c21 DL ML 3.1e-16
+c22 DL X 1.3e-16
+c23 DL Z 1e-17
+c24 VPWR VPB 1e-17
+c25 VPWR ML 2.2e-16
+c26 VPWR X 2.3e-16
+c27 VPWR Z 1.6e-16
+c28 DL VGND 2.5e-16
+c29 SLLO Y 2.2e-16
+c30 VPWR VGND 1.8e-16
+c31 VPB SLHI 0
+c32 Z SLHI 5e-17
+c33 SLLO VNB 1.6e-16
+c34 SLHI VNB 9e-17
+c35 VGND VNB 1.4e-16
+c36 X VNB 2.8e-16
+c37 VPWR VNB 1.3e-16
+c38 Y VNB 3.4e-16
+c39 VPB VNB 2.6e-16
+c40 Z VNB 2.3e-16
+.ends

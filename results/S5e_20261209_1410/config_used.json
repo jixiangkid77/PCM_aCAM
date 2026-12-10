@@ -1,0 +1,79 @@
+{
+  "experiment": "S5e",
+  "title": "Re-selection of the final C and G groups with the post-layout delay and the array periphery in the selection",
+  "why": "S5a found co-design cells slower or costlier per search than their baselines in 5 of 19 pairs (settling up to 1.22, search time up to 1.27, energy up to 1.25), and S5c found that the input-remap look-up table removes the area advantage of small arrays, above all where the baseline uses the supply node and the co-design the input remap. The S4 selection sees neither. S5e repeats the S4v selection of the C and G groups at 0.2 and 0.3 LSB with both in the rule.",
+  "reuse": {
+    "s4q_run": "results/S4q_20261202_2158",
+    "s4q_config": "experiments/S4q_config.json",
+    "s4t_run": "results/S4t_20261207_0611",
+    "s4u_run": "results/S4u_20261207_1911",
+    "s4v_run": "results/S4v_20261208_1431",
+    "s4w_run": "results/S4w_20261208_1921",
+    "s4s_run": "results/S4s_20261206_0117",
+    "s4x_run": "results/S4x_20261208_1920",
+    "s5a_run": "results/S5a_20261209_0021",
+    "s5a_config": "experiments/S5a_config.json",
+    "s5c_run": "results/S5c_20261209_0025",
+    "e6_run": "results/E6_20261024_1032",
+    "what": "S4v select_range rules (pool, error limit, energy cap, clipping rule with Monte Carlo, drift-range condition, order); S4v/S4w range values, energies and Monte Carlo records of S4q, S4t, S4u, S4v and S4w; the S4s layout generator, search and checks (as S4x); the S5a extraction, settings, jobs and metrics (with S5a amendment 1); the E6 array sizes and look-up-table area"
+  },
+  "scenarios": [
+    "C",
+    "G"
+  ],
+  "targets_lsb": [
+    0.2,
+    0.3
+  ],
+  "nodes": [
+    "dac_remap",
+    "supply"
+  ],
+  "rule": {
+    "baseline": "per node n: U_n = the S4v baseline search (family U, limit 1.10 g r*, no energy cap, drift-range condition) restricted to rows of node n",
+    "co_design": "per available baseline u (U_dac_remap, U_supply) and node n: M_{u,n} = the S4v co-design search (family M, limit g r*, energy cap E'(u), drift-range condition) restricted to node n, with one more condition: the delay condition against u. Within an area level the order of checks is: stored energy, energy cap, clipping rule (model), range condition, Monte Carlo, delay condition; the first area level with a row meeting all conditions gives the row with the smallest E'",
+    "delay_condition": "at every S5a condition (tt27, ss27_m40_v162, ff27_85_v198) and both drift ends (a = 1, a(1y)): settling maximum, search time (settling maximum + t_s) and energy per search of the candidate <= those of u; all three from the extracted layout with the S5a settings, jobs and definitions (S5a amendment 1 included: 1.2 us, rerun 6 us, then 60 us for the cases still unsettled)",
+    "layout": "a row without a layout gets one from the S4s generator, search and checks (as S4x); a row without a clean layout fails the delay condition (unbuildable); a baseline without a clean layout is not available",
+    "delay_budget_per_search": 8,
+    "delay_budget_rule": "a co-design search that has rejected 8 rows by the delay condition stops with NONE_WITHIN_BUDGET",
+    "array_choice": "per dataset d (the five E6 forest datasets, N_d cells), look-up-table bound b (one shared table; one per feature column) and group: U* = argmin over available U_n of N_d A_layout(U_n) + P_b(n); M* = argmin over nodes n with an M_{U*,n} of N_d A_layout(M_{U*,n}) + P_b(n); r_eff = cost(M*) / cost(U*); P_b(dac_remap) = copies_b x 51249.152 um^2 (the larger E6 table), P_b(supply) = 0 (adjustable supplies not sized, as S5c)",
+    "area": "layout area of the clean cell (area_um2, without taps), as the S4x layout ratio",
+    "not_selected": "Mplus is not repeated",
+    "prefetch": "when a search waits for energies, those of up to 10 further pool rows are computed ahead; values are deterministic, so this changes only the run time",
+    "range_order": "range values are computed in the order of how often each combo binds the S4v Part B selections (then by name): one combo at a time for the first 3 combos of a row, then all its remaining pairs at once; a row whose evaluated pairs already exceed its limit fails the range condition (its range error can only be larger); a row meets the condition only with all its pairs evaluated, as in S4v",
+    "screen_combos": 3
+  },
+  "budgets": {
+    "max_new_mc_cellpoints": 200,
+    "max_new_energy_rows": 6000,
+    "max_new_delay_cells": 220,
+    "rule": "if a budget would be exceeded, the pending groups stay undecided and are reported",
+    "max_new_range_rows": 800
+  },
+  "segments": "the run is started in planned segments (run --budget-min 100); a segment stops starting new work after its budget and the next resumes from the stored records (range.json, energy.json, mc.json, cells.json, delay.json, s5a/results.jsonl); each start is recorded; range values are computed in two processes (Python model evaluation, no ngspice); every ngspice job runs alone",
+  "checks": {
+    "R1e": "with node restriction and delay condition switched off, the selection code reproduces the S4v Part B U and M of every C and G group at 0.2 and 0.3 LSB",
+    "R2e": "the S5e evaluation code applied to the two cells of S5a pair p00 (c29, c03) reproduces the S5a per-cell metrics at every condition and drift end: settling maximum within 3 % or 0.5 ns, t_s and energy per search within 1 %",
+    "R3e": "every new layout clean with the S4s controls R3 and R4 passing; every new extracted cell equal to its drawing (1 nm, S5a R1a); every new job: lower node at theta within 0.001 LSB of V_sw(R) (S5a R2a lower part) and every case settled (S5a R3a, after the 60 us pass)",
+    "R4e": "independent checks: (a) experiments/S5e_independent/s5e_independent_check.py, written from this plan and the protocol without reading S5e_reselect.py, recomputes from the stored candidate tables (conditions, areas, metrics) every search result and every array choice and r_eff; (b) the S5a independent check (experiments/S5a_independent/s5a_independent_check.py) on the S5a-format folder of the new cells (pair p00 there: the first new co-design cell and its baseline)",
+    "gate": "decisions only if R1e, R2e and R3e pass; final only if R4e passes"
+  },
+  "criteria": {
+    "Q1e": "per scenario, bound and dataset: ARRAY_ADVANTAGE_<n>/<N>, groups with r_eff <= 0.80 under S5e, against the S5c count of the S4v/S4x selection",
+    "Q2e": "per scenario: CO_DESIGN_EXISTS_<n>/<N> per dataset and bound (groups with an M*), and DELAY_SAFE: every chosen pair meets the delay condition (by construction; reported as a count)",
+    "Q3e": "per scenario: CELL_ADVANTAGE_<n>/<N> per dataset and bound, groups with A(M*) / A(U*) <= 0.80",
+    "reported": "per group: U_n, M_{u,n} (rows, areas, E', margins, delay ratios, leakage weight, C_ML), the rows rejected by the delay condition with the failing quantity, unbuildable rows; per dataset and bound the choice and r_eff; changes against S4v/S4x; new layouts, energies, Monte Carlo records and delay cells"
+  },
+  "smoke": {
+    "groups": [
+      "W15|linear|0.2"
+    ],
+    "max_new_mc_cellpoints": 0,
+    "max_new_energy_rows": 300,
+    "max_new_delay_cells": 6,
+    "max_new_range_rows": 200
+  },
+  "workers": 1,
+  "prefetch_rows": 10,
+  "range_workers": 2
+}

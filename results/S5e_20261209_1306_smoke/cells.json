@@ -1,0 +1,1184 @@
+{
+  "cells": [
+    {
+      "name": "e000",
+      "cell": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+      "sizes_nm": {
+        "wd": 840,
+        "ld": 2000,
+        "wp": 1190,
+        "lp": 425,
+        "wn": 2830,
+        "ln": 210,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 1296,
+      "tried": [
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DNP pm=center gap+0 w+0",
+          "lower_bound_um2": 22.875,
+          "gap_extra": 0,
+          "area_um2": 22.875,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 4.9,
+      "clean": true,
+      "variant": "D=stack N=2 P=1 PM=1 order=DNP pm=center gap+0 w+0",
+      "variant_fields": {
+        "d": "stack",
+        "nf": 2,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "D",
+          "N",
+          "P"
+        ],
+        "pm_pos": "center",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 6250,
+      "h_nm": 3660,
+      "area_um2": 22.875,
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              2000
+            ],
+            "l_design": 2000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              2000
+            ],
+            "l_design": 2000
+          },
+          "N:Y": {
+            "fingers": 2,
+            "w_drawn": 2830,
+            "w_design": 2830,
+            "l_drawn": [
+              210
+            ],
+            "l_design": 210
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 1190,
+            "w_design": 1190,
+            "l_drawn": [
+              425
+            ],
+            "l_design": 425
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 1190,
+            "w_design": 1190,
+            "l_drawn": [
+              425
+            ],
+            "l_design": 425
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          }
+        },
+        "max_abs_dw_nm": 0,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          1670,
+          2375,
+          1840,
+          2545,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_e000_arr.log",
+        "drc_e000_arr.tcl",
+        "drc_e000_tarr.log",
+        "drc_e000_tarr.tcl",
+        "e000.gds",
+        "e000.mag",
+        "e000.png",
+        "e000.spice",
+        "e000_arr.mag",
+        "e000_ref.spice",
+        "e000_tap.mag",
+        "e000_tarr.mag",
+        "ext.log",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl"
+      ],
+      "footprint_um2": 14.144973580000002
+    },
+    {
+      "name": "e001",
+      "cell": "M|supply|0.2|16|INV_Sn8|1.68|4",
+      "sizes_nm": {
+        "wd": 1680,
+        "ld": 4000,
+        "wp": 1680,
+        "lp": 600,
+        "wn": 5655,
+        "ln": 425,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 4320,
+      "tried": [
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DPN pm=right gap+0 w+0",
+          "lower_bound_um2": 45.4608,
+          "gap_extra": 0,
+          "area_um2": 45.4608,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 11.4,
+      "clean": true,
+      "variant": "D=stack N=2 P=1 PM=1 order=DPN pm=right gap+0 w+0",
+      "variant_fields": {
+        "d": "stack",
+        "nf": 2,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "D",
+          "P",
+          "N"
+        ],
+        "pm_pos": "right",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 9020,
+      "h_nm": 5040,
+      "area_um2": 45.4608,
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          },
+          "N:Y": {
+            "fingers": 2,
+            "w_drawn": 5660,
+            "w_design": 5655,
+            "l_drawn": [
+              425
+            ],
+            "l_design": 425
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              600
+            ],
+            "l_design": 600
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              600
+            ],
+            "l_design": 600
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          }
+        },
+        "max_abs_dw_nm": 5,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          2670,
+          4055,
+          2840,
+          4225,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_e001_arr.log",
+        "drc_e001_arr.tcl",
+        "drc_e001_tarr.log",
+        "drc_e001_tarr.tcl",
+        "e001.gds",
+        "e001.mag",
+        "e001.png",
+        "e001.spice",
+        "e001_arr.mag",
+        "e001_ref.spice",
+        "e001_tap.mag",
+        "e001_tarr.mag",
+        "ext.log",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl"
+      ],
+      "footprint_um2": 31.405542669999996
+    },
+    {
+      "name": "e002",
+      "cell": "M|supply|0.3|16|INV_Sn8|0.84|1",
+      "sizes_nm": {
+        "wd": 840,
+        "ld": 1000,
+        "wp": 1680,
+        "lp": 600,
+        "wn": 5655,
+        "ln": 425,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 2592,
+      "tried": [
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DNP pm=center gap+0 w+0",
+          "lower_bound_um2": 24.6318,
+          "gap_extra": 0,
+          "area_um2": 24.6318,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 8.4,
+      "clean": true,
+      "variant": "D=stack N=3 P=1 PM=1 order=DNP pm=center gap+0 w+0",
+      "variant_fields": {
+        "d": "stack",
+        "nf": 3,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "D",
+          "N",
+          "P"
+        ],
+        "pm_pos": "center",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 6730,
+      "h_nm": 3660,
+      "area_um2": 24.6318,
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              1000
+            ],
+            "l_design": 1000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              1000
+            ],
+            "l_design": 1000
+          },
+          "N:Y": {
+            "fingers": 3,
+            "w_drawn": 5655,
+            "w_design": 5655,
+            "l_drawn": [
+              425
+            ],
+            "l_design": 425
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              600
+            ],
+            "l_design": 600
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              600
+            ],
+            "l_design": 600
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          }
+        },
+        "max_abs_dw_nm": 0,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          2685,
+          2240,
+          2855,
+          2410,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_e002_arr.log",
+        "drc_e002_arr.tcl",
+        "drc_e002_tarr.log",
+        "drc_e002_tarr.tcl",
+        "e002.gds",
+        "e002.mag",
+        "e002.png",
+        "e002.spice",
+        "e002_arr.mag",
+        "e002_ref.spice",
+        "e002_tap.mag",
+        "e002_tarr.mag",
+        "ext.log",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl"
+      ],
+      "footprint_um2": 17.11114267
+    },
+    {
+      "name": "e003",
+      "cell": "M|supply|0.2|16|INV_Sn4|0.84|2",
+      "sizes_nm": {
+        "wd": 840,
+        "ld": 2000,
+        "wp": 1680,
+        "lp": 600,
+        "wn": 4000,
+        "ln": 300,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 2592,
+      "tried": [
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NPD pm=right gap+0 w+0",
+          "lower_bound_um2": 24.8148,
+          "gap_extra": 0,
+          "area_um2": 24.8148,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 8.2,
+      "clean": true,
+      "variant": "D=stack N=2 P=1 PM=1 order=NPD pm=right gap+0 w+0",
+      "variant_fields": {
+        "d": "stack",
+        "nf": 2,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "N",
+          "P",
+          "D"
+        ],
+        "pm_pos": "right",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 6780,
+      "h_nm": 3660,
+      "area_um2": 24.8148,
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              2000
+            ],
+            "l_design": 2000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              2000
+            ],
+            "l_design": 2000
+          },
+          "N:Y": {
+            "fingers": 2,
+            "w_drawn": 4000,
+            "w_design": 4000,
+            "l_drawn": [
+              300
+            ],
+            "l_design": 300
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              600
+            ],
+            "l_design": 600
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              600
+            ],
+            "l_design": 600
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          }
+        },
+        "max_abs_dw_nm": 0,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          770,
+          2355,
+          940,
+          2525,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_e003_arr.log",
+        "drc_e003_arr.tcl",
+        "drc_e003_tarr.log",
+        "drc_e003_tarr.tcl",
+        "e003.gds",
+        "e003.mag",
+        "e003.png",
+        "e003.spice",
+        "e003_arr.mag",
+        "e003_ref.spice",
+        "e003_tap.mag",
+        "e003_tarr.mag",
+        "ext.log",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl"
+      ],
+      "footprint_um2": 17.1176
+    },
+    {
+      "name": "e004",
+      "cell": "M|supply|0.3|16|INV_Sn12|0.84|1",
+      "sizes_nm": {
+        "wd": 840,
+        "ld": 1000,
+        "wp": 1680,
+        "lp": 600,
+        "wn": 6930,
+        "ln": 520,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 2592,
+      "tried": [
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=center gap+0 w+0",
+          "lower_bound_um2": 28.1802,
+          "gap_extra": 0,
+          "area_um2": 28.1802,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 48,
+          "derived_hier": 48,
+          "derived_flat_rules": {
+            "e004_arr:flat": [
+              "licon.13",
+              "npc.2"
+            ],
+            "e004_tarr:flat": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "derived_hier_rules": {
+            "e004_arr:hier": [
+              "licon.13",
+              "npc.2"
+            ],
+            "e004_tarr:hier": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=center/flip gap+0 w+0",
+          "lower_bound_um2": 28.1802,
+          "gap_extra": 0,
+          "area_um2": 28.1802,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 48,
+          "derived_hier": 48,
+          "derived_flat_rules": {
+            "e004_arr:flat": [
+              "licon.13",
+              "npc.2"
+            ],
+            "e004_tarr:flat": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "derived_hier_rules": {
+            "e004_arr:hier": [
+              "licon.13",
+              "npc.2"
+            ],
+            "e004_tarr:hier": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=left gap+0 w+0",
+          "lower_bound_um2": 28.1802,
+          "gap_extra": 0,
+          "area_um2": 28.1802,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 16,
+          "derived_hier": 16,
+          "derived_flat_rules": {
+            "e004_arr:flat": [
+              "licon.13"
+            ],
+            "e004_tarr:flat": [
+              "licon.13"
+            ]
+          },
+          "derived_hier_rules": {
+            "e004_arr:hier": [
+              "licon.13"
+            ],
+            "e004_tarr:hier": [
+              "licon.13"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=left/flip gap+0 w+0",
+          "lower_bound_um2": 28.1802,
+          "gap_extra": 0,
+          "area_um2": 28.1802,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 16,
+          "derived_hier": 16,
+          "derived_flat_rules": {
+            "e004_arr:flat": [
+              "licon.13"
+            ],
+            "e004_tarr:flat": [
+              "licon.13"
+            ]
+          },
+          "derived_hier_rules": {
+            "e004_arr:hier": [
+              "licon.13"
+            ],
+            "e004_tarr:hier": [
+              "licon.13"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=right gap+0 w+0",
+          "lower_bound_um2": 28.1802,
+          "gap_extra": 0,
+          "area_um2": 28.1802,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 48,
+          "derived_hier": 48,
+          "derived_flat_rules": {
+            "e004_arr:flat": [
+              "licon.13",
+              "npc.2"
+            ],
+            "e004_tarr:flat": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "derived_hier_rules": {
+            "e004_arr:hier": [
+              "licon.13",
+              "npc.2"
+            ],
+            "e004_tarr:hier": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=right/flip gap+0 w+0",
+          "lower_bound_um2": 28.1802,
+          "gap_extra": 0,
+          "area_um2": 28.1802,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 48,
+          "derived_hier": 48,
+          "derived_flat_rules": {
+            "e004_arr:flat": [
+              "licon.13",
+              "npc.2"
+            ],
+            "e004_tarr:flat": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "derived_hier_rules": {
+            "e004_arr:hier": [
+              "licon.13",
+              "npc.2"
+            ],
+            "e004_tarr:hier": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DNP pm=center gap+0 w+0",
+          "lower_bound_um2": 28.2204,
+          "gap_extra": 0,
+          "area_um2": 28.2204,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 26.1,
+      "clean": true,
+      "variant": "D=stack N=3 P=1 PM=1 order=DNP pm=center gap+0 w+0",
+      "variant_fields": {
+        "d": "stack",
+        "nf": 3,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "D",
+          "N",
+          "P"
+        ],
+        "pm_pos": "center",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 7020,
+      "h_nm": 4020,
+      "area_um2": 28.2204,
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              1000
+            ],
+            "l_design": 1000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              1000
+            ],
+            "l_design": 1000
+          },
+          "N:Y": {
+            "fingers": 3,
+            "w_drawn": 6930,
+            "w_design": 6930,
+            "l_drawn": [
+              520
+            ],
+            "l_design": 520
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              600
+            ],
+            "l_design": 600
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              600
+            ],
+            "l_design": 600
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          }
+        },
+        "max_abs_dw_nm": 0,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          2330,
+          2735,
+          2500,
+          2905,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_e004_arr.log",
+        "drc_e004_arr.tcl",
+        "drc_e004_tarr.log",
+        "drc_e004_tarr.tcl",
+        "e004.gds",
+        "e004.mag",
+        "e004.png",
+        "e004.spice",
+        "e004_arr.mag",
+        "e004_ref.spice",
+        "e004_tap.mag",
+        "e004_tarr.mag",
+        "ext.log",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl"
+      ],
+      "footprint_um2": 19.07294472
+    },
+    {
+      "name": "e005",
+      "cell": "M|supply|0.2|16|INV_Sn8|0.84|2",
+      "sizes_nm": {
+        "wd": 840,
+        "ld": 2000,
+        "wp": 1680,
+        "lp": 600,
+        "wn": 5655,
+        "ln": 425,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 2592,
+      "tried": [
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DNP pm=center gap+0 w+0",
+          "lower_bound_um2": 28.2918,
+          "gap_extra": 0,
+          "area_um2": 28.2918,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 7.7,
+      "clean": true,
+      "variant": "D=stack N=3 P=1 PM=1 order=DNP pm=center gap+0 w+0",
+      "variant_fields": {
+        "d": "stack",
+        "nf": 3,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "D",
+          "N",
+          "P"
+        ],
+        "pm_pos": "center",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 7730,
+      "h_nm": 3660,
+      "area_um2": 28.2918,
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              2000
+            ],
+            "l_design": 2000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              2000
+            ],
+            "l_design": 2000
+          },
+          "N:Y": {
+            "fingers": 3,
+            "w_drawn": 5655,
+            "w_design": 5655,
+            "l_drawn": [
+              425
+            ],
+            "l_design": 425
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              600
+            ],
+            "l_design": 600
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              600
+            ],
+            "l_design": 600
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          }
+        },
+        "max_abs_dw_nm": 0,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          1670,
+          2375,
+          1840,
+          2545,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_e005_arr.log",
+        "drc_e005_arr.tcl",
+        "drc_e005_tarr.log",
+        "drc_e005_tarr.tcl",
+        "e005.gds",
+        "e005.mag",
+        "e005.png",
+        "e005.spice",
+        "e005_arr.mag",
+        "e005_ref.spice",
+        "e005_tap.mag",
+        "e005_tarr.mag",
+        "ext.log",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl"
+      ],
+      "footprint_um2": 19.31114267
+    }
+  ]
+}

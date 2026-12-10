@@ -1,0 +1,18 @@
+* NGSPICE file created from e053.ext - technology: sky130A
+
+.subckt e053 VGND VPWR ML DL X Y SLLO SLHI VPB VNB
+X0 a_28_439# Y VGND VNB sky130_fd_pr__nfet_01v8 w=1.155e+06u l=520000u
+X1 VGND a_28_439# ML VNB sky130_fd_pr__nfet_01v8_lvt w=840000u l=600000u
+X2 ML a_28_439# VGND VNB sky130_fd_pr__nfet_01v8_lvt w=840000u l=600000u
+X3 VGND X ML VNB sky130_fd_pr__nfet_01v8_lvt w=840000u l=600000u
+X4 VGND Y a_28_439# VNB sky130_fd_pr__nfet_01v8 w=1.155e+06u l=520000u
+X5 a_28_439# Y VGND VNB sky130_fd_pr__nfet_01v8 w=1.155e+06u l=520000u
+X6 VGND Y a_28_439# VNB sky130_fd_pr__nfet_01v8 w=1.155e+06u l=520000u
+X7 ML X VGND VNB sky130_fd_pr__nfet_01v8_lvt w=840000u l=600000u
+X8 VGND Y a_28_439# VNB sky130_fd_pr__nfet_01v8 w=1.155e+06u l=520000u
+X9 Y DL VGND VNB sky130_fd_pr__nfet_01v8 w=840000u l=2e+06u
+X10 a_28_439# Y VGND VNB sky130_fd_pr__nfet_01v8 w=1.155e+06u l=520000u
+X11 VGND DL X VNB sky130_fd_pr__nfet_01v8 w=840000u l=2e+06u
+X12 VPWR Y a_28_439# VPB sky130_fd_pr__pfet_01v8 w=1.455e+06u l=1.3855e+07u
+.ends
+

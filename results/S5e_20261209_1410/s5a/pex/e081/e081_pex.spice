@@ -1,0 +1,70 @@
+* NGSPICE file created from e081.ext - technology: sky130A
+
+.option scale=5000u
+
+.subckt e081 VGND VPWR ML DL X Y SLLO SLHI VPB VNB
+M1000 VGND Y a_778_47# VNB sky130_fd_pr__nfet_01v8 w=188 l=85
++  ad=77104 pd=3820 as=31584 ps=1464
+M1001 ML X VGND VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=18816 pd=896 as=0 ps=0
+M1002 X DL VGND VNB sky130_fd_pr__nfet_01v8 w=84 l=400
++  ad=4452 pd=274 as=0 ps=0
+M1003 a_778_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=188 l=85
++  ad=0 pd=0 as=0 ps=0
+M1004 VGND Y a_778_47# VNB sky130_fd_pr__nfet_01v8 w=188 l=85
++  ad=0 pd=0 as=0 ps=0
+M1005 ML a_778_47# VGND VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=0 pd=0 as=0 ps=0
+M1006 a_778_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=188 l=85
++  ad=0 pd=0 as=0 ps=0
+M1007 Y DL VGND VNB sky130_fd_pr__nfet_01v8 w=84 l=400
++  ad=4452 pd=274 as=0 ps=0
+M1008 VGND Y a_778_47# VNB sky130_fd_pr__nfet_01v8 w=188 l=85
++  ad=0 pd=0 as=0 ps=0
+M1009 a_778_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=188 l=85
++  ad=0 pd=0 as=0 ps=0
+M1010 VGND X ML VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=0 pd=0 as=0 ps=0
+M1011 a_778_47# Y VPWR VPB sky130_fd_pr__pfet_01v8 w=238 l=2263
++  ad=12614 pd=582 as=12614 ps=582
+M1012 VGND a_778_47# ML VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=0 pd=0 as=0 ps=0
+C0 Y SLHI 0.54fF
+C1 X a_778_47# 0.42fF
+C2 VPWR VGND 0.17fF
+C3 VPWR VPB 0.01fF
+C4 VPWR DL 0.03fF
+C5 VPWR a_778_47# 0.22fF
+C6 ML VGND 1.77fF
+C7 SLLO VGND 0.06fF
+C8 ML DL 0.13fF
+C9 X Y 1.17fF
+C10 ML a_778_47# 0.41fF
+C11 SLLO DL 0.16fF
+C12 DL VGND 0.10fF
+C13 SLLO a_778_47# 0.26fF
+C14 a_778_47# VGND 0.79fF
+C15 SLLO SLHI 2.55fF
+C16 VPWR Y 0.52fF
+C17 a_778_47# VPB 0.00fF
+C18 SLHI VPB 0.00fF
+C19 X VPWR 0.15fF
+C20 SLHI DL 0.10fF
+C21 SLHI a_778_47# 0.04fF
+C22 Y ML 0.35fF
+C23 X ML 0.69fF
+C24 SLLO Y 0.25fF
+C25 Y VGND 0.31fF
+C26 SLLO X 0.35fF
+C27 X VGND 0.43fF
+C28 Y DL 0.32fF
+C29 Y a_778_47# 1.01fF
+C30 VPWR ML 0.20fF
+C31 X DL 0.18fF
+C32 SLHI VNB 0.02fF
+C33 VGND VNB 0.18fF
+C34 VPWR VNB 0.10fF
+C35 Y VNB 0.12fF
+C36 VPB VNB 0.16fF
+C37 a_778_47# VNB 0.25fF
+.ends
