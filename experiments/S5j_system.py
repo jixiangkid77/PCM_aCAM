@@ -926,6 +926,10 @@ def phase_decide(args) -> int:
         if sel:
             pooled[lab] = {"cells": len(sel), **map_points([j["name"] for j in sel], TOP["W15"], False),
                            "parts": part_points([j["name"] for j in sel])}
+            if not lab.startswith("pair "):
+                # amendment 1: settings with an activation-energy spread are pooled per temperature pair only
+                pooled[lab]["points"] = {k_: v_ for k_, v_ in pooled[lab]["points"].items()
+                                         if parse_noise(k_.split("|")[1])[2] == 0}
 
     # the error scale against real cells: conditions binned by their own error, at kappa = 1
     kcheck = []
