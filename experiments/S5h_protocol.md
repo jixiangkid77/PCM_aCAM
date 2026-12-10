@@ -58,7 +58,9 @@ The labels are written only if R1h and R2h pass. They stand only if R3h passes.
 - The S5g intervals: T [50 528, 145 299], M0 [0, 39 097], S [0, 105 772] um^2.
 - S5e post hoc 1: with an area charged to the supply node, the C decisions of iris and wine fall first; the large arrays change little.
 - The S5f decisions (Q3f).
-- Dev runs in a scratch copy are listed in the Record.
+- Dev run in a scratch copy with the code of these files and the S5g run `results/S5g_20261211_0031` (before its independent check): R1h (960 comparisons) and R2h (480 cases) passed. Counts seen (robust over the full box, of 24):
+  - C, one shared table: iris 0, wine 0, breast cancer 7, synthetic 10, digits 12; one table per feature column: 0 in every dataset;
+  - G, one shared table: iris 0, wine 1, breast cancer 19, synthetic 22, digits 24; one table per feature column: 0 in every dataset.
 
 ## Not modelled
 - As S5g: the intervals are not bounds of every implementation.

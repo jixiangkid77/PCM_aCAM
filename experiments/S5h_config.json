@@ -1,0 +1,16 @@
+{
+ "title": "S5h: the S5f array decisions over the periphery box of S5g",
+ "s5f_run": "results/S5f_20261210_1835",
+ "s5g_run": "results/S5g_20261211_0031",
+ "layout_runs": ["results/S4s_20261206_0117", "results/S4x_20261208_1920", "results/S5f_20261210_1835", "results/S5e_20261209_1410"],
+ "e6_overhead": "results/E6_20261024_1032/overhead.csv",
+ "r_max": 0.80,
+ "s5f_tables_um2": {"lut8": 40999.3216, "lut10": 51249.152},
+ "grid_points_per_axis": 9,
+ "smoke_groups": ["W15|linear|0.2"],
+ "checks": {
+  "R1h": "at (T, M0, S) = (40999.3216, 0, 0) and (51249.152, 0, 0) the code reproduces the 480 S5f choices with the 8-bit and the 10-bit table (U*, M*, r_eff to 1e-12 relative, no tie)",
+  "R2h": "full box: a robust case has no point above 0.80 on a 9 x 9 x 9 grid and a case that is not possible has none at or below 0.80; the points of the linear programs lie in their region and give the reported value; no two layouts of a cell differ in area",
+  "R3h": "independent check without reading S5h_robust.py: classes over the four boxes and labels"
+ }
+}
