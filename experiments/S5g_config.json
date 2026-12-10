@@ -1,0 +1,21 @@
+{
+ "title": "S5g: bounds of the node-specific periphery of the two compensation nodes (rewritable table, fixed map, supply-line DAC)",
+ "lef_dir": "third_party/sky130_fd_sc_hd_lef_s5g",
+ "dac_lef": "third_party/sky130_ef_ip_rdac3v_8bit_lef/sky130_ef_ip__rdac3v_8bit.lef",
+ "e6_overhead": "results/E6_20261024_1032/overhead.csv",
+ "table": {"entries_bits": 8, "word_bits": 8},
+ "netlists": {
+  "T_lo": {"storage": "dlxtp_1", "clock_gate": false, "max_fanout": null, "density": 1.0},
+  "T_hi": {"storage": "dfxtp_1", "clock_gate": true, "max_fanout": 4, "density": 0.5},
+  "M0_hi": {"rom": true, "max_fanout": 4, "density": 0.5}
+ },
+ "dac": {"anchor_bits": 8, "needed_bits": 10, "supplies_per_array": 2, "supplies_source": "E6 overhead.csv adjustable_supplies_per_cell_set (each branch type has its own V_SL)", "upper_rule": "supplies_per_array x 2^(needed_bits - anchor_bits) x the outline of the 8-bit ladder DAC", "lower_um2": 0.0},
+ "m0_lower_um2": 0.0,
+ "simulation": {"seed": 20261210, "rewrites": 64},
+ "checks": {
+  "R1g": "gate-level simulation of both table netlists (the instances that are counted): a random word is written to every address and read back; the complement is written to every address and read back (every bit toggles); for each address bit k, every bit of word w is set to bit k of w and then to its complement, written and read back (any two words then differ in every bit in some pass); 64 random addresses are rewritten and all 256 read back; a write of the complement with the enable low at every address changes nothing",
+  "R2g": "the LEF files have the SHA-256 of their manifests and every cell has a height of 2.72 um",
+  "R3g": "the storage cells of T_hi alone sum to the 8-bit flip-flop table of S5f (40999.3216 um^2), and 10/8 of it to the largest E6 table",
+  "R4g": "independent check, written from the protocol without reading S5g_periphery.py: cell counts, buffer counts, areas and bounds"
+ }
+}
