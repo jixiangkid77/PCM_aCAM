@@ -1,0 +1,200 @@
+{
+ "check": "R3h",
+ "pass": true,
+ "method": "exact vertex enumeration with rational arithmetic, no LP solver",
+ "cases_compared": 480,
+ "classes_compared": 3840,
+ "labels_compared": 20,
+ "class_mismatches": [],
+ "label_mismatches": [],
+ "R1h": {
+  "compared": 960,
+  "mismatch": [],
+  "pass": true
+ },
+ "regions_compared_informational": 3160,
+ "region_mismatches_informational": [],
+ "max_abs_value_difference_um2_informational": 1.862645149230957e-09,
+ "smallest_relative_margin": 0.0002904626801427335,
+ "nearest_to_boundary": [
+  {
+   "relative_margin": 0.0002904626801427335,
+   "scenario": "G",
+   "group": "W15|linear|0.3",
+   "dataset": "synthetic",
+   "bound": "shared",
+   "box": "full",
+   "baseline_node": "supply",
+   "value": "worst",
+   "value_um2": 176.15871999999797,
+   "point": [
+    145299.3536,
+    37343.88693333333,
+    0.0
+   ]
+  },
+  {
+   "relative_margin": 0.0002904626801427335,
+   "scenario": "G",
+   "group": "W15|linear|0.3",
+   "dataset": "synthetic",
+   "bound": "shared",
+   "box": "external_supplies",
+   "baseline_node": "supply",
+   "value": "worst",
+   "value_um2": 176.15871999999797,
+   "point": [
+    145299.3536,
+    37343.88693333333,
+    0.0
+   ]
+  },
+  {
+   "relative_margin": 0.001043242425947113,
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "dataset": "wine",
+   "bound": "shared",
+   "box": "full",
+   "baseline_node": "dac_remap",
+   "value": "worst",
+   "value_um2": 238.9782933333339,
+   "point": [
+    126767.83333333333,
+    39097.4976,
+    105772.13459999999
+   ]
+  },
+  {
+   "relative_margin": 0.002231746970144842,
+   "scenario": "C",
+   "group": "W15|linear|0.3",
+   "dataset": "iris",
+   "bound": "shared",
+   "box": "full",
+   "baseline_node": "supply",
+   "value": "best",
+   "value_um2": -30.4416,
+   "point": [
+    50528.4608,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "relative_margin": 0.002231746970144842,
+   "scenario": "C",
+   "group": "W15|linear|0.3",
+   "dataset": "iris",
+   "bound": "shared",
+   "box": "external_supplies",
+   "baseline_node": "supply",
+   "value": "best",
+   "value_um2": -30.4416,
+   "point": [
+    50528.4608,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "relative_margin": 0.002231746970144842,
+   "scenario": "C",
+   "group": "W15|linear|0.3",
+   "dataset": "iris",
+   "bound": "shared",
+   "box": "low_corner",
+   "baseline_node": "supply",
+   "value": "worst",
+   "value_um2": -30.4416,
+   "point": [
+    50528.4608,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "relative_margin": 0.002231746970144842,
+   "scenario": "C",
+   "group": "W15|linear|0.3",
+   "dataset": "iris",
+   "bound": "shared",
+   "box": "low_corner",
+   "baseline_node": "supply",
+   "value": "best",
+   "value_um2": -30.4416,
+   "point": [
+    50528.4608,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "relative_margin": 0.002231746970144842,
+   "scenario": "C",
+   "group": "W15|linear|0.3",
+   "dataset": "iris",
+   "bound": "per_feature_column",
+   "box": "full",
+   "baseline_node": "supply",
+   "value": "best",
+   "value_um2": -30.4416,
+   "point": [
+    50528.4608,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "relative_margin": 0.002231746970144842,
+   "scenario": "C",
+   "group": "W15|linear|0.3",
+   "dataset": "iris",
+   "bound": "per_feature_column",
+   "box": "external_supplies",
+   "baseline_node": "supply",
+   "value": "best",
+   "value_um2": -30.4416,
+   "point": [
+    50528.4608,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "relative_margin": 0.002231746970144842,
+   "scenario": "C",
+   "group": "W15|linear|0.3",
+   "dataset": "iris",
+   "bound": "per_feature_column",
+   "box": "low_corner",
+   "baseline_node": "supply",
+   "value": "worst",
+   "value_um2": -30.4416,
+   "point": [
+    50528.4608,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "label_readings_matching_stored": {
+  "external supplies=robust, S5f=lut8": true,
+  "external supplies=robust, S5f=lut10": false,
+  "external supplies=possible, S5f=lut8": false,
+  "external supplies=possible, S5f=lut10": false
+ },
+ "layout_conflicts": [],
+ "notes": [
+  "Arithmetic: fractions built from the decimal strings of the input files; no tolerance in the classes. R1h compares r_eff with 1e-12 relative as in the protocol.",
+  "Ties (baseline): regions are closed, so a point where both U_n cost the same belongs to both regions; robust needs every non-empty region, possible needs one. Regions that exist only on the tie plane: 0 (with 0 the open and the closed reading give the same classes).",
+  "Ties (co-design): two M of equal cost give the same r_eff, so they cannot change a class.",
+  "A non-empty region without any co-design makes the case not robust (protocol: 'every non-empty region has a co-design'); it does not contribute to possible.",
+  "Threshold: r_eff <= 0.80 is inclusive; cases with a value exactly 0: 0.",
+  "Array size N: taken as the decimal string of the 'cells' column of overhead.csv. For wine, digits, synthetic this is a rounded repeating decimal; with the exact third instead, 0 classes change.",
+  "S_hi is used as stored in periphery.json (105772.13459999999), as in the stored boxes.",
+  "Supply node cost: N A + c M0 + S, with S not multiplied by the number of table copies (as written in the protocol).",
+  "Labels: the protocol does not say whether the 'external supplies' count is the robust or the possible class, nor whether the S5f count uses the 8-bit or the 10-bit table. Readings that reproduce the stored labels: {\"external supplies=possible, S5f=lut10\": false, \"external supplies=possible, S5f=lut8\": false, \"external supplies=robust, S5f=lut10\": false, \"external supplies=robust, S5f=lut8\": true}. Used: robust, 8-bit (the S5f headline count); the corner boxes are single points, where robust and possible coincide.",
+  "Largest |stored - independent| of the region extreme values (informational): 1.86e-09 um^2."
+ ]
+}

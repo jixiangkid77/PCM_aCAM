@@ -68,3 +68,53 @@ The labels are written only if R1h and R2h pass. They stand only if R3h passes.
 - Periphery common to both nodes, and the drivers of the divider current.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit e5619f5, after the S5g run and before its independent check had returned. The independent check (R3h) was written without reading `S5h_robust.py`.
+- Smoke run `results/S5h_20261211_0037_smoke` (W15|linear|0.2, C and G): R1h (40 comparisons) and R2h (20 cases) pass.
+- Main run `results/S5h_20261211_0037` (arithmetic on stored records; linear programs with scipy 1.18.1, HiGHS). Its labels equal those of the dev run.
+
+### Checks
+- R1h passes: 960 comparisons at the two S5f points, no mismatch and no tie.
+- R2h passes: 480 cases, no violation; no layout conflict.
+- R3h passes (`independent_check.json`):
+  - method: exact rational arithmetic and vertex enumeration of the cut boxes, without a linear-programming solver;
+  - 480 cases, 3840 classes (4 boxes x robust and possible) and 20 labels: no mismatch;
+  - R1h repeated: 960 comparisons, no mismatch;
+  - the stored worst and best values differ from the exact ones by at most 1.9e-9 um^2;
+  - the check fails as it should on a perturbed copy (one class and one label changed).
+- Nearest to the boundary (value relative to the baseline array cost at the point): 2.9e-4.
+  - G W15 linear 0.3, synthetic, one shared table: not robust by +176 um^2 at (T_hi, M0 = 37 344, S = 0), in the region of the supply-node baseline.
+  - No value is exactly 0, so the inclusive threshold decides no case.
+
+### Decisions
+- Q1h, groups of 24: robust over the full box; in brackets, possible.
+
+| set | table copies | iris | wine | breast cancer | synthetic | digits |
+|---|---|---|---|---|---|---|
+| C | one shared | 0 (8) | 0 (11) | 7 (19) | 10 (16) | 12 (16) |
+| C | one per feature column | 0 (8) | 0 (8) | 0 (8) | 0 (8) | 0 (8) |
+| G | one shared | 0 (12) | 1 (24) | 19 (24) | 22 (24) | 24 (24) |
+| G | one per feature column | 0 (6) | 0 (6) | 0 (6) | 0 (18) | 0 (16) |
+
+### Reported
+- The other boxes are in the labels: robust with external supplies (S = 0), the two corner points, and the S5f count with the 8-bit table.
+  - With S = 0 the robust counts of one shared table are: C 0, 0, 7, 10, 15 and G 0, 5, 19, 22, 24 (iris, wine, breast cancer, synthetic, digits).
+- An array advantage that holds over the whole box exists only with one shared table and the three larger arrays.
+  - G: 19 groups are robust in breast cancer, synthetic and digits alike; all 24 in digits (largest r_eff on the grid 0.40-0.69).
+  - C: 7 groups are robust in all three, all at 0.2 LSB (the six W15 v1 and v0.6 groups and W15 v2_b+0); 12 in digits (largest r_eff 0.70-0.79).
+- No decision of iris, and none with one table per feature column, holds over the box. Where S5f counted 6-13 such groups, the count depends on where the periphery falls.
+- C, digits, one shared table, the 12 groups that are not robust:
+  - 8 are not possible either (r_eff 0.805-0.971 on the grid);
+  - 4 (W15 linear and v2 at 0.3 LSB) reach 0.61 on the grid where the supply-node baseline is the cheapest, and 0.815-0.817 at large T where the baseline moves to the input remap.
+- The S5f table (40 999 um^2) lies below T_lo, so the S5f counts are not a point of this box. At the low corner the counts are close to them (C 8, 8, 14, 16, 16; G 7, 19, 23, 24, 24).
+- Per case, `decision.json` (`rows`) holds the worst and best values with their points for every region, and the largest and smallest r_eff on the grid.
+
+### Wording of this protocol (found by the independent check)
+- The label lists counts "external supplies", "low corner", "high corner" and "S5f" without saying which class and which table. They are the robust counts of those boxes, and the S5f count with the 8-bit table (r_eff <= 0.80). Only this reading reproduces the labels.
+- N is the `cells` column of E6 as stored (a rounded decimal for three datasets). With exact thirds no class changes.
+- At the supply node S is not multiplied by the number of table copies. R1h cannot test this, because M0 = S = 0 at its points.
+
+### Limitations
+- As in the protocol and in S5g: the box is made of two concrete table netlists, a multiplexer ROM and the outline of a published DAC layout. It is not a bound of every implementation, and a decision called robust here is robust over this box only.
+- The selections are those of S5f. A search with the periphery in the cost could choose other cells.

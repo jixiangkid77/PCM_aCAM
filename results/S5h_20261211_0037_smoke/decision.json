@@ -1,0 +1,2526 @@
+{
+ "gate": {
+  "R1h": {
+   "compared": 40,
+   "mismatch": [],
+   "pass": true
+  },
+  "R2h": {
+   "compared": 20,
+   "violations": [],
+   "pass": true
+  },
+  "layout_conflicts": []
+ },
+ "boxes_um2": {
+  "full": [
+   [
+    50528.4608,
+    145299.3536
+   ],
+   [
+    0.0,
+    39097.4976
+   ],
+   [
+    0.0,
+    105772.13459999999
+   ]
+  ],
+  "external_supplies": [
+   [
+    50528.4608,
+    145299.3536
+   ],
+   [
+    0.0,
+    39097.4976
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "low_corner": [
+   [
+    50528.4608,
+    50528.4608
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "high_corner": [
+   [
+    145299.3536,
+    145299.3536
+   ],
+   [
+    39097.4976,
+    39097.4976
+   ],
+   [
+    105772.13459999999,
+    105772.13459999999
+   ]
+  ]
+ },
+ "labels": {
+  "Q1h|C|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|shared|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 1/1; S5f 0/1)",
+  "Q1h|C|shared|digits": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1h|C|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1h|C|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|shared|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 1/1; S5f 0/1)",
+  "Q1h|G|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1h|G|shared|digits": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1h|G|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1h|G|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)"
+ },
+ "labels_if_gate_passed": {
+  "Q1h|C|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|shared|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 1/1; S5f 0/1)",
+  "Q1h|C|shared|digits": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1h|C|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1h|C|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|C|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|shared|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 1/1; S5f 0/1)",
+  "Q1h|G|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1h|G|shared|digits": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1h|G|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1h|G|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1h|G|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)"
+ },
+ "rows": [
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "dataset": "iris",
+   "bound": "shared",
+   "r_eff_s5f_lut8": 1.4889311749571186,
+   "r_eff_s5f_lut10": 1.4889311749571186,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": false,
+      "worst_um2": 26350.868519999993,
+      "worst_point": [
+       142752.933,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 7905.974079999998,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       13547.662400000001
+      ],
+      "robust": false,
+      "possible": false
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 36888.58336,
+      "worst_point": [
+       145299.3536,
+       26848.695800000027,
+       105772.13459999999
+      ],
+      "best_um2": 6098.226880000002,
+      "best_point": [
+       50528.4608,
+       0.0,
+       52645.16
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 18183.9168,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 10364.417280000001,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 10364.417280000001,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 10364.417280000001,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 27089.541920000018,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 27089.541920000018,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.4889311749571186,
+   "grid_r_min": 0.8944008320464191
+  },
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "dataset": "iris",
+   "bound": "per_feature_column",
+   "r_eff_s5f_lut8": 1.4889311749571186,
+   "r_eff_s5f_lut10": 1.4889311749571186,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": false,
+      "worst_um2": 49809.36707999998,
+      "worst_point": [
+       65011.35644999999,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 38223.050559999996,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       47840.552
+      ],
+      "robust": false,
+      "possible": false
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 62796.84227999999,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 10364.417280000001,
+      "best_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 41642.41536,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 10364.417280000001,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 10364.417280000001,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 10364.417280000001,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 62796.84227999999,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 62796.84227999999,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.4889311749571186,
+   "grid_r_min": 0.9692305150496446
+  },
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "dataset": "wine",
+   "bound": "shared",
+   "r_eff_s5f_lut8": 1.3816051872997313,
+   "r_eff_s5f_lut10": 1.4889311749571186,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": false,
+      "worst_um2": 19253.692626666667,
+      "worst_point": [
+       137025.8057333333,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 1954.2236400000038,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       19274.789666666667
+      ],
+      "robust": false,
+      "possible": false
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 58070.635879999994,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       98316.70446666666
+      ],
+      "best_um2": -4744.723160000003,
+      "best_point": [
+       50528.4608,
+       0.0,
+       58372.287266666666
+      ],
+      "robust": false,
+      "possible": true
+     }
+    },
+    "robust": false,
+    "possible": true
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 46226.79450666667,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 10675.108573333328,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 38407.29498666667,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 38407.29498666667,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 20828.293693333348,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 20828.293693333348,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.4889311749571186,
+   "grid_r_min": 0.7624259305117795
+  },
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "dataset": "wine",
+   "bound": "per_feature_column",
+   "r_eff_s5f_lut8": 1.4889311749571186,
+   "r_eff_s5f_lut10": 1.4889311749571186,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 161215.21566666666,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 38407.29498666667,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 140060.78874666666,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 38407.29498666667,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 38407.29498666667,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 38407.29498666667,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 161215.21566666666,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 161215.21566666666,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.4889311749571186,
+   "grid_r_min": 1.0344962703135931
+  },
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "dataset": "breast_cancer",
+   "bound": "shared",
+   "r_eff_s5f_lut8": 0.8356319294522979,
+   "r_eff_s5f_lut10": 0.8829950334920448,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": false,
+      "worst_um2": -8758.553560000024,
+      "worst_point": [
+       114421.0822,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -21537.07784000002,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       41879.51319999999
+      ],
+      "robust": true,
+      "possible": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 112011.1236,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -47541.377839999994,
+      "best_point": [
+       50528.4608,
+       0.0,
+       80977.01079999999
+      ],
+      "robust": false,
+      "possible": true
+     }
+    },
+    "robust": false,
+    "possible": true
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 112011.1236,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -14037.767280000011,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": false,
+      "possible": true
+     }
+    },
+    "robust": false,
+    "possible": true
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 17240.23079999999,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 17240.23079999999,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -3884.5821599999936,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -3884.582159999991,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "grid_r_max": 1.317588515481753,
+   "grid_r_min": 0.6405838692655382
+  },
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "dataset": "breast_cancer",
+   "bound": "per_feature_column",
+   "r_eff_s5f_lut8": 1.4889311749571184,
+   "r_eff_s5f_lut10": 1.4889311749571184,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 404830.73251999996,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 149091.31999999998,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 383676.30559999996,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 149091.31999999998,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 149091.31999999998,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 149091.31999999998,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 404830.73251999996,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 404830.73251999996,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.4889311749571184,
+   "grid_r_min": 1.0707704691891324
+  },
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "dataset": "digits",
+   "bound": "shared",
+   "r_eff_s5f_lut8": 0.6729171459984729,
+   "r_eff_s5f_lut10": 0.6796015541747634,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -90568.03498666653,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -301234.63354666653,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -90568.03498666653,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -216616.92586666654,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -185338.92778666655,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": -185338.92778666655,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -206463.74074666653,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -206463.74074666653,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "grid_r_max": 0.7409362213861171,
+   "grid_r_min": 0.6205081404496359
+  },
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "dataset": "digits",
+   "bound": "per_feature_column",
+   "r_eff_s5f_lut8": 1.4889311749571186,
+   "r_eff_s5f_lut10": 1.4889311749571186,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 1578005.2241466667,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 911544.5178133337,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 1556850.7972266665,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 996162.2254933334,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 1056402.8279466669,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 1056402.8279466669,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 1578005.2241466667,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 1578005.2241466667,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.4889311749571186,
+   "grid_r_min": 1.0201050934464235
+  },
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "dataset": "synthetic",
+   "bound": "shared",
+   "r_eff_s5f_lut8": 0.7182178009062122,
+   "r_eff_s5f_lut10": 0.7362273728094376,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": false,
+      "worst_um2": -70258.15889333341,
+      "worst_point": [
+       64793.44553333321,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -73111.15584000005,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       91507.14986666676
+      ],
+      "robust": true,
+      "possible": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 57755.134933333364,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -141499.4758400001,
+      "best_point": [
+       50528.4608,
+       24832.512866666788,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": true
+     }
+    },
+    "robust": false,
+    "possible": true
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 57755.134933333364,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -68293.75594666666,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": false,
+      "possible": true
+     }
+    },
+    "robust": false,
+    "possible": true
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -37015.757866666645,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": -37015.75786666665,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -58140.57082666663,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -58140.57082666663,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "grid_r_max": 0.9014792649995802,
+   "grid_r_min": 0.5981209072471072
+  },
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "dataset": "synthetic",
+   "bound": "per_feature_column",
+   "r_eff_s5f_lut8": 1.4889311749571188,
+   "r_eff_s5f_lut10": 1.4889311749571188,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 569637.4519866669,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 212847.3280533334,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 548483.0250666669,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 297465.0357333334,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 392093.0346666668,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 392093.0346666668,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 569637.4519866669,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 569637.4519866668,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.4889311749571188,
+   "grid_r_min": 0.9461006119053741
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "dataset": "iris",
+   "bound": "shared",
+   "r_eff_s5f_lut8": 1.0083443126921388,
+   "r_eff_s5f_lut10": 1.0083443126921388,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": false,
+      "worst_um2": 21219.644519999994,
+      "worst_point": [
+       139984.7634,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 3328.384,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       16315.832
+      ],
+      "robust": false,
+      "possible": false
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 31222.21216,
+      "worst_point": [
+       145299.3536,
+       26668.263800000033,
+       105772.13459999999
+      ],
+      "best_um2": -1927.0256000000036,
+      "best_point": [
+       50528.4608,
+       0.0,
+       55413.329600000005
+      ],
+      "robust": false,
+      "possible": true
+     }
+    },
+    "robust": false,
+    "possible": true
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 12553.632,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 4734.13248,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 4734.13248,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 4734.13248,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 21278.82512000002,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 21278.82512000002,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.0083443126921388,
+   "grid_r_min": 0.7862781476210566
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "dataset": "iris",
+   "bound": "per_feature_column",
+   "r_eff_s5f_lut8": 1.0083443126921388,
+   "r_eff_s5f_lut10": 1.0083443126921388,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": false,
+      "worst_um2": 44678.14307999999,
+      "worst_point": [
+       64319.31405,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 33645.460479999994,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       50608.721600000004
+      ],
+      "robust": false,
+      "possible": false
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 57166.55747999999,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 4734.13248,
+      "best_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 36012.13056,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 4734.13248,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 4734.13248,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 4734.13248,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 57166.55747999999,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 57166.55747999999,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.0083443126921388,
+   "grid_r_min": 0.9378028728856989
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "dataset": "wine",
+   "bound": "shared",
+   "r_eff_s5f_lut8": 0.929345324097853,
+   "r_eff_s5f_lut10": 1.0083443126921388,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": false,
+      "worst_um2": 238.978293333318,
+      "worst_point": [
+       126767.83333333331,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -15008.89621333334,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       29532.762066666666
+      ],
+      "robust": false,
+      "possible": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 37072.83307999998,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       97648.07980000004
+      ],
+      "best_um2": -34483.80361333335,
+      "best_point": [
+       50528.4608,
+       0.0,
+       68630.25966666668
+      ],
+      "robust": false,
+      "possible": true
+     }
+    },
+    "robust": false,
+    "possible": true
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 25362.716639999988,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": -10857.59396000001,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": false,
+      "possible": true
+     }
+    },
+    "robust": false,
+    "possible": true
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 17543.217119999987,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 17543.217119999987,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -704.4088399999886,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -704.4088399999891,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "grid_r_max": 1.0083443126921388,
+   "grid_r_min": 0.5784674882428086
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "dataset": "wine",
+   "bound": "per_feature_column",
+   "r_eff_s5f_lut8": 1.0083443126921388,
+   "r_eff_s5f_lut10": 1.0083443126921388,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 140351.13779999997,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 17543.217119999987,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 119196.71087999998,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 17543.217119999987,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 17543.217119999987,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 17543.217119999987,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 140351.13779999997,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 140351.13779999997,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.0083443126921388,
+   "grid_r_min": 0.9941019488744806
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "dataset": "breast_cancer",
+   "bound": "shared",
+   "r_eff_s5f_lut8": 0.5678674944743728,
+   "r_eff_s5f_lut10": 0.5992256458241647,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": false,
+      "worst_um2": -82570.80355999999,
+      "worst_point": [
+       74601.18220000002,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -87385.34783999997,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       81699.41319999995
+      ],
+      "robust": true,
+      "possible": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 28424.42359999997,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -162983.99784000003,
+      "best_point": [
+       50528.4608,
+       15024.776199999977,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": true
+     }
+    },
+    "robust": false,
+    "possible": true
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 28424.42359999997,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -97624.46728000006,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": false,
+      "possible": true
+     }
+    },
+    "robust": false,
+    "possible": true
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -66346.46920000004,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": -66346.46920000005,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -87471.28216000003,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -87471.28216000003,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "grid_r_max": 0.8869611830142474,
+   "grid_r_min": 0.4362743113504602
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "dataset": "breast_cancer",
+   "bound": "per_feature_column",
+   "r_eff_s5f_lut8": 1.0083443126921385,
+   "r_eff_s5f_lut10": 1.0083443126921385,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 323839.53251999995,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 68100.11999999994,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 302685.10559999995,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 68100.11999999994,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 68100.11999999994,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 68100.11999999994,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 323839.53251999995,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 323839.53251999995,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.0083443126921385,
+   "grid_r_min": 1.0016987526464876
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "dataset": "digits",
+   "bound": "shared",
+   "r_eff_s5f_lut8": 0.4601373338389608,
+   "r_eff_s5f_lut10": 0.4645629450298997,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -682830.72512,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -893497.32368,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -682830.72512,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -808879.616,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -777601.6179200001,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": -777601.61792,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -798726.4308799999,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -798726.43088,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "grid_r_max": 0.5051713852155069,
+   "grid_r_min": 0.436921888481196
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "dataset": "digits",
+   "bound": "per_feature_column",
+   "r_eff_s5f_lut8": 1.0083443126921388,
+   "r_eff_s5f_lut10": 1.0083443126921388,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 1004133.2326799998,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 319281.8276800002,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 982978.8057599998,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 403899.53536,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 482530.8364799998,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 482530.8364799998,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 1004133.2326799998,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 1004133.2326799997,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.0083443126921388,
+   "grid_r_min": 0.8648414637761512
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "dataset": "synthetic",
+   "bound": "shared",
+   "r_eff_s5f_lut8": 0.4901299794149237,
+   "r_eff_s5f_lut10": 0.5020537519998532,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -162068.27840000004,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -372734.87696,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -162068.27840000004,
+      "worst_point": [
+       145299.3536,
+       0.0,
+       0.0
+      ],
+      "best_um2": -288117.16928000003,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -256839.17120000007,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": -256839.17120000004,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": -277963.98416000005,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -277963.98416,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": true,
+      "possible": true
+     }
+    },
+    "robust": true,
+    "possible": true
+   },
+   "grid_r_max": 0.6114636809139145,
+   "grid_r_min": 0.42892851487060224
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "dataset": "synthetic",
+   "bound": "per_feature_column",
+   "r_eff_s5f_lut8": 1.0083443126921388,
+   "r_eff_s5f_lut10": 1.0083443126921388,
+   "full": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 356639.90532,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": -6976.085279999999,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": true
+     }
+    },
+    "robust": false,
+    "possible": true
+   },
+   "external_supplies": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 335485.4784,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       0.0
+      ],
+      "best_um2": 77641.6224,
+      "best_point": [
+       50528.4608,
+       39097.4976,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "low_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 179095.488,
+      "worst_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "best_um2": 179095.488,
+      "best_point": [
+       50528.4608,
+       0.0,
+       0.0
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "high_corner": {
+    "regions": {
+     "dac_remap": {
+      "empty": true
+     },
+     "supply": {
+      "empty": false,
+      "worst_um2": 356639.90532,
+      "worst_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "best_um2": 356639.90532,
+      "best_point": [
+       145299.3536,
+       39097.4976,
+       105772.13459999999
+      ],
+      "robust": false,
+      "possible": false
+     }
+    },
+    "robust": false,
+    "possible": false
+   },
+   "grid_r_max": 1.0083443126921388,
+   "grid_r_min": 0.7960075859668808
+  }
+ ],
+ "end_jst": "2026-12-11T00:37:48+09:00"
+}

@@ -110,6 +110,8 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S5d | Monte Carlo of the extracted cells of one group against the error model, and the match-line decision at the DC bound | `S5d_mc.py` | `S5d_20261209_0145` |
 | S5e | the C and G selections at 0.2 and 0.3 LSB repeated with the post-layout delay and the array periphery in the rule: baselines and co-designs per node (input remap, supply), co-designs no slower and no costlier per search than their baseline at the S5a conditions, new cells laid out with the S4s generator and extracted as in S5a, and the cheapest array per dataset and table bound; amendments 1-3 are in the Record; after the run, the array choice with an area charged to the supply node's adjustable supplies (`S5e_posthoc_supply_periphery.py`, `posthoc_supply_periphery.json`), and the chosen cells against the S1 compensation budget (`S5e_posthoc_compensation_budget.py`, `posthoc_compensation_budget.json`) | `S5e_reselect.py` | `S5e_20261209_1410` (smoke: `S5e_20261209_1306_smoke`) |
 | S5f | the S5e selections repeated with the S1 compensation budget in the sign-off: at every drift factor of the S4v grid and every error pair, (e/g)^2 + e_rep^2 + e_DL^2 + e_SL^2 <= L^2 with the S1 reference setting (replica term from the S1 Monte Carlo at every grid time), new cells laid out and evaluated as in S5e, and the provisional array choice with an 8-bit table (10-bit alongside); after the run, the consistency with S5e and its post hoc (`S5f_posthoc_consistency.py`, `posthoc_consistency.json`) and the binding term of every chosen cell (`S5f_report_terms.py`, `binding_terms.json`) | `S5f_reselect.py`, `S5f_terms.py` | `S5f_20261210_1835` (smoke: `S5f_20261210_1724_smoke`) |
+| S5g | intervals for the periphery that differs between the two compensation nodes: the rewritable table as two simulated standard-cell netlists (latches without buffers; flip-flops with clock gates and buffers at density 0.5), a multiplexer ROM for the fixed map of the supply node, and two supply-line DACs scaled from the outline of a published 8-bit ladder DAC layout; mutation controls of the simulation (`S5g_mutation_controls.py`) | `S5g_periphery.py` | `S5g_20261211_0031` (smoke: `S5g_20261211_0031_smoke`) |
+| S5h | the S5f array decisions over the S5g box: per group, dataset and table bound, whether r_eff <= 0.80 holds at every point (robust) or at some point (possible), by linear programs with a grid check | `S5h_robust.py` | `S5h_20261211_0037` (smoke: `S5h_20261211_0037_smoke`) |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -293,6 +295,11 @@ python3 experiments/S5f_independent/s5f_independent_check.py --run results/S5f_<
 python3 experiments/S5a_independent/s5a_independent_check.py --run results/S5f_<stamp>/s5a
 python3 experiments/S5f_posthoc_consistency.py                          # post hoc, about a minute
 python3 experiments/S5f_report_terms.py                                 # report, about a minute
+python3 experiments/S5g_periphery.py [--smoke]                          # prints results/S5g_<stamp>; seconds
+python3 experiments/S5g_independent/s5g_independent_check.py --run results/S5g_<stamp>
+python3 experiments/S5g_mutation_controls.py --run results/S5g_<stamp>  # about 25 min
+python3 experiments/S5h_robust.py [--smoke]                             # prints results/S5h_<stamp>; about a minute
+python3 experiments/S5h_independent/s5h_independent_check.py --run results/S5h_<stamp>
 ```
 
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.
