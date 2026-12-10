@@ -93,6 +93,7 @@ Decisions only if R1e, R2e and R3e pass and every group is decided; final only i
   - Segment 9 stopped on the ngspice error that led to amendment 3.
   - Segment 15 was cut short by a container restart. The stored records were intact, and segment 16 resumed from them.
   - All other segments ended at their budget. The last segment found every group decided.
+- Correction (found on 2026-12-10, after the decisions): the config's segment text says the range values are computed by "Python model evaluation, no ngspice". The device curves of the model come from short ngspice DC sweeps (`law_predict.divider_sensitivity` -> `spice_iv.iv_sweep`), which ran in the two range processes. The values do not depend on this, and the stored results are unchanged.
 - Amendments:
   - 1 (`S5e_amendment_1.json`, run time only): a range job is split into row chunks.
   - 2 (`S5e_amendment_2.json`, run time only): every kind of pending work of a round is done in that round, and the first-combo screening of up to 4 further rows is prefetched.
