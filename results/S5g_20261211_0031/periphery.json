@@ -1,0 +1,156 @@
+{
+ "what": "S5g: bounds of the node-specific periphery of the two compensation nodes (rewritable table, fixed map, supply-line DAC)",
+ "smoke": false,
+ "cell_area_um2": {
+  "and2_1": 6.256,
+  "and3_1": 6.256,
+  "and4_1": 8.758400000000002,
+  "buf_1": 3.7536,
+  "clkbuf_4": 7.5072,
+  "dfxtp_1": 20.0192,
+  "dlclkp_1": 17.516800000000003,
+  "dlxtp_1": 15.0144,
+  "inv_1": 3.7536,
+  "mux2_1": 11.2608,
+  "mux4_1": 26.2752,
+  "nand2_1": 3.7536,
+  "nand3_1": 5.0048,
+  "nand4_1": 6.256,
+  "nor2_1": 3.7536,
+  "nor3_1": 5.0048,
+  "nor4_1": 6.256
+ },
+ "tables": {
+  "T_lo": {
+   "spec": {
+    "storage": "dlxtp_1",
+    "clock_gate": false,
+    "max_fanout": null,
+    "density": 1.0
+   },
+   "cells": {
+    "and3_1": 256,
+    "and4_1": 32,
+    "dlxtp_1": 2048,
+    "inv_1": 8,
+    "mux4_1": 680
+   },
+   "cell_area_um2": 50528.4608,
+   "area_um2": 50528.4608,
+   "largest_fanouts": {
+    "ra0": 512,
+    "ra1": 512,
+    "we": 256,
+    "d0": 256,
+    "d1": 256,
+    "d2": 256
+   },
+   "storage_only_um2": 30749.4912
+  },
+  "T_hi": {
+   "spec": {
+    "storage": "dfxtp_1",
+    "clock_gate": true,
+    "max_fanout": 4,
+    "density": 0.5
+   },
+   "cells": {
+    "and3_1": 256,
+    "and4_1": 32,
+    "buf_1": 1968,
+    "dfxtp_1": 2048,
+    "dlclkp_1": 256,
+    "inv_1": 8,
+    "mux4_1": 680
+   },
+   "cell_area_um2": 72649.6768,
+   "area_um2": 145299.3536,
+   "largest_fanouts": {
+    "ra0": 512,
+    "ra1": 512,
+    "we": 256,
+    "clk": 256,
+    "d0": 256,
+    "d1": 256
+   },
+   "storage_only_um2": 40999.3216
+  }
+ },
+ "m0": {
+  "lower_um2": 0.0,
+  "upper": {
+   "spec": {
+    "rom": true,
+    "max_fanout": 4,
+    "density": 0.5
+   },
+   "cells": {
+    "mux4_1": 680,
+    "buf_1": 448
+   },
+   "cell_area_um2": 19548.7488,
+   "area_um2": 39097.4976
+  }
+ },
+ "dac": {
+  "anchor_size_um": [
+   84.615,
+   156.255
+  ],
+  "anchor_um2": 13221.516824999999,
+  "lower_um2": 0.0,
+  "upper_um2": 105772.13459999999,
+  "rule": "supplies_per_array x 2^(needed_bits - anchor_bits) x the outline of the 8-bit ladder DAC"
+ },
+ "bounds_um2": {
+  "T": [
+   50528.4608,
+   145299.3536
+  ],
+  "M0": [
+   0.0,
+   39097.4976
+  ],
+  "S_dac": [
+   0.0,
+   105772.13459999999
+  ]
+ },
+ "checks": {
+  "R1g": {
+   "T_lo": {
+    "after_first_write": 0,
+    "after_complement_write": 0,
+    "address_bit_passes": 0,
+    "after_rewrite": 0,
+    "after_disabled_write": 0,
+    "pass": true
+   },
+   "T_hi": {
+    "after_first_write": 0,
+    "after_complement_write": 0,
+    "address_bit_passes": 0,
+    "after_rewrite": 0,
+    "after_disabled_write": 0,
+    "pass": true
+   }
+  },
+  "R2g": {
+   "pass": true
+  },
+  "R3g": {
+   "ff_table_um2": 40999.3216,
+   "s5f_table_um2": 40999.3216,
+   "e6_tables_um2": [
+    46124.236800000006,
+    51249.152
+   ],
+   "pass": true,
+   "e6_supplies_per_cell_set": [
+    2
+   ]
+  }
+ },
+ "gate": true,
+ "end_jst": "2026-12-11T00:31:27+09:00"
+}

@@ -71,3 +71,47 @@ The intervals are written only if R1g-R3g pass. They stand only if R4g passes.
 - Periphery common to both nodes (data-line DACs, sense amplifiers, precharge, control).
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit 435be83. The independent check (R4g) was written without reading `S5g_periphery.py`.
+- Smoke run `results/S5g_20261211_0031_smoke` (256 entries x 2 bits): R1g and R2g pass.
+- Main run `results/S5g_20261211_0031` (seconds). Its intervals equal those of the dev run.
+
+### Checks
+- R1g passes: no wrong word in any pass, for T_lo and T_hi.
+- R2g passes.
+- R3g passes: 2048 flip-flops = 40 999.3216 um^2; 10/8 of it = 51 249.152 um^2, the largest E6 table; E6 lists 2 adjustable supplies.
+- R4g passes (`independent_check.json`):
+  - 80 quantities compared (cell areas, cell and buffer counts, fan-outs, sums, the DAC anchor, the six interval ends, the flags), none deviates;
+  - the buffer counts were derived per net class and again from the checker's own netlists: 1968 for T_hi, 448 for M0_hi;
+  - the checker's own gate-level models of T_lo and T_hi (T_hi with its buffers) read back every word in every pass, and its 14 mutations per netlist were all detected;
+  - the check fails as it should on a perturbed copy (one buffer count and one interval end changed).
+  - Limit of this check: `periphery.json` does not hold the instance list, so the checker compares counts, fan-outs and areas and simulates its own netlists, not the wiring of this code's netlist.
+- Mutation controls of R1g with the frozen code (`S5g_mutation_controls.py`, `mutation_controls.json`): 150 of 150 mutated netlists fail R1g for T_lo, and 150 of 150 for T_hi (storage cells 110 and 87, multiplexers 32 and 34, clock gates 15, and3 8 and 11, and4 2, inverter 1).
+
+### Intervals (um^2)
+
+| block | node | lower | upper |
+|---|---|---|---|
+| T, rewritable table, per copy | input remap | 50 528.5 | 145 299.4 |
+| M0, fixed map, per copy | supply | 0 | 39 097.5 |
+| S, two supply-line DACs, per array | supply | 0 | 105 772.1 |
+
+- T_lo: 2048 dlxtp_1, 680 mux4_1, 256 and3_1, 32 and4_1, 8 inv_1; cell sum 50 528.5 um^2.
+- T_hi: 2048 dfxtp_1, 680 mux4_1, 256 dlclkp_1, 256 and3_1, 32 and4_1, 8 inv_1, 1968 buf_1; cell sum 72 649.7 um^2, at density 0.5.
+- M0_hi: 680 mux4_1 and 448 buf_1; cell sum 19 548.7 um^2, at density 0.5.
+- S_hi: 2 x 4 x 13 221.5 um^2.
+- The table of S5c, S5e and S5f (flip-flops only: 40 999 um^2 with 8 bits, 51 249 um^2 with 10) lies below T_lo with 8 bits. Their array counts are therefore not points of this box (S5h).
+
+### Wording of this protocol (found by the independent check)
+The stored numbers follow these readings; the others are listed with their effect.
+- Loads of a write-address bit: its 8 and4 pins and its inverter (9 loads, 3 buffers). Without the inverter: 1960 buffers, T_hi 145 239 um^2.
+- Buffer rule: the first level counts the pins of the listed cells; each higher level counts the buffers just added. Without the higher levels: 1660 buffers, T_hi 142 987 um^2.
+- Threshold: n > 4. With n >= 4: 2010 buffers, T_hi 145 615 um^2.
+- T_hi has a clock input, which the port list does not name. It drives the 256 clock gates.
+- M0_hi counts no tie cells and is not simplified for its constant inputs.
+- R2g: the 2.72 um height applies to the 17 standard cells, not to the DAC macro.
+
+### Limitations
+- As in the protocol ("What the intervals are, and are not").
+- The simulation is zero-delay. Timing, glitches on the latch enables of T_lo and hold margins are not checked.

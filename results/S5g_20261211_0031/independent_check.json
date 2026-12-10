@@ -1,0 +1,1185 @@
+{
+ "what": "S5g R4g: independent check of cell counts, buffer counts, areas and intervals, written from the protocol",
+ "pass": true,
+ "run": "results/S5g_20261211_0031",
+ "rel_tolerance": 1e-09,
+ "quantities_compared": 80,
+ "deviations": [],
+ "largest_rel_deviation": 0.0,
+ "compared": [
+  {
+   "quantity": "checks.R2g.pass",
+   "own": true,
+   "stored": true,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[and2_1]",
+   "own": 6.256,
+   "stored": 6.256,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[and3_1]",
+   "own": 6.256,
+   "stored": 6.256,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[and4_1]",
+   "own": 8.758400000000002,
+   "stored": 8.758400000000002,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[buf_1]",
+   "own": 3.7536,
+   "stored": 3.7536,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[clkbuf_4]",
+   "own": 7.5072,
+   "stored": 7.5072,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[dfxtp_1]",
+   "own": 20.0192,
+   "stored": 20.0192,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[dlclkp_1]",
+   "own": 17.516800000000003,
+   "stored": 17.516800000000003,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[dlxtp_1]",
+   "own": 15.0144,
+   "stored": 15.0144,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[inv_1]",
+   "own": 3.7536,
+   "stored": 3.7536,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[mux2_1]",
+   "own": 11.2608,
+   "stored": 11.2608,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[mux4_1]",
+   "own": 26.2752,
+   "stored": 26.2752,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[nand2_1]",
+   "own": 3.7536,
+   "stored": 3.7536,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[nand3_1]",
+   "own": 5.0048,
+   "stored": 5.0048,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[nand4_1]",
+   "own": 6.256,
+   "stored": 6.256,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[nor2_1]",
+   "own": 3.7536,
+   "stored": 3.7536,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[nor3_1]",
+   "own": 5.0048,
+   "stored": 5.0048,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "cell_area_um2[nor4_1]",
+   "own": 6.256,
+   "stored": 6.256,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.cells[and3_1]",
+   "own": 256,
+   "stored": 256,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.cells[and4_1]",
+   "own": 32,
+   "stored": 32,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.cells[dlxtp_1]",
+   "own": 2048,
+   "stored": 2048,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.cells[inv_1]",
+   "own": 8,
+   "stored": 8,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.cells[mux4_1]",
+   "own": 680,
+   "stored": 680,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.cells[and3_1]",
+   "own": 256,
+   "stored": 256,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.cells[and4_1]",
+   "own": 32,
+   "stored": 32,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.cells[buf_1]",
+   "own": 1968,
+   "stored": 1968,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.cells[dfxtp_1]",
+   "own": 2048,
+   "stored": 2048,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.cells[dlclkp_1]",
+   "own": 256,
+   "stored": 256,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.cells[inv_1]",
+   "own": 8,
+   "stored": 8,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.cells[mux4_1]",
+   "own": 680,
+   "stored": 680,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "m0.upper.cells[buf_1]",
+   "own": 448,
+   "stored": 448,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "m0.upper.cells[mux4_1]",
+   "own": 680,
+   "stored": 680,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.largest_fanouts[ra0]",
+   "own": 512,
+   "stored": 512,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.largest_fanouts[ra1]",
+   "own": 512,
+   "stored": 512,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.largest_fanouts[we]",
+   "own": 256,
+   "stored": 256,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.largest_fanouts[d0]",
+   "own": 256,
+   "stored": 256,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.largest_fanouts[d1]",
+   "own": 256,
+   "stored": 256,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.largest_fanouts[d2]",
+   "own": 256,
+   "stored": 256,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.largest_fanouts[ra0]",
+   "own": 512,
+   "stored": 512,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.largest_fanouts[ra1]",
+   "own": 512,
+   "stored": 512,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.largest_fanouts[we]",
+   "own": 256,
+   "stored": 256,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.largest_fanouts[clk]",
+   "own": 256,
+   "stored": 256,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.largest_fanouts[d0]",
+   "own": 256,
+   "stored": 256,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.largest_fanouts[d1]",
+   "own": 256,
+   "stored": 256,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.spec.density",
+   "own": 1.0,
+   "stored": 1.0,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.cell_area_um2",
+   "own": 50528.4608,
+   "stored": 50528.4608,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.area_um2",
+   "own": 50528.4608,
+   "stored": 50528.4608,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_lo.storage_only_um2",
+   "own": 30749.4912,
+   "stored": 30749.4912,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.spec.density",
+   "own": 0.5,
+   "stored": 0.5,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.cell_area_um2",
+   "own": 72649.6768,
+   "stored": 72649.6768,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.area_um2",
+   "own": 145299.3536,
+   "stored": 145299.3536,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "tables.T_hi.storage_only_um2",
+   "own": 40999.3216,
+   "stored": 40999.3216,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "m0.upper.spec.density",
+   "own": 0.5,
+   "stored": 0.5,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "m0.upper.cell_area_um2",
+   "own": 19548.7488,
+   "stored": 19548.7488,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "m0.upper.area_um2",
+   "own": 39097.4976,
+   "stored": 39097.4976,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "m0.lower_um2",
+   "own": 0.0,
+   "stored": 0.0,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "dac.anchor_size_um[0]",
+   "own": 84.615,
+   "stored": 84.615,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "dac.anchor_size_um[1]",
+   "own": 156.255,
+   "stored": 156.255,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "dac.anchor_size_um[0] vs protocol text",
+   "own": 84.615,
+   "stored": 84.615,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "dac.anchor_size_um[1] vs protocol text",
+   "own": 156.255,
+   "stored": 156.255,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "dac.anchor_um2",
+   "own": 13221.516824999999,
+   "stored": 13221.516824999999,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "dac.lower_um2",
+   "own": 0.0,
+   "stored": 0.0,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "dac.upper_um2",
+   "own": 105772.13459999999,
+   "stored": 105772.13459999999,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "bounds_um2 keys",
+   "own": [
+    "M0",
+    "S_dac",
+    "T"
+   ],
+   "stored": [
+    "M0",
+    "S_dac",
+    "T"
+   ],
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "bounds_um2.M0.lower",
+   "own": 0.0,
+   "stored": 0.0,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "bounds_um2.M0.upper",
+   "own": 39097.4976,
+   "stored": 39097.4976,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "bounds_um2.S_dac.lower",
+   "own": 0.0,
+   "stored": 0.0,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "bounds_um2.S_dac.upper",
+   "own": 105772.13459999999,
+   "stored": 105772.13459999999,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "bounds_um2.T.lower",
+   "own": 50528.4608,
+   "stored": 50528.4608,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "bounds_um2.T.upper",
+   "own": 145299.3536,
+   "stored": 145299.3536,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "checks.R3g.pass",
+   "own": true,
+   "stored": true,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "checks.R3g.ff_table_um2",
+   "own": 40999.3216,
+   "stored": 40999.3216,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "checks.R3g.s5f_table_um2",
+   "own": 40999.3216,
+   "stored": 40999.3216,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "checks.R3g.e6_tables_um2 length",
+   "own": 2,
+   "stored": 2,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "checks.R3g.e6_tables_um2[0]",
+   "own": 46124.236800000006,
+   "stored": 46124.236800000006,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "checks.R3g.e6_tables_um2[1]",
+   "own": 51249.152,
+   "stored": 51249.152,
+   "kind": "number",
+   "rel_dev": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "checks.R3g.e6_supplies_per_cell_set",
+   "own": [
+    2
+   ],
+   "stored": [
+    2
+   ],
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "checks.R1g.T_lo.pass",
+   "own": true,
+   "stored": true,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "checks.R1g.T_hi.pass",
+   "own": true,
+   "stored": true,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  },
+  {
+   "quantity": "gate",
+   "own": true,
+   "stored": true,
+   "kind": "exact",
+   "rel_dev": null,
+   "ok": true
+  }
+ ],
+ "own_cell_counts": {
+  "T_lo": {
+   "inv_1": 8,
+   "and4_1": 32,
+   "and3_1": 256,
+   "mux4_1": 680,
+   "dlxtp_1": 2048
+  },
+  "T_hi": {
+   "inv_1": 8,
+   "and4_1": 32,
+   "and3_1": 256,
+   "mux4_1": 680,
+   "dfxtp_1": 2048,
+   "dlclkp_1": 256,
+   "buf_1": 1968
+  },
+  "M0_hi": {
+   "mux4_1": 680,
+   "buf_1": 448
+  }
+ },
+ "own_net_classes": {
+  "T_lo": {
+   "write address a[k]": {
+    "nets": 8,
+    "loads_per_net": 9
+   },
+   "write address complement": {
+    "nets": 8,
+    "loads_per_net": 8
+   },
+   "predecode output": {
+    "nets": 32,
+    "loads_per_net": 16
+   },
+   "write enable": {
+    "nets": 1,
+    "loads_per_net": 256
+   },
+   "word enable": {
+    "nets": 256,
+    "loads_per_net": 8
+   },
+   "data input d[b]": {
+    "nets": 8,
+    "loads_per_net": 256
+   },
+   "read select ra[0],ra[1]": {
+    "nets": 2,
+    "loads_per_net": 512
+   },
+   "read select ra[2],ra[3]": {
+    "nets": 2,
+    "loads_per_net": 128
+   },
+   "read select ra[4],ra[5]": {
+    "nets": 2,
+    "loads_per_net": 32
+   },
+   "read select ra[6],ra[7]": {
+    "nets": 2,
+    "loads_per_net": 8
+   },
+   "storage output": {
+    "nets": 2048,
+    "loads_per_net": 1
+   }
+  },
+  "T_hi": {
+   "write address a[k]": {
+    "nets": 8,
+    "loads_per_net": 9
+   },
+   "write address complement": {
+    "nets": 8,
+    "loads_per_net": 8
+   },
+   "predecode output": {
+    "nets": 32,
+    "loads_per_net": 16
+   },
+   "write enable": {
+    "nets": 1,
+    "loads_per_net": 256
+   },
+   "word enable": {
+    "nets": 256,
+    "loads_per_net": 1
+   },
+   "clock": {
+    "nets": 1,
+    "loads_per_net": 256
+   },
+   "gated clock": {
+    "nets": 256,
+    "loads_per_net": 8
+   },
+   "data input d[b]": {
+    "nets": 8,
+    "loads_per_net": 256
+   },
+   "read select ra[0],ra[1]": {
+    "nets": 2,
+    "loads_per_net": 512
+   },
+   "read select ra[2],ra[3]": {
+    "nets": 2,
+    "loads_per_net": 128
+   },
+   "read select ra[4],ra[5]": {
+    "nets": 2,
+    "loads_per_net": 32
+   },
+   "read select ra[6],ra[7]": {
+    "nets": 2,
+    "loads_per_net": 8
+   },
+   "storage output": {
+    "nets": 2048,
+    "loads_per_net": 1
+   }
+  }
+ },
+ "own_buffers_per_net_class": {
+  "T_hi": {
+   "write address a[k]": 24,
+   "write address complement": 16,
+   "predecode output": 128,
+   "write enable": 84,
+   "word enable": 0,
+   "clock": 84,
+   "gated clock": 512,
+   "data input d[b]": 672,
+   "read select ra[0],ra[1]": 340,
+   "read select ra[2],ra[3]": 84,
+   "read select ra[4],ra[5]": 20,
+   "read select ra[6],ra[7]": 4,
+   "storage output": 0
+  },
+  "M0_hi": {
+   "read select ra[0],ra[1]": 340,
+   "read select ra[2],ra[3]": 84,
+   "read select ra[4],ra[5]": 20,
+   "read select ra[6],ra[7]": 4
+  }
+ },
+ "own_buffers_per_net_class_from_netlist": {
+  "T_hi": {
+   "write address a[k]": 24,
+   "data input d[b]": 672,
+   "write enable": 84,
+   "read select ra[0],ra[1]": 340,
+   "read select ra[2],ra[3]": 84,
+   "read select ra[4],ra[5]": 20,
+   "read select ra[6],ra[7]": 4,
+   "clock": 84,
+   "write address complement": 16,
+   "predecode output": 128,
+   "gated clock": 512
+  },
+  "M0_hi": {
+   "read select ra[0],ra[1]": 340,
+   "read select ra[2],ra[3]": 84,
+   "read select ra[4],ra[5]": 20,
+   "read select ra[6],ra[7]": 4
+  }
+ },
+ "own_areas_um2": {
+  "T_lo": {
+   "cell_area_um2": 50528.4608,
+   "area_um2": 50528.4608,
+   "storage_only_um2": 30749.4912
+  },
+  "T_hi": {
+   "cell_area_um2": 72649.6768,
+   "area_um2": 145299.3536,
+   "storage_only_um2": 40999.3216
+  },
+  "M0_hi": {
+   "cell_area_um2": 19548.7488,
+   "area_um2": 39097.4976
+  },
+  "dac": {
+   "anchor_size_um": [
+    84.615,
+    156.255
+   ],
+   "anchor_um2": 13221.516824999999,
+   "upper_um2": 105772.13459999999
+  }
+ },
+ "own_bounds_um2": {
+  "T": [
+   50528.4608,
+   145299.3536
+  ],
+  "M0": [
+   0.0,
+   39097.4976
+  ],
+  "S_dac": [
+   0.0,
+   105772.13459999999
+  ]
+ },
+ "own_checks": {
+  "R2g": {
+   "pass": true,
+   "lef_sha256_ok": true,
+   "other_manifest_files_ok": true,
+   "all_standard_cells_2p72_high": true,
+   "macro_names_match_file_names": true,
+   "lef_files_checked": 18,
+   "files_not_ok": []
+  },
+  "closed_form_equals_own_netlists": true,
+  "R3g": {
+   "pass": true,
+   "flip_flops": 2048,
+   "ff_table_um2": 40999.3216,
+   "s5f_table_um2": 40999.3216,
+   "ff_table_times_10_over_8_um2": 51249.152,
+   "e6_tables_um2": [
+    46124.236800000006,
+    51249.152
+   ],
+   "e6_supplies_per_cell_set": [
+    2.0
+   ]
+  },
+  "own_gate_level_simulation": {
+   "T_lo": {
+    "after_first_write": 0,
+    "after_complement_write": 0,
+    "address_bit_passes": 0,
+    "after_rewrite": 0,
+    "after_disabled_write": 0,
+    "pass": true,
+    "instances": 3024
+   },
+   "T_hi": {
+    "after_first_write": 0,
+    "after_complement_write": 0,
+    "address_bit_passes": 0,
+    "after_rewrite": 0,
+    "after_disabled_write": 0,
+    "pass": true,
+    "instances": 5248
+   },
+   "M0_hi": {
+    "wrong_words": 0,
+    "pass": true
+   }
+  },
+  "mutation_self_test": {
+   "T_lo": {
+    "tried": 14,
+    "detected": 14,
+    "rows": [
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 2591: inputs A1 and A0 swapped",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 2849: inputs A0 and A3 swapped",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 2738: inputs A0 and A2 swapped",
+      "detected": true,
+      "first_failing_pass": "address_bit_passes"
+     },
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 2374: inputs A2 and A0 swapped",
+      "detected": true,
+      "first_failing_pass": "address_bit_passes"
+     },
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 2430: inputs A3 and A0 swapped",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 2887: inputs A0 and A2 swapped",
+      "detected": true,
+      "first_failing_pass": "address_bit_passes"
+     },
+     {
+      "kind": "enable_ignored",
+      "mutation": "and3 cell 1327: write enable replaced by a predecode input",
+      "detected": true,
+      "first_failing_pass": "after_disabled_write"
+     },
+     {
+      "kind": "enable_ignored",
+      "mutation": "and3 cell 175: write enable replaced by a predecode input",
+      "detected": true,
+      "first_failing_pass": "after_disabled_write"
+     },
+     {
+      "kind": "enable_ignored",
+      "mutation": "and3 cell 2227: write enable replaced by a predecode input",
+      "detected": true,
+      "first_failing_pass": "after_disabled_write"
+     },
+     {
+      "kind": "and_input",
+      "mutation": "and3_1 cell 1939: input 2 replaced by input 1",
+      "detected": true,
+      "first_failing_pass": "after_disabled_write"
+     },
+     {
+      "kind": "and_input",
+      "mutation": "and3_1 cell 283: input 2 replaced by input 0",
+      "detected": true,
+      "first_failing_pass": "after_disabled_write"
+     },
+     {
+      "kind": "and_input",
+      "mutation": "and3_1 cell 1021: input 1 replaced by input 2",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "inv_to_we",
+      "mutation": "inv cell 6: input tied to the write enable",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "inv_to_we",
+      "mutation": "inv cell 3: input tied to the write enable",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     }
+    ]
+   },
+   "T_hi": {
+    "tried": 14,
+    "detected": 14,
+    "rows": [
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 3235: inputs A0 and A2 swapped",
+      "detected": true,
+      "first_failing_pass": "address_bit_passes"
+     },
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 2936: inputs A1 and A3 swapped",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 3230: inputs A2 and A3 swapped",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 2758: inputs A3 and A2 swapped",
+      "detected": true,
+      "first_failing_pass": "address_bit_passes"
+     },
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 3188: inputs A2 and A1 swapped",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "mux_swap",
+      "mutation": "mux4 cell 2622: inputs A2 and A0 swapped",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "enable_ignored",
+      "mutation": "and3 cell 730: write enable replaced by a predecode input",
+      "detected": true,
+      "first_failing_pass": "after_disabled_write"
+     },
+     {
+      "kind": "enable_ignored",
+      "mutation": "and3 cell 830: write enable replaced by a predecode input",
+      "detected": true,
+      "first_failing_pass": "after_disabled_write"
+     },
+     {
+      "kind": "enable_ignored",
+      "mutation": "and3 cell 470: write enable replaced by a predecode input",
+      "detected": true,
+      "first_failing_pass": "after_disabled_write"
+     },
+     {
+      "kind": "and_input",
+      "mutation": "and3_1 cell 2310: input 2 replaced by input 1",
+      "detected": true,
+      "first_failing_pass": "after_disabled_write"
+     },
+     {
+      "kind": "and_input",
+      "mutation": "and3_1 cell 1720: input 0 replaced by input 2",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "and_input",
+      "mutation": "and3_1 cell 1160: input 1 replaced by input 2",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "inv_to_we",
+      "mutation": "inv cell 2: input tied to the write enable",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     },
+     {
+      "kind": "inv_to_we",
+      "mutation": "inv cell 2: input tied to the write enable",
+      "detected": true,
+      "first_failing_pass": "after_first_write"
+     }
+    ]
+   }
+  }
+ },
+ "protocol_readings": [
+  {
+   "item": "loads of a write address bit",
+   "text": "8 inverters for the write address; loads are the input pins of the cells listed above",
+   "reading": "the inverter input counts as a load: a[k] has 8 and4 pins + 1 inverter pin = 9 loads (3 buffers); its complement has 8 loads (2 buffers)",
+   "alternative": "inverter not counted: 8 loads, 2 buffers per bit",
+   "alternative_T_hi_buffers": 1960,
+   "alternative_T_hi_um2": 145239.296,
+   "result_depends": true
+  },
+  {
+   "item": "recursion of the buffer rule",
+   "text": "the net that drives those buffers is treated the same way ... (buffers excluded)",
+   "reading": "first level: loads are pins of listed cells; upper levels: the loads of the driving net are the buffers just added; a level with exactly 4 buffers gets no further buffer (n > F is strict)",
+   "alternative": "one level of buffers only, no recursion",
+   "alternative_T_hi_buffers": 1660,
+   "alternative_T_hi_um2": 142987.136,
+   "result_depends": true
+  },
+  {
+   "item": "threshold of the buffer rule",
+   "text": "every net with more than 4 loads; n > F",
+   "reading": "strict inequality, as written twice",
+   "alternative": "n >= F (not what the text says; for scale only)",
+   "alternative_T_hi_buffers": 2010,
+   "alternative_T_hi_um2": 145614.65600000002,
+   "result_depends": true
+  },
+  {
+   "item": "clock of T_hi",
+   "text": "the port list of T names address, data and enable only; T_hi has one dlclkp_1 clock gate per word",
+   "reading": "one free-running clock input that drives the CLK pin of the 256 clock gates (256 loads, 84 buffers); the and3 output drives only the GATE pin (1 load); the gated clock drives the 8 flip-flops of the word (8 loads, 2 buffers)",
+   "alternative": "none that keeps the listed cells",
+   "result_depends": false
+  },
+  {
+   "item": "constant inputs of M0_hi",
+   "text": "680 mux4 cells with constant inputs",
+   "reading": "the constants are ties to the rails; no tie cell is counted and the multiplexer is not simplified; buffers on the 8 select nets only",
+   "alternative": "tie cells would add area; none is in the pinned LEF set, so this cannot be evaluated here",
+   "result_depends": false
+  },
+  {
+   "item": "T_lo without buffers",
+   "text": "no buffers; density 1",
+   "reading": "nets with up to 512 loads stay unbuffered in T_lo by definition; the word enable gates 8 latches directly",
+   "alternative": "none",
+   "result_depends": false
+  },
+  {
+   "item": "scope of R2g",
+   "text": "every LEF file has the SHA-256 of its manifest; every standard cell is 2.72 um high",
+   "reading": "the 17 cell LEF files and the DAC LEF are hashed; the height applies to the 17 cells, not to the DAC macro; the other manifest files (licence, readme) are hashed too and reported apart",
+   "alternative": "LEF files only",
+   "result_depends": false
+  },
+  {
+   "item": "R3g, largest E6 table",
+   "text": "10/8 of that to the largest E6 table",
+   "reading": "the maximum of the column lut_area_um2_ff of the E6 overhead table (design P1, 10 bits); the supplies are the non-empty entries of adjustable_supplies_per_cell_set, all equal to 2",
+   "alternative": "none",
+   "result_depends": false
+  },
+  {
+   "item": "S_hi",
+   "text": "2 supplies x 2^(10-8) x the outline of the 8-bit DAC",
+   "reading": "2 x 4 x (LEF width x LEF height), no density factor",
+   "alternative": "none",
+   "result_depends": false
+  },
+  {
+   "item": "write timing in the simulation",
+   "text": "a write is one enable pulse for T_lo and one clock edge for T_hi",
+   "reading": "address and data are set first, then the enable; the clock gate latches its GATE input while the clock is low; with the enable low the clock is still pulsed",
+   "alternative": "none that changes counts or areas",
+   "result_depends": false
+  }
+ ],
+ "notes": [
+  "The experiment script S5g_periphery.py was not read, searched or imported for this check.",
+  "The counts are derived twice here: from load counts per net class in closed form, and from netlists built and buffered by the code of this file.",
+  "The stored R1g flags are compared with the outcome of our own netlists and stimulus; the stored netlist itself is not available to this check."
+ ],
+ "seconds": 34.2
+}
