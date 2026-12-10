@@ -99,7 +99,7 @@ Decisions only if R1e, R2e and R3e pass and every group is decided; final only i
   - 3 (`S5e_amendment_3.json`): a cell whose ngspice run fails is not evaluable and fails the delay condition. This applied to two cells:
     - e053 M|supply|0.15|16|INV_Sx12|0.84|2 at ss27_m40_v162, a(1y), as the amendment records;
     - e080 M|supply|0.15|16|INV_Sx12|0.42|2, with the same ngspice message ("Timestep too small"). Its stored record holds the error text but not the failing condition.
-  - The date field of amendment 3 reads 2026-12-09. It was written and committed on 2026-12-10 at 02:17 JST (commit d5979e5).
+  - The date field of amendment 3 reads 2026-12-09. It was written and committed on 2026-12-10 at 02:16:57 JST (commit d5979e5).
 - New records:
   - 89 layouts, 85 clean. The 4 unclean ones are unbuildable: M|supply|0.15|16|INV_Sx12|1.68|4, M|supply|0.2|16|INV_Sx12|1.68|4, M|supply|0.2|8|INV_Sn4|0.42|1, M|supply|0.3|8|INV_Sn4|0.42|1.
   - 86 delay cells, of which 2 are not evaluable.
@@ -178,6 +178,33 @@ Decisions only if R1e, R2e and R3e pass and every group is decided; final only i
   - C per feature column: 18 each.
   - G shared: 17, 16, 14, 11, 11.
   - G per feature column: 17, 17, 17, 16, 17.
+
+### Post hoc (after the decisions; not part of the plan)
+- **Periphery of the supply node** (`S5e_posthoc_supply_periphery.py`, `posthoc_supply_periphery.json`).
+  - The plan counts the supply node's adjustable supplies as zero area. Here every supply-node design is charged P_s per array, the same for both table bounds, and the array choice is otherwise repeated unchanged. Step 0 repeats the 480 stored choices exactly.
+  - Groups with r_eff <= 0.80 (C | G; iris, wine, breast cancer, synthetic, digits):
+
+| P_s (um^2) | C shared | C per column | G shared | G per column |
+|---|---|---|---|---|
+| 0 | 8, 8, 13, 15, 15 | 8, 8, 8, 8, 8 | 11, 16, 23, 24, 24 | 6, 6, 6, 12, 12 |
+| 1 000 | 4, 4, 13, 15, 15 | 4, 4, 8, 8, 8 | 10, 17, 23, 24, 24 | 5, 6, 6, 12, 12 |
+| 5 000 | 3, 4, 9, 15, 15 | 3, 4, 4, 8, 8 | 10, 17, 23, 24, 24 | 5, 5, 6, 12, 12 |
+| 20 000 | 0, 3, 13, 15, 15 | 0, 3, 4, 4, 4 | 7, 19, 24, 24, 24 | 1, 5, 5, 12, 12 |
+| 51 249 (one table) | 0, 0, 11, 11, 11 | 0, 3, 3, 4, 4 | 9, 24, 24, 24, 24 | 0, 5, 5, 11, 12 |
+
+  - The full grid (0-100 000 um^2) is in the JSON file. The counts do not fall monotonically, for two reasons:
+    - A larger P_s can move U* to the input remap, and M* is then chosen among the co-designs against that baseline.
+    - A supply-node baseline with an input-remap co-design gains from P_s.
+  - Pairs with U* and M* both at the supply node, one shared table: P_s at which the pair itself reaches 0.80, P* = 5 N (0.8 A_U - A_M).
+    - C iris: 152 (4 pairs with r_cell 0.798), 2 680, 16 157-19 331.
+    - C wine: 564 (4), 9 933, 59 872-71 635.
+    - G iris: 964-23 576.
+    - G wine: 3 572-87 365.
+  - The small-array result of C in Q1e (8/24) rests on the zero-area supply node:
+    - half of it is lost at 1 000 um^2 per array (iris: 500);
+    - all of it is lost at 20 000 um^2 (iris) and 40 000 um^2 (wine).
+  - C at 51 249 um^2 and above: the larger datasets fall to 10-11 groups. In C W15 linear and v2 at 0.3 LSB, U* moves to the input remap, and the co-design against it has r_eff 0.805 (digits), 0.816 (synthetic) and 0.840 (breast cancer).
+  - G loses mainly on iris: 6-11 groups with one shared table, and none from 30 000 um^2 with one table per feature column.
 
 ### Limitations
 - As in the protocol.
