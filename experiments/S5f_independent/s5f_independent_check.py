@@ -313,8 +313,9 @@ def check_terms(run: Path, T: Terms, cfg_s1: dict, rep: Report, mc_points: list)
             n += 1
     out["e_rep_compared"] = n
     out["e_rep_l16_range"] = [float(T.e_rep[16].min()), float(T.e_rep[16].max())]
-    d16 = np.diff(T.e_rep[16][::-1])
-    out["e_rep_nondecreasing_in_t"] = bool(np.all(d16 >= 0))
+    # the grid is in descending a, that is ascending t (corrected 2026-12-10: the first version reversed the order
+    # here and so reported the opposite direction; informational field, no effect on pass)
+    out["e_rep_nondecreasing_in_t"] = {f"l{lv}": bool(np.all(np.diff(T.e_rep[lv]) >= 0)) for lv in (16, 15)}
     # optional: the S1 replica Monte Carlo rerun at a few grid points (same settings and seed)
     out["mc_rerun"] = []
     if mc_points:
