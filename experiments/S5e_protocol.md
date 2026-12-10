@@ -216,6 +216,9 @@ Decisions only if R1e, R2e and R3e pass and every group is decided; final only i
     - With e_SL alone, 8 exceed.
     - 24 of the 48 groups have at least one exceeding record.
   - The S5e selections therefore do not meet their targets under the S1 budget. Tightest case: C W15 v2_b-0.5 0.3 LSB, U|supply|0.3|24|INV_Sn4|2.0576|0.7348, 0.9997 of its limit without the budget, at least 1.011 with it.
+  - Later check (S5f, `results/S5f_20261210_1835/posthoc_consistency.json`, part A):
+    - This post hoc used 16 levels for every column and set e_add = 0 at a = 1. Its script assumes that programming sits on a code of the supply-line DAC, which does not hold: D = 0.15 / 0.2 / 0.3 V are 85.25 / 113.67 / 170.5 steps of 1.8/1023 V.
+    - With the first 15 levels for the e14 columns, and with e_rep and e_SL at a = 1, the counts above are unchanged: 39 of 144, 24 groups, and no record changes side. The e14 records move by at most 0.36 %.
 
 ### Limitations
 - As in the protocol.
