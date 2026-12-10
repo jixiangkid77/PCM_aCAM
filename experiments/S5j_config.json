@@ -1,0 +1,63 @@
+{
+  "title": "S5j: forests on the final cells of S5i - accuracy of baseline and co-design cells, and what the cell error costs",
+  "s5i_run": "results/S5i_20261211_0436",
+  "s5i_smoke_run": "results/S5i_20261211_0430_smoke",
+  "time_label_ref": "1y",
+  "units": {
+    "datasets": "the five datasets of E4",
+    "split_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "device_seeds": 6
+  },
+  "replicas": 1024,
+  "part_a": {
+    "times": ["1y"],
+    "noise": ["unif", "0.25", "1", "1+ea15"],
+    "kappa": [0, 1]
+  },
+  "part_b": {
+    "groups": ["W15|linear|0.2", "W15|linear|0.3"],
+    "extra": {"group": "W15|v1_b+0.5|0.3", "family": "M", "cell_node": "supply"},
+    "times": ["1d", "1y"],
+    "noise": ["unif", "0.25", "0.5", "1", "1+ea5", "1+ea15"],
+    "kappa": [0, 0.5, 1, 2, 3, 4],
+    "components": {"times": ["1y"], "noise": ["unif", "1"], "kappa": [1, 2, 4],
+                   "parts": ["level_mean", "rest", "shuffled", "gaussian"]}
+  },
+  "reference": {
+    "times": ["t0", "1h", "1d", "30d", "1y"],
+    "noise": ["unif", "0", "0.25", "0.5", "1"],
+    "gaussian": {"times": ["1d", "1y"], "rms_lsb": [0.1, 0.2, 0.3, 0.5, 0.75, 1.0]}
+  },
+  "pcm_temperature": {
+    "source": "S4t: Arrhenius conductance, activation-energy spread between devices (Giannopoulos et al., IEDM 2018: 15 meV); the common factor is taken as tracked, the spread is not",
+    "k_eV_per_K": 8.617333262e-5,
+    "kelvin_offset": 273.15
+  },
+  "rng_streams": {"ea_bounds": 81, "ea_replicas": 82, "shuffle": 83, "gaussian": 84},
+  "tie_dataset": ["digits"],
+  "r1j": {"split": 0, "device_seeds": 5, "limit_noise": ["1", "1+ea15"]},
+  "bootstrap": {"replicates": 2000, "base_seed": 20261211},
+  "criteria": {
+    "equal_margins_pp": [0.5, 0.25],
+    "added_loss_pp": 0.1,
+    "margin_kappa": 2,
+    "margin_loss_pp": 0.25,
+    "tolerances_pp": [0.1, 0.25, 0.5],
+    "error_bin_lsb": 0.05
+  },
+  "workers": 2,
+  "smoke": {
+    "datasets": ["iris", "wine"],
+    "split_seeds": [0, 1],
+    "device_seeds": 2,
+    "r1j_device_seeds": 2,
+    "bootstrap_replicates": 200,
+    "max_part_a": 6,
+    "max_part_b": 2
+  },
+  "checks": {
+    "R1j": "the forest evaluation of this plan equals forest_2 of S4p for every linear-read condition on a subset of the units, and the S5i pool evaluation on the level grid for every nonlinear-read condition within 1e-9 LSB; the nonlinear path with V0 = 1e4 V equals the linear path with PCM statistics and with an activation-energy spread; the replica estimate with zero spread equals the E4 estimate; the ideal-cell formula gives the bound under uniform drift within 1e-12",
+    "R2j": "the ideal cell (kappa = 0) gives identical counts in every job of the same encoding (settings without an activation-energy spread)",
+    "R3j": "independent check, written without reading S5j_system.py"
+  }
+}
