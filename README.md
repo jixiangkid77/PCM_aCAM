@@ -108,7 +108,7 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S5b | first-order settling model (DC operating point and small-signal poles) against S5a | `S5b_delay_model.py` | `S5b_20261209_0300` |
 | S5c | array-level area ratio with the periphery that does not scale with the cell | `S5c_array.py` | `S5c_20261209_0025` |
 | S5d | Monte Carlo of the extracted cells of one group against the error model, and the match-line decision at the DC bound | `S5d_mc.py` | `S5d_20261209_0145` |
-| S5e | the C and G selections at 0.2 and 0.3 LSB repeated with the post-layout delay and the array periphery in the rule: baselines and co-designs per node (input remap, supply), co-designs no slower and no costlier per search than their baseline at the S5a conditions, new cells laid out with the S4s generator and extracted as in S5a, and the cheapest array per dataset and table bound; amendments 1-3 are in the Record; after the run, the array choice with an area charged to the supply node's adjustable supplies (`S5e_posthoc_supply_periphery.py`, `posthoc_supply_periphery.json`) | `S5e_reselect.py` | `S5e_20261209_1410` (smoke: `S5e_20261209_1306_smoke`) |
+| S5e | the C and G selections at 0.2 and 0.3 LSB repeated with the post-layout delay and the array periphery in the rule: baselines and co-designs per node (input remap, supply), co-designs no slower and no costlier per search than their baseline at the S5a conditions, new cells laid out with the S4s generator and extracted as in S5a, and the cheapest array per dataset and table bound; amendments 1-3 are in the Record; after the run, the array choice with an area charged to the supply node's adjustable supplies (`S5e_posthoc_supply_periphery.py`, `posthoc_supply_periphery.json`), and the chosen cells against the S1 compensation budget (`S5e_posthoc_compensation_budget.py`, `posthoc_compensation_budget.json`) | `S5e_reselect.py` | `S5e_20261209_1410` (smoke: `S5e_20261209_1306_smoke`) |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -284,6 +284,7 @@ python3 experiments/S5e_reselect.py decide --run results/S5e_<stamp>
 python3 experiments/S5e_independent/s5e_independent_check.py --run results/S5e_<stamp>
 python3 experiments/S5a_independent/s5a_independent_check.py --run results/S5e_<stamp>/s5a
 python3 experiments/S5e_posthoc_supply_periphery.py                     # post hoc, seconds
+python3 experiments/S5e_posthoc_compensation_budget.py                  # post hoc, about a minute
 ```
 
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.

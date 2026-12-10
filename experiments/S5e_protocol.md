@@ -206,6 +206,16 @@ Decisions only if R1e, R2e and R3e pass and every group is decided; final only i
   - C at 51 249 um^2 and above: the larger datasets fall to 10-11 groups. In C W15 linear and v2 at 0.3 LSB, U* moves to the input remap, and the co-design against it has r_eff 0.805 (digits), 0.816 (synthetic) and 0.840 (breast cancer).
   - G loses mainly on iris: 6-11 groups with one shared table, and none from 30 000 um^2 with one table per feature column.
 
+- **The chosen cells against the S1 compensation budget** (`S5e_posthoc_compensation_budget.py`, `posthoc_compensation_budget.json`).
+  - S1 defined three errors of the compensation itself: the replica estimate, the data-line DAC and, at the supply node only, the supply-line DAC. Its rule is e_cell <= g sqrt(L^2 - e_add^2).
+  - The S4q, S4v and S5e sign-offs use e_cell only. S4q lists the reference circuits as not modelled ("ideal tracking of the nominal devices"), but none of the three lists names the replica estimate or the DACs.
+  - Applied here: the S1 rule with the S1 reference setting (1024 replicas, e_rep(1 y) = 0.0459 LSB; supply-line DAC 10 bits full scale 1.8 V, e_SL 0.0152 / 0.0228 / 0.0304 LSB for D = 0.3 / 0.2 / 0.15 V at a(1y)) and e_DL = 0, to the 144 cell records used by the array choice. It is evaluated at a(1y) and at the drift factor of the range maximum (1 or a(1y)), so the count is a lower bound.
+  - Results:
+    - 39 of the 144 records exceed (U input remap 10 of 36, U supply 15 of 33, M input remap 8 of 59, M supply 6 of 16).
+    - With e_SL alone, 8 exceed.
+    - 24 of the 48 groups have at least one exceeding record.
+  - The S5e selections therefore do not meet their targets under the S1 budget. Tightest case: C W15 v2_b-0.5 0.3 LSB, U|supply|0.3|24|INV_Sn4|2.0576|0.7348, 0.9997 of its limit without the budget, at least 1.011 with it.
+
 ### Limitations
 - As in the protocol.
 - The supply node's adjustable supplies are counted as zero area. This favours supply-node choices, above all for small arrays.
