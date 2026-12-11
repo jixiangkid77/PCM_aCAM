@@ -1,0 +1,23 @@
+S5h independent check (R3h): results/S5l_20261211_1619/arrays
+  cases compared:   480
+  classes compared: 3840   mismatches: 0
+  labels compared:  20   mismatches: 0
+  R1h: 960 comparisons, 0 mismatches
+  regions (informational): 3160 compared, 0 differ; max value difference 1.86e-09 um^2
+  nearest to the boundary (|value| / baseline array cost):
+    1.043e-03  G W15|linear|0.2 wine shared full region dac_remap worst = 238.978 um^2
+    2.232e-03  C W15|linear|0.3 iris shared full region supply best = -30.4416 um^2
+    2.232e-03  C W15|linear|0.3 iris shared external_supplies region supply best = -30.4416 um^2
+    2.232e-03  C W15|linear|0.3 iris shared low_corner region supply worst = -30.4416 um^2
+    2.232e-03  C W15|linear|0.3 iris shared low_corner region supply best = -30.4416 um^2
+  note: Arithmetic: fractions built from the decimal strings of the input files; no tolerance in the classes. R1h compares r_eff with 1e-12 relative as in the protocol.
+  note: Ties (baseline): regions are closed, so a point where both U_n cost the same belongs to both regions; robust needs every non-empty region, possible needs one. Regions that exist only on the tie plane: 0 (with 0 the open and the closed reading give the same classes).
+  note: Ties (co-design): two M of equal cost give the same r_eff, so they cannot change a class.
+  note: A non-empty region without any co-design makes the case not robust (protocol: 'every non-empty region has a co-design'); it does not contribute to possible.
+  note: Threshold: r_eff <= 0.80 is inclusive; cases with a value exactly 0: 0.
+  note: Array size N: taken as the decimal string of the 'cells' column of overhead.csv. For wine, digits, synthetic this is a rounded repeating decimal; with the exact third instead, 0 classes change.
+  note: S_hi is used as stored in periphery.json (105772.13459999999), as in the stored boxes.
+  note: Supply node cost: N A + c M0 + S, with S not multiplied by the number of table copies (as written in the protocol).
+  note: Labels: the protocol does not say whether the 'external supplies' count is the robust or the possible class, nor whether the S5f count uses the 8-bit or the 10-bit table. Readings that reproduce the stored labels: {"external supplies=possible, S5f=lut10": false, "external supplies=possible, S5f=lut8": false, "external supplies=robust, S5f=lut10": false, "external supplies=robust, S5f=lut8": true}. Used: robust, 8-bit (the S5f headline count); the corner boxes are single points, where robust and possible coincide.
+  note: Largest |stored - independent| of the region extreme values (informational): 1.86e-09 um^2.
+PASS

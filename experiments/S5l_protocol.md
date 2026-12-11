@@ -49,3 +49,47 @@ The labels are written only if R1l, R2l and R4l pass. They stand only if R3l pas
 - Part B takes the delay comparisons stored by the selections (the S5a conditions and both drift ends); no new simulation.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit a0988e9. R3l uses the S5h independent check unchanged.
+- Smoke run `results/S5l_20261211_1618_smoke` (W15|linear|0.2, C and G): R1l (40 comparisons), R2l (20 cases) and R4l (20 choices) pass.
+  - The S5h independent check has no smoke mode: it evaluates all 48 groups and reports the 460 cases the smoke run does not hold as a difference of the case sets, and the labels (counted over 48 groups) as different. On the 20 cases of the smoke run its 160 classes agree with the stored ones. Its output (`arrays/independent_check.json`, FAIL) is kept as it was written.
+- Main run `results/S5l_20261211_1619` (arithmetic on stored records; linear programs with scipy 1.18.1, HiGHS). Its labels equal those of the dev run.
+
+### Checks
+- R1l passes: 960 comparisons, no mismatch.
+- R2l passes: 480 cases, no violation; no layout conflict.
+- R4l passes: 480 choices.
+- R3l passes (`arrays/independent_check.json`): 480 cases, 3840 classes and 20 labels, no mismatch; R1h 960 comparisons; region values within 1.9e-9 um^2 of the stored ones.
+
+### Decisions
+- Q1l, robust over the full box (possible in brackets), of 24:
+
+| set | table copies | iris | wine | breast cancer | synthetic | digits |
+|---|---|---|---|---|---|---|
+| C | one shared | 0 (8) | 0 (12) | 7 (19) | 10 (16) | 12 (16) |
+| C | one per feature column | 0 (8) | 0 (8) | 0 (8) | 0 (8) | 0 (8) |
+| G | one shared | 0 (11) | 1 (21) | 19 (24) | 22 (24) | 24 (24) |
+| G | one per feature column | 0 (5) | 0 (5) | 0 (5) | 0 (16) | 0 (15) |
+
+- The robust counts equal those of S5h in every cell of the table. 11 of the 480 cases changed class, all between possible and not possible:
+  - C W15|v2_b-0.5|0.2, wine, one shared table: not possible -> possible;
+  - G W15|linear|0.3: iris with one shared table, and all five datasets with one table per feature column: possible -> not possible (the group lost its M_{supply,supply} in S5i);
+  - G W15|linear|0.2, synthetic, one table per feature column; G W15|v0.6_b-0.5, v0.6_b+0 and v0.6_b+0.5 at 0.3 LSB, wine, one shared table: possible -> not possible.
+- Groups robust in breast cancer, synthetic and digits with one shared table: C 7, G 19 (as S5h); in every dataset: none (no iris case is robust).
+
+### Reported
+- Nearest to the boundary of the full box (the S5h check, relative to the baseline array cost): G W15|linear|0.2, wine, one shared table, input-remap region, not robust by 239 um^2 (1.0e-3). The list in `decision.json` (`nearest_to_boundary`) is ordered by the absolute value in um^2 of the largest worst value over the regions, which is a different order.
+- Part B (array choices at the 8-bit table point; distinct chosen pairs):
+
+| | pairs | r_cell <= 0.80 | r_cell median (range) | delay ratio median (largest) |
+|---|---|---|---|---|
+| final, C | 40 | 38 | 0.672 (0.185-1.489) | 0.795 (0.993) |
+| final, G | 38 | 36 | 0.555 (0.301-1.008) | 0.784 (0.990) |
+| S5f, C | 40 | 38 | 0.672 (0.216-1.489) | 0.795 (0.993) |
+| S5f, G | 40 | 38 | 0.555 (0.301-1.011) | 0.784 (0.990) |
+
+  - Over both scenarios: r_cell median 0.661 (S5f 0.594), 74 of 78 pairs at or below 0.80 (S5f 76 of 80).
+  - The chosen pair changed in 158 of the 480 cases (G 134, C 24); the Q1f and Q2f labels are unchanged.
+  - The four pairs above 0.80 have the baseline at the supply node: C W14|linear|0.3 (co-design at the input remap, 0.826), C W15|linear|0.2 (co-design at the supply node, 1.489), G W14|linear|0.2 and G W15|linear|0.2 (co-design at the supply node, 1.008).
+    With a co-design at the supply node the array has no table, so the rule takes it although its cell is larger, when the co-design at the input remap would pay a table; such a choice has no advantage (r_eff = r_cell > 1).

@@ -1,0 +1,1194 @@
+{
+ "gate": {
+  "R1l": {
+   "pass": true,
+   "compared": 40,
+   "mismatch": []
+  },
+  "R2l": {
+   "pass": true,
+   "compared": 20,
+   "violations": [],
+   "layout_conflicts": []
+  },
+  "R4l": {
+   "compared": 20,
+   "mismatch": [],
+   "pass": true
+  }
+ },
+ "labels": {
+  "Q1l|C|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|shared|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 1/1; S5f 0/1)",
+  "Q1l|C|shared|digits": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1l|C|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1l|C|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|shared|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1l|G|shared|digits": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1l|G|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1l|G|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)"
+ },
+ "labels_if_gate_passed": {
+  "Q1l|C|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|shared|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 1/1; S5f 0/1)",
+  "Q1l|C|shared|digits": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1l|C|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1l|C|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|C|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|shared|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_1/1 (external supplies 0/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1l|G|shared|digits": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1l|G|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_1/1; POSSIBLE_1/1 (external supplies 1/1; low corner 1/1; high corner 1/1; S5f 1/1)",
+  "Q1l|G|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)",
+  "Q1l|G|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/1; POSSIBLE_0/1 (external supplies 0/1; low corner 0/1; high corner 0/1; S5f 0/1)"
+ },
+ "part_a": {
+  "robust_in_every_dataset": {
+   "C|shared": {
+    "every_dataset": [],
+    "breast_cancer_synthetic_digits": []
+   },
+   "C|per_feature_column": {
+    "every_dataset": [],
+    "breast_cancer_synthetic_digits": []
+   },
+   "G|shared": {
+    "every_dataset": [],
+    "breast_cancer_synthetic_digits": []
+   },
+   "G|per_feature_column": {
+    "every_dataset": [],
+    "breast_cancer_synthetic_digits": []
+   }
+  },
+  "against_s5h": {
+   "transitions": {
+    "C|per_feature_column|not_possible>not_possible": 5,
+    "C|shared|not_possible>not_possible": 1,
+    "C|shared|possible>possible": 3,
+    "C|shared|robust>robust": 1,
+    "G|per_feature_column|not_possible>not_possible": 4,
+    "G|per_feature_column|possible>not_possible": 1,
+    "G|shared|possible>possible": 3,
+    "G|shared|robust>robust": 2
+   },
+   "changed": [
+    {
+     "case": [
+      "G",
+      "W15|linear|0.2",
+      "synthetic",
+      "per_feature_column"
+     ],
+     "s5h": "possible",
+     "final": "not_possible"
+    }
+   ],
+   "n_changed": 1,
+   "n_compared": 20
+  },
+  "nearest_to_boundary": [
+   {
+    "case": [
+     "G",
+     "W15|linear|0.2",
+     "iris",
+     "shared"
+    ],
+    "worst_um2": 31425.122559999993,
+    "robust": false
+   },
+   {
+    "case": [
+     "C",
+     "W15|linear|0.2",
+     "iris",
+     "shared"
+    ],
+    "worst_um2": 36888.58336,
+    "robust": false
+   },
+   {
+    "case": [
+     "G",
+     "W15|linear|0.2",
+     "wine",
+     "shared"
+    ],
+    "worst_um2": 37824.75567999998,
+    "robust": false
+   },
+   {
+    "case": [
+     "G",
+     "W15|linear|0.2",
+     "breast_cancer",
+     "shared"
+    ],
+    "worst_um2": 43018.67359999997,
+    "robust": false
+   },
+   {
+    "case": [
+     "G",
+     "W15|linear|0.2",
+     "iris",
+     "per_feature_column"
+    ],
+    "worst_um2": 57166.55747999999,
+    "robust": false
+   },
+   {
+    "case": [
+     "C",
+     "W15|linear|0.2",
+     "synthetic",
+     "shared"
+    ],
+    "worst_um2": 57755.134933333364,
+    "robust": false
+   },
+   {
+    "case": [
+     "C",
+     "W15|linear|0.2",
+     "wine",
+     "shared"
+    ],
+    "worst_um2": 58070.635879999994,
+    "robust": false
+   },
+   {
+    "case": [
+     "C",
+     "W15|linear|0.2",
+     "iris",
+     "per_feature_column"
+    ],
+    "worst_um2": 62796.84227999999,
+    "robust": false
+   },
+   {
+    "case": [
+     "C",
+     "W15|linear|0.2",
+     "digits",
+     "shared"
+    ],
+    "worst_um2": -90568.03498666653,
+    "robust": true
+   },
+   {
+    "case": [
+     "C",
+     "W15|linear|0.2",
+     "breast_cancer",
+     "shared"
+    ],
+    "worst_um2": 112011.1236,
+    "robust": false
+   }
+  ]
+ },
+ "part_b": {
+  "final": {
+   "summary": {
+    "distinct_pairs": 4,
+    "r_cell": {
+     "n": 4,
+     "min": 0.48708428155068473,
+     "q1": 0.606405705357654,
+     "median": 0.8272619129927246,
+     "q3": 1.1284910282583838,
+     "max": 1.4889311749571186
+    },
+    "delay_worst_ratio": {
+     "n": 4,
+     "min": 0.7221879072322235,
+     "q1": 0.8460325204816735,
+     "median": 0.9368331399161411,
+     "q3": 0.9872999788963919,
+     "max": 0.9901432507831913
+    },
+    "pairs_r_cell_le_0.80": 2,
+    "by_scenario": {
+     "C": {
+      "distinct_pairs": 2,
+      "r_cell": {
+       "n": 2,
+       "min": 0.6461795132933105,
+       "q1": 0.8568674287092625,
+       "median": 1.0675553441252146,
+       "q3": 1.2782432595411666,
+       "max": 1.4889311749571186
+      },
+      "delay_worst_ratio": {
+       "n": 2,
+       "min": 0.7221879072322235,
+       "q1": 0.7882289858243656,
+       "median": 0.8542700644165078,
+       "q3": 0.9203111430086499,
+       "max": 0.9863522216007921
+      },
+      "pairs_r_cell_le_0.80": 1
+     },
+     "G": {
+      "distinct_pairs": 2,
+      "r_cell": {
+       "n": 2,
+       "min": 0.48708428155068473,
+       "q1": 0.6173992893360483,
+       "median": 0.7477142971214117,
+       "q3": 0.8780293049067752,
+       "max": 1.0083443126921388
+      },
+      "delay_worst_ratio": {
+       "n": 2,
+       "min": 0.8873140582314902,
+       "q1": 0.9130213563694155,
+       "median": 0.9387286545073408,
+       "q3": 0.964435952645266,
+       "max": 0.9901432507831913
+      },
+      "pairs_r_cell_le_0.80": 1
+     }
+    }
+   },
+   "cases": [
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "iris",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571186,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "iris",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571186,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "wine",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|dac_remap|0.3|2|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.6461795132933105,
+     "r_eff": 1.3816051872997313,
+     "delay_worst_ratio": 0.7221879072322235,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "wine",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571186,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "breast_cancer",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|dac_remap|0.3|2|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.6461795132933105,
+     "r_eff": 0.8356319294522979,
+     "delay_worst_ratio": 0.7221879072322235,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "breast_cancer",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571184,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "digits",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|dac_remap|0.3|2|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.6461795132933105,
+     "r_eff": 0.6729171459984729,
+     "delay_worst_ratio": 0.7221879072322235,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "digits",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571186,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "synthetic",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|dac_remap|0.3|2|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.6461795132933105,
+     "r_eff": 0.7182178009062122,
+     "delay_worst_ratio": 0.7221879072322235,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "synthetic",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571188,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "iris",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "iris",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "wine",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.48708428155068473,
+     "r_eff": 0.9739947165733324,
+     "delay_worst_ratio": 0.8873140582314902,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "wine",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "breast_cancer",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.48708428155068473,
+     "r_eff": 0.6125168869498522,
+     "delay_worst_ratio": 0.8873140582314902,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "breast_cancer",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921385,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "digits",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.48708428155068473,
+     "r_eff": 0.5047867263144403,
+     "delay_worst_ratio": 0.8873140582314902,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "digits",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "synthetic",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.48708428155068473,
+     "r_eff": 0.5347793718904033,
+     "delay_worst_ratio": 0.8873140582314902,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "synthetic",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    }
+   ],
+   "labels_q1f_q2f": {
+    "Q1f|C|shared|iris": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|shared|iris": "CELL_ADVANTAGE_22/24",
+    "Q1f|C|shared|wine": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|shared|wine": "CELL_ADVANTAGE_23/24",
+    "Q1f|C|shared|breast_cancer": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|shared|breast_cancer": "CELL_ADVANTAGE_23/24",
+    "Q1f|C|shared|digits": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|shared|digits": "CELL_ADVANTAGE_23/24",
+    "Q1f|C|shared|synthetic": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|shared|synthetic": "CELL_ADVANTAGE_23/24",
+    "Q1f|C|per_feature_column|iris": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|per_feature_column|iris": "CELL_ADVANTAGE_22/24",
+    "Q1f|C|per_feature_column|wine": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|per_feature_column|wine": "CELL_ADVANTAGE_22/24",
+    "Q1f|C|per_feature_column|breast_cancer": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|per_feature_column|breast_cancer": "CELL_ADVANTAGE_22/24",
+    "Q1f|C|per_feature_column|digits": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|per_feature_column|digits": "CELL_ADVANTAGE_22/24",
+    "Q1f|C|per_feature_column|synthetic": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|per_feature_column|synthetic": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|shared|iris": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|shared|iris": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|shared|wine": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|shared|wine": "CELL_ADVANTAGE_24/24",
+    "Q1f|G|shared|breast_cancer": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|shared|breast_cancer": "CELL_ADVANTAGE_24/24",
+    "Q1f|G|shared|digits": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|shared|digits": "CELL_ADVANTAGE_24/24",
+    "Q1f|G|shared|synthetic": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|shared|synthetic": "CELL_ADVANTAGE_24/24",
+    "Q1f|G|per_feature_column|iris": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|per_feature_column|iris": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|per_feature_column|wine": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|per_feature_column|wine": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|per_feature_column|breast_cancer": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|per_feature_column|breast_cancer": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|per_feature_column|digits": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|per_feature_column|digits": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|per_feature_column|synthetic": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|per_feature_column|synthetic": "CELL_ADVANTAGE_22/24"
+   },
+   "pairs": [
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|dac_remap|0.3|2|INV_S|0.84|2",
+     "r_cell": 0.6461795132933105,
+     "delay_worst_ratio": 0.7221879072322235
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "U_node": "supply",
+     "M_node": "supply",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "r_cell": 1.4889311749571186,
+     "delay_worst_ratio": 0.9863522216007921
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+     "r_cell": 0.48708428155068473,
+     "delay_worst_ratio": 0.8873140582314902
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "U_node": "supply",
+     "M_node": "supply",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "r_cell": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913
+    }
+   ]
+  },
+  "s5f": {
+   "summary": {
+    "distinct_pairs": 4,
+    "r_cell": {
+     "n": 4,
+     "min": 0.44243488907520523,
+     "q1": 0.5952433572387842,
+     "median": 0.8272619129927246,
+     "q3": 1.1284910282583838,
+     "max": 1.4889311749571186
+    },
+    "delay_worst_ratio": {
+     "n": 4,
+     "min": 0.5769262394559629,
+     "q1": 0.6858724902881583,
+     "median": 0.8542700644165078,
+     "q3": 0.9872999788963919,
+     "max": 0.9901432507831913
+    },
+    "pairs_r_cell_le_0.80": 2,
+    "by_scenario": {
+     "C": {
+      "distinct_pairs": 2,
+      "r_cell": {
+       "n": 2,
+       "min": 0.6461795132933105,
+       "q1": 0.8568674287092625,
+       "median": 1.0675553441252146,
+       "q3": 1.2782432595411666,
+       "max": 1.4889311749571186
+      },
+      "delay_worst_ratio": {
+       "n": 2,
+       "min": 0.7221879072322235,
+       "q1": 0.7882289858243656,
+       "median": 0.8542700644165078,
+       "q3": 0.9203111430086499,
+       "max": 0.9863522216007921
+      },
+      "pairs_r_cell_le_0.80": 1
+     },
+     "G": {
+      "distinct_pairs": 2,
+      "r_cell": {
+       "n": 2,
+       "min": 0.44243488907520523,
+       "q1": 0.5839122449794386,
+       "median": 0.725389600883672,
+       "q3": 0.8668669567879054,
+       "max": 1.0083443126921388
+      },
+      "delay_worst_ratio": {
+       "n": 2,
+       "min": 0.5769262394559629,
+       "q1": 0.68023049228777,
+       "median": 0.7835347451195771,
+       "q3": 0.8868389979513842,
+       "max": 0.9901432507831913
+      },
+      "pairs_r_cell_le_0.80": 1
+     }
+    }
+   },
+   "cases": [
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "iris",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571186,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "iris",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571186,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "wine",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|dac_remap|0.3|2|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.6461795132933105,
+     "r_eff": 1.3816051872997313,
+     "delay_worst_ratio": 0.7221879072322235,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "wine",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571186,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "breast_cancer",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|dac_remap|0.3|2|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.6461795132933105,
+     "r_eff": 0.8356319294522979,
+     "delay_worst_ratio": 0.7221879072322235,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "breast_cancer",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571184,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "digits",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|dac_remap|0.3|2|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.6461795132933105,
+     "r_eff": 0.6729171459984729,
+     "delay_worst_ratio": 0.7221879072322235,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "digits",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571186,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "synthetic",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|dac_remap|0.3|2|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.6461795132933105,
+     "r_eff": 0.7182178009062122,
+     "delay_worst_ratio": 0.7221879072322235,
+     "delay_pass": true
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "dataset": "synthetic",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.4889311749571186,
+     "r_eff": 1.4889311749571188,
+     "delay_worst_ratio": 0.9863522216007921,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "iris",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "iris",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "wine",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|dac_remap|0.3|4|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.44243488907520523,
+     "r_eff": 0.929345324097853,
+     "delay_worst_ratio": 0.5769262394559629,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "wine",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "breast_cancer",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|dac_remap|0.3|4|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.44243488907520523,
+     "r_eff": 0.5678674944743728,
+     "delay_worst_ratio": 0.5769262394559629,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "breast_cancer",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921385,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "digits",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|dac_remap|0.3|4|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.44243488907520523,
+     "r_eff": 0.4601373338389608,
+     "delay_worst_ratio": 0.5769262394559629,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "digits",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "synthetic",
+     "bound": "shared",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|dac_remap|0.3|4|INV_S|0.84|2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "r_cell": 0.44243488907520523,
+     "r_eff": 0.4901299794149237,
+     "delay_worst_ratio": 0.5769262394559629,
+     "delay_pass": true
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "dataset": "synthetic",
+     "bound": "per_feature_column",
+     "status": "chosen",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "U_node": "supply",
+     "M_node": "supply",
+     "r_cell": 1.0083443126921388,
+     "r_eff": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913,
+     "delay_pass": true
+    }
+   ],
+   "labels_q1f_q2f": {
+    "Q1f|C|shared|iris": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|shared|iris": "CELL_ADVANTAGE_22/24",
+    "Q1f|C|shared|wine": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|shared|wine": "CELL_ADVANTAGE_23/24",
+    "Q1f|C|shared|breast_cancer": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|shared|breast_cancer": "CELL_ADVANTAGE_23/24",
+    "Q1f|C|shared|digits": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|shared|digits": "CELL_ADVANTAGE_23/24",
+    "Q1f|C|shared|synthetic": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|shared|synthetic": "CELL_ADVANTAGE_23/24",
+    "Q1f|C|per_feature_column|iris": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|per_feature_column|iris": "CELL_ADVANTAGE_22/24",
+    "Q1f|C|per_feature_column|wine": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|per_feature_column|wine": "CELL_ADVANTAGE_22/24",
+    "Q1f|C|per_feature_column|breast_cancer": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|per_feature_column|breast_cancer": "CELL_ADVANTAGE_22/24",
+    "Q1f|C|per_feature_column|digits": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|per_feature_column|digits": "CELL_ADVANTAGE_22/24",
+    "Q1f|C|per_feature_column|synthetic": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|C|per_feature_column|synthetic": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|shared|iris": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|shared|iris": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|shared|wine": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|shared|wine": "CELL_ADVANTAGE_24/24",
+    "Q1f|G|shared|breast_cancer": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|shared|breast_cancer": "CELL_ADVANTAGE_24/24",
+    "Q1f|G|shared|digits": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|shared|digits": "CELL_ADVANTAGE_24/24",
+    "Q1f|G|shared|synthetic": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|shared|synthetic": "CELL_ADVANTAGE_24/24",
+    "Q1f|G|per_feature_column|iris": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|per_feature_column|iris": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|per_feature_column|wine": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|per_feature_column|wine": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|per_feature_column|breast_cancer": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|per_feature_column|breast_cancer": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|per_feature_column|digits": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|per_feature_column|digits": "CELL_ADVANTAGE_22/24",
+    "Q1f|G|per_feature_column|synthetic": "CO_DESIGN_EXISTS_24/24; DELAY_SAFE_24/24",
+    "Q2f|G|per_feature_column|synthetic": "CELL_ADVANTAGE_22/24"
+   },
+   "pairs": [
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|dac_remap|0.3|2|INV_S|0.84|2",
+     "r_cell": 0.6461795132933105,
+     "delay_worst_ratio": 0.7221879072322235
+    },
+    {
+     "scenario": "C",
+     "group": "W15|linear|0.2",
+     "U_node": "supply",
+     "M_node": "supply",
+     "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "M": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "r_cell": 1.4889311749571186,
+     "delay_worst_ratio": 0.9863522216007921
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "U_node": "supply",
+     "M_node": "dac_remap",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|dac_remap|0.3|4|INV_S|0.84|2",
+     "r_cell": 0.44243488907520523,
+     "delay_worst_ratio": 0.5769262394559629
+    },
+    {
+     "scenario": "G",
+     "group": "W15|linear|0.2",
+     "U_node": "supply",
+     "M_node": "supply",
+     "U": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "M": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "r_cell": 1.0083443126921388,
+     "delay_worst_ratio": 0.9901432507831913
+    }
+   ]
+  },
+  "changed_cases_vs_s5f": {
+   "n": 4,
+   "of": 20,
+   "cases": [
+    {
+     "case": [
+      "G",
+      "W15|linear|0.2",
+      "wine",
+      "shared"
+     ],
+     "s5f": [
+      "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+      "M|dac_remap|0.3|4|INV_S|0.84|2",
+      0.44243488907520523
+     ],
+     "final": [
+      "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+      "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+      0.48708428155068473
+     ]
+    },
+    {
+     "case": [
+      "G",
+      "W15|linear|0.2",
+      "breast_cancer",
+      "shared"
+     ],
+     "s5f": [
+      "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+      "M|dac_remap|0.3|4|INV_S|0.84|2",
+      0.44243488907520523
+     ],
+     "final": [
+      "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+      "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+      0.48708428155068473
+     ]
+    },
+    {
+     "case": [
+      "G",
+      "W15|linear|0.2",
+      "digits",
+      "shared"
+     ],
+     "s5f": [
+      "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+      "M|dac_remap|0.3|4|INV_S|0.84|2",
+      0.44243488907520523
+     ],
+     "final": [
+      "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+      "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+      0.48708428155068473
+     ]
+    },
+    {
+     "case": [
+      "G",
+      "W15|linear|0.2",
+      "synthetic",
+      "shared"
+     ],
+     "s5f": [
+      "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+      "M|dac_remap|0.3|4|INV_S|0.84|2",
+      0.44243488907520523
+     ],
+     "final": [
+      "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+      "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+      0.48708428155068473
+     ]
+    }
+   ]
+  },
+  "label_changes_q1f_q2f": {}
+ },
+ "end_jst": "2026-12-11T16:18:47+09:00"
+}
