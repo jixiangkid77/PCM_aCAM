@@ -1,0 +1,79 @@
+[2026-12-10 22:42:54] R4a independent check, run s5a: pair p00 (U f000, M f005), conditions ['tt27', 'ss27_m40_v162', 'ff27_85_v198'], a(1y) = 0.4969457103
+[2026-12-10 22:43:01]   ngspice divider curves f000 tt 27C: 4.3 s
+[2026-12-10 22:43:03]   ngspice ML precharge f000 tt27: 0.6 s
+[2026-12-10 22:43:07]   ngspice ML sense f000 tt27 window 2e-05 s: 1.9 s
+[2026-12-10 22:43:11]   ngspice ML sense f000 tt27 window 6.19e-07 s: 1.5 s
+[2026-12-10 22:43:11] f000 tt27 ml: t_s 4.12584e-07 (stored 4.12584e-07), C_cell 4.1988e-15 (stored 4.19882893960759e-15)
+[2026-12-10 22:43:15]   ngspice DC f000 tt27 a1 (318 copies): 2.4 s
+[2026-12-10 22:43:28]   ngspice settle f000 tt27 a1 stop 1.2e-06 s: 10.4 s
+[2026-12-10 22:43:28] f000 tt27 a1: P_mean 3.66874e-06 (stored 3.66875e-06), leak 2.07028e-07 (stored 2.07027e-07), settle max lo/up 3.3561e-08 / 2.05205e-07 s; job PASS
+[2026-12-10 22:43:32]   ngspice DC f000 tt27 a1y (318 copies): 2.8 s
+[2026-12-10 22:43:45]   ngspice settle f000 tt27 a1y stop 1.2e-06 s: 10.8 s
+[2026-12-10 22:43:45] f000 tt27 a1y: P_mean 1.9962e-06 (stored 1.99621e-06), leak 2.07208e-07 (stored 2.07207e-07), settle max lo/up 6.74306e-08 / 2.85221e-07 s; job PASS
+[2026-12-10 22:43:51]   ngspice divider curves f000 ss 27C: 4.1 s
+[2026-12-10 22:43:58]   ngspice divider curves f000 ss -40C: 4.7 s
+[2026-12-10 22:44:01]   ngspice ML precharge f000 ss27_m40_v162: 0.7 s
+[2026-12-10 22:44:05]   ngspice ML sense f000 ss27_m40_v162 window 2e-05 s: 1.8 s
+[2026-12-10 22:44:08]   ngspice ML sense f000 ss27_m40_v162 window 5.77e-07 s: 1.7 s
+[2026-12-10 22:44:08] f000 ss27_m40_v162 ml: t_s 3.84539e-07 (stored 3.84539e-07), C_cell 4.35521e-15 (stored 4.3552290200206506e-15)
+[2026-12-10 22:44:13]   ngspice DC f000 ss27_m40_v162 a1 (318 copies): 2.5 s
+[2026-12-10 22:44:24]   ngspice settle f000 ss27_m40_v162 a1 stop 1.2e-06 s: 9.0 s
+[2026-12-10 22:44:24] f000 ss27_m40_v162 a1: 30 unsettled cases at 1.2e-06 s
+[2026-12-10 22:45:09]   ngspice settle f000 ss27_m40_v162 a1 stop 6e-06 s: 43.4 s
+[2026-12-10 22:45:09] f000 ss27_m40_v162 a1: P_mean 3.53123e-06 (stored 3.53124e-06), leak 1.95756e-07 (stored 1.95753e-07), settle max lo/up 3.38718e-08 / 3.92239e-06 s; job PASS
+[2026-12-10 22:45:14]   ngspice DC f000 ss27_m40_v162 a1y (318 copies): 2.8 s
+[2026-12-10 22:45:26]   ngspice settle f000 ss27_m40_v162 a1y stop 1.2e-06 s: 9.8 s
+[2026-12-10 22:45:26] f000 ss27_m40_v162 a1y: 30 unsettled cases at 1.2e-06 s
+[2026-12-10 22:46:14]   ngspice settle f000 ss27_m40_v162 a1y stop 6e-06 s: 46.4 s
+[2026-12-10 22:46:14] f000 ss27_m40_v162 a1y: P_mean 1.76124e-06 (stored 1.76125e-06), leak 1.95919e-07 (stored 1.95917e-07), settle max lo/up 6.78476e-08 / 3.97059e-06 s; job PASS
+[2026-12-10 22:46:22]   ngspice divider curves f000 ff 27C: 5.4 s
+[2026-12-10 22:46:28]   ngspice divider curves f000 ff 85C: 4.6 s
+[2026-12-10 22:46:31]   ngspice ML precharge f000 ff27_85_v198: 0.5 s
+[2026-12-10 22:46:35]   ngspice ML sense f000 ff27_85_v198 window 2e-05 s: 1.8 s
+[2026-12-10 22:46:38]   ngspice ML sense f000 ff27_85_v198 window 6.57e-07 s: 1.7 s
+[2026-12-10 22:46:38] f000 ff27_85_v198 ml: t_s 4.37723e-07 (stored 4.37723e-07), C_cell 4.05241e-15 (stored 4.0524487110675805e-15)
+[2026-12-10 22:46:43]   ngspice DC f000 ff27_85_v198 a1 (318 copies): 2.7 s
+[2026-12-10 22:46:55]   ngspice settle f000 ff27_85_v198 a1 stop 1.2e-06 s: 10.0 s
+[2026-12-10 22:46:55] f000 ff27_85_v198 a1: P_mean 4.86323e-06 (stored 4.86323e-06), leak 2.33758e-07 (stored 2.33758e-07), settle max lo/up 3.34493e-08 / 1.05795e-07 s; job PASS
+[2026-12-10 22:47:00]   ngspice DC f000 ff27_85_v198 a1y (318 copies): 2.7 s
+[2026-12-10 22:47:11]   ngspice settle f000 ff27_85_v198 a1y stop 1.2e-06 s: 8.7 s
+[2026-12-10 22:47:11] f000 ff27_85_v198 a1y: P_mean 3.31528e-06 (stored 3.31528e-06), leak 2.33992e-07 (stored 2.33992e-07), settle max lo/up 6.7899e-08 / 1.84174e-07 s; job PASS
+[2026-12-10 22:47:18]   ngspice divider curves f005 tt 27C: 5.1 s
+[2026-12-10 22:47:21]   ngspice ML precharge f005 tt27: 0.9 s
+[2026-12-10 22:47:25]   ngspice ML sense f005 tt27 window 2e-05 s: 2.0 s
+[2026-12-10 22:47:28]   ngspice ML sense f005 tt27 window 5.72e-07 s: 1.8 s
+[2026-12-10 22:47:28] f005 tt27 ml: t_s 3.81396e-07 (stored 3.81396e-07), C_cell 3.69563e-15 (stored 3.6956491497473375e-15)
+[2026-12-10 22:47:34]   ngspice DC f005 tt27 a1 (318 copies): 3.3 s
+[2026-12-10 22:47:51]   ngspice settle f005 tt27 a1 stop 1.2e-06 s: 14.7 s
+[2026-12-10 22:47:51] f005 tt27 a1: P_mean 2.75704e-06 (stored 2.75704e-06), leak 2.23403e-07 (stored 2.23403e-07), settle max lo/up 1.5072e-07 / 3.17291e-07 s; job PASS
+[2026-12-10 22:47:56]   ngspice DC f005 tt27 a1y (318 copies): 3.3 s
+[2026-12-10 22:48:12]   ngspice settle f005 tt27 a1y stop 1.2e-06 s: 13.8 s
+[2026-12-10 22:48:12] f005 tt27 a1y: P_mean 1.57786e-06 (stored 1.57786e-06), leak 2.23102e-07 (stored 2.23102e-07), settle max lo/up 2.85096e-07 / 4.87702e-07 s; job PASS
+[2026-12-10 22:48:18]   ngspice divider curves f005 ss 27C: 4.7 s
+[2026-12-10 22:48:25]   ngspice divider curves f005 ss -40C: 4.7 s
+[2026-12-10 22:48:28]   ngspice ML precharge f005 ss27_m40_v162: 0.9 s
+[2026-12-10 22:48:32]   ngspice ML sense f005 ss27_m40_v162 window 2e-05 s: 2.2 s
+[2026-12-10 22:48:36]   ngspice ML sense f005 ss27_m40_v162 window 5.23e-07 s: 1.9 s
+[2026-12-10 22:48:36] f005 ss27_m40_v162 ml: t_s 3.48768e-07 (stored 3.48768e-07), C_cell 3.75689e-15 (stored 3.756905635666522e-15)
+[2026-12-10 22:48:41]   ngspice DC f005 ss27_m40_v162 a1 (318 copies): 3.4 s
+[2026-12-10 22:48:55]   ngspice settle f005 ss27_m40_v162 a1 stop 1.2e-06 s: 11.7 s
+[2026-12-10 22:48:55] f005 ss27_m40_v162 a1: 30 unsettled cases at 1.2e-06 s
+[2026-12-10 22:49:55]   ngspice settle f005 ss27_m40_v162 a1 stop 6e-06 s: 57.4 s
+[2026-12-10 22:49:55] f005 ss27_m40_v162 a1: P_mean 2.55462e-06 (stored 2.55462e-06), leak 2.15448e-07 (stored 2.15448e-07), settle max lo/up 1.9998e-08 / 3.38975e-06 s; job PASS
+[2026-12-10 22:50:00]   ngspice DC f005 ss27_m40_v162 a1y (318 copies): 3.5 s
+[2026-12-10 22:50:16]   ngspice settle f005 ss27_m40_v162 a1y stop 1.2e-06 s: 13.6 s
+[2026-12-10 22:50:16] f005 ss27_m40_v162 a1y: 30 unsettled cases at 1.2e-06 s
+[2026-12-10 22:51:18]   ngspice settle f005 ss27_m40_v162 a1y stop 6e-06 s: 59.9 s
+[2026-12-10 22:51:18] f005 ss27_m40_v162 a1y: P_mean 1.28346e-06 (stored 1.28346e-06), leak 2.15413e-07 (stored 2.15412e-07), settle max lo/up 4.12459e-08 / 3.42156e-06 s; job PASS
+[2026-12-10 22:51:26]   ngspice divider curves f005 ff 27C: 6.7 s
+[2026-12-10 22:51:35]   ngspice divider curves f005 ff 85C: 6.4 s
+[2026-12-10 22:51:37]   ngspice ML precharge f005 ff27_85_v198: 0.8 s
+[2026-12-10 22:51:41]   ngspice ML sense f005 ff27_85_v198 window 2e-05 s: 1.8 s
+[2026-12-10 22:51:45]   ngspice ML sense f005 ff27_85_v198 window 6.2e-07 s: 2.1 s
+[2026-12-10 22:51:45] f005 ff27_85_v198 ml: t_s 4.1308e-07 (stored 4.1308e-07), C_cell 3.63151e-15 (stored 3.631528927756221e-15)
+[2026-12-10 22:51:51]   ngspice DC f005 ff27_85_v198 a1 (318 copies): 4.1 s
+[2026-12-10 22:52:07]   ngspice settle f005 ff27_85_v198 a1 stop 1.2e-06 s: 13.3 s
+[2026-12-10 22:52:07] f005 ff27_85_v198 a1: P_mean 3.97148e-06 (stored 3.97148e-06), leak 2.31965e-07 (stored 2.31965e-07), settle max lo/up 1.44897e-07 / 2.12914e-07 s; job PASS
+[2026-12-10 22:52:12]   ngspice DC f005 ff27_85_v198 a1y (318 copies): 3.4 s
+[2026-12-10 22:52:26]   ngspice settle f005 ff27_85_v198 a1y stop 1.2e-06 s: 11.9 s
+[2026-12-10 22:52:26] f005 ff27_85_v198 a1y: P_mean 2.90527e-06 (stored 2.90527e-06), leak 2.30034e-07 (stored 2.30034e-07), settle max lo/up 2.73632e-07 / 3.82371e-07 s; job PASS

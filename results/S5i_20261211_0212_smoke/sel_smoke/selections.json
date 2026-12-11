@@ -1,0 +1,401 @@
+{
+ "status": "decided",
+ "rounds": 1,
+ "n_e2_rows_new": 0,
+ "n_mc_new": 0,
+ "n_delay_new": 4,
+ "n_layouts_new": 4,
+ "n_exact_rows": 38,
+ "n_edl_rows": 136,
+ "e2_conflicts": [],
+ "selections": [
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "U": {
+    "dac_remap": {
+     "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+     "family": "U",
+     "area": 26.09088228,
+     "e2_wc": 1433.93695441853,
+     "e_over_limit": 0.9238134730598265,
+     "clip_model_max": 0.03335718655786918,
+     "mc": {},
+     "limit_lsb": 0.22000000000000003,
+     "range_over_limit": 0.9238134730598265,
+     "range_pair": [
+      "ff27_v162",
+      "ff85_v162"
+     ],
+     "range_a": 0.49694569483461226,
+     "L_lsb": 0.22000000000000003,
+     "budget_over_L": 0.9529409841016625,
+     "budget_pair": "ff27_v162>ff85_v162",
+     "budget_exact": false,
+     "budget_all_exact": false,
+     "rejected_before": []
+    },
+    "supply": {
+     "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "family": "U",
+     "area": 21.245464589999997,
+     "e2_wc": 3043.3946409240702,
+     "e_over_limit": 0.9657220653828797,
+     "clip_model_max": 0.042990577960363784,
+     "mc": {},
+     "limit_lsb": 0.20020000000000004,
+     "range_over_limit": 0.9657220653828797,
+     "range_pair": [
+      "sf27_v198",
+      "sfm40_v198"
+     ],
+     "range_a": 0.49694569483461226,
+     "L_lsb": 0.22000000000000003,
+     "budget_over_L": 0.9954841192720902,
+     "budget_pair": "sf27_v198>sfm40_v198",
+     "budget_exact": false,
+     "budget_all_exact": false,
+     "rejected_before": []
+    }
+   },
+   "M": {
+    "dac_remap>dac_remap": {
+     "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+     "family": "M",
+     "area": 14.144973580000002,
+     "e2_wc": 1124.1590656995093,
+     "e_over_limit": 0.9095874846495328,
+     "clip_model_max": 0.025419892655634307,
+     "mc": {},
+     "limit_lsb": 0.2,
+     "range_over_limit": 0.9095874846495328,
+     "range_pair": [
+      "sf27_v198",
+      "sf85_v198"
+     ],
+     "range_a": 0.49694569483461226,
+     "L_lsb": 0.2,
+     "budget_over_L": 0.943652122816823,
+     "budget_pair": "sf27_v198>sf85_v198",
+     "budget_exact": false,
+     "budget_all_exact": false,
+     "delay": {
+      "pass": true,
+      "worst": {
+       "settle_max_s": 0.6721484822870789,
+       "t_search_s": 0.7627489231463715,
+       "e_search_j": 0.6407985386078537
+      },
+      "failing": []
+     },
+     "rejected_before": []
+    },
+    "dac_remap>supply": {
+     "status": "none",
+     "rejected": []
+    },
+    "supply>dac_remap": {
+     "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+     "family": "M",
+     "area": 11.7931068,
+     "e2_wc": 1482.757151758423,
+     "e_over_limit": 0.6808971423915176,
+     "clip_model_max": 0.0403799409433791,
+     "mc": {
+      "sf27_v198": {
+       "model": 0.0403799409433791,
+       "share": 0.039,
+       "result": "pass"
+      },
+      "sf27": {
+       "model": 0.04030814344136434,
+       "share": 0.04,
+       "result": "pass"
+      },
+      "sf27_v162": {
+       "model": 0.0402430998284059,
+       "share": 0.0405,
+       "result": "pass"
+      },
+      "ff27_v198": {
+       "model": 0.040024841620330556,
+       "share": 0.044625,
+       "result": "pass"
+      }
+     },
+     "limit_lsb": 0.2,
+     "range_over_limit": 0.6808971423915176,
+     "range_pair": [
+      "fs27_v198",
+      "fsm40_v198"
+     ],
+     "range_a": 0.49694569483461226,
+     "L_lsb": 0.2,
+     "budget_over_L": 0.7254090422350907,
+     "budget_pair": "fs27_v198>fsm40_v198",
+     "budget_exact": false,
+     "budget_all_exact": false,
+     "delay": {
+      "pass": true,
+      "worst": {
+       "settle_max_s": 0.44088645679508637,
+       "t_search_s": 0.7221879072322235,
+       "e_search_j": 0.7209866914437133
+      },
+      "failing": []
+     },
+     "rejected_before": []
+    },
+    "supply>supply": {
+     "ks": "M|supply|0.2|16|INV_Sn4|1.68|4",
+     "family": "M",
+     "area": 29.211999999999996,
+     "e2_wc": 1933.4067428122298,
+     "e_over_limit": 0.9400614639715391,
+     "clip_model_max": 0.0013300252867036533,
+     "mc": {},
+     "limit_lsb": 0.18200000000000002,
+     "range_over_limit": 0.9400614639715391,
+     "range_pair": [
+      "sf27_v198",
+      "sfm40_v198"
+     ],
+     "range_a": 0.49694569483461226,
+     "L_lsb": 0.2,
+     "budget_over_L": 0.9792721505591715,
+     "budget_pair": "sf27_v198>sfm40_v198",
+     "budget_exact": true,
+     "budget_all_exact": false,
+     "delay": {
+      "pass": true,
+      "worst": {
+       "settle_max_s": 0.9863522216009694,
+       "t_search_s": 0.9837657335994707,
+       "e_search_j": 0.632280124172316
+      },
+      "failing": []
+     },
+     "rejected_before": [
+      {
+       "ks": "M|supply|0.2|16|INV_Sn8|0.84|2",
+       "reason": "delay",
+       "worst": {
+        "settle_max_s": 1.3002948313816598,
+        "t_search_s": 1.2080468104717377,
+        "e_search_j": 0.8204738292328514
+       },
+       "failing": [
+        "settle_max_s",
+        "t_search_s"
+       ]
+      },
+      {
+       "ks": "M|supply|0.3|16|INV_Sx4|0.84|1",
+       "reason": "delay",
+       "worst": {
+        "settle_max_s": 2.037244603224249,
+        "t_search_s": 1.9827110830708583,
+        "e_search_j": 1.9795222450548962
+       },
+       "failing": [
+        "settle_max_s",
+        "t_search_s",
+        "e_search_j"
+       ]
+      },
+      {
+       "ks": "M|supply|0.2|16|INV_Sn12|0.84|2",
+       "reason": "delay",
+       "worst": {
+        "settle_max_s": 1.874124197345579,
+        "t_search_s": 1.467839934310863,
+        "e_search_j": 0.9936309312734697
+       },
+       "failing": [
+        "settle_max_s",
+        "t_search_s"
+       ]
+      },
+      {
+       "ks": "M|supply|0.2|16|INV_Sn8|1.68|2",
+       "reason": "delay",
+       "worst": {
+        "settle_max_s": 1.13828580339398,
+        "t_search_s": 1.0289531594946275,
+        "e_search_j": 0.696860419982215
+       },
+       "failing": [
+        "settle_max_s",
+        "t_search_s"
+       ]
+      },
+      {
+       "ks": "M|supply|0.2|16|INV_Sn12|1.68|2",
+       "reason": "delay",
+       "worst": {
+        "settle_max_s": 1.4347305786447053,
+        "t_search_s": 1.1791469842106175,
+        "e_search_j": 0.798622437839702
+       },
+       "failing": [
+        "settle_max_s",
+        "t_search_s"
+       ]
+      }
+     ]
+    }
+   },
+   "status": "decided"
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "U": {
+    "dac_remap": {
+     "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+     "family": "U",
+     "area": 42.73376988,
+     "e2_wc": 1161.2890831113898,
+     "e_over_limit": 0.9526027971471768,
+     "clip_model_max": 0.03700506852491248,
+     "mc": {},
+     "limit_lsb": 0.22000000000000003,
+     "range_over_limit": 0.9526027971471768,
+     "range_pair": [
+      "ffm40_v162",
+      "ff85_v162"
+     ],
+     "range_a": 0.49694569483461226,
+     "L_lsb": 0.22000000000000003,
+     "budget_over_L": 0.9813022894911266,
+     "budget_pair": "ffm40_v162>ff85_v162",
+     "budget_exact": false,
+     "budget_all_exact": false,
+     "rejected_before": []
+    },
+    "supply": {
+     "ks": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+     "family": "U",
+     "area": 34.83114266999999,
+     "e2_wc": 3051.4449964614905,
+     "e_over_limit": 0.9501489230152577,
+     "clip_model_max": 0.009675235464481744,
+     "mc": {},
+     "limit_lsb": 0.20020000000000004,
+     "range_over_limit": 0.9501489230152577,
+     "range_pair": [
+      "ff85_v162",
+      "ffm40_v162"
+     ],
+     "range_a": 0.49694569483461226,
+     "L_lsb": 0.22000000000000003,
+     "budget_over_L": 0.9803030829418077,
+     "budget_pair": "ff85_v162>ffm40_v162",
+     "budget_exact": false,
+     "budget_all_exact": false,
+     "rejected_before": []
+    }
+   },
+   "M": {
+    "dac_remap>dac_remap": {
+     "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+     "family": "M",
+     "area": 19.84745194,
+     "e2_wc": 1024.0798775005799,
+     "e_over_limit": 0.8956276682641114,
+     "clip_model_max": 0.03953701877122259,
+     "mc": {},
+     "limit_lsb": 0.2,
+     "range_over_limit": 0.8956276682641114,
+     "range_pair": [
+      "sf85_v198",
+      "sfm40_v198"
+     ],
+     "range_a": 0.49694569483461226,
+     "L_lsb": 0.2,
+     "budget_over_L": 0.9298365758745298,
+     "budget_pair": "sf85_v198>sfm40_v198",
+     "budget_exact": false,
+     "budget_all_exact": false,
+     "delay": {
+      "pass": true,
+      "worst": {
+       "settle_max_s": 0.7296313248171971,
+       "t_search_s": 0.784312358679621,
+       "e_search_j": 0.7329231582384419
+      },
+      "failing": []
+     },
+     "rejected_before": []
+    },
+    "dac_remap>supply": {
+     "status": "none",
+     "rejected": []
+    },
+    "supply>dac_remap": {
+     "ks": "M|dac_remap|0.3|4|INV_S|0.84|2",
+     "family": "M",
+     "area": 12.3762,
+     "e2_wc": 1479.5800866869358,
+     "e_over_limit": 0.9637177659787005,
+     "clip_model_max": 0.035045691097467455,
+     "mc": {},
+     "limit_lsb": 0.2,
+     "range_over_limit": 0.9637177659787005,
+     "range_pair": [
+      "ff85_v198",
+      "ffm40_v198"
+     ],
+     "range_a": 0.49694569483461226,
+     "L_lsb": 0.2,
+     "budget_over_L": 0.9957602186394804,
+     "budget_pair": "ff85_v198>ffm40_v198",
+     "budget_exact": true,
+     "budget_all_exact": true,
+     "delay": {
+      "pass": true,
+      "worst": {
+       "settle_max_s": 0.3719001663008601,
+       "t_search_s": 0.5769262394559102,
+       "e_search_j": 0.5528130748828232
+      },
+      "failing": []
+     },
+     "rejected_before": []
+    },
+    "supply>supply": {
+     "ks": "M|supply|0.2|16|INV_Sn8|1.68|4",
+     "family": "M",
+     "area": 31.405542669999996,
+     "e2_wc": 1943.213923059118,
+     "e_over_limit": 0.9021082669685487,
+     "clip_model_max": 0.0005779134207534544,
+     "mc": {},
+     "limit_lsb": 0.18200000000000002,
+     "range_over_limit": 0.9021082669685487,
+     "range_pair": [
+      "sf85_v198",
+      "sfm40_v198"
+     ],
+     "range_a": 0.49694569483461226,
+     "L_lsb": 0.2,
+     "budget_over_L": 0.9428985704461904,
+     "budget_pair": "sf85_v198>sfm40_v198",
+     "budget_exact": false,
+     "budget_all_exact": false,
+     "delay": {
+      "pass": true,
+      "worst": {
+       "settle_max_s": 0.9901432507831913,
+       "t_search_s": 0.9054698948852302,
+       "e_search_j": 0.5913057975667088
+      },
+      "failing": []
+     },
+     "rejected_before": []
+    }
+   },
+   "status": "decided"
+  }
+ ]
+}

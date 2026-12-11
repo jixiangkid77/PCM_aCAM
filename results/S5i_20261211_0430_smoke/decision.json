@@ -1,0 +1,97 @@
+{
+ "gate": {
+  "R1i": {
+   "selections_equal": true,
+   "counters": {
+    "n_e2_rows_new": [
+     0,
+     0
+    ],
+    "n_mc_new": [
+     0,
+     0
+    ],
+    "n_delay_new": [
+     4,
+     4
+    ],
+    "n_layouts_new": [
+     4,
+     4
+    ],
+    "n_exact_rows": [
+     38,
+     38
+    ],
+    "n_edl_rows": [
+     136,
+     136
+    ]
+   },
+   "pass": true
+  },
+  "R2i": {
+   "pools": 40,
+   "failed": [],
+   "pass": true
+  },
+  "R3i": {
+   "max_dev_lsb": 1.3052059433249497e-10,
+   "pass": true
+  },
+  "status": "max_rounds"
+ },
+ "labels": {},
+ "labels_if_gate_passed": {
+  "Q1i": "MODEL_HOLDS_AT_SELECTED_CELLS_80/80",
+  "Q2i": "SELECTED_CELLS_MEET_BUDGET_IN_POOLS_7/10 after 1 follow-up rounds (1 exclusions)",
+  "Q3i": "BUDGET_FORMULA_NOT_BELOW_LOOP_10/20"
+ },
+ "reported": {
+  "model_over_sys_range": [
+   0.9512971561935419,
+   1.0316591817269292
+  ],
+  "loop_over_formula_s5f_range": [
+   0.9772857543459845,
+   1.066662461996155
+  ],
+  "loop_over_formula_uniform_range": [
+   0.9780904733872278,
+   1.0671960505039348
+  ],
+  "budget_sys_over_L_last_round": [
+   0.7256251942663214,
+   0.7329171722961197,
+   0.9254901123496663,
+   0.929295194782207,
+   0.9682983838066528,
+   0.9743131005501796,
+   0.9951451656847292,
+   1.0260929465834236,
+   1.027349466477764,
+   1.0281048627481344
+  ],
+  "history": [
+   {
+    "round": 0,
+    "conditions": 10,
+    "exceeding": 1
+   },
+   {
+    "round": 1,
+    "conditions": 10,
+    "exceeding": 3
+   }
+  ],
+  "excluded": [
+   [
+    "C",
+    "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+    "e15",
+    0.2
+   ]
+  ]
+ },
+ "end_jst": "2026-12-11T04:35:59+09:00"
+}

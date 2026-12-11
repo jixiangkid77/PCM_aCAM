@@ -1,0 +1,317 @@
+{
+ "round": 0,
+ "conditions": [
+  {
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "col": "e15",
+   "L": 0.2,
+   "pair": "sf27_v198>sf85_v198",
+   "model_lower_over_L": 0.9444218207188427,
+   "group_read": "linear",
+   "enc": "W15",
+   "slots": [
+    "W15|linear|0.2 M dac_remap>dac_remap"
+   ]
+  },
+  {
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+   "col": "e15",
+   "L": 0.2,
+   "pair": "fs27_v198>fsm40_v198",
+   "model_lower_over_L": 0.7264100254743383,
+   "group_read": "linear",
+   "enc": "W15",
+   "slots": [
+    "W15|linear|0.2 M supply>dac_remap"
+   ]
+  },
+  {
+   "scenario": "C",
+   "ks": "M|supply|0.2|16|INV_Sn4|1.68|4",
+   "col": "e15",
+   "L": 0.2,
+   "pair": "sf27_v198>sfm40_v198",
+   "model_lower_over_L": 0.9800138730722039,
+   "group_read": "linear",
+   "enc": "W15",
+   "slots": [
+    "W15|linear|0.2 M supply>supply"
+   ]
+  },
+  {
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "col": "e15",
+   "L": 0.22000000000000003,
+   "pair": "ff27_v162>ff85_v162",
+   "model_lower_over_L": 0.9535709461754269,
+   "group_read": "linear",
+   "enc": "W15",
+   "slots": [
+    "W15|linear|0.2 U dac_remap"
+   ]
+  },
+  {
+   "scenario": "C",
+   "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+   "col": "e15",
+   "L": 0.22000000000000003,
+   "pair": "sf27_v198>sfm40_v198",
+   "model_lower_over_L": 0.9960871758697544,
+   "group_read": "linear",
+   "enc": "W15",
+   "slots": [
+    "W15|linear|0.2 U supply"
+   ]
+  },
+  {
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "col": "e15",
+   "L": 0.2,
+   "pair": "sf85_v198>sfm40_v198",
+   "model_lower_over_L": 0.9306177004480773,
+   "group_read": "linear",
+   "enc": "W15",
+   "slots": [
+    "W15|linear|0.2 M dac_remap>dac_remap"
+   ]
+  },
+  {
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|4|INV_S|0.84|2",
+   "col": "e15",
+   "L": 0.2,
+   "pair": "ff85_v198>ffm40_v198",
+   "model_lower_over_L": 0.9964896685757172,
+   "group_read": "linear",
+   "enc": "W15",
+   "slots": [
+    "W15|linear|0.2 M supply>dac_remap"
+   ]
+  },
+  {
+   "scenario": "G",
+   "ks": "M|supply|0.2|16|INV_Sn8|1.68|4",
+   "col": "e15",
+   "L": 0.2,
+   "pair": "sf85_v198>sfm40_v198",
+   "model_lower_over_L": 0.9436688829789116,
+   "group_read": "linear",
+   "enc": "W15",
+   "slots": [
+    "W15|linear|0.2 M supply>supply"
+   ]
+  },
+  {
+   "scenario": "G",
+   "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+   "col": "e15",
+   "L": 0.22000000000000003,
+   "pair": "ffm40_v162>ff85_v162",
+   "model_lower_over_L": 0.9819140561015413,
+   "group_read": "linear",
+   "enc": "W15",
+   "slots": [
+    "W15|linear|0.2 U dac_remap"
+   ]
+  },
+  {
+   "scenario": "G",
+   "ks": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+   "col": "e15",
+   "L": 0.22000000000000003,
+   "pair": "ff85_v162>ffm40_v162",
+   "model_lower_over_L": 0.9809154727266087,
+   "group_read": "linear",
+   "enc": "W15",
+   "slots": [
+    "W15|linear|0.2 U supply"
+   ]
+  }
+ ],
+ "pools": {
+  "k48_INV_Sn2_2.9098x1.0392@ff27_v162": {
+   "hw": [
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "tag": "ff27_v162"
+  },
+  "k48_INV_Sn2_2.9098x1.0392@ff85_v162": {
+   "hw": [
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "tag": "ff85_v162"
+  },
+  "k24_INV_Sn8_2.0576x0.7348@sf27_v198": {
+   "hw": [
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "tag": "sf27_v198"
+  },
+  "k24_INV_Sn8_2.0576x0.7348@sfm40_v198": {
+   "hw": [
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "tag": "sfm40_v198"
+  },
+  "k8_INV_Sn2_0.84x2@sf27_v198": {
+   "hw": [
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "sf27_v198"
+  },
+  "k8_INV_Sn2_0.84x2@sf85_v198": {
+   "hw": [
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "sf85_v198"
+  },
+  "k2_INV_S_0.84x2@fs27_v198": {
+   "hw": [
+    2.0,
+    "INV_S",
+    0.84,
+    2.0
+   ],
+   "tag": "fs27_v198"
+  },
+  "k2_INV_S_0.84x2@fsm40_v198": {
+   "hw": [
+    2.0,
+    "INV_S",
+    0.84,
+    2.0
+   ],
+   "tag": "fsm40_v198"
+  },
+  "k16_INV_Sn4_1.68x4@sf27_v198": {
+   "hw": [
+    16.0,
+    "INV_Sn4",
+    1.68,
+    4.0
+   ],
+   "tag": "sf27_v198"
+  },
+  "k16_INV_Sn4_1.68x4@sfm40_v198": {
+   "hw": [
+    16.0,
+    "INV_Sn4",
+    1.68,
+    4.0
+   ],
+   "tag": "sfm40_v198"
+  },
+  "k96_INV_Sn4_4.1151x1.4697@ffm40_v162": {
+   "hw": [
+    96.0,
+    "INV_Sn4",
+    4.1151,
+    1.4697
+   ],
+   "tag": "ffm40_v162"
+  },
+  "k96_INV_Sn4_4.1151x1.4697@ff85_v162": {
+   "hw": [
+    96.0,
+    "INV_Sn4",
+    4.1151,
+    1.4697
+   ],
+   "tag": "ff85_v162"
+  },
+  "k64_INV_Sn8_3.36x1.2@ff85_v162": {
+   "hw": [
+    64.0,
+    "INV_Sn8",
+    3.36,
+    1.2
+   ],
+   "tag": "ff85_v162"
+  },
+  "k64_INV_Sn8_3.36x1.2@ffm40_v162": {
+   "hw": [
+    64.0,
+    "INV_Sn8",
+    3.36,
+    1.2
+   ],
+   "tag": "ffm40_v162"
+  },
+  "k8_INV_Sn4_0.84x4@sf85_v198": {
+   "hw": [
+    8.0,
+    "INV_Sn4",
+    0.84,
+    4.0
+   ],
+   "tag": "sf85_v198"
+  },
+  "k8_INV_Sn4_0.84x4@sfm40_v198": {
+   "hw": [
+    8.0,
+    "INV_Sn4",
+    0.84,
+    4.0
+   ],
+   "tag": "sfm40_v198"
+  },
+  "k4_INV_S_0.84x2@ff85_v198": {
+   "hw": [
+    4.0,
+    "INV_S",
+    0.84,
+    2.0
+   ],
+   "tag": "ff85_v198"
+  },
+  "k4_INV_S_0.84x2@ffm40_v198": {
+   "hw": [
+    4.0,
+    "INV_S",
+    0.84,
+    2.0
+   ],
+   "tag": "ffm40_v198"
+  },
+  "k16_INV_Sn8_1.68x4@sf85_v198": {
+   "hw": [
+    16.0,
+    "INV_Sn8",
+    1.68,
+    4.0
+   ],
+   "tag": "sf85_v198"
+  },
+  "k16_INV_Sn8_1.68x4@sfm40_v198": {
+   "hw": [
+    16.0,
+    "INV_Sn8",
+    1.68,
+    4.0
+   ],
+   "tag": "sfm40_v198"
+  }
+ }
+}

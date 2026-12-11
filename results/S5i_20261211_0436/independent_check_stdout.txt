@@ -1,0 +1,102 @@
+S5i independent check (R4i) of results/S5i_20261211_0436
+  rounds 3, distinct conditions 216, rows 513, drift points 2052, pool files 126, 2000 instances, 852 pool evaluations
+  R4i: 27574 values compared, 0 differ
+    ok   config_used.json: staleness r: 1, largest deviation 0
+    ok   terms_s5f.json equals terms.json of the S5f run: 1
+    ok   terms.json: keys: 1
+    ok   terms.json: entries other than the replica value: 7
+    ok   terms.json: staleness r: 1, largest deviation 0
+    ok   drift factor of a named point: 3, largest deviation 0
+    ok   terms.json: number of replica records: 1
+    ok   replica value q' = sqrt(q^2 + r^2/12): 53, largest deviation 0
+    ok   replica value of S5f kept beside q': 53, largest deviation 0
+    ok   terms.json: replica record equals S5f except the replica value: 53
+    ok   terms.json: length of the e_rep table: 1
+    ok   e_rep table: drift factor: 53, largest deviation 0
+    ok   e_rep'(a) table: 106, largest deviation 0
+    ok   range.json: drift factors of the stored points: 225, largest deviation 0
+    ok   plan: conditions are distinct: 3
+    ok   plan: column of every slot: 523
+    ok   plan: L of every slot: 523, largest deviation 0
+    ok   binding pair: stored values and e_DL for every pair of the scenario: 513
+    ok   binding pair: 513
+    ok   model_lower_over_L: 513, largest deviation 2.42e-16
+    ok   confirm: one row per condition of the plan: 3
+    ok   confirm: no condition twice: 3
+    ok   row: pair as planned: 513
+    ok   guard: 513, largest deviation 0
+    ok   drift factor of the point: 2052, largest deviation 0
+    ok   e_rep' at the point: 2052, largest deviation 0
+    ok   e_DL at the point: 2052, largest deviation 0
+    ok   e_SL at the point: 2052, largest deviation 2.69e-16
+    ok   e_sys: 2052, largest deviation 2.78e-13
+    ok   rms over the encoded levels per branch type: 4104, largest deviation 2.78e-13
+    ok   budget_sys_over_L at the point: 2052, largest deviation 2.58e-13
+    ok   e_model at the point: 2052, largest deviation 0
+    ok   binding_point: 513
+    ok   budget_sys_over_L of the condition: 513, largest deviation 8.45e-14
+    ok   exceeds: 513
+    ok   R2i: pool record has R1q pass (1e-6 V): 319
+    ok   R2i: flag of the pool in the confirm record: 319
+    ok   pool file: sha256 of its record: 319
+    ok   pool file: nominal switching points of its record: 319
+    ok   exceeding list of the round: 3
+    ok   state.json: excluded is the union of the exceeding lists of the rounds followed up: 1
+    ok   state.json: excluded has no duplicate: 1
+    ok   no excluded condition among the conditions of a later round: 2
+    ok   no entry of state.json 'excluded' among the conditions after its round: 42
+    ok   status confirmed: no condition of the last round exceeds: 1
+    ok   status confirmed: the last round is the round of the state: 1
+    ok   conditions of the selected round are the chosen records of selections.json: 1
+    ok   model_within_tolerance: 2052
+    ok   R1i: r1i.json passes with equal selections and counters: 1
+    ok   decision: gate R1i: 1
+    ok   decision: gate R2i: 1
+    ok   decision: gate status: 1
+    ok   label: 3
+    ok   labels are written only if R1i-R3i pass and no record exceeds: 1
+  reported: 16003 values compared, 0 differ
+    ok   plan: encoding and read of the column: 513
+    ok   chosen record: lower bound of the budget value within L at every pair: 513
+    ok   row: slots as planned: 513
+    ok   row: model_lower_over_L as planned: 513, largest deviation 0
+    ok   row: read: 513
+    ok   staleness part of e_rep': 2052, largest deviation 5.49e-15
+    ok   budget_model_over_L at the point: 2052, largest deviation 1.2e-16
+    ok   model_over_sys: 2052, largest deviation 2.77e-13
+    ok   row: flag from_earlier_round: 513
+    ok   tails at the binding point: 513
+    ok   loop: q of S1 at the binding point: 513, largest deviation 0
+    ok   loop: r: 513, largest deviation 0
+    ok   loop: cell error: 513, largest deviation 9.11e-14
+    ok   loop: added terms, plan: 513, largest deviation 1.24e-16
+    ok   loop: added terms, uniform drift: 513, largest deviation 2.49e-16
+    ok   loop: formula, plan: 513, largest deviation 8.45e-14
+    ok   loop: formula, uniform drift: 513, largest deviation 8.45e-14
+    ok   loop: total over formula, plan: 513, largest deviation 8.44e-14
+    ok   loop: total over formula, uniform drift: 513, largest deviation 8.45e-14
+    ok   bootstrap interval present where B_sys is within 5 % of L: 513
+    ok   plan: pools of every pair: 3
+    ok   confirm: pools of the plan: 3
+    ok   pool file: name, hardware and tag: 319
+    ok   pool file: n instances of the plan: 319
+    ok   row: carried over unchanged (entries that differ): 297
+    ok   exceeding list of the round: order of the conditions: 3
+    ok   state.json: order of excluded: 1
+    ok   state.json: history: 1
+    ok   decision: number of pools of R2i: 1
+    ok   decision: R3i largest deviation is that of the rows: 1, largest deviation 0
+    ok   decision: R3i passes within 1e-9 LSB: 1
+    ok   labels equal labels_if_gate_passed: 1
+    ok   decision: range of model / e_sys: 2, largest deviation 3.94e-14
+    ok   decision: number of budget values of the last round: 1
+    ok   decision: budget values of the last round: 171, largest deviation 8.45e-14
+    ok   decision: excluded: 1
+    ok   decision: history: 1
+  note (label counts over several rounds): Q1i and Q3i: the protocol counts 'all evaluated conditions'. rows of every round: 2052/2052 and 220/513; distinct conditions: 864/864 and 93/216; last round: 684/684 and 77/171. The stored labels are reproduced by: ['distinct conditions']. A condition carried over from an earlier round is counted once per round in the first way of counting.
+  note (sinh read at the supply node): no earlier pool evaluation exists for it (S4r had the input remap only). Our reading: verify and clipping as at the input remap (chord conductance at D against g_max), read current a A s(D/a - dR) at V_SL = V_sp,nom(R) + D/a, which is the rho of the S4q law (development test on two supply-node cells of the smoke pools, read (0.6, -0.5), a(1d) and a(1y): the stored S4q model value is 0.98-0.99 of the pool value under this reading). Where it does not reproduce a stored e_sys, the mismatch record also gives the deviation of a second reading (the conductance a A s(D - dR)/(D - dR) applied at D/a - dR). Conditions of this kind in the run: 47; drift points: 420, of which 420 reproduce the stored e_sys.
+  anchors: 24 stored S4q / S4r values, largest deviation 2.25e-14: ok
+  reported quantities: all agree
+  state of the run: confirmed, round 2, 42 excluded; in the last round 0 of 171 conditions exceed (our values)
+R4i: PASS (152.4 s; written /home/claude/pcm_acam/results/S5i_20261211_0436/independent_check.json)
+rc=0

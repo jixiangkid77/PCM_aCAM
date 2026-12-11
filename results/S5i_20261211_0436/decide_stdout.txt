@@ -1,0 +1,60 @@
+{
+ "gate": {
+  "R1i": true,
+  "R2i": true,
+  "R3i": 2.4000801346346634e-10,
+  "status": "confirmed"
+ },
+ "labels": {
+  "Q1i": "MODEL_HOLDS_AT_SELECTED_CELLS_864/864",
+  "Q2i": "SELECTED_CELLS_MEET_BUDGET_IN_POOLS_171/171 after 2 follow-up rounds (42 exclusions)",
+  "Q3i": "BUDGET_FORMULA_NOT_BELOW_LOOP_93/216"
+ },
+ "history": [
+  {
+   "round": 0,
+   "conditions": 171,
+   "exceeding": 26
+  },
+  {
+   "round": 1,
+   "conditions": 171,
+   "exceeding": 16
+  },
+  {
+   "round": 2,
+   "conditions": 171,
+   "exceeding": 0
+  }
+ ]
+}
+{
+ "gate": {
+  "R1f": true,
+  "R2f": true,
+  "R3f": true,
+  "R4f": true,
+  "R5f": true,
+  "selection": "decided"
+ }
+}
+Q3f|C|shared|iris ARRAY_ADVANTAGE_8/24 (provisional; 10-bit table 8/24; S5e 8/24)
+Q3f|C|shared|wine ARRAY_ADVANTAGE_8/24 (provisional; 10-bit table 8/24; S5e 8/24)
+Q3f|C|shared|breast_cancer ARRAY_ADVANTAGE_14/24 (provisional; 10-bit table 14/24; S5e 13/24)
+Q3f|C|shared|digits ARRAY_ADVANTAGE_15/24 (provisional; 10-bit table 16/24; S5e 15/24)
+Q3f|C|shared|synthetic ARRAY_ADVANTAGE_16/24 (provisional; 10-bit table 16/24; S5e 15/24)
+Q3f|C|per_feature_column|iris ARRAY_ADVANTAGE_8/24 (provisional; 10-bit table 8/24; S5e 8/24)
+Q3f|C|per_feature_column|wine ARRAY_ADVANTAGE_8/24 (provisional; 10-bit table 8/24; S5e 8/24)
+Q3f|C|per_feature_column|breast_cancer ARRAY_ADVANTAGE_8/24 (provisional; 10-bit table 8/24; S5e 8/24)
+Q3f|C|per_feature_column|digits ARRAY_ADVANTAGE_8/24 (provisional; 10-bit table 8/24; S5e 8/24)
+Q3f|C|per_feature_column|synthetic ARRAY_ADVANTAGE_8/24 (provisional; 10-bit table 8/24; S5e 8/24)
+Q3f|G|shared|iris ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 11/24)
+Q3f|G|shared|wine ARRAY_ADVANTAGE_15/24 (provisional; 10-bit table 14/24; S5e 16/24)
+Q3f|G|shared|breast_cancer ARRAY_ADVANTAGE_23/24 (provisional; 10-bit table 23/24; S5e 23/24)
+Q3f|G|shared|digits ARRAY_ADVANTAGE_24/24 (provisional; 10-bit table 24/24; S5e 24/24)
+Q3f|G|shared|synthetic ARRAY_ADVANTAGE_24/24 (provisional; 10-bit table 24/24; S5e 24/24)
+Q3f|G|per_feature_column|iris ARRAY_ADVANTAGE_5/24 (provisional; 10-bit table 5/24; S5e 6/24)
+Q3f|G|per_feature_column|wine ARRAY_ADVANTAGE_5/24 (provisional; 10-bit table 5/24; S5e 6/24)
+Q3f|G|per_feature_column|breast_cancer ARRAY_ADVANTAGE_5/24 (provisional; 10-bit table 5/24; S5e 6/24)
+Q3f|G|per_feature_column|digits ARRAY_ADVANTAGE_12/24 (provisional; 10-bit table 12/24; S5e 12/24)
+Q3f|G|per_feature_column|synthetic ARRAY_ADVANTAGE_12/24 (provisional; 10-bit table 12/24; S5e 12/24)
