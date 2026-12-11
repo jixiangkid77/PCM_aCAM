@@ -40,3 +40,48 @@ The spaces are used by the next step only if R1m, R2m and R3m pass.
 - Everything S4q does not model. The relaxed limit does not change any value S4q computed; it only computes more rows.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit ecc62df. R3m uses `experiments/S5m_independent/s5m_independent_check.py` (sha256 b945b121dfa2971c041b4b285d5015f0f623abfa4ea054c480259a03186827da), written from this protocol and the S4q files without reading `S5m_space.py`.
+- Smoke run `results/S5m_20261211_2152_smoke` (tt at 1.8 V, the 48 smoke rows): 40 rows kept (20 of S4q and 20 new, 18 of the new ones feasible at all three temperatures), 4 infeasible and 4 pruned for clipping, both as in S4q; R1m and R2m pass (deviation 0 at 27 C and on the kept rows, R2q 6.5e-16); R3m passes; 490 s.
+- Main run `results/S5m_20261211_2201`:
+  - init linked ff_v162, ff_v198, ss_v162 and ss_v198 from the S4q run (the same files).
+  - Invocations (each starts at most two combos in two processes; times JST): 12-11 22:01 tt_v180 and sf_v180, stopped at the 2-hour limit of a background process at 00:01; 12-12 00:02 the same two, resumed from their saved state in the 85 C stage (rows 1391 and 1403; `resumed at stage 2` in the combo logs), written at 00:14; 00:14 ff_v180 and sf_v198, done 01:34; 01:34 tt_v198 and fs_v198, done 02:47; 02:47 ss_v180 and fs_v180, done 03:58; 03:58 tt_v162 and sf_v162, done 05:09; 05:09 fs_v162 alone, done 06:49. Every invocation after the first ended with exit status 0. No saved state is left.
+  - Every invocation stored the same 79 file hashes as init, and they equal the frozen files.
+  - The first pair took about 2.1 h (7604 s and 7730 s): from 22:04 to 00:01 a development run of the next step ran in a scratch copy on the same two cores. The resumed computation and its order are those of an uninterrupted job (S4q); the load slowed the pair, not its results.
+  - Without other load a combo took 69-80 min, within the estimate above. fs_v162 took 5995 s although it ran alone; its three temperature stages took 1.4-1.5 times as long as those of ss_v180 (the pairs about the same). It was also the slowest combo in S4q (5443 s against 3362-4865 s for the others), so the time belongs to the combo, not to the run.
+
+### Corrections to "Known before the freeze" (found after the freeze; no effect on the computation)
+- The S5i selections: 36.8 and 25.3 um^2 (U) and 14.1 and 13.3 um^2 (M) are medians of the model area of the chosen records, pooled over both scenarios, not of the layout area. The layout-area medians are 47.1 and 33.6 um^2 (U) and 22.9 and 21.6 um^2 (M).
+- Same item: "the searches for M rejected 91 smaller cells for delay (9 at 0.2 LSB, 82 at 0.3 LSB)" counts the rejections in searches that then chose a cell. Over all M searches there were 236 rejections (22 at 0.2 LSB, 214 at 0.3 LSB).
+
+### Checks
+- R1m and R2m (`r1m.json`, `check.log`): PASS at all 15 combos. Keys equal those of S4q; the 27 C values and, for the rows S4q kept, the values at -40 C and 85 C and the six pairs equal those of S4q (largest relative difference 0); no prune reason differs from the rule; R2q 8.1e-16 to 1.06e-15, no non-finite value.
+- R3m (`independent_check.json`, `independent_check.log`): PASS, all ten items (files, plan, keys, 27 C, kept rows at -40 C and 85 C, kept rows as pairs, prune rule, R2m, presence of the pair records, summaries); largest deviation 0, R2q at most 1.1e-15; 17 s.
+  - Prune transitions from S4q, over the 11 pruned combos: infeasible stays infeasible at every combo; error -> kept 5902, error -> clipping 14172, error -> error 5150; clipping stays clipping (9947); no kept row of S4q is pruned.
+  - The rows nearest a limit are far from the tolerance: among the rows S4q pruned for error, the smallest relative distance of the error to the new limit is 6.7e-5 (fs_v162, U|dac_remap|0.2|1|INV_Sx8|0.42|0.15, below the limit), and of the clipping to its cutoff 1.7e-4 (fs_v162). No prune decision rests on a difference near 1e-12.
+- The spaces may be used by the next step (R1m, R2m and R3m pass).
+
+### Reported
+| combo | kept S4q | kept now | newly kept | of them feasible at all three temperatures | error -> clipping | run time (s) |
+|---|---|---|---|---|---|---|
+| tt_v180 | 3440 | 3996 | 556 | 506 | 1322 | 7604 (load) |
+| sf_v180 | 3262 | 3890 | 628 | 568 | 1307 | 7730 (load) |
+| ff_v180 | 3341 | 3888 | 547 | 484 | 1296 | 4477 |
+| sf_v198 | 3166 | 3818 | 652 | 571 | 1346 | 4772 |
+| tt_v198 | 3387 | 3969 | 582 | 509 | 1342 | 4375 |
+| fs_v198 | 3682 | 4144 | 462 | 416 | 1232 | 4330 |
+| ss_v180 | 3569 | 4068 | 499 | 483 | 1212 | 4266 |
+| fs_v180 | 3670 | 4106 | 436 | 414 | 1274 | 4251 |
+| tt_v162 | 3344 | 3872 | 528 | 525 | 1309 | 4135 |
+| sf_v162 | 3197 | 3788 | 591 | 584 | 1264 | 4257 |
+| fs_v162 | 3619 | 4040 | 421 | 398 | 1268 | 5995 |
+| ff_v162, ff_v198, ss_v162, ss_v198 | 6502, 6806, 6430, 6686 | same (linked) | 0 | 0 | 0 | - |
+
+- Newly kept rows: 5902 (5458 feasible at all three temperatures, 727 distinct rows), as counted before the freeze (421-652 per combo).
+  - Per family and node (feasible at all three temperatures in brackets): M at the input remap 1728 (1429), M at the supply node 3827 (3682), U at the input remap 154 (154), U at the supply node 193 (193).
+  - Rows infeasible at 27 C, over the five corners: 160-280 at 1.98 V, 200-442 at 1.8 V (ss and fs 440-442), 464-548 at 1.62 V. They do not depend on the limit and equal those of S4q.
+- Smallest model areas among the newly kept rows feasible at all three temperatures:
+  - M: 3.45 um^2 (M|supply|0.3|1|INV_M|0.42|0.5, at ss_v180, fs_v180, fs_v162); 4.13 um^2 (M|supply|0.3|1|INV_M|0.42|1, 7 combos); 4.36 um^2 (M|dac_remap|0.3|1|INV_M|0.84|0.5 and M|supply|0.3|1|INV_M|0.84|0.5, fs_v162); 4.49 um^2 (M|dac_remap|0.3|2|INV_M|0.42|1, the three sf combos).
+  - U: 8.64 um^2 (U|dac_remap|0.3|4|INV_S|0.84|0.3, at ss_v180, fs_v180, fs_v162); 9.43 um^2 (U|dac_remap|0.3|4|INV_Sn2|0.84|0.3, 4 combos); 9.65 um^2 (U|dac_remap|0.2|6|INV_S|1.0288|0.3674 and U|dac_remap|0.3|6|INV_S|1.0288|0.3674).
+  - These are rows of the spaces, not selections. A selection signs off clipping, budget, Monte Carlo and delay at the programming points of its scenario and may reject them.

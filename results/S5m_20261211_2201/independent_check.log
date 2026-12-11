@@ -1,0 +1,82 @@
+S5m independent check R3m: /home/claude/pcm_acam/results/S5m_20261211_2201
+  against results/S4q_20261202_2158; limit 0.6 x 1.1 x guard (dac_remap 0.66, supply 0.6006 LSB; S4q 0.3); cutoff U 0.08, M 0.06
+  plan: 15 combos, smoke False, rows 6966; plan check pass
+  combo     link prune  rows keptS4q  kept  new new3T err>clip   dev27  devIso devPair      R2q  result
+  tt_v180   no   yes    6966    3440  3996  556   506     1322       0       0       0  9.0e-16  pass
+  sf_v180   no   yes    6966    3262  3890  628   568     1307       0       0       0  9.0e-16  pass
+  ff_v180   no   yes    6966    3341  3888  547   484     1296       0       0       0  8.1e-16  pass
+  ff_v198   yes  no     6966    6806  6806    0     0        0       0       0       0  9.0e-16  pass
+  ss_v198   yes  no     6966    6686  6686    0     0        0       0       0       0  1.0e-15  pass
+  sf_v198   no   yes    6966    3166  3818  652   571     1346       0       0       0  8.7e-16  pass
+  tt_v198   no   yes    6966    3387  3969  582   509     1342       0       0       0  8.9e-16  pass
+  fs_v198   no   yes    6966    3682  4144  462   416     1232       0       0       0  8.8e-16  pass
+  ff_v162   yes  no     6966    6502  6502    0     0        0       0       0       0  8.1e-16  pass
+  ss_v162   yes  no     6966    6430  6430    0     0        0       0       0       0  1.1e-15  pass
+  ss_v180   no   yes    6966    3569  4068  499   483     1212       0       0       0  8.2e-16  pass
+  fs_v180   no   yes    6966    3670  4106  436   414     1274       0       0       0  8.1e-16  pass
+  tt_v162   no   yes    6966    3344  3872  528   525     1309       0       0       0  9.2e-16  pass
+  sf_v162   no   yes    6966    3197  3788  591   584     1264       0       0       0  9.2e-16  pass
+  fs_v162   no   yes    6966    3619  4040  421   398     1268       0       0       0  8.8e-16  pass
+  tt_v180: pruned {'infeasible_27': 260, 'error_27': 467, 'clipping_27': 2243}; transitions {'clipping_27 -> clipping_27': 921, 'error_27 -> clipping_27': 1322, 'error_27 -> error_27': 467, 'error_27 -> kept': 556, 'infeasible_27 -> infeasible_27': 260, 'kept -> kept': 3440}
+    compared: 27 C 6706 records / 147532 values (260 both null); kept rows -40/85 C 6760 records (120 both null); pairs 19920 records (720 both null)
+    closest S4q error_27 row to the new limit: +2.68e-03 (M|dac_remap|0.3|16|INV_S|0.84|8)
+    closest clipping to the cutoff among them: +1.21e-02 (U|supply|0.15|20|INV_S|1.8783|0.6708)
+  sf_v180: pruned {'infeasible_27': 240, 'error_27': 605, 'clipping_27': 2231}; transitions {'clipping_27 -> clipping_27': 924, 'error_27 -> clipping_27': 1307, 'error_27 -> error_27': 605, 'error_27 -> kept': 628, 'infeasible_27 -> infeasible_27': 240, 'kept -> kept': 3262}
+    compared: 27 C 6726 records / 147972 values (240 both null); kept rows -40/85 C 6410 records (114 both null); pairs 18888 records (684 both null)
+    closest S4q error_27 row to the new limit: +4.59e-04 (M|dac_remap|0.15|1|INV_Sn4|0.84|0.15)
+    closest clipping to the cutoff among them: -3.70e-03 (U|dac_remap|0.3|6|INV_Sx4|1.0288|0.3674)
+  ff_v180: pruned {'infeasible_27': 200, 'error_27': 604, 'clipping_27': 2274}; transitions {'clipping_27 -> clipping_27': 978, 'error_27 -> clipping_27': 1296, 'error_27 -> error_27': 604, 'error_27 -> kept': 547, 'infeasible_27 -> infeasible_27': 200, 'kept -> kept': 3341}
+    compared: 27 C 6766 records / 148852 values (200 both null); kept rows -40/85 C 6577 records (105 both null); pairs 19416 records (630 both null)
+    closest S4q error_27 row to the new limit: +1.95e-04 (M|supply|0.15|16|INV_M|0.42|0.15)
+    closest clipping to the cutoff among them: +2.66e-03 (M|supply|0.2|8|INV_M|0.84|4)
+  ff_v198: pruned {'infeasible_27': 160, 'error_27': 0, 'clipping_27': 0}; transitions {'infeasible_27 -> infeasible_27': 160, 'kept -> kept': 6806}
+    compared: 27 C 6806 records / 149732 values (160 both null); kept rows -40/85 C 13272 records (340 both null); pairs 38796 records (2040 both null)
+  ss_v198: pruned {'infeasible_27': 280, 'error_27': 0, 'clipping_27': 0}; transitions {'infeasible_27 -> infeasible_27': 280, 'kept -> kept': 6686}
+    compared: 27 C 6686 records / 147092 values (280 both null); kept rows -40/85 C 13152 records (220 both null); pairs 38796 records (1320 both null)
+  sf_v198: pruned {'infeasible_27': 200, 'error_27': 665, 'clipping_27': 2283}; transitions {'clipping_27 -> clipping_27': 937, 'error_27 -> clipping_27': 1346, 'error_27 -> error_27': 665, 'error_27 -> kept': 652, 'infeasible_27 -> infeasible_27': 200, 'kept -> kept': 3166}
+    compared: 27 C 6766 records / 148852 values (200 both null); kept rows -40/85 C 6259 records (73 both null); pairs 18558 records (438 both null)
+    closest S4q error_27 row to the new limit: +5.19e-04 (M|dac_remap|0.15|4|INV_M|0.84|0.15)
+    closest clipping to the cutoff among them: +1.39e-03 (U|dac_remap|0.3|6|INV_Sx12|1.0288|0.3674)
+  tt_v198: pruned {'infeasible_27': 200, 'error_27': 498, 'clipping_27': 2299}; transitions {'clipping_27 -> clipping_27': 957, 'error_27 -> clipping_27': 1342, 'error_27 -> error_27': 498, 'error_27 -> kept': 582, 'infeasible_27 -> infeasible_27': 200, 'kept -> kept': 3387}
+    compared: 27 C 6766 records / 148852 values (200 both null); kept rows -40/85 C 6664 records (110 both null); pairs 19662 records (660 both null)
+    closest S4q error_27 row to the new limit: +1.27e-04 (M|dac_remap|0.15|16|INV_Sn4|0.84|0.15)
+    closest clipping to the cutoff among them: +8.00e-04 (M|dac_remap|0.15|8|INV_S|0.42|1)
+  fs_v198: pruned {'infeasible_27': 280, 'error_27': 375, 'clipping_27': 2167}; transitions {'clipping_27 -> clipping_27': 935, 'error_27 -> clipping_27': 1232, 'error_27 -> error_27': 375, 'error_27 -> kept': 462, 'infeasible_27 -> infeasible_27': 280, 'kept -> kept': 3682}
+    compared: 27 C 6686 records / 147092 values (280 both null); kept rows -40/85 C 7272 records (92 both null); pairs 21540 records (552 both null)
+    closest S4q error_27 row to the new limit: -6.69e-04 (M|dac_remap|0.2|4|INV_Sn4|0.42|0.15)
+    closest clipping to the cutoff among them: -4.30e-04 (M|supply|0.2|8|INV_M|1.68|4)
+  ff_v162: pruned {'infeasible_27': 464, 'error_27': 0, 'clipping_27': 0}; transitions {'infeasible_27 -> infeasible_27': 464, 'kept -> kept': 6502}
+    compared: 27 C 6502 records / 143044 values (464 both null); kept rows -40/85 C 12968 records (36 both null); pairs 38796 records (216 both null)
+  ss_v162: pruned {'infeasible_27': 536, 'error_27': 0, 'clipping_27': 0}; transitions {'infeasible_27 -> infeasible_27': 536, 'kept -> kept': 6430}
+    compared: 27 C 6430 records / 141460 values (536 both null); kept rows -40/85 C 12634 records (226 both null); pairs 37224 records (1356 both null)
+  ss_v180: pruned {'infeasible_27': 442, 'error_27': 385, 'clipping_27': 2071}; transitions {'clipping_27 -> clipping_27': 859, 'error_27 -> clipping_27': 1212, 'error_27 -> error_27': 385, 'error_27 -> kept': 499, 'infeasible_27 -> infeasible_27': 442, 'kept -> kept': 3569}
+    compared: 27 C 6524 records / 143528 values (442 both null); kept rows -40/85 C 7046 records (92 both null); pairs 20862 records (552 both null)
+    closest S4q error_27 row to the new limit: +1.05e-03 (M|dac_remap|0.15|4|INV_M|0.84|0.15)
+    closest clipping to the cutoff among them: -2.84e-03 (U|dac_remap|0.2|6|INV_Sx2|1.0288|0.3674)
+  fs_v180: pruned {'infeasible_27': 440, 'error_27': 275, 'clipping_27': 2145}; transitions {'clipping_27 -> clipping_27': 871, 'error_27 -> clipping_27': 1274, 'error_27 -> error_27': 275, 'error_27 -> kept': 436, 'infeasible_27 -> infeasible_27': 440, 'kept -> kept': 3670}
+    compared: 27 C 6526 records / 143572 values (440 both null); kept rows -40/85 C 7252 records (88 both null); pairs 21492 records (528 both null)
+    closest S4q error_27 row to the new limit: +6.42e-04 (M|dac_remap|0.2|16|INV_Sn4|0.42|0.15)
+    closest clipping to the cutoff among them: +3.72e-03 (M|dac_remap|0.2|16|INV_S|0.84|0.5)
+  tt_v162: pruned {'infeasible_27': 500, 'error_27': 448, 'clipping_27': 2146}; transitions {'clipping_27 -> clipping_27': 837, 'error_27 -> clipping_27': 1309, 'error_27 -> error_27': 448, 'error_27 -> kept': 528, 'infeasible_27 -> infeasible_27': 500, 'kept -> kept': 3344}
+    compared: 27 C 6466 records / 142252 values (500 both null); kept rows -40/85 C 6595 records (93 both null); pairs 19506 records (558 both null)
+    closest S4q error_27 row to the new limit: -1.98e-02 (M|dac_remap|0.15|16|INV_S|0.84|0.15)
+    closest clipping to the cutoff among them: +9.42e-04 (U|supply|0.15|16|INV_S|1.68|0.6)
+  sf_v162: pruned {'infeasible_27': 468, 'error_27': 564, 'clipping_27': 2146}; transitions {'clipping_27 -> clipping_27': 882, 'error_27 -> clipping_27': 1264, 'error_27 -> error_27': 564, 'error_27 -> kept': 591, 'infeasible_27 -> infeasible_27': 468, 'kept -> kept': 3197}
+    compared: 27 C 6498 records / 142956 values (468 both null); kept rows -40/85 C 6387 records (7 both null); pairs 19140 records (42 both null)
+    closest S4q error_27 row to the new limit: +2.07e-03 (M|dac_remap|0.15|16|INV_M|0.84|0.15)
+    closest clipping to the cutoff among them: +7.26e-04 (M|dac_remap|0.2|16|INV_Sx4|0.42|0.5)
+  fs_v162: pruned {'infeasible_27': 548, 'error_27': 264, 'clipping_27': 2114}; transitions {'clipping_27 -> clipping_27': 846, 'error_27 -> clipping_27': 1268, 'error_27 -> error_27': 264, 'error_27 -> kept': 421, 'infeasible_27 -> infeasible_27': 548, 'kept -> kept': 3619}
+    compared: 27 C 6418 records / 141196 values (548 both null); kept rows -40/85 C 7042 records (196 both null); pairs 20538 records (1176 both null)
+    closest S4q error_27 row to the new limit: -6.73e-05 (U|dac_remap|0.2|1|INV_Sx8|0.42|0.15)
+    closest clipping to the cutoff among them: -1.65e-04 (U|dac_remap|0.2|6|INV_S|1.0288|0.3674)
+  newly kept: 5902 (5458 feasible at all three temperatures); by family/node {'M|dac_remap': 1728, 'M|supply': 3827, 'U|dac_remap': 154, 'U|supply': 193}; feasible at all three {'M|dac_remap': 1429, 'M|supply': 3682, 'U|dac_remap': 154, 'U|supply': 193}
+  smallest model areas among newly kept rows feasible at all three temperatures:
+    3.4544 um2  M|supply|0.3|1|INV_M|0.42|0.5  (3 combos: ss_v180,fs_v180,fs_v162)
+    4.1344 um2  M|supply|0.3|1|INV_M|0.42|1  (7 combos: tt_v180,tt_v198,fs_v198,ss_v180,fs_v180,tt_v162,fs_v162)
+    4.3616 um2  M|dac_remap|0.3|1|INV_M|0.84|0.5  (1 combos: fs_v162)
+    4.3616 um2  M|supply|0.3|1|INV_M|0.84|0.5  (1 combos: fs_v162)
+    4.4945 um2  M|dac_remap|0.3|2|INV_M|0.42|1  (3 combos: sf_v180,sf_v198,sf_v162)
+  items: files pass, plan pass, keys pass, iso27 pass, kept_rows_iso pass, kept_rows_pairs pass, prune_rule pass, R2m pass, presence pass, summary pass
+  R2q largest 1.1e-15; 27 C largest deviation 0; kept rows 0 (iso), 0 (pairs)
+  RESULT: PASS  (17.2 s) -> /home/claude/pcm_acam/results/S5m_20261211_2201/independent_check.json
+rc=0

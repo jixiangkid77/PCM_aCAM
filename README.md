@@ -116,6 +116,7 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S5j | forests on the final cells of S5i at their binding pairs (50 forests of 16 trees, 300 units of forest and device draw): accuracy of baseline and co-design cells against each other and against an ideal cell, at uniform drift and at the AIHWKit PCM statistics scaled by s (0.25-1), with an activation-energy spread of 5 and 15 meV between the two temperatures of the pair; the cell error scaled by kappa (0-4), its parts (level mean, rest, shuffled, Gaussian), a Gaussian error on the ideal cell, and the tolerable error for an added loss of 0.1, 0.25 and 0.5 pp; amendments 1-2 are in the Record | `S5j_system.py` | `S5j_20261211_1528` (smoke: `S5j_20261211_0515_smoke`) |
 | S5k | what the final cells of S5i tolerate, without a new selection: (A) the update threshold of the compensation (r = 0.0025-0.02, centred and one-sided staleness, model and pools); (B) the device-to-device spread of the PCM activation energy held in the cell budget as in S4t; (C) a temperature factor common to all PCM devices, evaluated on the device pools of the binding pair at drift factor a f (factor grid 0.5-2, a projected-device coefficient of -0.3 %/K and Arrhenius with 0.2 eV), with line-voltage limits | `S5k_sensitivity.py` | `S5k_20261211_1504` (smoke: `S5k_20261211_0650_smoke`) |
 | S5l | the S5h array decisions repeated on the final selections of S5i (S5h functions unchanged; S5h-format output in `arrays/`, checked with the S5h independent check), the class changes against S5h, and the cell-level numbers of the final chosen pairs (layout area ratio and post-layout delay ratio) against S5f | `S5l_final_arrays.py` | `S5l_20261211_1619` (smoke: `S5l_20261211_1618_smoke`) |
+| S5m | the S4q candidate spaces extended to relaxed error targets: the S4q space job run unchanged at the 11 pruned combos with the prune limit at 0.6 LSB instead of 0.3 LSB (the rows S4q pruned for error evaluated at -40 C, 85 C and as pairs); no selection | `S5m_space.py` | `S5m_20261211_2201` (smoke: `S5m_20261211_2152_smoke`) |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -317,6 +318,10 @@ python3 experiments/S5k_sensitivity.py run [--smoke]                   # prints 
 python3 experiments/S5k_independent/s5k_independent_check.py --run results/S5k_<stamp> --all --amendment-2   # about 45 min
 python3 experiments/S5l_final_arrays.py [--smoke]                      # prints results/S5l_<stamp>; seconds
 python3 experiments/S5h_independent/s5h_independent_check.py --run results/S5l_<stamp>/arrays --config experiments/S5l_config.json
+python3 experiments/S5m_space.py init [--smoke]                        # prints results/S5m_<stamp>; links the four combos S4q did not prune
+python3 experiments/S5m_space.py run --run results/S5m_<stamp>         # two combos per call (about 75 min each); repeat until none is left
+python3 experiments/S5m_space.py check --run results/S5m_<stamp>       # R1m and R2m
+python3 experiments/S5m_independent/s5m_independent_check.py --run results/S5m_<stamp>   # R3m, seconds
 ```
 
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.
