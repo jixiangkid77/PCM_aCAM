@@ -1,0 +1,29 @@
+[2026-12-11 15:04:27] run: 171 conditions of S5i_20261211_0436
+/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[2026-12-11 15:27:46] run: done (1399.8 s)
+results/S5k_20261211_1504
+{
+ "gate": {
+  "R1k": true,
+  "R2k": true,
+  "R3k": true
+ },
+ "labels": {
+  "Q1k": {
+   "r=0.0025": "MEET_BUDGET_171/171 (280 updates in the first year for drift alone)",
+   "r=0.005": "MEET_BUDGET_171/171 (140 updates in the first year for drift alone)",
+   "r=0.011": "MEET_BUDGET_148/171 (64 updates in the first year for drift alone)",
+   "r=0.02": "MEET_BUDGET_113/171 (35 updates in the first year for drift alone)"
+  },
+  "Q2k": "S4T_BOOKKEEPING_CELLS_TOLERATING_15MEV_0/171",
+  "Q3k": "PROJECTED_COEFFICIENT_AT_BINDING_PAIR_POOLS_WITHIN_BUDGET_AT_EVERY_FACTOR_OF_THE_SCENARIO_8/34 (linear read)"
+ }
+}
+rc=0

@@ -1,0 +1,46 @@
+{
+ "experiment": "S5k",
+ "smoke": true,
+ "s5i_run": "S5i_20261211_0430_smoke",
+ "s5i_state": {
+  "phase": "rounds",
+  "round": 1,
+  "excluded": [
+   [
+    "C",
+    "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+    "e15",
+    0.2
+   ]
+  ],
+  "selected_round": 1,
+  "status": "max_rounds",
+  "history": [
+   {
+    "round": 0,
+    "conditions": 10,
+    "exceeding": 1
+   },
+   {
+    "round": 1,
+    "conditions": 10,
+    "exceeding": 3
+   }
+  ]
+ },
+ "start_jst": "2026-12-11T06:50:11+09:00",
+ "sha256": {
+  "experiments/S5k_config.json": "4c1de496495e8c050d4a69ecd7c314d4b54764fdc51b6c7a22ccdf3f6e650a1f",
+  "experiments/S5k_sensitivity.py": "9f487396b3f09f8f188721f39344eaf4518d9636e5b77a655b5ab5bdc9c1989f",
+  "experiments/S5k_protocol.md": "80269c7b9b3883e1b35fb4872b534ce513f10da70dd51409652139f259aaa7c8",
+  "experiments/S5i_poolsignoff.py": "458108da1ea035682f18aac0d5f746286896f0f72298a857027686f4eb8c089a",
+  "experiments/S5i_config.json": "43374c438b8579cc0dec5a5cbef9515b61e568c140f199270cc86191c32ea15e",
+  "experiments/S5i_amendment_2.json": "d8989c99f1b869695725e48648ffe048d3d18103a05bcfe19af5511eec4e6180",
+  "experiments/S5f_terms.py": "a73d1c2d29af279ab3aa8cb35274d3a41fa92817f2002fea78ec19130cc6d8db",
+  "experiments/S4p_nonisothermal.py": "1da8a9348a07961f92bce943fb5a419a43558cb497bd12355a54168780e4fce8",
+  "experiments/E4_forest_system.py": "133a826f1f4e97204fe41cfe3713fa1db65eece6aaf8299f8f25dc1dd37d8637",
+  "src/pcm_acam/row_model.py": "b210ecaf992bee9f721b8e0d5ed321012e070540e9ed0e338969d77327c4b4a2"
+ },
+ "end_jst": "2026-12-11T06:50:41+09:00",
+ "elapsed_s": 30.0
+}

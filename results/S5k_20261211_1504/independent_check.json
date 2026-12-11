@@ -1,0 +1,2934 @@
+{
+ "check": "R4k",
+ "experiment": "S5k",
+ "run": "S5k_20261211_1504",
+ "s5i_run": "S5i_20261211_0436",
+ "pass": true,
+ "written_without_reading": "experiments/S5k_sensitivity.py",
+ "conditions": 171,
+ "part_C_from_pools": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  148,
+  149,
+  150,
+  151,
+  152,
+  153,
+  154,
+  155,
+  156,
+  157,
+  158,
+  159,
+  160,
+  161,
+  162,
+  163,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170
+ ],
+ "part_C_mode": "all conditions",
+ "pool_evaluations": 12852,
+ "values_compared": 98920,
+ "largest_deviations": {
+  "numbers_relative": 0.0,
+  "numbers_absolute": 2.220446049250313e-16,
+  "pool_error_lsb": 0.0,
+  "check_deviations": 2.220446049250313e-16,
+  "numbers_not_identical_to_the_last_digit": 59
+ },
+ "parts": {
+  "header": "identity of the conditions",
+  "A": "update threshold",
+  "B": "activation-energy spread",
+  "C": "temperature factor: everything that follows from the pool values",
+  "C_pools": "temperature factor: e_sys, share, data-line term, line voltage and the R3k deviations from our evaluation of the pools",
+  "decision": "decision.json"
+ },
+ "compared": {
+  "header": {
+   "values": 1337,
+   "numbers": 445,
+   "flags_counts_strings": 892,
+   "numbers_identical_to_the_last_digit": 445,
+   "largest_absolute_difference": 0.0,
+   "absolute_at": null,
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 0.0,
+   "check_at": null
+  },
+  "A": {
+   "values": 3762,
+   "numbers": 3762,
+   "flags_counts_strings": 0,
+   "numbers_identical_to_the_last_digit": 3762,
+   "largest_absolute_difference": 0.0,
+   "absolute_at": null,
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 0.0,
+   "check_at": null
+  },
+  "B": {
+   "values": 3078,
+   "numbers": 2052,
+   "flags_counts_strings": 1026,
+   "numbers_identical_to_the_last_digit": 1993,
+   "largest_absolute_difference": 2.220446049250313e-16,
+   "absolute_at": "conditions[27].ea.tolerated.dev",
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 2.220446049250313e-16,
+   "check_at": "conditions[27].ea.tolerated.dev"
+  },
+  "C": {
+   "values": 53892,
+   "numbers": 45136,
+   "flags_counts_strings": 8756,
+   "numbers_identical_to_the_last_digit": 45136,
+   "largest_absolute_difference": 0.0,
+   "absolute_at": null,
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 0.0,
+   "check_at": null
+  },
+  "C_pools": {
+   "values": 36081,
+   "numbers": 36081,
+   "flags_counts_strings": 0,
+   "numbers_identical_to_the_last_digit": 36081,
+   "largest_absolute_difference": 0.0,
+   "absolute_at": null,
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 0.0,
+   "check_at": null
+  },
+  "decision": {
+   "values": 770,
+   "numbers": 462,
+   "flags_counts_strings": 308,
+   "numbers_identical_to_the_last_digit": 462,
+   "largest_absolute_difference": 0.0,
+   "absolute_at": null,
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 0.0,
+   "check_at": null
+  }
+ },
+ "tolerances": {
+  "numbers_relative": 1e-09,
+  "numbers_absolute_floor": 1e-12,
+  "pool_error_lsb": 1e-09,
+  "check_deviations": {
+   "model_dev": 1e-09,
+   "pool_dev": 1e-09,
+   "tolerated_r_dev": 1e-09,
+   "dev": 1e-09,
+   "r3k_dev": 1e-12,
+   "r3k_other_path_dev": 1e-09,
+   "dl_curve_dev": 1e-09,
+   "max_model_dev": 1e-09,
+   "max_pool_dev": 1e-09,
+   "max_tolerated_r_dev": 1e-09,
+   "max_tolerated_sigma_dev": 1e-09,
+   "max_dev_lsb": 1e-12,
+   "max_other_path_dev_lsb": 1e-09,
+   "max_dl_curve_dev": 1e-09
+  }
+ },
+ "mismatches": [],
+ "n_mismatches": 0,
+ "stored_entries_not_recomputed": {
+  "decision: end_jst": 1,
+  "decision: records": 1
+ },
+ "readings": [
+  {
+   "topic": "final conditions",
+   "reading": "the rows of confirm_r<last round>.json of the S5i run; a smoke run takes the first smoke.max_conditions of them",
+   "source": "note",
+   "protocol_alone": "partly: the protocol says 'every final condition of S5i'; which round, and which six rows in a smoke run, is from the note",
+   "smoke": "reproduced (6 of 10 rows of round 1)"
+  },
+  {
+   "topic": "guard and level set",
+   "reading": "guard per node from experiments/S4_config.json cell_model.guards; 15 levels (top level 14) for error columns starting with e14, otherwise 16 levels (top level 15)",
+   "source": "note, earlier code",
+   "protocol_alone": "yes, with the S5i code",
+   "smoke": "reproduced; only 16-level columns occur. On the records of results/S5i_20261211_0436 our model points give the lower bound and the pair of all 171 conditions of plan_r0.json, 15-level columns included"
+  },
+  {
+   "topic": "stored model points",
+   "reading": "per pair of the scenario with range values and a data-line entry for the read tag: the largest value with its drift factor and the values at a = 1, a(1 y), a(1 d), a(30 d); range values from the first of the S5i range_runs that holds cell and pair, then from the selection folder",
+   "source": "note, earlier code",
+   "protocol_alone": "yes, with the S5i code ('as in S5i')",
+   "smoke": "reproduced to the last digit"
+  },
+  {
+   "topic": "replica term and q",
+   "reading": "the estimate alone is e_rep of terms_s5f.json; q is q_estimate of terms.json (the replica count of the setting) at the drift factor a of the point; pool points take e_sys / guard, e_DL and e_SL from the S5i row",
+   "source": "note, earlier code",
+   "protocol_alone": "yes, with the S5i code",
+   "smoke": "reproduced to the last digit"
+  },
+  {
+   "topic": "tolerated update threshold",
+   "reading": "closed form sqrt(12 q^2 ((L^2 - cell^2 - e_DL^2 - e_SL^2) / e_rep0^2 - 1)), 0 if not positive; the smallest over model and pool points; its R1k deviation is 0 where the threshold is 0",
+   "source": "protocol (part A); the deviation of a zero threshold from the records",
+   "protocol_alone": "yes",
+   "smoke": "reproduced; one condition has the threshold 0"
+  },
+  {
+   "topic": "part B: order and ties",
+   "reading": "model points (pairs in the order of the merged range values, five points each) before the four pool points; a later point replaces an earlier one only if strictly smaller; the span is capped where sigma / 15 meV >= 1; the deviation of a point with no room is 0",
+   "source": "note; the order of the pairs within the model points and '>=' in the cap are ours",
+   "protocol_alone": "no: the protocol does not say which of two equal points is reported",
+   "smoke": "reproduced; the order of the four pool points decides one stored point (condition 4: the 30 d pool point, with the 1 y point equal at zero room); no tie between pairs or between model and pools and no capped span occur, so those parts of the rule are not tested"
+  },
+  {
+   "topic": "part C: pool evaluation",
+   "reading": "levels_any on the pools of the binding pair at a f; e_sys the larger branch type of enc_rms (infinite if not finite); share = smaller branch type of tails n / ((top + 1) n_instances); e_DL = stored term times Terms.e_dl(read-pool nominal curve) at a f over the same at a",
+   "source": "note",
+   "protocol_alone": "partly: e_sys and the data-line ratio follow from the protocol and S5i; that the share is the smaller of the two branch types is from the note",
+   "smoke": "reproduced to the last digit"
+  },
+  {
+   "topic": "part C: line voltage",
+   "reading": "supply node: the larger nominal switching point of the read pool + D / (a f), against min(V_DD - margin, full scale); input remap: map_voltage of the read-pool nominal curve at x = 1 with factor a f, against V_DD - margin; V_DD from the read tag (no suffix 1.8 V, _v162 1.62 V)",
+   "source": "note",
+   "protocol_alone": "partly: the protocol says V_sp,nom without saying of which branch type",
+   "smoke": "reproduced to the last digit"
+  },
+  {
+   "topic": "part C: share rule",
+   "reading": "at each drift point the share at f against the share at f = 1 of the same drift point; share_ok_at_1 is taken as the smallest of the four shares at f = 1",
+   "source": "note ('at each'); the stored share_ok_at_1 is one number per condition, so the rule may instead compare with the smallest share at f = 1",
+   "protocol_alone": "no: the protocol does not say whether 'its value at f = 1' is per drift point",
+   "smoke": "not distinguishable (the four shares at f = 1 are equal in every condition); both readings are evaluated at every factor and a difference is reported"
+  },
+  {
+   "topic": "part C: factors of the scenario",
+   "reading": "the distinct factors over T_P = 27 C (C) or any of -40/27/85 C (G) and T_R any of the three, in increasing order",
+   "source": "protocol, note",
+   "protocol_alone": "yes",
+   "smoke": "reproduced (3 factors for C, 7 for G)"
+  },
+  {
+   "topic": "part C: coefficient at a range end",
+   "reading": "alpha = (f - 1) / ((T_P - 27) - f (T_R - 27)); not defined where the denominator is zero (an isothermal pair at 27 C, or f = 1 with an isothermal pair): a stored null or non-finite value is accepted there",
+   "source": "protocol (the form of the first option solved for alpha), note; the undefined case is ours",
+   "protocol_alone": "yes, except the undefined case",
+   "smoke": "reproduced; no isothermal binding pair occurs"
+  },
+  {
+   "topic": "part C: replica-array difference",
+   "reading": "the smallest room sqrt(max(L^2 - B^2, 0)) over the four pool points at the update threshold of the run, divided by 15 slope rms_l(G_l / dG); slope 0.003 per K, or Ea / (k T_R^2)",
+   "source": "note",
+   "protocol_alone": "partly: the protocol says 'the room at the binding pair'; that it is the smallest room of the four pool points is from the note",
+   "smoke": "reproduced"
+  },
+  {
+   "topic": "R3k per condition",
+   "reading": "r3k_dev: largest |e_sys(f = 1) - stored e_sys| over the drift points; r3k_other_path_dev: largest difference of the level errors (same clipping flags) against cell_levels_2 at the factor of the first option, linear read with two temperatures only (a stored 0 or null is accepted elsewhere); dl_curve_dev: largest |Terms.e_dl / stored e_DL - 1| over the drift points",
+   "source": "protocol and records",
+   "protocol_alone": "yes",
+   "smoke": "reproduced; every condition is linear with two temperatures"
+  },
+  {
+   "topic": "decision: quartiles",
+   "reading": "numpy percentiles 25/50/75, minimum and maximum over the finite values, n their number; null if there is none",
+   "source": "note",
+   "protocol_alone": "no: the protocol says 'quartiles' only",
+   "smoke": "reproduced"
+  },
+  {
+   "topic": "decision: slot ratios",
+   "reading": "one entry per M slot 'group M u>n' whose baseline 'group U u' is a condition of the same scenario with a tolerated spread above zero",
+   "source": "records",
+   "protocol_alone": "no: the protocol does not say what happens to a baseline with no room",
+   "smoke": "1 of 4 M slots has an entry: two baselines tolerate no spread and one baseline is not among the six conditions"
+  },
+  {
+   "topic": "decision: own-pair counts",
+   "reading": "within_at_own_pair, not_feasible_at_own_pair and the quartiles of the worst budget value over all conditions of the read class; alternative: over the pairs with two temperatures only",
+   "source": "ours",
+   "protocol_alone": "no",
+   "smoke": "not distinguishable (every pair has two temperatures); either reading is accepted and the one that agrees is reported"
+  },
+  {
+   "topic": "decision: tolerated range and replica-array difference",
+   "reading": "over all conditions; alternative: over the linear-read conditions only",
+   "source": "ours",
+   "protocol_alone": "no: the protocol says 'counts are given for linear-read conditions' without naming the records this applies to",
+   "smoke": "not distinguishable (every condition has a linear read); either reading is accepted and the one that agrees is reported"
+  },
+  {
+   "topic": "decision: per programming temperature",
+   "reading": "the smallest span is given per scenario and family and, within these, per programming temperature; the tolerated spread per scenario and family only",
+   "source": "records",
+   "protocol_alone": "no: 'of the tolerated spread and smallest span per scenario and family and per programming temperature' can also be read as both groupings for both quantities",
+   "smoke": "reproduced as stored; decision.json holds no tolerated spread per programming temperature"
+  },
+  {
+   "topic": "decision: labels",
+   "reading": "Q1k 'MEET_BUDGET_k/K (n updates in the first year for drift alone)' with k the conditions whose model and pool values stay at or below L; Q2k counts tolerated spreads of at least 15 meV; Q3k counts linear-read conditions within at every factor of the scenario over the linear-read conditions; the labels are empty unless R1k-R3k pass",
+   "source": "protocol and records",
+   "protocol_alone": "yes, except the wording of the strings",
+   "smoke": "reproduced"
+  },
+  {
+   "topic": "decision: amendment 2",
+   "reading": "the S5f selections (every U and M record with a cell and a limit), their lower bound over the pairs of the scenario at the five stored points with the S5f terms and the threshold r in the replica term, on the records of the main S5i folder; count of records above L and the largest value",
+   "source": "S5i amendment 2 and protocol",
+   "protocol_alone": "yes",
+   "smoke": "not computed by the smoke run; our function gives 13 / 1.01064, 2 / 1.00050, 0 / 0.99970 on the 175 records with results/S5i_20261211_0436 (--amendment-2), the numbers of the amendment; the layout of the record of a main run is not known and is read as one count and one value per threshold"
+  },
+  {
+   "topic": "tolerances of this check",
+   "reading": "1e-9 relative, with an absolute floor of 1e-12 for values that are zero up to rounding; the stored deviations of R1k and R3k (rounding noise of 1e-16) are compared within the tolerance of their own check (1e-9; r3k_dev 1e-12 LSB), because a relative comparison of two rounding errors says nothing",
+   "source": "ours",
+   "protocol_alone": "not a point of the protocol",
+   "smoke": "every other number agrees to the last digit; five stored deviations differ from ours by at most 2.2e-16"
+  }
+ ],
+ "readings_met_in_this_run": {
+  "conditions[*].factor.share_ok_at_1": {
+   "readings": [
+    "the smallest of the four drift points",
+    "at a = 1",
+    "at a(1 y)",
+    "the largest of the four drift points"
+   ],
+   "places": 171,
+   "matched": {
+    "the smallest of the four drift points": 171
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "conditions[*].factor.r3k_other_path_dev": {
+   "readings": [
+    "0 where the comparison does not apply",
+    "null where the comparison does not apply"
+   ],
+   "places": 137,
+   "matched": {
+    "0 where the comparison does not apply": 137
+   },
+   "places_where_the_readings_differ": 137
+  },
+  "decision.gate.R1k.amendment_2.0.011": {
+   "readings": [
+    "as computed",
+    "rounded to four decimals"
+   ],
+   "places": 1,
+   "matched": {
+    "as computed": 1
+   },
+   "places_where_the_readings_differ": 1
+  },
+  "decision.gate.R1k.amendment_2.0.005": {
+   "readings": [
+    "as computed",
+    "rounded to four decimals"
+   ],
+   "places": 1,
+   "matched": {
+    "as computed": 1
+   },
+   "places_where_the_readings_differ": 1
+  },
+  "decision.gate.R1k.amendment_2.0.0025": {
+   "readings": [
+    "as computed",
+    "rounded to four decimals"
+   ],
+   "places": 1,
+   "matched": {
+    "as computed": 1
+   },
+   "places_where_the_readings_differ": 1
+  },
+  "decision.temperature_factor.projected_coefficient.linear_read.within_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.projected_coefficient.linear_read.not_feasible_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.projected_coefficient.linear_read.worst_budget_over_L_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.projected_coefficient.nonlinear_read.within_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.projected_coefficient.nonlinear_read.not_feasible_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.projected_coefficient.nonlinear_read.worst_budget_over_L_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.linear_read.within_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.linear_read.not_feasible_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.linear_read.worst_budget_over_L_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.nonlinear_read.within_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.nonlinear_read.not_feasible_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.nonlinear_read.worst_budget_over_L_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.tolerated_factor_range": {
+   "readings": [
+    "all conditions",
+    "linear-read conditions"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions": 1
+   },
+   "places_where_the_readings_differ": 1
+  },
+  "decision.replica_array_temperature_difference_K.projected_coefficient": {
+   "readings": [
+    "all conditions",
+    "linear-read conditions"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions": 1
+   },
+   "places_where_the_readings_differ": 1
+  },
+  "decision.replica_array_temperature_difference_K.arrhenius_0.2eV": {
+   "readings": [
+    "all conditions",
+    "linear-read conditions"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions": 1
+   },
+   "places_where_the_readings_differ": 1
+  }
+ },
+ "amendment_2_ours": {
+  "records": 175,
+  "0.011": [
+   13,
+   1.0106354144442438
+  ],
+  "0.005": [
+   2,
+   1.0004964821642197
+  ],
+  "0.0025": [
+   0,
+   0.9996958723585089
+  ]
+ },
+ "notes": [
+  "ea_slot_ratios: same entries as ours in another order",
+  "the label Q2k says CELLS; it counts the 171 conditions, which hold 49 different cells",
+  "supply node: the largest PCM read voltage of a realisable grid entry is 1.207 V (condition 88, f = 0.5). The protocol ('Not modelled') says 'up to about 0.9 V for f < 1'; that is the value at the smallest factor of the first option (0.688: D = 0.3 V gives 0.878 V at one year), not that of the factor grid",
+  "the hash of experiments/S5k_sensitivity.py in run_info.json was not verified: this check does not open that file",
+  "the two readings of the share rule (per drift point; against the smallest share at f = 1) and of the budget condition (B <= L; B / L <= 1) give the same flags at every factor of this run"
+ ],
+ "conditions_ours": [
+  {
+   "condition": 0,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|2|INV_S|0.42|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06987440038589617,
+   "sigma_meV": 2.092757253621487,
+   "range": [
+    0.8,
+    1.5
+   ]
+  },
+  {
+   "condition": 1,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|2|INV_S|0.42|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06987440038589617,
+   "sigma_meV": 2.092757253621487,
+   "range": [
+    0.8,
+    1.5
+   ]
+  },
+  {
+   "condition": 2,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|2|INV_S|0.84|1",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.045386684892327354,
+   "sigma_meV": 1.694660385054518,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 3,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|2|INV_S|0.84|2",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.026588934165746928,
+   "sigma_meV": 1.003364968149295,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 4,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|2|INV_S|0.84|2",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.026588934165746928,
+   "sigma_meV": 1.003364968149295,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 5,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.021702931819078702,
+   "sigma_meV": 1.005153471132664,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 6,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.021702931819078702,
+   "sigma_meV": 1.005153471132664,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 7,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.021702931819078702,
+   "sigma_meV": 1.005153471132664,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 8,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.021702931819078702,
+   "sigma_meV": 1.005153471132664,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 9,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.021702931819078702,
+   "sigma_meV": 1.005153471132664,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 10,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.021702931819078702,
+   "sigma_meV": 1.005153471132664,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 11,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.021702931819078702,
+   "sigma_meV": 1.005153471132664,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 12,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.021702931819078702,
+   "sigma_meV": 1.005153471132664,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 13,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.021702931819078702,
+   "sigma_meV": 1.005153471132664,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 14,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.021702931819078702,
+   "sigma_meV": 1.005153471132664,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 15,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06145172745493164,
+   "sigma_meV": 1.9551015345656795,
+   "range": [
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "condition": 16,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06145172745493164,
+   "sigma_meV": 1.9551015345656795,
+   "range": [
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "condition": 17,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06145172745493164,
+   "sigma_meV": 1.9551015345656795,
+   "range": [
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "condition": 18,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06145172745493164,
+   "sigma_meV": 1.9551015345656795,
+   "range": [
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "condition": 19,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06145172745493164,
+   "sigma_meV": 1.9551015345656795,
+   "range": [
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "condition": 20,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06145172745493164,
+   "sigma_meV": 1.9551015345656795,
+   "range": [
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "condition": 21,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06145172745493164,
+   "sigma_meV": 1.9551015345656795,
+   "range": [
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "condition": 22,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06145172745493164,
+   "sigma_meV": 1.9551015345656795,
+   "range": [
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "condition": 23,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06145172745493164,
+   "sigma_meV": 1.9551015345656795,
+   "range": [
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "condition": 24,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06145172745493164,
+   "sigma_meV": 1.9551015345656795,
+   "range": [
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "condition": 25,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_S|0.84|2",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.02672384352095965,
+   "sigma_meV": 0.9905920118844138,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 26,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_S|0.84|2",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.02672384352095965,
+   "sigma_meV": 0.9905920118844138,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 27,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.42|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.02954038211525141,
+   "sigma_meV": 1.3617865161710128,
+   "range": [
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "condition": 28,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.42|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.02954038211525141,
+   "sigma_meV": 1.3617865161710128,
+   "range": [
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "condition": 29,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.42|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.02954038211525141,
+   "sigma_meV": 1.3617865161710128,
+   "range": [
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "condition": 30,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.42|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.02954038211525141,
+   "sigma_meV": 1.3617865161710128,
+   "range": [
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "condition": 31,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.42|2",
+   "pair": "sf27_v198>sf85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.02954038211525141,
+   "sigma_meV": 1.3617865161710128,
+   "range": [
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "condition": 32,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+   "pair": "fs27_v198>fsm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.04499392651882046,
+   "sigma_meV": 1.180377010837352,
+   "range": [
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "condition": 33,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+   "pair": "fs27_v198>fsm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.04469576992169681,
+   "sigma_meV": 1.1725308246820385,
+   "range": [
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "condition": 34,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+   "pair": "fs27_v198>fsm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.044756344683970606,
+   "sigma_meV": 1.1741249024197793,
+   "range": [
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "condition": 35,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+   "pair": "fs27_v198>fsm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.04492108816838143,
+   "sigma_meV": 1.1784602369206043,
+   "range": [
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "condition": 36,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+   "pair": "fs27_v198>fsm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.04493539886511434,
+   "sigma_meV": 1.1788368300954049,
+   "range": [
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "condition": 37,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+   "pair": "fs27_v198>fsm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.04489115379782952,
+   "sigma_meV": 1.177672497713573,
+   "range": [
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "condition": 38,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|1",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.0613203898996566,
+   "sigma_meV": 1.609837164730325,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 39,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|1",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.06130623035601747,
+   "sigma_meV": 1.6094648168853463,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 40,
+   "scenario": "C",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.42|2",
+   "pair": "sf27_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.03778216377039038,
+   "sigma_meV": 0.9905405850226302,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 41,
+   "scenario": "C",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.84|1",
+   "pair": "sf27_v162>sfm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.020593267034234555,
+   "sigma_meV": 0.5372762241257734,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 42,
+   "scenario": "C",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.84|2",
+   "pair": "sf27_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.04240979468934061,
+   "sigma_meV": 1.1123681743411182,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 43,
+   "scenario": "C",
+   "ks": "M|supply|0.2|16|INV_Sn4|1.68|4",
+   "pair": "sf27_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.013283124327509254,
+   "sigma_meV": 0.34277336529132774,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 44,
+   "scenario": "C",
+   "ks": "M|supply|0.2|16|INV_Sn8|0.84|2",
+   "pair": "sf27_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.014177463760686727,
+   "sigma_meV": 0.3666718250351122,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 45,
+   "scenario": "C",
+   "ks": "M|supply|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.010042865718316675,
+   "sigma_meV": 0.45350407379077323,
+   "range": [
+    0.9,
+    1.25
+   ]
+  },
+  {
+   "condition": 46,
+   "scenario": "C",
+   "ks": "M|supply|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.04773309988477835,
+   "sigma_meV": 1.2999385635872305,
+   "range": [
+    0.8,
+    1.25
+   ]
+  },
+  {
+   "condition": 47,
+   "scenario": "C",
+   "ks": "M|supply|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.04104799249194144,
+   "sigma_meV": 1.323342433319933,
+   "range": [
+    0.8,
+    1.25
+   ]
+  },
+  {
+   "condition": 48,
+   "scenario": "C",
+   "ks": "M|supply|0.2|8|INV_Sn4|0.42|2",
+   "pair": "fs27_v198>fsm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.04503343957197258,
+   "sigma_meV": 1.1814168105602372,
+   "range": [
+    0.9,
+    1.5
+   ]
+  },
+  {
+   "condition": 49,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.01883090643486227,
+   "sigma_meV": 0.8705276756203584,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 50,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.018776870471332134,
+   "sigma_meV": 0.8679847812581883,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 51,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|16|INV_S|1.68|0.6",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.018853981643451857,
+   "sigma_meV": 0.8716135387181438,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 52,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|16|INV_S|1.68|0.6",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.018853981643451857,
+   "sigma_meV": 0.8716135387181438,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 53,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05429419380679933,
+   "sigma_meV": 2.322674551786023,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 54,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05429419380679933,
+   "sigma_meV": 2.322674551786023,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 55,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05429419380679933,
+   "sigma_meV": 2.322674551786023,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 56,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05429419380679933,
+   "sigma_meV": 2.322674551786023,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 57,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05429419380679933,
+   "sigma_meV": 2.322674551786023,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 58,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05429419380679933,
+   "sigma_meV": 2.322674551786023,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 59,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05429419380679933,
+   "sigma_meV": 2.322674551786023,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 60,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05429419380679933,
+   "sigma_meV": 2.322674551786023,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 61,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05429419380679933,
+   "sigma_meV": 2.322674551786023,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 62,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "sf27_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05429419380679933,
+   "sigma_meV": 2.322674551786023,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 63,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.021869004970216776,
+   "sigma_meV": 1.012948047531003,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 64,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.021869004970216776,
+   "sigma_meV": 1.012948047531003,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 65,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.021869004970216776,
+   "sigma_meV": 1.012948047531003,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 66,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.021869004970216776,
+   "sigma_meV": 1.012948047531003,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 67,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.021869004970216776,
+   "sigma_meV": 1.012948047531003,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 68,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.021869004970216776,
+   "sigma_meV": 1.012948047531003,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 69,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.021869004970216776,
+   "sigma_meV": 1.012948047531003,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 70,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.021869004970216776,
+   "sigma_meV": 1.012948047531003,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 71,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.021869004970216776,
+   "sigma_meV": 1.012948047531003,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 72,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.021869004970216776,
+   "sigma_meV": 1.012948047531003,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 73,
+   "scenario": "C",
+   "ks": "U|supply|0.15|128|INV_Sn12|4.7518|1.6971",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.012317558417260744,
+   "sigma_meV": 0.3170198880436432,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 74,
+   "scenario": "C",
+   "ks": "U|supply|0.15|128|INV_Sn12|4.7518|1.6971",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.008225773034305259,
+   "sigma_meV": 0.20590630207650248,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 75,
+   "scenario": "C",
+   "ks": "U|supply|0.15|224|INV_Sn12|6.286|2.245",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.00912606410688004,
+   "sigma_meV": 0.23061228905537312,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 76,
+   "scenario": "C",
+   "ks": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.020861673071176937,
+   "sigma_meV": 0.5443829734758833,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 77,
+   "scenario": "C",
+   "ks": "U|supply|0.15|48|INV_Sn12|2.9098|1.0392",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05190094844973076,
+   "sigma_meV": 1.3621005004593802,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 78,
+   "scenario": "C",
+   "ks": "U|supply|0.15|48|INV_Sn12|2.9098|1.0392",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013502927881201712,
+   "sigma_meV": 0.3486519756371414,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 79,
+   "scenario": "C",
+   "ks": "U|supply|0.2|48|INV_Sn12|2.9098|1.0392",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.006685050821956076,
+   "sigma_meV": 0.162903127887931,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 80,
+   "scenario": "C",
+   "ks": "U|supply|0.2|48|INV_Sn8|2.9098|1.0392",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.009003416054205208,
+   "sigma_meV": 0.22725971433654651,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 81,
+   "scenario": "C",
+   "ks": "U|supply|0.2|56|INV_Sn12|3.143|1.1225",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.019583251693454592,
+   "sigma_meV": 0.5103346473485247,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 82,
+   "scenario": "C",
+   "ks": "U|supply|0.2|64|INV_Sn12|3.36|1.2",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.015692109705407728,
+   "sigma_meV": 0.40703985370221607,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 83,
+   "scenario": "C",
+   "ks": "U|supply|0.3|12|INV_Sn2|1.4549|0.5196",
+   "pair": "sf27_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.030912901185875332,
+   "sigma_meV": 0.8098625578158454,
+   "range": [
+    0.9,
+    1.75
+   ]
+  },
+  {
+   "condition": 84,
+   "scenario": "C",
+   "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "sf27_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.07548099133433657,
+   "sigma_meV": 1.9821546167221595,
+   "range": [
+    0.5,
+    2.0
+   ]
+  },
+  {
+   "condition": 85,
+   "scenario": "C",
+   "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.048141688734240205,
+   "sigma_meV": 1.2632031950311977,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 86,
+   "scenario": "C",
+   "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.05451508934719653,
+   "sigma_meV": 1.4308623367059157,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 87,
+   "scenario": "C",
+   "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+   "pair": "sf27_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.006555834249017567,
+   "sigma_meV": 0.15923649324434525,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 88,
+   "scenario": "C",
+   "ks": "U|supply|0.3|28|INV_Sn4|2.2224|0.7937",
+   "pair": "sf27_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.014918905646558485,
+   "sigma_meV": 0.3865881470654468,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 89,
+   "scenario": "C",
+   "ks": "U|supply|0.3|28|INV_Sn4|2.2224|0.7937",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.018010680309439975,
+   "sigma_meV": 0.4686447210511296,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 90,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.022743558406070424,
+   "sigma_meV": 0.3798817110093552,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 91,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.022501434802901406,
+   "sigma_meV": 0.37578783128645826,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 92,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.022519357411017852,
+   "sigma_meV": 0.37609088938181756,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 93,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.02246827918585774,
+   "sigma_meV": 0.3752271862774463,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 94,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.02265832583811247,
+   "sigma_meV": 0.37844064148288276,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 95,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.02268217780551711,
+   "sigma_meV": 0.3788439252883535,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 96,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.02262083517663763,
+   "sigma_meV": 0.3778067470644398,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 97,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.022717371166181874,
+   "sigma_meV": 0.37943895735074934,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 98,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.0227218422068233,
+   "sigma_meV": 0.37951455070054463,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 99,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.02270807818183591,
+   "sigma_meV": 0.37928183723441106,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 100,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|2|INV_S|0.42|2",
+   "pair": "sfm40_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.04823442015606046,
+   "sigma_meV": 0.8097683045319707,
+   "range": [
+    0.9,
+    1.75
+   ]
+  },
+  {
+   "condition": 101,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|2|INV_S|0.42|2",
+   "pair": "sfm40_v162>sf85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.04823442015606046,
+   "sigma_meV": 0.8097683045319707,
+   "range": [
+    0.9,
+    1.75
+   ]
+  },
+  {
+   "condition": 102,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "ffm40_v198>ff85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06317271074027254,
+   "sigma_meV": 1.0607641691858738,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 103,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "ffm40_v198>ff85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06317271074027254,
+   "sigma_meV": 1.0607641691858738,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 104,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "ffm40_v198>ff85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06317271074027254,
+   "sigma_meV": 1.0607641691858738,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 105,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "ffm40_v198>ff85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06317271074027254,
+   "sigma_meV": 1.0607641691858738,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 106,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "ffm40_v198>ff85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06317271074027254,
+   "sigma_meV": 1.0607641691858738,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 107,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "ffm40_v198>ff85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06317271074027254,
+   "sigma_meV": 1.0607641691858738,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 108,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "ffm40_v198>ff85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06317271074027254,
+   "sigma_meV": 1.0607641691858738,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 109,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "ffm40_v198>ff85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06317271074027254,
+   "sigma_meV": 1.0607641691858738,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 110,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "ffm40_v198>ff85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06317271074027254,
+   "sigma_meV": 1.0607641691858738,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 111,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+   "pair": "ffm40_v198>ff85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.06317271074027254,
+   "sigma_meV": 1.0607641691858738,
+   "range": [
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "condition": 112,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.0058793611783290525,
+   "sigma_meV": 0.08942365798818662,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 113,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.00578309945781346,
+   "sigma_meV": 0.08763309061242186,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 114,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.00580178292342861,
+   "sigma_meV": 0.0879811462612723,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 115,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.005745450671606029,
+   "sigma_meV": 0.0869309400438369,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 116,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|1",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.031571734291618934,
+   "sigma_meV": 0.5290788794693507,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 117,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.023594618612990573,
+   "sigma_meV": 0.3944111195864655,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 118,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.023379187453383576,
+   "sigma_meV": 0.3907688614630408,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 119,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.07203377064280266,
+   "sigma_meV": 1.2097736123933671,
+   "range": [
+    0.5,
+    2.0
+   ]
+  },
+  {
+   "condition": 120,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.008294477573689188,
+   "sigma_meV": 0.13290387026745568,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 121,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.0084808879197333,
+   "sigma_meV": 0.1361856136602151,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 122,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.007960336304264843,
+   "sigma_meV": 0.12700247674699278,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 123,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.008870996727537512,
+   "sigma_meV": 0.14303180821119127,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 124,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.008905198012234921,
+   "sigma_meV": 0.14363072931959947,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 125,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.00876609251843558,
+   "sigma_meV": 0.14119350811730186,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 126,
+   "scenario": "G",
+   "ks": "M|supply|0.15|16|INV_Sn12|0.84|2",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.015889211209307575,
+   "sigma_meV": 0.2636869989131789,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 127,
+   "scenario": "G",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.84|2",
+   "pair": "ff85_v198>ffm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.012762109416205559,
+   "sigma_meV": 0.21038435286889515,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 128,
+   "scenario": "G",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.84|2",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.04061743744544644,
+   "sigma_meV": 0.6812679996799121,
+   "range": [
+    0.9,
+    1.5
+   ]
+  },
+  {
+   "condition": 129,
+   "scenario": "G",
+   "ks": "M|supply|0.2|16|INV_Sn4|0.84|2",
+   "pair": "ff85_v198>ffm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.027872546678695084,
+   "sigma_meV": 0.46650070556286405,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 130,
+   "scenario": "G",
+   "ks": "M|supply|0.2|16|INV_Sn4|0.84|2",
+   "pair": "ff85_v198>ffm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.03485171892371699,
+   "sigma_meV": 0.5841624640779333,
+   "range": [
+    0.9,
+    1.75
+   ]
+  },
+  {
+   "condition": 131,
+   "scenario": "G",
+   "ks": "M|supply|0.2|16|INV_Sn8|1.68|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.03151217430421031,
+   "sigma_meV": 0.5280744698339344,
+   "range": [
+    0.9,
+    1.5
+   ]
+  },
+  {
+   "condition": 132,
+   "scenario": "G",
+   "ks": "M|supply|0.2|16|INV_Sn8|1.68|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.021843333311215164,
+   "sigma_meV": 0.36465766874039635,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 133,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.011331627647652375,
+   "sigma_meV": 0.18573198081861897,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 134,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.010570099124803915,
+   "sigma_meV": 0.17258718532142686,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 135,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.01074142757000834,
+   "sigma_meV": 0.17554897518407034,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 136,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.010321794426481642,
+   "sigma_meV": 0.168289598498183,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 137,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.011076903241741442,
+   "sigma_meV": 0.18134069989578905,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 138,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.011104742266236345,
+   "sigma_meV": 0.1818208833752515,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 139,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.010975168961796736,
+   "sigma_meV": 0.17958537381458903,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 140,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.011267875381604378,
+   "sigma_meV": 0.18463342166739483,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 141,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.011280089797376713,
+   "sigma_meV": 0.1848439214172587,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 142,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.01122484019050062,
+   "sigma_meV": 0.18389167107010634,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 143,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013014211323878594,
+   "sigma_meV": 0.21462626750552868,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 144,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013014211323878594,
+   "sigma_meV": 0.21462626750552868,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 145,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013014211323878594,
+   "sigma_meV": 0.21462626750552868,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 146,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013014211323878594,
+   "sigma_meV": 0.21462626750552868,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 147,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013014211323878594,
+   "sigma_meV": 0.21462626750552868,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 148,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013014211323878594,
+   "sigma_meV": 0.21462626750552868,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 149,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013014211323878594,
+   "sigma_meV": 0.21462626750552868,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 150,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013014211323878594,
+   "sigma_meV": 0.21462626750552868,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 151,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013014211323878594,
+   "sigma_meV": 0.21462626750552868,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 152,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013014211323878594,
+   "sigma_meV": 0.21462626750552868,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 153,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_S|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.034811518170578565,
+   "sigma_meV": 0.583697693080327,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 154,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|48|INV_S|2.9098|1.0392",
+   "pair": "ffm40_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.034811518170578565,
+   "sigma_meV": 0.583697693080327,
+   "range": [
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "condition": 155,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|96|INV_S|4.1151|1.4697",
+   "pair": "fsm40_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.011819440989227535,
+   "sigma_meV": 0.19419846734429172,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 156,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|96|INV_S|4.1151|1.4697",
+   "pair": "fsm40_v198>fs85_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.011059611541734933,
+   "sigma_meV": 0.18110835523098717,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 157,
+   "scenario": "G",
+   "ks": "U|supply|0.15|112|INV_Sn12|4.4449|1.5875",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.007298178615811647,
+   "sigma_meV": 0.11522336446898614,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 158,
+   "scenario": "G",
+   "ks": "U|supply|0.15|64|INV_Sn12|3.36|1.2",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.013156205400942554,
+   "sigma_meV": 0.21705721053957244,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 159,
+   "scenario": "G",
+   "ks": "U|supply|0.15|64|INV_Sn12|3.36|1.2",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.030849021462132746,
+   "sigma_meV": 0.5167021334407069,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 160,
+   "scenario": "G",
+   "ks": "U|supply|0.15|64|INV_Sn8|3.36|1.2",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.020987613892758238,
+   "sigma_meV": 0.3503061125062056,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 161,
+   "scenario": "G",
+   "ks": "U|supply|0.15|96|INV_Sn12|4.1151|1.4697",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.02340392532246949,
+   "sigma_meV": 0.39104468108872964,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 162,
+   "scenario": "G",
+   "ks": "U|supply|0.2|40|INV_Sn12|2.6563|0.9487",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.012035557849288702,
+   "sigma_meV": 0.19784203718321944,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 163,
+   "scenario": "G",
+   "ks": "U|supply|0.2|48|INV_Sn12|2.9098|1.0392",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.022710036798402302,
+   "sigma_meV": 0.37931495239534924,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 164,
+   "scenario": "G",
+   "ks": "U|supply|0.2|48|INV_Sn8|2.9098|1.0392",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.029220260031388747,
+   "sigma_meV": 0.48923597022986154,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 165,
+   "scenario": "G",
+   "ks": "U|supply|0.2|96|INV_Sn12|4.1151|1.4697",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.010919072485404219,
+   "sigma_meV": 0.17861710433878744,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 166,
+   "scenario": "G",
+   "ks": "U|supply|0.2|96|INV_Sn12|4.1151|1.4697",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.01846073331246162,
+   "sigma_meV": 0.30736847860315164,
+   "range": [
+    1.0,
+    1.75
+   ]
+  },
+  {
+   "condition": 167,
+   "scenario": "G",
+   "ks": "U|supply|0.3|28|INV_Sn4|2.2224|0.7937",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.03544576241797001,
+   "sigma_meV": 0.5943869385735964,
+   "range": [
+    0.6,
+    1.75
+   ]
+  },
+  {
+   "condition": 168,
+   "scenario": "G",
+   "ks": "U|supply|0.3|32|INV_Sn4|2.3759|0.8485",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.035799027193091144,
+   "sigma_meV": 0.6001216784499971,
+   "range": [
+    0.6,
+    1.75
+   ]
+  },
+  {
+   "condition": 169,
+   "scenario": "G",
+   "ks": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.02397963650193126,
+   "sigma_meV": 0.4009196180645973,
+   "range": [
+    0.6,
+    1.75
+   ]
+  },
+  {
+   "condition": 170,
+   "scenario": "G",
+   "ks": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+   "pair": "ff85_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.007932501198811434,
+   "sigma_meV": 0.1265096947420872,
+   "range": [
+    1.0,
+    1.5
+   ]
+  }
+ ],
+ "elapsed_s": 2482.7
+}

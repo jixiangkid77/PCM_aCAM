@@ -79,3 +79,49 @@ These are counts with no pass mark.
 - Point estimates, as S5i.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit db8ebec. The independent check (`S5k_independent/s5k_independent_check.py`) was written from the protocol, the plan, the smoke records and the earlier code it names, without reading or importing `S5k_sensitivity.py`; the conventions the protocol leaves open were given to it in writing and are listed in its output (`readings`).
+- Smoke run `results/S5k_20261211_0650_smoke` (6 conditions of the S5i smoke run, pools of 100 instances): R1k-R3k pass (R1k deviations 0, 1.1e-16, 2.2e-16, 2.2e-16; R2k 0.11607 and 0.18148 LSB per meV; R3k 0, 1.6e-10 LSB and 0.05 %). The independent check, in its version before the correction below, passes on it: 3633 values, no mismatch.
+- Main run `results/S5k_20261211_1504` on the confirmed S5i run `results/S5i_20261211_0436`: 171 conditions, 2026-12-11 15:04 to 15:27 JST (1400 s, two processes), one segment.
+  - numpy printed RuntimeWarnings (mean of an empty slice; invalid value in a division), shown once per worker process. They come from the shares beyond 0.5 and 1 LSB of `S5i_poolsignoff.tails` at factors where a branch type has a level with no usable instance; this plan uses only the count of usable instance-levels from that function. Such points have e_sys = infinity by this plan (a level without a usable instance), and all of them belong to the 0.2 eV option: 773 infinite values in `conditions.json`, none elsewhere, no NaN.
+- Correction to the independent check (after its first run on the main run, 2026-12-11):
+  - The first run reported 2 mismatches, both at condition 82 (C U|supply|0.2|64|INV_Sn12|3.36|1.2, e15|v2_b-0.5, ff27_v162>ffm40_v162), 0.2 eV option, factor 0.108, drift point 30 d: stored e_sys infinity, the check's 7.89 LSB (budget values infinity and 39.4 L).
+  - At that point level 15 of the inverter branch has no usable instance (17 clipped, 1983 with errors from 15.02 to beyond 15 LSB), the other branch has 4. The check took the larger branch value with Python's `max`, which skips a NaN that is not the first element; this plan sets e_sys to infinity when any branch value is not finite.
+  - The check now does the same. Both values exceed L; no flag, count or label depends on this point.
+  - The corrected check was run again on all 171 conditions: 98920 values, no mismatch (`independent_check.json`, 2483 s). The output of the first run is not kept.
+  - The same `max` is used in `S5i_poolsignoff.py` for e_sys; all 6156 branch values stored by the S5i run are finite, so no S5i value is affected.
+
+### Checks
+- R1k passes: model lower bound and pool value of every condition with the S5i update threshold, at the tolerated threshold and at the tolerated spread, all within 2.2e-16; the counts of S5i amendment 2 on the 175 S5f records: r = 0.011: 13, largest 1.0106 L; 0.005: 2, 1.0005 L; 0.0025: 0, 0.9997 L.
+- R2k passes: 0.11607 (27 > -40 C) and 0.18148 (85 > -40 C) LSB per meV.
+- R3k passes: pool error at factor 1 equal to the stored one (deviation 0); other path (`cell_levels_2`) within 2.4e-10 LSB; data-line formula on the read pool within 0.066 % of the stored term.
+- R4k passes (after the correction above): 171 conditions, part C evaluated on the pools for all of them (12852 pool evaluations); 98920 values, no mismatch.
+
+### Decisions (counts, no pass mark)
+- Q1k, conditions within the budget (model lower bound and pools, centred staleness), of 171:
+
+| r | updates in the first year (drift alone) | within | exceed (model / pools) | largest B/L | exceed, one-sided |
+|---|---|---|---|---|---|
+| 0.0025 | 280 | 171 | 0 / 0 | 0.997 | 0 |
+| 0.005 | 140 | 171 | 0 / 0 | 0.999 | 17 |
+| 0.011 | 64 | 148 | 3 / 22 | 1.010 | 82 |
+| 0.02 | 35 | 113 | 48 / 54 | 1.042 | 118 |
+
+  - Tolerated r (centred): smallest 0.0057, median 0.023; median per scenario and family: C U 0.022, C M 0.041, G U 0.013, G M 0.023.
+- Q2k: S4T_BOOKKEEPING_CELLS_TOLERATING_15MEV_0/171. The label says CELLS; it counts the 171 conditions (49 different cells).
+  - Tolerated spread, median (range) in meV: C U 1.01 (0.16-2.32), C M 1.18 (0.34-2.09), G U 0.21 (0.12-0.60), G M 0.38 (0.09-1.21).
+  - Smallest read-temperature span at 15 meV, median (range) in K: C U 3.3 (0.9-11.0), C M 6.3 (1.5-10.9), G U 1.2 (0.9-6.1), G M 3.5 (1.1-7.6).
+  - M over its baseline U, per slot: median 1.32 (0.23-7.41), all 95 co-design slots (on the smoke run 3 of 4 slots had no ratio because their baseline was not in the sample or tolerated no spread; the output does not count dropped slots, and on the main run none is dropped).
+- Q3k: PROJECTED_COEFFICIENT_AT_BINDING_PAIR_POOLS_WITHIN_BUDGET_AT_EVERY_FACTOR_OF_THE_SCENARIO_8/34 (linear read): C 4/17, G 4/17. At the own pair 22/34; worst B/L at the own pair median 0.884, largest 1.49.
+  - Nonlinear read (V0 held constant): 72/137 at the own pair, 10/137 at every factor of the scenario (C 10/73, G 0/64).
+  - 0.2 eV: at every factor of the scenario 0 of 171. At the own pair: linear read 1/34 (C U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348, e15, factor 3.50), 18 not realisable; nonlinear read 10/137, 67 not realisable.
+
+### Reported
+- Tolerated factor range around 1 on the grid 0.5-2 (all 171 hold at f = 1): lower end median 1.0 (quartiles 0.9-1.0, smallest 0.5), upper end median 2.0 (quartiles 1.75-2.0, smallest 1.0); the upper end is the end of the grid in 105 conditions, the lower end in 2.
+  - Input remap: lower end median 0.9, upper end 2.0 (quartiles 2.0-2.0). Supply node: lower end median 1.0, upper end median 1.75 (1.25-2.0).
+  - The cells were sized for drift factors from 0.497 to 1; a factor below 1 at one year takes them below that range, which is where most of them stop.
+- Room at the binding pair as a temperature difference between replicas and array: -0.3 %/K: median 2.3 K (0.50-7.4 K); 0.2 eV: median 0.30 K (0.035-1.15 K).
+- Corrections to the text above (found by the independent check on the smoke run and by this Record):
+  - "Not modelled", read voltage: the range of the device statistics at programming is D = 0.15-0.3 V (the D of the supply-node cells), not 0.2-0.3 V. For f < 1 the PCM read voltage D / (a f) of a realisable grid entry reaches 1.207 V (condition 88, f = 0.5); "about 0.9 V" is the value at the smallest factor of the first option (0.688; D = 0.3 V gives 0.878 V at one year).
+  - "Known before the freeze", first dev draft: "cells at the input remap held from factor 0.7 or 0.8 up to 2" holds for the co-design cells of that run; its baseline cell at the input remap held from 1.0 to 2.0.

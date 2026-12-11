@@ -1,0 +1,565 @@
+{
+ "check": "R4k",
+ "experiment": "S5k",
+ "run": "S5k_20261211_0650_smoke",
+ "s5i_run": "S5i_20261211_0430_smoke",
+ "pass": true,
+ "written_without_reading": "experiments/S5k_sensitivity.py",
+ "conditions": 6,
+ "part_C_from_pools": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "part_C_mode": "all conditions",
+ "pool_evaluations": 392,
+ "values_compared": 3633,
+ "largest_deviations": {
+  "numbers_relative": 0.0,
+  "numbers_absolute": 2.220446049250313e-16,
+  "pool_error_lsb": 0.0,
+  "check_deviations": 2.220446049250313e-16,
+  "numbers_not_identical_to_the_last_digit": 5
+ },
+ "parts": {
+  "header": "identity of the conditions",
+  "A": "update threshold",
+  "B": "activation-energy spread",
+  "C": "temperature factor: everything that follows from the pool values",
+  "C_pools": "temperature factor: e_sys, share, data-line term, line voltage and the R3k deviations from our evaluation of the pools",
+  "decision": "decision.json"
+ },
+ "compared": {
+  "header": {
+   "values": 42,
+   "numbers": 6,
+   "flags_counts_strings": 36,
+   "numbers_identical_to_the_last_digit": 6,
+   "largest_absolute_difference": 0.0,
+   "absolute_at": null,
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 0.0,
+   "check_at": null
+  },
+  "A": {
+   "values": 132,
+   "numbers": 132,
+   "flags_counts_strings": 0,
+   "numbers_identical_to_the_last_digit": 132,
+   "largest_absolute_difference": 0.0,
+   "absolute_at": null,
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 0.0,
+   "check_at": null
+  },
+  "B": {
+   "values": 108,
+   "numbers": 72,
+   "flags_counts_strings": 36,
+   "numbers_identical_to_the_last_digit": 68,
+   "largest_absolute_difference": 2.220446049250313e-16,
+   "absolute_at": "conditions[2].ea.tolerated.dev",
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 2.220446049250313e-16,
+   "check_at": "conditions[2].ea.tolerated.dev"
+  },
+  "C": {
+   "values": 1825,
+   "numbers": 1548,
+   "flags_counts_strings": 277,
+   "numbers_identical_to_the_last_digit": 1548,
+   "largest_absolute_difference": 0.0,
+   "absolute_at": null,
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 0.0,
+   "check_at": null
+  },
+  "C_pools": {
+   "values": 1266,
+   "numbers": 1266,
+   "flags_counts_strings": 0,
+   "numbers_identical_to_the_last_digit": 1266,
+   "largest_absolute_difference": 0.0,
+   "absolute_at": null,
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 0.0,
+   "check_at": null
+  },
+  "decision": {
+   "values": 260,
+   "numbers": 140,
+   "flags_counts_strings": 120,
+   "numbers_identical_to_the_last_digit": 139,
+   "largest_absolute_difference": 2.220446049250313e-16,
+   "absolute_at": "decision.gate.R1k.max_tolerated_sigma_dev",
+   "largest_relative_deviation": 0.0,
+   "at": null,
+   "largest_pool_error_deviation_lsb": 0.0,
+   "pool_error_at": null,
+   "largest_difference_of_a_check_deviation": 2.220446049250313e-16,
+   "check_at": "decision.gate.R1k.max_tolerated_sigma_dev"
+  }
+ },
+ "tolerances": {
+  "numbers_relative": 1e-09,
+  "numbers_absolute_floor": 1e-12,
+  "pool_error_lsb": 1e-09,
+  "check_deviations": {
+   "model_dev": 1e-09,
+   "pool_dev": 1e-09,
+   "tolerated_r_dev": 1e-09,
+   "dev": 1e-09,
+   "r3k_dev": 1e-12,
+   "r3k_other_path_dev": 1e-09,
+   "dl_curve_dev": 1e-09,
+   "max_model_dev": 1e-09,
+   "max_pool_dev": 1e-09,
+   "max_tolerated_r_dev": 1e-09,
+   "max_tolerated_sigma_dev": 1e-09,
+   "max_dev_lsb": 1e-12,
+   "max_other_path_dev_lsb": 1e-09,
+   "max_dl_curve_dev": 1e-09
+  }
+ },
+ "mismatches": [],
+ "n_mismatches": 0,
+ "stored_entries_not_recomputed": {
+  "decision: end_jst": 1
+ },
+ "readings": [
+  {
+   "topic": "final conditions",
+   "reading": "the rows of confirm_r<last round>.json of the S5i run; a smoke run takes the first smoke.max_conditions of them",
+   "source": "note",
+   "protocol_alone": "partly: the protocol says 'every final condition of S5i'; which round, and which six rows in a smoke run, is from the note",
+   "smoke": "reproduced (6 of 10 rows of round 1)"
+  },
+  {
+   "topic": "guard and level set",
+   "reading": "guard per node from experiments/S4_config.json cell_model.guards; 15 levels (top level 14) for error columns starting with e14, otherwise 16 levels (top level 15)",
+   "source": "note, earlier code",
+   "protocol_alone": "yes, with the S5i code",
+   "smoke": "reproduced; only 16-level columns occur. On the records of results/S5i_20261211_0436 our model points give the lower bound and the pair of all 171 conditions of plan_r0.json, 15-level columns included"
+  },
+  {
+   "topic": "stored model points",
+   "reading": "per pair of the scenario with range values and a data-line entry for the read tag: the largest value with its drift factor and the values at a = 1, a(1 y), a(1 d), a(30 d); range values from the first of the S5i range_runs that holds cell and pair, then from the selection folder",
+   "source": "note, earlier code",
+   "protocol_alone": "yes, with the S5i code ('as in S5i')",
+   "smoke": "reproduced to the last digit"
+  },
+  {
+   "topic": "replica term and q",
+   "reading": "the estimate alone is e_rep of terms_s5f.json; q is q_estimate of terms.json (the replica count of the setting) at the drift factor a of the point; pool points take e_sys / guard, e_DL and e_SL from the S5i row",
+   "source": "note, earlier code",
+   "protocol_alone": "yes, with the S5i code",
+   "smoke": "reproduced to the last digit"
+  },
+  {
+   "topic": "tolerated update threshold",
+   "reading": "closed form sqrt(12 q^2 ((L^2 - cell^2 - e_DL^2 - e_SL^2) / e_rep0^2 - 1)), 0 if not positive; the smallest over model and pool points; its R1k deviation is 0 where the threshold is 0",
+   "source": "protocol (part A); the deviation of a zero threshold from the records",
+   "protocol_alone": "yes",
+   "smoke": "reproduced; one condition has the threshold 0"
+  },
+  {
+   "topic": "part B: order and ties",
+   "reading": "model points (pairs in the order of the merged range values, five points each) before the four pool points; a later point replaces an earlier one only if strictly smaller; the span is capped where sigma / 15 meV >= 1; the deviation of a point with no room is 0",
+   "source": "note; the order of the pairs within the model points and '>=' in the cap are ours",
+   "protocol_alone": "no: the protocol does not say which of two equal points is reported",
+   "smoke": "reproduced; the order of the four pool points decides one stored point (condition 4: the 30 d pool point, with the 1 y point equal at zero room); no tie between pairs or between model and pools and no capped span occur, so those parts of the rule are not tested"
+  },
+  {
+   "topic": "part C: pool evaluation",
+   "reading": "levels_any on the pools of the binding pair at a f; e_sys the larger branch type of enc_rms (infinite if not finite); share = smaller branch type of tails n / ((top + 1) n_instances); e_DL = stored term times Terms.e_dl(read-pool nominal curve) at a f over the same at a",
+   "source": "note",
+   "protocol_alone": "partly: e_sys and the data-line ratio follow from the protocol and S5i; that the share is the smaller of the two branch types is from the note",
+   "smoke": "reproduced to the last digit"
+  },
+  {
+   "topic": "part C: line voltage",
+   "reading": "supply node: the larger nominal switching point of the read pool + D / (a f), against min(V_DD - margin, full scale); input remap: map_voltage of the read-pool nominal curve at x = 1 with factor a f, against V_DD - margin; V_DD from the read tag (no suffix 1.8 V, _v162 1.62 V)",
+   "source": "note",
+   "protocol_alone": "partly: the protocol says V_sp,nom without saying of which branch type",
+   "smoke": "reproduced to the last digit"
+  },
+  {
+   "topic": "part C: share rule",
+   "reading": "at each drift point the share at f against the share at f = 1 of the same drift point; share_ok_at_1 is taken as the smallest of the four shares at f = 1",
+   "source": "note ('at each'); the stored share_ok_at_1 is one number per condition, so the rule may instead compare with the smallest share at f = 1",
+   "protocol_alone": "no: the protocol does not say whether 'its value at f = 1' is per drift point",
+   "smoke": "not distinguishable (the four shares at f = 1 are equal in every condition); both readings are evaluated at every factor and a difference is reported"
+  },
+  {
+   "topic": "part C: factors of the scenario",
+   "reading": "the distinct factors over T_P = 27 C (C) or any of -40/27/85 C (G) and T_R any of the three, in increasing order",
+   "source": "protocol, note",
+   "protocol_alone": "yes",
+   "smoke": "reproduced (3 factors for C, 7 for G)"
+  },
+  {
+   "topic": "part C: coefficient at a range end",
+   "reading": "alpha = (f - 1) / ((T_P - 27) - f (T_R - 27)); not defined where the denominator is zero (an isothermal pair at 27 C, or f = 1 with an isothermal pair): a stored null or non-finite value is accepted there",
+   "source": "protocol (the form of the first option solved for alpha), note; the undefined case is ours",
+   "protocol_alone": "yes, except the undefined case",
+   "smoke": "reproduced; no isothermal binding pair occurs"
+  },
+  {
+   "topic": "part C: replica-array difference",
+   "reading": "the smallest room sqrt(max(L^2 - B^2, 0)) over the four pool points at the update threshold of the run, divided by 15 slope rms_l(G_l / dG); slope 0.003 per K, or Ea / (k T_R^2)",
+   "source": "note",
+   "protocol_alone": "partly: the protocol says 'the room at the binding pair'; that it is the smallest room of the four pool points is from the note",
+   "smoke": "reproduced"
+  },
+  {
+   "topic": "R3k per condition",
+   "reading": "r3k_dev: largest |e_sys(f = 1) - stored e_sys| over the drift points; r3k_other_path_dev: largest difference of the level errors (same clipping flags) against cell_levels_2 at the factor of the first option, linear read with two temperatures only (a stored 0 or null is accepted elsewhere); dl_curve_dev: largest |Terms.e_dl / stored e_DL - 1| over the drift points",
+   "source": "protocol and records",
+   "protocol_alone": "yes",
+   "smoke": "reproduced; every condition is linear with two temperatures"
+  },
+  {
+   "topic": "decision: quartiles",
+   "reading": "numpy percentiles 25/50/75, minimum and maximum over the finite values, n their number; null if there is none",
+   "source": "note",
+   "protocol_alone": "no: the protocol says 'quartiles' only",
+   "smoke": "reproduced"
+  },
+  {
+   "topic": "decision: slot ratios",
+   "reading": "one entry per M slot 'group M u>n' whose baseline 'group U u' is a condition of the same scenario with a tolerated spread above zero",
+   "source": "records",
+   "protocol_alone": "no: the protocol does not say what happens to a baseline with no room",
+   "smoke": "1 of 4 M slots has an entry: two baselines tolerate no spread and one baseline is not among the six conditions"
+  },
+  {
+   "topic": "decision: own-pair counts",
+   "reading": "within_at_own_pair, not_feasible_at_own_pair and the quartiles of the worst budget value over all conditions of the read class; alternative: over the pairs with two temperatures only",
+   "source": "ours",
+   "protocol_alone": "no",
+   "smoke": "not distinguishable (every pair has two temperatures); either reading is accepted and the one that agrees is reported"
+  },
+  {
+   "topic": "decision: tolerated range and replica-array difference",
+   "reading": "over all conditions; alternative: over the linear-read conditions only",
+   "source": "ours",
+   "protocol_alone": "no: the protocol says 'counts are given for linear-read conditions' without naming the records this applies to",
+   "smoke": "not distinguishable (every condition has a linear read); either reading is accepted and the one that agrees is reported"
+  },
+  {
+   "topic": "decision: per programming temperature",
+   "reading": "the smallest span is given per scenario and family and, within these, per programming temperature; the tolerated spread per scenario and family only",
+   "source": "records",
+   "protocol_alone": "no: 'of the tolerated spread and smallest span per scenario and family and per programming temperature' can also be read as both groupings for both quantities",
+   "smoke": "reproduced as stored; decision.json holds no tolerated spread per programming temperature"
+  },
+  {
+   "topic": "decision: labels",
+   "reading": "Q1k 'MEET_BUDGET_k/K (n updates in the first year for drift alone)' with k the conditions whose model and pool values stay at or below L; Q2k counts tolerated spreads of at least 15 meV; Q3k counts linear-read conditions within at every factor of the scenario over the linear-read conditions; the labels are empty unless R1k-R3k pass",
+   "source": "protocol and records",
+   "protocol_alone": "yes, except the wording of the strings",
+   "smoke": "reproduced"
+  },
+  {
+   "topic": "decision: amendment 2",
+   "reading": "the S5f selections (every U and M record with a cell and a limit), their lower bound over the pairs of the scenario at the five stored points with the S5f terms and the threshold r in the replica term, on the records of the main S5i folder; count of records above L and the largest value",
+   "source": "S5i amendment 2 and protocol",
+   "protocol_alone": "yes",
+   "smoke": "not computed by the smoke run; our function gives 13 / 1.01064, 2 / 1.00050, 0 / 0.99970 on the 175 records with results/S5i_20261211_0436 (--amendment-2), the numbers of the amendment; the layout of the record of a main run is not known and is read as one count and one value per threshold"
+  },
+  {
+   "topic": "tolerances of this check",
+   "reading": "1e-9 relative, with an absolute floor of 1e-12 for values that are zero up to rounding; the stored deviations of R1k and R3k (rounding noise of 1e-16) are compared within the tolerance of their own check (1e-9; r3k_dev 1e-12 LSB), because a relative comparison of two rounding errors says nothing",
+   "source": "ours",
+   "protocol_alone": "not a point of the protocol",
+   "smoke": "every other number agrees to the last digit; five stored deviations differ from ours by at most 2.2e-16"
+  }
+ ],
+ "readings_met_in_this_run": {
+  "conditions[*].factor.share_ok_at_1": {
+   "readings": [
+    "the smallest of the four drift points",
+    "at a = 1",
+    "at a(1 y)",
+    "the largest of the four drift points"
+   ],
+   "places": 6,
+   "matched": {
+    "the smallest of the four drift points": 6
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.projected_coefficient.linear_read.within_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.projected_coefficient.linear_read.not_feasible_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.projected_coefficient.linear_read.worst_budget_over_L_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.projected_coefficient.nonlinear_read.within_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.projected_coefficient.nonlinear_read.not_feasible_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.projected_coefficient.nonlinear_read.worst_budget_over_L_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.linear_read.within_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.linear_read.not_feasible_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.linear_read.worst_budget_over_L_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.nonlinear_read.within_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.nonlinear_read.not_feasible_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.temperature_factor.arrhenius_0.2eV.nonlinear_read.worst_budget_over_L_at_own_pair": {
+   "readings": [
+    "all conditions of the read class",
+    "pairs with two temperatures"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions of the read class": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.tolerated_factor_range": {
+   "readings": [
+    "all conditions",
+    "linear-read conditions"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.replica_array_temperature_difference_K.projected_coefficient": {
+   "readings": [
+    "all conditions",
+    "linear-read conditions"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions": 1
+   },
+   "places_where_the_readings_differ": 0
+  },
+  "decision.replica_array_temperature_difference_K.arrhenius_0.2eV": {
+   "readings": [
+    "all conditions",
+    "linear-read conditions"
+   ],
+   "places": 1,
+   "matched": {
+    "all conditions": 1
+   },
+   "places_where_the_readings_differ": 0
+  }
+ },
+ "amendment_2_ours": null,
+ "notes": [
+  "the S5i run S5i_20261211_0430_smoke has status 'max_rounds', not 'confirmed'; 1 of its 6 final conditions exceed in the pools (conditions [4]). The statement of Q1k that every condition meets the budget at the threshold of the run holds for a confirmed run only",
+  "gate.R1k.pass is true although the third part of R1k (the counts of S5i amendment 2 on the S5f records) was not computed in this run (amendment_2.computed is false; the stored numbers are those of the configuration). The labels of this run therefore do not rest on the full R1k",
+  "ea_slot_ratios holds 1 of the 4 M slots: a slot is left out where its baseline U is not among the conditions or tolerates no spread. decision.json does not say how many were left out, so the quartiles of the ratio read as if they covered every slot",
+  "conditions [4] tolerate no activation-energy spread or no update threshold: a stored point is at or above L already. Their R1k deviations (tolerated_r_dev, dev) are stored as 0, so the second part of R1k says nothing about them",
+  "supply node: the largest PCM read voltage of a realisable grid entry is 1.207 V (condition 4, f = 0.5). The protocol ('Not modelled') says 'up to about 0.9 V for f < 1'; that is the value at the smallest factor of the first option (0.688: D = 0.3 V gives 0.878 V at one year), not that of the factor grid",
+  "numbers the protocol quotes from the dev run on the S5i smoke run ('Known before the freeze') that our values of this run do not show: input remap: C U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392 holds from 1 to 2; the protocol says the cells at the input remap held from 0.7 or 0.8 up to 2",
+  "the hash of experiments/S5k_sensitivity.py in run_info.json was not verified: this check does not open that file",
+  "the two readings of the share rule (per drift point; against the smallest share at f = 1) and of the budget condition (B <= L; B / L <= 1) give the same flags at every factor of this run"
+ ],
+ "conditions_ours": [
+  {
+   "condition": 0,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+   "pair": "fs27_v198>fsm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.04468512687471861,
+   "sigma_meV": 1.1722507429122397,
+   "range": [
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "condition": 1,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "pair": "ff27_v162>ffm40_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.04507663024763778,
+   "sigma_meV": 1.182553384971309,
+   "range": [
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "condition": 2,
+   "scenario": "C",
+   "ks": "M|supply|0.2|16|INV_Sn4|1.68|4",
+   "pair": "sf27_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.013283124327509254,
+   "sigma_meV": 0.34277336529132774,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "condition": 3,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "pair": "ff27_v162>ff85_v162",
+   "part_C": "pools",
+   "r_tolerated": 0.007526962215206904,
+   "sigma_meV": 0.3310183867308453,
+   "range": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "condition": 4,
+   "scenario": "C",
+   "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+   "pair": "sf27_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.0,
+   "sigma_meV": 0.0,
+   "range": null
+  },
+  {
+   "condition": 5,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.15|8|INV_Sn4|0.84|4",
+   "pair": "sf85_v198>sfm40_v198",
+   "part_C": "pools",
+   "r_tolerated": 0.024131594124903406,
+   "sigma_meV": 0.4033411342686746,
+   "range": [
+    0.8,
+    2.0
+   ]
+  }
+ ],
+ "elapsed_s": 24.0
+}
