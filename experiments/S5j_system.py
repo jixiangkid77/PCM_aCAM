@@ -363,8 +363,11 @@ def tie_shares(ctx: dict, units: List[tuple], top: int) -> dict:
     for ds, split in dict.fromkeys((u[0], u[1]) for u in units):
         b = N.bundle(ds, split, ctx["cfg4"]["bits"])
         analog = np.round(b["theta"] * 15).astype(int) <= top
-        tie = (b["x"][:, b["rows"].cons_feat] == b["theta"][None, :]) & analog[None, :]
-        out[f"{ds}|{split}"] = {"pairs": float(tie.mean()), "inputs": float(tie.any(axis=1).mean())}
+        # amendment 2: the share of pairs is taken over the (input, analog bound) pairs; before, the digital bounds of
+        # the 14-level encoding were in the denominator although their ties were not counted
+        tie = (b["x"][:, b["rows"].cons_feat] == b["theta"][None, :])[:, analog]
+        out[f"{ds}|{split}"] = {"pairs": float(tie.mean()) if tie.size else 0.0,
+                                "inputs": float(tie.any(axis=1).mean()) if tie.size else 0.0}
     return out
 
 
@@ -649,10 +652,16 @@ def loss_arrays(n_test, c_ref, correct, changed) -> Tuple[np.ndarray, np.ndarray
     return 100.0 * (np.asarray(c_ref, float).reshape(shp) - c) / n, 100.0 * np.asarray(changed, float) / n
 
 
+TIE_EPS = 1e-9          # amendment 2: pp; the losses are ratios of counts, an exact tie shows up as +-1e-17
+
+
 def crossing(x: List[float], y: List[float], level: float) -> Optional[float]:
-    """First x at which y reaches the level, by linear interpolation between the grid values; None if never."""
+    """First x at which y reaches the level, by linear interpolation between the grid values; None if never.
+    A grid value within TIE_EPS of the level reaches it at that grid point (amendment 2)."""
     for i in range(1, len(x)):
-        if y[i] >= level > y[i - 1]:
+        if y[i] >= level - TIE_EPS and y[i - 1] < level - TIE_EPS:
+            if abs(y[i] - level) <= TIE_EPS:
+                return float(x[i])
             return float(x[i - 1] + (level - y[i - 1]) / (y[i] - y[i - 1]) * (x[i] - x[i - 1]))
     return None
 
@@ -864,7 +873,9 @@ def phase_decide(args) -> int:
                                                        for nm in names])) for jk in range(len(kap))],
                       "tolerable_lsb": {f"{tol:g}": tolerable(stat, al, kap, tol, ef) for tol in cr["tolerances_pp"]}}
                 if with_time:
-                    eq = [None if jk == 0 else equivalent_time(enc, noise, pt["loss_ideal_cell_pp"] + mean[jk])
+                    # amendment 2: defined at one day only (the protocol), and at every kappa (kappa 0 is the ideal
+                    # cell, factor 1 where the ideal-cell loss rises into one day)
+                    eq = [equivalent_time(enc, noise, pt["loss_ideal_cell_pp"] + mean[jk]) if tlab == "1d" else None
                           for jk in range(len(kap))]
                     pt["equivalent_time_factor"] = [None if e_ is None else e_ / tsec[tlab] for e_ in eq]
                 pts[f"{tlab}|{noise}"] = pt
