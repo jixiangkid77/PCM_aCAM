@@ -1,0 +1,22 @@
+{
+ "title": "S5l: the S5h array decisions repeated on the final selections of S5i, and the cell-level numbers of the final cells",
+ "s5f_run": "results/S5i_20261211_0436/sel",
+ "s5g_run": "results/S5g_20261211_0031",
+ "layout_runs": ["results/S4s_20261206_0117", "results/S4x_20261208_1920", "results/S5f_20261210_1835", "results/S5e_20261209_1410", "results/S5i_20261211_0436/sel"],
+ "e6_overhead": "results/E6_20261024_1032/overhead.csv",
+ "r_max": 0.80,
+ "s5f_tables_um2": {"lut8": 40999.3216, "lut10": 51249.152},
+ "grid_points_per_axis": 9,
+ "smoke_groups": ["W15|linear|0.2"],
+ "compare": {
+  "s5h_run": "results/S5h_20261211_0037",
+  "s5f_run": "results/S5f_20261210_1835"
+ },
+ "keys_note": "s5f_run, s5g_run, layout_runs, e6_overhead, r_max, s5f_tables_um2 and grid_points_per_axis have the meaning they have in S5h_config.json; s5f_run names the selection folder of the S5i run, which holds the final selections and the S5f array choices computed on them by the S5i decide phase",
+ "checks": {
+  "R1l": "as R1h: at (T, M0, S) = (40999.3216, 0, 0) and (51249.152, 0, 0) the code reproduces the 480 array choices stored for the final selections with the 8-bit and the 10-bit table (U*, M*, r_eff to 1e-12 relative, no tie)",
+  "R2l": "as R2h on the full box; no two layouts of a cell differ in area",
+  "R3l": "the S5h independent check (experiments/S5h_independent/s5h_independent_check.py, written without reading S5h_robust.py) run with this plan as its --config on the folder arrays/ of the run",
+  "R4l": "part B: for every chosen pair the stored r_cell of the array choice equals the ratio of the layout areas within 1e-12 relative, and the stored delay record of the choice equals that of the selection record"
+ }
+}
