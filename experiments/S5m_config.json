@@ -1,0 +1,18 @@
+{
+ "title": "S5m: the S4q candidate spaces extended to relaxed error targets (rows pruned at 0.3 LSB evaluated up to 0.6 LSB)",
+ "s4q_run": "results/S4q_20261202_2158",
+ "s4q_config": "experiments/S4q_config.json",
+ "prune_loosest_target_lsb": 0.6,
+ "prune_unchanged": "loosest_factor 1.1 and the clipping cutoffs (U 0.08, M 0.06) of S4q_config.json; the rule of S4q_noniso.space_job is unchanged",
+ "workers": 2,
+ "combos_per_invocation": 2,
+ "smoke": {
+  "combo": "tt_v180",
+  "rows": "from the S4q space file of the combo, in row order: the first 10 U and the first 10 M rows kept by S4q, the first 10 U and the first 10 M rows that S4q pruned for error and that the new limit keeps, the first 4 rows pruned for clipping and the first 4 infeasible rows"
+ },
+ "checks": {
+  "R1m": "for every combo and every row: the same keys as S4q; the 27 C values equal those of S4q (relative difference <= 1e-12) for every row S4q evaluated there; for every row S4q kept, the values at -40 C and 85 C and the six pairs equal those of S4q (relative difference <= 1e-12); the prune reason of every row follows from the stored 27 C values and the new limit (infeasible and clipping reasons unchanged; a row pruned for error is kept if its smallest error column is at most 0.6 x 1.1 x guard and one of its top-level clippings at most the cutoff, pruned for clipping if the error is within the new limit and both clippings above the cutoff, and pruned for error otherwise)",
+  "R2m": "R2q of S4q on every combo (the two-point laws at P = R against the isothermal per-level model at the 27 C point, every row): largest relative difference <= 1e-12 and no non-finite mismatch",
+  "R3m": "independent check, written without reading S5m_space.py: R1m and R2m from the stored files, the pair records present exactly for the kept rows feasible at all three temperatures, and the summaries of the files against their contents"
+ }
+}
