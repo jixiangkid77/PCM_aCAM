@@ -1,0 +1,70 @@
+{
+ "experiment": "S5j",
+ "smoke": true,
+ "s5i_run": "S5i_20261211_0430_smoke",
+ "s5i_state": {
+  "phase": "rounds",
+  "round": 1,
+  "excluded": [
+   [
+    "C",
+    "M|dac_remap|0.2|8|INV_Sn2|0.84|2",
+    "e15",
+    0.2
+   ]
+  ],
+  "selected_round": 1,
+  "status": "max_rounds",
+  "history": [
+   {
+    "round": 0,
+    "conditions": 10,
+    "exceeding": 1
+   },
+   {
+    "round": 1,
+    "conditions": 10,
+    "exceeding": 3
+   }
+  ]
+ },
+ "n_instances": 100,
+ "units": 8,
+ "jobs": {
+  "A": 6,
+  "B": 2,
+  "ref": 2
+ },
+ "smoke_moved_to_part_a": [
+  "C__M_supply_0.2_16_INV_Sn4_1.68_4__e15__0.2",
+  "C__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15__0.22",
+  "C__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15__0.22",
+  "G__M_dac_remap_0.15_8_INV_Sn4_0.84_4__e15__0.2",
+  "G__M_dac_remap_0.3_4_INV_S_0.84_2__e15__0.2",
+  "G__M_supply_0.2_16_INV_Sn8_1.68_4__e15__0.2",
+  "G__U_dac_remap_0.2_96_INV_Sn4_4.1151_1.4697__e15__0.22",
+  "G__U_supply_0.3_64_INV_Sn8_3.36_1.2__e15__0.22"
+ ],
+ "smoke_left_out": [
+  "G__U_dac_remap_0.2_96_INV_Sn4_4.1151_1.4697__e15__0.22",
+  "G__U_supply_0.3_64_INV_Sn8_3.36_1.2__e15__0.22"
+ ],
+ "start_jst": "2026-12-11T05:15:15+09:00",
+ "sha256": {
+  "experiments/S5j_config.json": "24ee8cf574eadb4e1a390ae7f09e094d47a13634d3177c39980f9c22a08da822",
+  "experiments/S5j_system.py": "26a7bfe2527e285e2c8208612033d8029f3e79e2ca22f0ff32664db3611b816a",
+  "experiments/S5i_poolsignoff.py": "458108da1ea035682f18aac0d5f746286896f0f72298a857027686f4eb8c089a",
+  "experiments/S5i_config.json": "43374c438b8579cc0dec5a5cbef9515b61e568c140f199270cc86191c32ea15e",
+  "experiments/S4p_nonisothermal.py": "1da8a9348a07961f92bce943fb5a419a43558cb497bd12355a54168780e4fce8",
+  "experiments/S4n_system_pvt.py": "4ad67138d64f78106ffb0136eb7800a725eb0a0c5d1b3c89bb37aba5bb815210",
+  "experiments/S4r_posthoc_sinh.py": "bb510388df8d117f166dda556146f8aa4e1f65d3736ab5bf95655129e4223182",
+  "experiments/E4_forest_system.py": "133a826f1f4e97204fe41cfe3713fa1db65eece6aaf8299f8f25dc1dd37d8637",
+  "experiments/E5_reliability_cost.py": "6155a0d11ac1d89a11fcc61a8e8243ad0ef8bf672a7e58ecea38dca8c7650004",
+  "experiments/E4_config.json": "8c0675a16d2d68f025e626e1328be51906be9d71a6f6a186f75157d3ba72fcbd",
+  "experiments/E5_config.json": "d8f7c7288414dfd2d59f1904a972f6d4787b96761724445ee57c1c2ddb30fb2e",
+  "src/pcm_acam/row_model.py": "b210ecaf992bee9f721b8e0d5ed321012e070540e9ed0e338969d77327c4b4a2",
+  "src/pcm_acam/pcm_model.py": "50aac8817aab38ced8438151a5864dfac2e64d840c207dc90f85570a4b7ff6c7",
+  "src/pcm_acam/acam.py": "43083ce773a2e444759ead19660e23ca56481651ee6e784ab13f28a7fb0e3b88",
+  "src/pcm_acam/trees.py": "17cb854495f528567f40e45070b61ad14ddae2e6fbecd038fe1d427a6597cb70"
+ }
+}

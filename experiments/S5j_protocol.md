@@ -117,3 +117,110 @@ Each has three outcomes from the 95 % interval: shown, open, shown otherwise. Th
 - Row-level effects (match-line timing, leakage) are not in these forests: bound violations only, as S4n.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit 62d57fc. Amendment 1 (d91da11, reporting) before the main run; amendment 2 (d25081e, reporting) after the main run and its first R3j (below).
+- Smoke run `results/S5j_20261211_0515_smoke` on the S5i smoke run (pools of 100 instances; iris and wine, splits 0 and 1, device seeds 0 and 1: 8 units; 2 ref jobs, 2 Part B and 6 Part A conditions, all with the linear read): R1j (8 conditions, largest deviation 5.6e-15 pp; limit check 8.7e-12 LSB) and R2j (34 comparisons) pass. With 8 units the labels mean nothing.
+  - Its `decision.json` was written before amendment 1: its pooled groups hold the points with an activation-energy spread. All its map cells share the temperature pair 27 -> -40 C, so those points equal the ones of the pair group.
+  - Its R3j (`independent_check.json`, before both amendments): PASS, 20810 values. The smoke run has no nonlinear-read condition, so the nonlinear read with PCM draws was first checked on the main run.
+  - The files are kept as they were written. Amendment 2 changes no label by construction (none depends on tie shares, equivalent times or the share of resampled curves beyond the grid).
+- Main run `results/S5j_20261211_1528`: 173 jobs (2 ref, 21 Part B, 150 Part A), 300 units each, two workers, three segments with a budget of 100 min (no job starts after the budget; running jobs finish):
+  - 15:28-17:17, 12 jobs. The first ten ran beside the S5k independent check and the S5l run and took 1144-1409 s; alone a Part B job took 648-689 s.
+  - 17:17-18:58, 67 jobs; 18:59-19:59, 94 jobs. A Part A job took 69-89 s.
+  - Process time: ref jobs 2324 s, Part B 18612 s, Part A 11460 s. No error in any segment.
+- Decide phase 19:59; first R3j 20:00-20:07: FAIL (below). Amendment 2; the two ref jobs ran again 20:12-20:23 (562 and 628 s); the decide phase and R3j were repeated, the check unchanged.
+  - The new ref jobs equal the first ones in every field but the tie shares of the 14-level encoding (12 values: digits, all ten splits, and wine, splits 3 and 9; ratios 1.005-1.035) and the run time.
+  - The new `decision.json` differs from the first in exactly 114 values: 42 equivalent times at kappa 0 (None -> 0.9999999999999991), 59 equivalent times at one year (value -> None), the 12 tie shares, and one share of resampled curves beyond the grid (G__M_dac_remap_0.3_2_INV_S_0.84_2__e15__0.3, one day, `unif`, 0.1 pp: 0.6075 -> 0.607). Labels, means, intervals and point estimates are unchanged.
+  - The first outputs are kept in `superseded_by_amendment_2/` (both ref jobs, `decision.json`, the decide output, `independent_check.json` and its output).
+
+### Checks
+- R1j passes: 171 conditions (34 linear read, 137 nonlinear read).
+  - Losses against `forest_2` of S4p: largest deviation 7.1e-15 pp; uniform-drift rms 0.
+  - Nonlinear read against `levels_any` of S5i: 2.4e-10 LSB, same clipping flags.
+  - Limit check (V0 = 1e4 V against the linear read, 1024 replicas, s = 1 and `1+ea15`): 156 conditions, counts equal, rms within 1.4e-9 LSB.
+  - Ideal-cell formula 1.1e-16; replica estimate with zero spread equal to E4 (deviation 0).
+- R2j passes: 618 comparisons, no mismatch.
+- R3j, first run (`superseded_by_amendment_2/independent_check.json`): FAIL, 297 of 164326 values. The labels and every criterion value agreed. The differences were in three reported quantities, all from `S5j_system.py`:
+  - Equivalent times (295): the code stored 59 values at one year, which the protocol does not define, and none at kappa 0. At one day and kappa > 0 the check's own function on the axis ln(t + t0), first crossing, reproduces all 194 stored values exactly; because no reading fitted every value, the check compared with the reading ln t, hence the other 194 differences.
+  - Tie shares (1): the share of pairs counted the ties with analog bounds but divided by all pairs.
+  - Maps (1): one resampled curve holds 0.09999999999999999 pp at a grid point; the exact value (a ratio of counts) is the level 0.1 pp, so the curve reaches it there. A scan of the 2.57 million crossing calls of the decide phase found 8 grid values within 1e-9 pp of a level, all in resampled curves of single maps; only this one changed a stored value.
+- R3j, second run (`independent_check.json`): PASS, 164326 values, none differs (478 s; `S5j_system` not imported). From the pools: both ref jobs and 51 of the 171 cell jobs (all 21 classes of read law, node and encoding; all 21 Part B jobs), split 0 with device seeds 0 and 1 (10 units), Part B at one year. Every statistic and label from the stored counts. The tie shares fit the reading over the analog bounds only; the equivalent times fit the axis ln(t + t0) only (largest deviation 1.1e-12).
+- R3j, extended run (not required by the protocol): one cell job of every class (21) with all 300 units, so that the stored error sums are compared as well. It was running when this Record was written; its result is added below.
+
+### Decisions
+| criterion | shown | open | shown otherwise | point estimates |
+|---|---|---|---|---|
+| Q1j, U and M of a slot, +-0.5 pp | equal 95 | 0 | different 0 | |
+| Q1j, +-0.25 pp | equal 54 | 41 | different 0 | |
+| Q2j, the cell adds at most 0.1 pp | 22 | 147 | above 2 | 119/171 at most |
+| Q3j, kappa = 2 adds at most 0.25 pp | 11 | 8 | above 2 | 16/21 at most |
+
+- Q1j (95 slots: 48 with both cells at the input remap, 31 with the baseline at the supply node and the co-design at the input remap, 16 with both at the supply node; 27 distinct U and 22 distinct M cells):
+  - s = 1: M minus U median -0.10 pp (-0.18 to +0.21). The interval excludes 0 in 49 slots: M lower in 45 (C 24, G 21), M higher in 4, all with both cells at the supply node (C W15|linear|0.3 +0.21 pp, C W15|v2_b+0|0.2 +0.10, G W14|linear|0.2 +0.14, G W15|linear|0.2 +0.13). By scenario at +-0.25 pp: C 34 equal and 16 open, G 20 and 25.
+  - s = 0.25: +-0.5 pp 95 equal; +-0.25 pp 85 equal, 10 open; M lower in 15 slots, higher in none.
+  - `unif`: +-0.5 pp 94 equal, 1 open; +-0.25 pp 67 equal, 28 open; M higher in 27 slots, lower in 2 (median +0.02 pp). Without PCM noise the bound error acts as dither (Known before the freeze), and U has the larger error.
+  - `1+ea15` (no criterion): 72 equal, 12 different, 11 open at +-0.5 pp. The 12 different slots are C slots whose U is bound at 27 -> -40 C and whose M at 27 -> 85 C (M minus U -1.17 to -1.43 pp). With the spread the ideal cell itself differs between these pairs (3.91 against 2.43 pp), so the difference is that of the binding pairs, not of the cells.
+- Q2j (171 conditions: C U 41, C M 49, G U 38, G M 43):
+  - at most: C M 14, C U 4, G U 4, G M 0; above: 2, both G U|dac_remap|0.3|48|INV_S|2.9098|1.0392 at ffm40_v162 > ff85_v162 (e14, linear and nonlinear read): +0.27 [0.12, 0.41] and +0.26 [0.12, 0.41] pp, forest error 0.28 LSB.
+  - The intervals are 0.21-0.42 pp wide (median 0.27 pp), so 0.1 pp is not resolved for most conditions: "open" mostly means a small value with a wide interval (upper end median 0.19 pp).
+- Q3j (21 Part B cells): at most 11 (M 9 of 13, U 2 of 8); open 8 (M 4, U 4); above 2, both U cells of the 0.3 LSB target at the input remap: C U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348 (sf27 -> sf85, forest error 0.24 LSB) +0.43 [0.26, 0.59] pp and G U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392 (ffm40 -> ff85, 0.28 LSB) +0.61 [0.39, 0.84] pp.
+  - Reading of the protocol: "at most" holds for 11 of 21 and "more" for 2 (16 of 21 by point estimate). The protocol's consequence of many "at most" is that a selection at a relaxed target is needed to judge the area comparison there. The two "more" are baseline cells; no co-design cell is "more".
+
+### Reported
+- The cell error in the forests (forest rms under `unif`, larger branch type): 0.12-0.28 LSB (median 0.17), 0.39-0.87 of the limit L (median 0.76). Under s = 1 the cell-error rms is 0.12-0.29 LSB; the total error 1.41-1.48 LSB against 1.41-1.43 LSB of the ideal cell.
+- Added loss per condition (mean, pp):
+
+| setting | median | range | upper end, median | ideal cell |
+|---|---|---|---|---|
+| `unif` | -0.11 | -0.41 to +0.08 | 0.13 | 0 |
+| s = 0.25 | +0.10 | -0.07 to +0.27 | 0.19 | 0.12 (W15), 0.35 (W14) |
+| s = 1 | +0.04 | -0.09 to +0.27 | 0.19 | 1.74 (W15), 1.99 (W14) |
+| `1+ea15` | -0.03 | -0.46 to +0.33 | 0.10 | 2.43-6.82 |
+
+  - At s = 1 the cost sits in the baseline cells read at 85 C: U read at 85 C median +0.14 pp (48 conditions), U read at 27 or -40 C -0.01 (31), M +0.00 at both (47 and 45); the cell-error rms is about the same (U 0.21 and 0.22 LSB). 49 of the 52 conditions above 0.1 pp by point estimate are read at 85 C. Not analysed further.
+  - Without digits (s = 1): median +0.05, largest +0.25 pp. Per dataset (s = 1, median): synthetic +0.20, the others -0.04 to +0.03 pp.
+  - Added changed predictions at s = 1: median -0.005 pp; under `unif` +2.3 to +4.2 pp (dither on the reference).
+- Pooled map, all 21 Part B cells, one year (forest error at kappa 1: 0.18 LSB): added loss at kappa 0.5, 1, 2, 3, 4:
+  - s = 1: +0.04, +0.04, +0.15, +0.31, +0.58 pp; `unif`: 0.00, -0.16, -0.22, -0.11, +0.12 pp.
+  - Tolerable error (forest rms, LSB, with interval):
+
+| setting | 0.1 pp | 0.25 pp | 0.5 pp |
+|---|---|---|---|
+| one year, s = 1 | 0.28 [0.08, 0.46] | 0.48 [0.33, 0.60] | 0.67 [0.57, beyond] |
+| one year, s = 0.5 | 0.39 [0.27, 0.49] | 0.53 [0.43, 0.62] | 0.71 [0.60, beyond] |
+| one year, s = 0.25 | 0.26 [0.08, 0.48] | 0.52 [0.39, 0.66] | beyond 0.72 |
+| one year, `unif` | 0.70 [0.05, beyond] | beyond 0.72 | beyond 0.72 |
+| one day, s = 1 | 0.22 [0.13, 0.36] | 0.44 [0.32, 0.54] | beyond 0.58 |
+
+  - Per family and target, one year, s = 1 (0.1 / 0.25 pp): U at the 0.2 LSB target 0.25 / 0.43, U at 0.3 LSB 0.28 / 0.42, M at 0.2 LSB 0.42 / beyond 0.57, M at 0.3 LSB 0.31 / 0.52.
+  - Per temperature pair, one year, s = 1 (0.1 / 0.25 pp): 27 -> 85 C 0.23 / 0.39, -40 -> 85 C 0.17 / 0.31, 27 -> -40 C 0.33 / 0.53, 85 -> -40 C 0.52 / 0.65 LSB.
+  - The tolerable error depends little on the PCM noise between s = 0.25 and 1. The forest errors of the final cells (0.12-0.28 LSB) are of the size of the tolerable error for 0.1 pp at every noise level tested (0.26-0.39 LSB at one year), not far below it.
+- Gaussian error on the ideal cell, one year, tolerable rms for 0.1 / 0.25 pp: s = 1: W14 0.31 [0.11, 0.57] / 0.54, W15 0.25 [0.08, 0.57] / 0.55; s = 0.5: W15 0.39 / 0.49; s = 0.25: W15 0.60 / 0.76 LSB. With s = 0 (state-dependent mean drift only) every Gaussian rms up to 1 LSB lowers the loss (-0.1 to -1.1 pp at one day and one year): the error dithers the bias of the mean drift.
+- Real cells against the pooled map (s = 1, one year, kappa 1, conditions binned by their forest error):
+
+| bin (LSB) | conditions | real cells | map at the same error |
+|---|---|---|---|
+| 0.10-0.15 | 30 | +0.01 [-0.10, +0.12] | +0.04 |
+| 0.15-0.20 | 68 | +0.05 [-0.05, +0.14] | +0.04 |
+| 0.20-0.25 | 40 | +0.06 [-0.06, +0.18] | +0.07 |
+| 0.25-0.30 | 33 | +0.10 [-0.03, +0.21] | +0.09 |
+
+  The error scale kappa, read on the map, agrees with the real cells of different sizes within the range of their errors.
+- Parts (all Part B cells, one year, kappa 1 / 2 / 4, pp):
+  - s = 1: cell +0.04 / +0.15 / +0.58; level mean -0.03 / -0.01 / +0.08; rest +0.03 / +0.13 / +0.54; shuffled +0.08 / +0.18 / +0.63; Gaussian +0.05 / +0.14 / +0.49. The cost follows the rms of the error, not its place or its link to the PCM draws.
+  - `unif`: cell -0.16 / -0.22 / +0.12; level mean +0.27 / +0.25 / +0.28; rest, shuffled and Gaussian follow the cell. The level mean alone shifts every bound of a level and costs about 0.27 pp at every scale; with the rest it is dithered away.
+  - Level-mean rms per cell at its pair: 0.011-0.227 LSB (median 0.061).
+- Equivalent time at one day (s = 1): kappa 1: 0.83-2.00 days (median 1.25); kappa 2: 1.3-6.7 days (median 1.9). At s = 0.5, kappa 1: 1.2-26 days (median 3.1), because the ideal cell loses little there.
+- The ideal cell (loss, pp, W15 / W14): one year s = 1 1.74 / 1.99 (total error 1.40-1.42 LSB); s = 0.5 0.26 / 0.48; s = 0.25 0.12 / 0.35; s = 0 0.76 / 1.09 (0.08 LSB); one day s = 1 0.75 / 0.99.
+- Activation-energy spread (pooled per temperature pair, one year, W15 cells; ideal-cell loss at 5 / 15 meV against 1.74 pp at s = 1):
+  - 27 -> 85 C: 1.87 / 2.43 pp; 27 -> -40 C: 2.14 / 3.91 pp; -40 -> 85 C and 85 -> -40 C: 2.36 / 6.51 pp.
+  - Cell added at 15 meV, kappa 1: 27 -> 85 C +0.04, 27 -> -40 C -0.12, -40 -> 85 C +0.25, 85 -> -40 C -0.23 pp; per condition -0.46 to +0.33 pp.
+  - The spread costs the system 0.7-4.8 pp through the ideal cell; the cell adds at most a few tenths of a percent point to that. No cell sizing removes the spread (S4t); at system level it is a PCM term next to programming noise and read noise.
+- Ties (after amendment 2): digits 4.4-7.7 % of the (input, analog bound) pairs are exact ties and every test input has one; iris up to 2.0 % of the pairs (2-13 % of the inputs); wine, breast cancer and synthetic at most 0.1 % of the pairs.
+- Clipped bounds: at most 0.06 % of the analog bounds of a condition.
+
+### What this means for the claims
+- U and M give the same accuracy within 0.5 pp in every slot at the PCM noise of the model (s = 1), and M is lower in 45 of the 95 slots. The area comparison of U and M is a comparison at equal or better accuracy of M.
+- At this PCM noise the final cells add a small loss (median +0.04 pp) to 1.7-2.0 pp of the PCM itself. The cost sits in the baseline cells read at 85 C.
+- Against a cost of 0.1 pp the targets leave little margin: the cells of the 0.3 LSB target lie close to the tolerable error for 0.1 pp. Against 0.25 pp the error could about double (Q3j, and the tolerable error of 0.48 LSB). The area comparison at such a relaxed target is not covered by this experiment.
+- The activation-energy spread is a system term of 0.7-4.8 pp at 15 meV, far above what the cells add.
