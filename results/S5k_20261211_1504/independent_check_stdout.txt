@@ -1,4 +1,4 @@
-S5k check R4k: /home/claude/pcm_acam/results/S5k_20261211_1504 (written without reading experiments/S5k_sensitivity.py)
+S5k check R4k: results/S5k_20261211_1504 (written without reading experiments/S5k_sensitivity.py)
   S5i run S5i_20261211_0436 (round 2, status confirmed), 171 final conditions, pools of 2000 instances, update threshold 0.0025
   condition   0 C M|dac_remap|0.2|2|INV_S|0.42|2 sf27_v198>sf85_v198: part C from the pools, 60 evaluations, 12.9 s
   condition   1 C M|dac_remap|0.2|2|INV_S|0.42|2 sf27_v198>sf85_v198: part C from the pools, 60 evaluations, 12.5 s
@@ -187,6 +187,6 @@ S5k check R4k: /home/claude/pcm_acam/results/S5k_20261211_1504 (written without 
   note: supply node: the largest PCM read voltage of a realisable grid entry is 1.207 V (condition 88, f = 0.5). The protocol ('Not modelled') says 'up to about 0.9 V for f < 1'; that is the value at the smallest factor of the first option (0.688: D = 0.3 V gives 0.878 V at one year), not that of the factor grid
   note: the hash of experiments/S5k_sensitivity.py in run_info.json was not verified: this check does not open that file
   note: the two readings of the share rule (per drift point; against the smallest share at f = 1) and of the budget condition (B <= L; B / L <= 1) give the same flags at every factor of this run
-  written: /home/claude/pcm_acam/results/S5k_20261211_1504/independent_check.json
+  written: results/S5k_20261211_1504/independent_check.json
 R4k PASS (2483 s)
 rc=0

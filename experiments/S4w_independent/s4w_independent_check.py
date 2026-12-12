@@ -76,7 +76,7 @@ TOL_RANGE_STORED = 1e-6
 TOL_T = 1e-12           # own PCM term vs PCMSpaces.term (relative)
 N_GRID = 101
 DESIGNERS = (("U", ("U",), U_FACTOR), ("M", ("M",), 1.0), ("Mplus", ("M", "U"), 1.0))
-SCRATCH = Path("/tmp/claude-0/-home-claude/6dfef7ba-89f2-5845-85d8-aa33235ce2d6/scratchpad")
+SCRATCH = ROOT / "logs" / "s4w_independent_work"
 
 
 # --------------------------------------------------------------------------------------------- worker (range)

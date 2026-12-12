@@ -4,8 +4,8 @@
 PCM_aCAM E0.1 -- INDEPENDENT recompute of the primary (4-bit) numbers.
 
 Written only from the written specification:
-  * /home/claude/PCM_aCAM/docs/E0_1_protocol.md   (frozen protocol, sections 2-6, 9)
-  * /home/claude/PCM_aCAM/experiments/E0_1_config.json (frozen configuration)
+  * docs/E0_1_protocol.md   (frozen protocol, sections 2-6, 9)
+  * experiments/E0_1_config.json (frozen configuration)
   * the verifier brief (summary + clarifications)
 No project source code, project script or other result folder was read or imported.
 

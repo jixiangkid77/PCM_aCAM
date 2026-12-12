@@ -1,7 +1,7 @@
 # E1 independent check: method
 
 - Run: [2026-10-14 02:06] to [2026-10-14 02:23] JST. Folder `results/E1_independent_check_20261014_0206/`.
-- Scripts: `/home/claude/E1_indep/` (`e1lib.py`, `run_e1_indep.py`, plus the diagnostics `tol_test.py`, `crosscheck_iv.py`, `bin_probe.py`). Netlists and ngspice logs are in `/home/claude/E1_indep/work/`.
+- Scripts: `E1_indep/` (`e1lib.py`, `run_e1_indep.py`, plus the diagnostics `tol_test.py`, `crosscheck_iv.py`, `bin_probe.py`). Netlists and ngspice logs are in `E1_indep/work/`.
 - Inputs read: `docs/E1_protocol.md`, `experiments/E1_config.json`, and the model files in `third_party/sky130_fd_pr_subset/` (MANIFEST.json, the .lib header, the mismatch/corner files, and the subckt/model headers of the two pm3 files). I did not open anything in `src/`, `experiments/*.py`, the other `results/` folders, or the Project documents.
 - Tools: ngspice-42 (batch mode, `-b -r` binary raw output; the default SPARSE solver was used), Python 3, numpy 2.5.3, scipy 1.18.1.
 

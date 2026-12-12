@@ -56,7 +56,7 @@
 
 ## 9 运行后手工补充（[2026-10-12 17:11] JST，非脚本生成）
 
-- 分析脚本 `/tmp/claude-0/-home-claude/6dfef7ba-89f2-5845-85d8-aa33235ce2d6/scratchpad/independent_check_acam/post_run_analysis.py`（只读本目录的输出），输出存于同目录 `post_run_analysis.log`。CSV、gates.json 等计算结果未改动；只改了本文件第 7 条并加了本节。
+- 分析脚本 `independent_check_acam/post_run_analysis.py`（只读本目录的输出），输出存于同目录 `post_run_analysis.log`。CSV、gates.json 等计算结果未改动；只改了本文件第 7 条并加了本节。
 - summary.csv 的所有格子与 per_eval.csv + refs.csv 的精确有理数重算一致（最大差 1.4e-14）。
 - V1_abs_full 的 prog max_loss 打印为 −1.48e-15（breast_cancer），精确值为 0（±1 个样本的翻转在浮点下没有完全抵消）。
 - 关口余量（精确值）：A：V1 mean_loss(prog) = −5146/10125 = −0.508 pp（≤ 2.0），max = 0（≤ 5.0）；B：取 V1（mean_loss(prog) 较小），all@1d = 61991/3375 = 18.368 pp（≥ 10.0）；C：V1+replica all@30d = 16303/38475 = 0.424 pp，V2+replica = 3.689 pp（≤ 5.0）。三关的余量都远大于单样本粒度，结论 GO 对单样本级别的实现差异稳健。
