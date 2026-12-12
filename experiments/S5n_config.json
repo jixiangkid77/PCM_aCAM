@@ -1,0 +1,67 @@
+{
+ "title": "S5n: the final selection rule of S5i at relaxed error targets (0.4 and 0.6 LSB) on the S5m spaces",
+ "targets_lsb": [
+  0.4,
+  0.6
+ ],
+ "s4q_run": "results/S4q_20261202_2158",
+ "s5m_run": "results/S5m_20261211_2201",
+ "s5m_prune_loosest_target_lsb": 0.6,
+ "s5i_run": "results/S5i_20261211_0436",
+ "copy": [
+  "budget.json",
+  "budget_s5f.json",
+  "cells.json",
+  "cells",
+  "config_used.json",
+  "delay.json",
+  "edl.json",
+  "energy.json",
+  "mc.json",
+  "r1f.json",
+  "r4f.json",
+  "r4f_s5f.json",
+  "range.json",
+  "s5a",
+  "selections.json",
+  "terms.json",
+  "terms_s5f.json"
+ ],
+ "budgets": {
+  "max_new_mc_cellpoints": 5735,
+  "max_new_energy_rows": 6116,
+  "max_new_delay_cells": 412,
+  "max_new_exact_rows": 2466
+ },
+ "budgets_basis": "counts in the copied S5i records (Monte Carlo cell-points 23, energy rows 20, delay cells 28, exact rows 66) + 2 x 24 x the new work of the dev smoke (119, 127, 8, 50); the smoke is 1 of 24 group-target pairs, at 0.4 LSB only",
+ "max_rounds": 6,
+ "r1n": {
+  "targets_lsb": [
+   0.2,
+   0.3
+  ]
+ },
+ "smoke": {
+  "groups": [
+   "W15|linear|0.4"
+  ],
+  "r1n_groups": [
+   "W15|linear|0.2"
+  ],
+  "s5f_budgets": {
+   "max_new_mc_cellpoints": 260,
+   "max_new_energy_rows": 420,
+   "max_new_delay_cells": 48,
+   "max_new_exact_rows": 266
+  }
+ },
+ "budgets_note": "S5f counts its budgets over the records of the run folder, which start as copies of the final S5i records; the values are totals",
+ "checks": {},
+ "s5l_run": "results/S5l_20261211_1619",
+ "q1n": {
+  "min_groups": 9,
+  "r_cell_max": "0.80 (S5l_config r_max)",
+  "classes": "HOLDS: k >= 9 of 12 and median r_cell <= 0.80; LOST: median >= 1.00 or no chosen pair; REDUCED otherwise"
+ },
+ "segment_budget_min": 60
+}
