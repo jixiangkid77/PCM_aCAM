@@ -1,0 +1,34 @@
+{
+ "gate": {
+  "R1j": true,
+  "R2j": true
+ },
+ "labels": {
+  "Q1j": {
+   "within_0.5pp": "U_AND_M_ACCURACY: equal 0, open 9, different 3 of 12",
+   "within_0.25pp": "U_AND_M_ACCURACY: equal 0, open 8, different 4 of 12"
+  },
+  "Q2j": "CELL_ADDS_AT_MOST_0.25PP: at_most 10, open 8, above 1 of 19",
+  "Q3j": "TWICE_THE_ERROR_ADDS_AT_MOST_0.25PP: at_most 0, open 0, above 0 of 0"
+ },
+ "Q2j_point_estimates": "14/19",
+ "Q3j_point_estimates": "0/0"
+}
+{
+ "gate": {
+  "R1o": true,
+  "R2o": true,
+  "R4o": true,
+  "R6o": true,
+  "complete": true,
+  "reading": true,
+  "pass": true,
+  "reading_s5j": true
+ },
+ "labels_if_gate_passed": {
+  "S5o|C|0.4": "PASS: Q1 different 0 of 3 slots (equal 0, open 3; at +-0.25 pp equal 0), Q2 above 0 of 5 conditions (at most 2, open 3)",
+  "S5o|C|0.6": "FAIL: Q1 different 1 of 3 slots (equal 0, open 2; at +-0.25 pp equal 0), Q2 above 0 of 4 conditions (at most 2, open 2)",
+  "S5o|G|0.4": "FAIL: Q1 different 1 of 3 slots (equal 0, open 2; at +-0.25 pp equal 0), Q2 above 1 of 5 conditions (at most 4, open 0)",
+  "S5o|G|0.6": "FAIL: Q1 different 1 of 3 slots (equal 0, open 2; at +-0.25 pp equal 0), Q2 above 0 of 5 conditions (at most 2, open 3)"
+ }
+}

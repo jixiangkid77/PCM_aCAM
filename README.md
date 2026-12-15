@@ -118,6 +118,7 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S5l | the S5h array decisions repeated on the final selections of S5i (S5h functions unchanged; S5h-format output in `arrays/`, checked with the S5h independent check), the class changes against S5h, and the cell-level numbers of the final chosen pairs (layout area ratio and post-layout delay ratio) against S5f | `S5l_final_arrays.py` | `S5l_20261211_1619` (smoke: `S5l_20261211_1618_smoke`) |
 | S5m | the S4q candidate spaces extended to relaxed error targets: the S4q space job run unchanged at the 11 pruned combos with the prune limit at 0.6 LSB instead of 0.3 LSB (the rows S4q pruned for error evaluated at -40 C, 85 C and as pairs); no selection | `S5m_space.py` | `S5m_20261211_2201` (smoke: `S5m_20261211_2152_smoke`) |
 | S5n | the final rule of S5i (staleness term, energy cap, Monte Carlo clipping sign-off, delay condition, pool sign-off with follow-up rounds) at the relaxed error targets 0.4 and 0.6 LSB on the S5m spaces, both scenarios: whether the co-design keeps its area advantage over the baseline (median r_cell of the array choices), with the readings without the array choice and without the delay condition; the smoke folder was lost before it was committed, see the Record | `S5n_relaxed.py` | `S5n_20261213_1926` |
+| S5o | forest accuracy of the cells chosen in S5n (S5j Part A, unchanged code, on the 221 final conditions of S5n: t0 and one year, uniform drift and the AIHWKit statistics at s = 0.25 and 1): per scenario and target, whether any slot shows baseline and co-design different at ±0.5 pp or any condition adds more than 0.25 pp to the loss of the ideal cell, which the S5n statements depend on; two S5j jobs repeated to show that the environment reproduces S5j | `S5o_relaxed_accuracy.py` | `S5o_20261215_2159` (smoke: `S5o_20261215_2157_smoke`) |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -329,6 +330,11 @@ python3 experiments/S5n_relaxed.py decide --run results/S5n_<stamp>
 python3 experiments/S5i_independent/s5i_independent_check.py --run results/S5n_<stamp> --anchors 12   # R5n, about 3 min
 python3 experiments/S5n_independent/s5n_selection_check.py --run results/S5n_<stamp>                  # R8n, about 2 min
 python3 experiments/S5a_independent/s5a_independent_check.py --run results/S5n_<stamp>/sel/s5a        # R7n, about 10 min
+python3 experiments/S5o_relaxed_accuracy.py init [--smoke]             # prints results/S5o_<stamp>; R4o
+python3 experiments/S5o_relaxed_accuracy.py run --run results/S5o_<stamp> --budget-min 100   # one segment; repeat until complete (about 3.5 h in all, two workers)
+python3 experiments/S5o_relaxed_accuracy.py decide --run results/S5o_<stamp>
+python3 experiments/S5o_independent/s5o_independent_check.py --run results/S5o_<stamp>   # R3o and R5o, about 2 min; prints the option for the extended R3o
+python3 experiments/S5o_independent/s5o_independent_check.py --run results/S5o_<stamp> --names <names printed by the check> --all-units --out results/S5o_<stamp>/independent_check_extended.json   # extended R3o, about 30 min
 ```
 
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.

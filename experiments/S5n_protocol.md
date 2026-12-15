@@ -147,6 +147,7 @@ The labels are written only if R1n-R4n and R6n pass, every group is decided and 
 
 ### Decisions
 - Gate: R1n-R4n and R6n pass, every group is decided, and the rounds ended with no exceeding record, so the labels are written. R5n, R7n and R8n pass, so they stand. As fixed in the criteria, each holds for a scenario and target only together with S5o.
+  - S5o (added 2026-12-16; `S5o_protocol.md`, run `results/S5o_20261215_2159`): PASS for C at 0.4 and 0.6 LSB and for G at 0.4 LSB; FAIL for G at 0.6 LSB (four conditions shown to add more than 0.25 pp). For G at 0.6 LSB the readings of Q1n, Q1nT and Q1nD and the per-target Q3n counts below therefore do not stand.
 - Q1n, with Q1nT and Q1nD (`decision_s5n.json`):
 
 | scenario, target | Q1n | groups with advantage | median r_cell, distinct pairs / distinct cell pairs | Q1nT | Q1nD |

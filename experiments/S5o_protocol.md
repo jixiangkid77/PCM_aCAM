@@ -65,3 +65,72 @@ Outcomes from the 95 % interval, as in S5j. Label point: one year, s = 1.
 - This step does not select cells. A FAIL removes the S5n statements for that scenario and target; it does not say which cells would pass.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit 58fa6e5 (protocol, plan, code and the independent check); no amendment.
+- Smoke `results/S5o_20261215_2157_smoke` (2026-12-15 21:57 JST): 19 conditions and 2 reference jobs with 8 units, both reproduction jobs with 300 units. R1o, R2o, R4o and R6o pass; the readings agree. R3o 5853 values (11 Part-B-only values set apart), R5o 17645 values, none differs. Its jobs and both decision files equal those of the second dev run in every field but the run times. Its verdicts are not read.
+- Main run `results/S5o_20261215_2159`: 225 jobs (221 conditions, 2 reference jobs, 2 reproduction jobs), 300 units each, two workers, three segments with a budget of 100 min: 21:59-23:39 (104 jobs), 23:39-01:21 (110), 01:21-01:32 (11). A condition took 99-140 s (median 113 s), 7.0 h of process time in all. No error in any segment, and no restart of the machine.
+- Decide at 01:32 on 2026-12-16; R3o and R5o at 01:33 (132 s); the extended R3o at 01:35-02:03 (1682 s).
+
+### Checks
+- R1o passes: 221 conditions (36 linear read, 185 nonlinear read). Losses against `forest_2` of S4p within 6.6e-15 pp, uniform-drift rms 0; nonlinear read against `levels_any` of S5i within 2.3e-10 LSB, same clipping flags; limit check on 185 conditions, counts equal, rms within 1.3e-9 LSB; replica estimate with zero spread 0; ideal-cell formula 1.1e-16.
+- R2o passes: 1326 comparisons.
+- R4o passes (at init): 221 conditions; their 224 slots are the chosen slots of the S5n selections, each held once; the S5n gate, R5n, R7n and R8n passed; no pool failed R2n or differs from its recorded hash; the evaluation keys equal those of S5j.
+- R6o passes: the two reference jobs equal those of S5j at t0 and one year with `unif`, s = 0.25 and s = 1 (5400 values each); the two reproduction jobs equal the stored S5j jobs in all 27 and 28 fields but the run time. The reinstalled environment reproduces S5j value for value.
+- Complete: the totals are those of the plan (221 conditions, 131 slots with M and U), and each has an outcome. The readings agree with `decision.json` (352 conditions and slots) and with the S5j decision (266), largest deviation 0.
+- R3o passes (`independent_check.json`): from the pools, the two reference jobs and a sample of 30 conditions that holds all 24 classes of read law, node and encoding, on 10 units, at all six points; from the stored counts, every table and label of `decision.json`; the R1j records. 49820 values, none differs; the 11 values of the Part B sections are set apart, and the run holds no Part B job, map, pooled map or error-scale check (674 comparisons).
+- Extended R3o passes (`independent_check_extended.json`): 13 conditions with all 300 units at all six points (the four conditions above 0.25 pp; for each of the three passing scenarios and targets the condition with the highest lower interval end and the U and M conditions of the slot nearest to the margin): 50400 counts each of correct and changed predictions, 27000 values of a_hat and the error sums; 178256 values in all, none differs.
+- R5o passes (in both runs of the check): the conditions, slots, pairings and totals from the S5n records; the counts, verdicts, rows and labels at all six points; the same reading of the S5j decision; the gate entries. 48846 values, none differs.
+
+### Decisions
+- Gate: R1o, R2o, R4o and R6o pass, the run is complete and the readings agree, so the labels are written. R3o with its extension and R5o pass, so they stand.
+- Label point, one year with s = 1 (`decision_s5o.json`):
+
+| scenario, target | verdict | Q1o at +-0.5 pp: different / open / equal | at +-0.25 pp: different / open / equal | Q2o at 0.25 pp: above / open / at most | point estimates within 0.25 pp |
+|---|---|---|---|---|---|
+| C, 0.4 LSB | PASS | 0 / 0 / 32 | 0 / 21 / 11 | 0 / 22 / 32 | 53 of 54 |
+| C, 0.6 LSB | PASS | 0 / 5 / 31 | 0 / 14 / 22 | 0 / 41 / 17 | 50 of 58 |
+| G, 0.4 LSB | PASS | 0 / 0 / 28 | 0 / 5 / 23 | 0 / 27 / 23 | 47 of 50 |
+| G, 0.6 LSB | FAIL | 0 / 7 / 28 | 1 / 22 / 12 | 4 / 33 / 22 | 32 of 59 |
+
+- **G at 0.6 LSB fails on Q2o.** Four conditions are shown above 0.25 pp, two cells in the two W14 groups, both at the input remap and read at 85 °C after programming at -40 °C:
+  - U|dac_remap|0.3|10|INV_Sn2|1.3282|0.4743 (ff, 1.62 V), linear and nonlinear read: +0.64 pp [0.44, 0.85] each; forest error 0.57 LSB (0.86 of L);
+  - M|dac_remap|0.2|4|INV_S|0.42|1 (sf, 1.62 V), linear and nonlinear read: +0.55 [0.35, 0.74] and +0.55 [0.35, 0.73] pp (0.550 and 0.545); forest error 0.55 LSB (0.92 of L).
+  - W14 linear counts among the groups with advantage of Q1n in G at 0.6 LSB; W14 nonlinear does not (r_cell 0.810).
+  - As fixed: for G at 0.6 LSB the readings of Q1n, Q1nT and Q1nD and the per-target Q3n counts of S5n do not stand.
+- **C at 0.4 and 0.6 LSB and G at 0.4 LSB pass**: no slot is resolved different at +-0.5 pp and no condition is resolved above 0.25 pp. The S5n statements for them stand, with the meaning of a PASS fixed above:
+  - shown at most 0.25 pp: 32 of 54 conditions (C 0.4), 17 of 58 (C 0.6), 23 of 50 (G 0.4); the others are open;
+  - shown equal at +-0.25 pp: 11 of 32 slots (C 0.4), 22 of 36 (C 0.6), 23 of 28 (G 0.4); none is shown different.
+  - C at 0.6 LSB passes with 41 of 58 conditions open and 8 point estimates above 0.25 pp (largest +0.46 [0.12, 0.80] pp); see also the readings at s = 0.25 and under `unif` below.
+
+### Reported
+- **Added loss, forest error and M - U at the label point** (min / median / max):
+
+| scenario, target | added loss (pp) | U, median and max | M, median and max | forest error (LSB) | over L | M - U (pp) |
+|---|---|---|---|---|---|---|
+| C, 0.4 LSB | -0.06 / +0.05 / +0.25 | +0.12, +0.25 | -0.02, +0.18 | 0.12 / 0.24 / 0.38 | 0.29 / 0.54 / 0.86 | -0.26 / -0.11 / +0.21 |
+| C, 0.6 LSB | -0.06 / +0.13 / +0.46 | +0.12, +0.46 | +0.20, +0.43 | 0.15 / 0.30 / 0.53 | 0.25 / 0.47 / 0.81 | -0.49 / +0.02 / +0.25 |
+| G, 0.4 LSB | -0.10 / +0.09 / +0.35 | +0.23, +0.35 | +0.02, +0.23 | 0.25 / 0.33 / 0.39 | 0.59 / 0.77 / 0.88 | -0.20 / -0.02 / +0.15 |
+| G, 0.6 LSB | -0.10 / +0.22 / +0.64 | +0.31, +0.64 | +0.05, +0.55 | 0.16 / 0.39 / 0.57 | 0.27 / 0.59 / 0.92 | -0.36 / -0.06 / +0.45 |
+
+  - For comparison, the S5j cells read the same way: PASS in all four; added loss at most +0.13 (C 0.2), +0.21 (C 0.3), +0.16 (G 0.2) and +0.27 pp (G 0.3); forest error at most 0.18-0.28 LSB.
+  - The ideal cell loses 1.74 pp (W15) and 1.99 pp (W14) at one year with s = 1, as in S5j.
+- **The added loss follows the forest error** (221 conditions, one year, s = 1, by the forest rms of the cell error under `unif`): 0.1-0.2 LSB: median -0.03 pp, largest +0.18 (36 conditions); 0.2-0.3: +0.04, +0.20 (75); 0.3-0.4: +0.22, +0.43 (81); 0.4-0.5: +0.35, +0.44 (22); 0.5-0.6: +0.55, +0.64 (7). The median passes 0.25 pp between 0.3 and 0.5 LSB, where the S5j map put it (0.48 LSB [0.33, 0.60], from the error of the S5i cells scaled by kappa). Here the cells are real cells of that error.
+- **By family and read temperature** (median and largest added loss): M read at -40 °C -0.01 and +0.43 pp (56 conditions), M read at 85 °C +0.22 and +0.55 (72); U read at -40 °C +0.08 and +0.46 (45), U read at 85 °C +0.23 and +0.64 (48).
+- **The other points of the grid** (no label; counts as different / open / equal at +-0.5 pp and above / open / at most at 0.25 pp):
+
+| point | C, 0.4 LSB | C, 0.6 LSB | G, 0.4 LSB | G, 0.6 LSB |
+|---|---|---|---|---|
+| one year, s = 0.25 | 0 / 3 / 29; 2 / 10 / 42 | 1 / 9 / 26; 7 / 26 / 25 | 0 / 2 / 26; 0 / 22 / 28 | 0 / 5 / 30; 6 / 34 / 19 |
+| one year, `unif` | 0 / 4 / 28; 0 / 8 / 46 | 2 / 9 / 25; 3 / 9 / 46 | 0 / 1 / 27; 0 / 4 / 46 | 2 / 5 / 28; 1 / 12 / 46 |
+| t0, s = 1 | 0 / 0 / 32; 0 / 0 / 54 | 0 / 0 / 36; 0 / 0 / 58 | 0 / 0 / 28; 0 / 0 / 50 | 0 / 0 / 35; 0 / 2 / 57 |
+| t0, s = 0.25 | 0 / 0 / 32; 0 / 0 / 54 | 0 / 0 / 36; 0 / 0 / 58 | 0 / 0 / 28; 0 / 0 / 50 | 0 / 0 / 35; 0 / 2 / 57 |
+| t0, `unif` | 0 / 3 / 29; 0 / 16 / 38 | 0 / 3 / 33; 0 / 27 / 31 | 0 / 1 / 27; 0 / 3 / 47 | 0 / 0 / 35; 0 / 6 / 53 |
+
+  - At t0 nothing is shown above 0.25 pp or different at +-0.5 pp, at any setting. The 26 conditions that bind at a = 1 are among them.
+  - At one year with the lower PCM noise (s = 0.25) the cell error costs more: 15 conditions are shown above 0.25 pp (C 0.4 LSB 2, C 0.6 LSB 7, G 0.6 LSB 6; up to +1.06 pp [0.68, 1.49]). 12 of them are U cells; 13 are at the supply node and read at -40 °C, and the other two are the U conditions of G at the input remap that fail at s = 1. With the criteria of the label applied at s = 0.25, C at 0.4 and 0.6 LSB and G at 0.6 LSB would fail and G at 0.4 LSB would pass. The S5j cells pass at s = 0.25 as well (none above 0.25 pp).
+  - Under `unif` at one year 4 U conditions at 0.6 LSB are shown above (up to +0.83 pp [0.37, 1.30]).
+  - Every slot shown different at any point has the lower loss on the M side (5 slots at +-0.5 pp: C 0.6 LSB one at s = 0.25 and two under `unif`, G 0.6 LSB two under `unif`; M - U from -0.87 to -1.02 pp). At +-0.25 pp and the label point one slot of G at 0.6 LSB is shown different with M higher (W15 v2_b+0.5, supply>dac_remap, +0.45 pp [0.29, 0.62]).
+- **Datasets.** The largest added loss of one dataset at the label point: +1.20 pp (C 0.4 LSB, wine), +1.60 (C 0.6 LSB, wine), +1.08 (G 0.4 LSB, wine), +1.72 (G 0.6 LSB, synthetic). Without digits the added loss is at most +0.39, +0.65, +0.37 and +0.71 pp.
+- **Clipping.** The clipped share of the analog bounds in the forests is at most 0.0007.
+- **Reading.** At the model's PCM noise the cells chosen at 0.4 LSB keep the forest accuracy within the resolution of this test in both scenarios; at 0.6 LSB they do so in C only, with most conditions open, and not in G. The readings at s = 0.25 and under `unif` say that a quieter PCM tolerates less cell error: there the relaxed baselines lose accuracy first. A target of 0.6 LSB lies at the edge of what these forests tolerate; a target of 0.4 LSB lies inside it at s = 1.

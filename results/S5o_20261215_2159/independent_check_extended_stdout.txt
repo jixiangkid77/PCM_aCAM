@@ -1,0 +1,126 @@
+  ref_W14: part ref, 300 units, 6 points, 1800 evaluations (53.8 s)
+  ref_W15: part ref, 300 units, 6 points, 1800 evaluations (49.7 s)
+  C__M_dac_remap_0.3_2_INV_S_0.42_2__e15_v1_b+0__0.6: part A, 300 units, 6 points, 3600 evaluations (113.3 s)
+  C__M_dac_remap_0.3_4_INV_S_0.84_1__e15_v0.6_b+0__0.4: part A, 300 units, 6 points, 3600 evaluations (105.2 s)
+  C__M_supply_0.15_16_INV_Sn8_0.84_2__e15_v0.6_b-0.5__0.6: part A, 300 units, 6 points, 3600 evaluations (112.6 s)
+  C__U_dac_remap_0.3_10_INV_Sn2_1.3282_0.4743__e14__0.44: part A, 300 units, 6 points, 3600 evaluations (119.4 s)
+  C__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v0.6_b+0__0.44: part A, 300 units, 6 points, 3600 evaluations (120.8 s)
+  C__U_supply_0.3_24_INV_Sn4_2.0576_0.7348__e15_v1_b+0__0.66: part A, 300 units, 6 points, 3600 evaluations (148.4 s)
+  G__M_dac_remap_0.2_4_INV_S_0.42_1__e14__0.6: part A, 300 units, 6 points, 3600 evaluations (120.8 s)
+  G__M_dac_remap_0.2_4_INV_S_0.42_1__e14_nl__0.6: part A, 300 units, 6 points, 3600 evaluations (122.4 s)
+  G__M_dac_remap_0.3_4_INV_Sn2_0.84_1__e15_v0.6_b+0.5__0.4: part A, 300 units, 6 points, 3600 evaluations (112.2 s)
+  G__U_dac_remap_0.3_10_INV_Sn2_1.3282_0.4743__e14__0.66: part A, 300 units, 6 points, 3600 evaluations (115.7 s)
+  G__U_dac_remap_0.3_10_INV_Sn2_1.3282_0.4743__e14_nl__0.66: part A, 300 units, 6 points, 3600 evaluations (130.5 s)
+  G__U_dac_remap_0.3_24_INV_S_2.0576_0.7348__e14_nl__0.44: part A, 300 units, 6 points, 3600 evaluations (120.6 s)
+  G__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v0.6_b+0.5__0.44: part A, 300 units, 6 points, 3600 evaluations (128.6 s)
+S5o independent check (R3o, R5o) of results/S5o_20261215_2159
+  R3o, from the pools: 2 ref jobs and 13 of 221 cell jobs (named), units: all; classes (read law, node, encoding) 9 of 24 (1674 s)
+    ok   named jobs: 13 compared
+    ok   job grid and units: 30 compared
+    ok   n_test: 4500 compared
+    ok   c_ref: 4500 compared
+    ok   a_hat: 27000 compared, largest deviation 0 (tolerance 1e-12)
+    ok   correct: 50400 compared
+    ok   changed: 50400 compared
+    ok   error sums: counts: 984 compared
+    ok   error sums: squares: 492 compared, largest deviation 0 (tolerance 1e-09)
+    ok   coverage of the grid: 15 compared
+    ok   pool file hashes: 26 compared
+    ok   n_analog, n_clipped: 52 compared
+    ok   tie shares: 200 compared, largest deviation 0 (tolerance 1e-09)
+    ok   R2j comparison: 4 compared
+    ok   per-condition table (flags and strings): 2213 compared
+    ok   per-condition table: 17238 compared, largest deviation 3.55e-15 (tolerance 1e-09)
+    ok   per-condition table (intervals): 5304 compared, largest deviation 0 (tolerance 1e-09)
+    ok   slot table (flags and strings): 1572 compared
+    ok   slot table: 6288 compared, largest deviation 0 (tolerance 1e-09)
+    ok   slot table (intervals): 3144 compared, largest deviation 0 (tolerance 1e-09)
+    ok   ideal-cell table: 192 compared, largest deviation 0 (tolerance 1e-09)
+    ok   ideal-cell table (intervals): 96 compared, largest deviation 0 (tolerance 1e-09)
+    ok   tie shares (copy of the ref jobs): 200 compared, largest deviation 0 (tolerance 1e-09)
+    ok   labels (flags and strings): 10 compared
+    ok   R1j records: 2471 compared
+    ok   R1j summary of the gate: 10 compared, largest deviation 0 (tolerance 1e-15)
+    ok   R1j summary of the gate (flags and strings): 1 compared
+    ok   gate: 1 compared
+    ok   absence of Part B: 674 compared
+    ok   grid of the plan: 223 compared
+    ok   independence: 3 compared
+  Part-B-only items of the S5j check, set apart (11 values, 11 of them differ from what the S5j check expects of a run with Part B):
+      DIFF evaluation errors: 1 compared, 1 differ
+      DIFF error-scale check: 10 compared, 10 differ
+  R5o:
+    ok   plan of the run against the protocol: 11 compared
+    ok   S5n selections: 180 compared
+    ok   S5n last round: 5 compared
+    ok   S5n records: slots of the last round against the chosen slots: 672 compared
+    ok   S5n records: pairing of M slots with the U they replace: 262 compared
+    ok   S5n records: totals per scenario and target: 7 compared
+    ok   S5n records: groups with advantage: 12 compared
+    ok   R4o record of init against the S5n files: 8 compared
+    ok   slots of the run against the chosen slots of S5n: 672 compared
+    ok   conditions of the run against confirm_r2.json: 884 compared
+    ok   slot values against the pairing of the S5n records: 131 compared
+    ok   S5j decision: stored verdicts against our reading: 361 compared
+    ok   R6o inputs: 6 compared
+    ok   gate (strings and verdicts): 9 compared
+    ok   gate (counts): 24 compared
+    ok   gate (numbers): 2 compared, largest deviation 0 (tolerance 1e-09)
+    ok   points (structure): 96 compared
+    ok   points (strings and verdicts): 16514 compared
+    ok   points (counts): 528 compared
+    ok   points (numbers): 12344 compared, largest deviation 0 (tolerance 1e-09)
+    ok   per scenario and target (= the label point) (structure): 16 compared
+    ok   per scenario and target (= the label point) (strings and verdicts): 2747 compared
+    ok   per scenario and target (= the label point) (counts): 88 compared
+    ok   per scenario and target (= the label point) (numbers): 2056 compared, largest deviation 0 (tolerance 1e-09)
+    ok   S5j same reading (structure): 48 compared
+    ok   S5j same reading (strings and verdicts): 5382 compared
+    ok   S5j same reading (counts): 264 compared
+    ok   S5j same reading (numbers): 5508 compared, largest deviation 0 (tolerance 1e-09)
+    ok   labels (strings and verdicts): 9 compared
+  ours per point and scenario-target: verdict; Q1 +-0.5 / +-0.25 (equal/open/different); Q2 0.25 / 0.1 (at_most/open/above); point estimates within 0.25 pp
+    S5o t0|unif C|0.4: PASS, 32 slots, 54 conditions; 29/3/0; 13/18/1; 38/16/0; 10/44/0; 52/54
+    S5o t0|unif C|0.6: PASS, 36 slots, 58 conditions; 33/3/0; 14/20/2; 31/27/0; 12/46/0; 58/58
+    S5o t0|unif G|0.4: PASS, 28 slots, 50 conditions; 27/1/0; 19/9/0; 47/3/0; 46/4/0; 50/50
+    S5o t0|unif G|0.6: PASS, 35 slots, 59 conditions; 35/0/0; 25/10/0; 53/6/0; 51/8/0; 59/59
+    S5o t0|0.25 C|0.4: PASS, 32 slots, 54 conditions; 32/0/0; 30/2/0; 54/0/0; 52/2/0; 54/54
+    S5o t0|0.25 C|0.6: PASS, 36 slots, 58 conditions; 36/0/0; 36/0/0; 58/0/0; 56/2/0; 58/58
+    S5o t0|0.25 G|0.4: PASS, 28 slots, 50 conditions; 28/0/0; 27/1/0; 50/0/0; 29/21/0; 50/50
+    S5o t0|0.25 G|0.6: PASS, 35 slots, 59 conditions; 35/0/0; 27/8/0; 57/2/0; 34/25/0; 59/59
+    S5o t0|1 C|0.4: PASS, 32 slots, 54 conditions; 32/0/0; 32/0/0; 54/0/0; 30/24/0; 54/54
+    S5o t0|1 C|0.6: PASS, 36 slots, 58 conditions; 36/0/0; 36/0/0; 58/0/0; 23/35/0; 58/58
+    S5o t0|1 G|0.4: PASS, 28 slots, 50 conditions; 28/0/0; 28/0/0; 50/0/0; 17/33/0; 50/50
+    S5o t0|1 G|0.6: PASS, 35 slots, 59 conditions; 35/0/0; 25/10/0; 57/2/0; 24/33/2; 59/59
+    S5o 1y|unif C|0.4: PASS, 32 slots, 54 conditions; 28/4/0; 6/26/0; 46/8/0; 24/30/0; 52/54
+    S5o 1y|unif C|0.6: FAIL, 36 slots, 58 conditions; 25/9/2; 18/11/7; 46/9/3; 31/23/4; 51/58
+    S5o 1y|unif G|0.4: PASS, 28 slots, 50 conditions; 27/1/0; 17/11/0; 46/4/0; 31/19/0; 49/50
+    S5o 1y|unif G|0.6: FAIL, 35 slots, 59 conditions; 28/5/2; 20/12/3; 46/12/1; 30/27/2; 55/59
+    S5o 1y|0.25 C|0.4: FAIL, 32 slots, 54 conditions; 29/3/0; 18/14/0; 42/10/2; 3/48/3; 50/54
+    S5o 1y|0.25 C|0.6: FAIL, 36 slots, 58 conditions; 26/9/1; 19/11/6; 25/26/7; 2/32/24; 41/58
+    S5o 1y|0.25 G|0.4: PASS, 28 slots, 50 conditions; 26/2/0; 19/9/0; 28/22/0; 0/49/1; 49/50
+    S5o 1y|0.25 G|0.6: FAIL, 35 slots, 59 conditions; 30/5/0; 20/13/2; 19/34/6; 0/40/19; 46/59
+    S5o 1y|1 C|0.4: PASS, 32 slots, 54 conditions; 32/0/0; 11/21/0; 32/22/0; 18/35/1; 53/54
+    S5o 1y|1 C|0.6: PASS, 36 slots, 58 conditions; 31/5/0; 22/14/0; 17/41/0; 9/42/7; 50/58
+    S5o 1y|1 G|0.4: PASS, 28 slots, 50 conditions; 28/0/0; 23/5/0; 23/27/0; 1/47/2; 47/50
+    S5o 1y|1 G|0.6: FAIL, 35 slots, 59 conditions; 28/7/0; 12/22/1; 22/33/4; 1/32/26; 32/59
+    S5j 1y|unif C|0.2: PASS, 22 slots, 42 conditions; 22/0/0; 18/4/0; 36/6/0; 7/35/0; 42/42
+    S5j 1y|unif C|0.3: PASS, 28 slots, 48 conditions; 27/1/0; 9/19/0; 45/3/0; 24/24/0; 48/48
+    S5j 1y|unif G|0.2: PASS, 19 slots, 35 conditions; 19/0/0; 19/0/0; 35/0/0; 7/28/0; 35/35
+    S5j 1y|unif G|0.3: PASS, 26 slots, 46 conditions; 26/0/0; 21/5/0; 42/4/0; 30/16/0; 46/46
+    S5j 1y|0.25 C|0.2: PASS, 22 slots, 42 conditions; 22/0/0; 21/1/0; 41/1/0; 0/42/0; 42/42
+    S5j 1y|0.25 C|0.3: PASS, 28 slots, 48 conditions; 28/0/0; 21/7/0; 42/6/0; 2/46/0; 46/48
+    S5j 1y|0.25 G|0.2: PASS, 19 slots, 35 conditions; 19/0/0; 19/0/0; 35/0/0; 0/35/0; 35/35
+    S5j 1y|0.25 G|0.3: PASS, 26 slots, 46 conditions; 26/0/0; 24/2/0; 28/18/0; 0/36/10; 46/46
+    S5j 1y|1 C|0.2: PASS, 22 slots, 42 conditions; 22/0/0; 22/0/0; 42/0/0; 2/40/0; 42/42
+    S5j 1y|1 C|0.3: PASS, 28 slots, 48 conditions; 28/0/0; 12/16/0; 31/17/0; 16/32/0; 48/48
+    S5j 1y|1 G|0.2: PASS, 19 slots, 35 conditions; 19/0/0; 6/13/0; 23/12/0; 0/35/0; 35/35
+    S5j 1y|1 G|0.3: PASS, 26 slots, 46 conditions; 26/0/0; 14/12/0; 30/16/0; 4/40/2; 44/46
+  gate (ours): R1o True, R2o True, R4o True, R6o True, complete True {'C|0.4': [54, 32, 54, 32], 'C|0.6': [58, 36, 58, 36], 'G|0.4': [50, 28, 50, 28], 'G|0.6': [59, 35, 59, 35]}, pass True; labels (ours): {"S5o|C|0.4": "PASS: Q1 different 0 of 32 slots (equal 32, open 0; at +-0.25 pp equal 11), Q2 above 0 of 54 conditions (at most 32, open 22)", "S5o|C|0.6": "PASS: Q1 different 0 of 36 slots (equal 31, open 5; at +-0.25 pp equal 22), Q2 above 0 of 58 conditions (at most 17, open 41)", "S5o|G|0.4": "PASS: Q1 different 0 of 28 slots (equal 28, open 0; at +-0.25 pp equal 23), Q2 above 0 of 50 conditions (at most 23, open 27)", "S5o|G|0.6": "FAIL: Q1 different 0 of 35 slots (equal 28, open 7; at +-0.25 pp equal 12), Q2 above 4 of 59 conditions (at most 22, open 33)"}
+  interval ends on a margin or threshold: 0
+  extended R3o (after the main run), 13 cell jobs: --names C__M_dac_remap_0.3_2_INV_S_0.42_2__e15_v1_b+0__0.6,C__M_dac_remap_0.3_4_INV_S_0.84_1__e15_v0.6_b+0__0.4,C__M_supply_0.15_16_INV_Sn8_0.84_2__e15_v0.6_b-0.5__0.6,C__U_dac_remap_0.3_10_INV_Sn2_1.3282_0.4743__e14__0.44,C__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v0.6_b+0__0.44,C__U_supply_0.3_24_INV_Sn4_2.0576_0.7348__e15_v1_b+0__0.66,G__M_dac_remap_0.2_4_INV_S_0.42_1__e14__0.6,G__M_dac_remap_0.2_4_INV_S_0.42_1__e14_nl__0.6,G__M_dac_remap_0.3_4_INV_Sn2_0.84_1__e15_v0.6_b+0.5__0.4,G__U_dac_remap_0.3_10_INV_Sn2_1.3282_0.4743__e14__0.66,G__U_dac_remap_0.3_10_INV_Sn2_1.3282_0.4743__e14_nl__0.66,G__U_dac_remap_0.3_24_INV_S_2.0576_0.7348__e14_nl__0.44,G__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v0.6_b+0.5__0.44 --all-units
+  note (tie shares): readings that reproduce every stored share of the recomputed forests: ['analog bounds']; compared with 'analog bounds'
+  6 rules of the protocol applied, 21 readings of this check and 14 of the S5j check are listed in independent_check_extended.json (notes)
+  R3o: 178256 values compared, 0 differ; Part-B-only items set apart: 11
+  R5o: 48846 values compared, 0 differ
+R3o: PASS; R5o: PASS (1682.0 s; written results/S5o_20261215_2159/independent_check_extended.json)

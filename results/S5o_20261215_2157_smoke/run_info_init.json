@@ -1,0 +1,137 @@
+{
+ "experiment": "S5o",
+ "smoke": true,
+ "source_run": "S5n_20261213_1926",
+ "source_state": {
+  "phase": "rounds",
+  "round": 2,
+  "excluded": [
+   [
+    "C",
+    "U|supply|0.15|48|INV_Sn12|2.9098|1.0392",
+    "e15|v0.6_b+0.5",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.15|224|INV_Sn12|6.286|2.245",
+    "e15|v0.6_b+0",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.15|24|INV_Sn8|2.0576|0.7348",
+    "e14_nl",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.2|40|INV_Sn12|2.6563|0.9487",
+    "e15|v1_b+0",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+    "e15|v1_b+0.5",
+    0.66
+   ],
+   [
+    "G",
+    "U|supply|0.15|256|INV_Sn12|6.72|2.4",
+    "e15|v0.6_b+0",
+    0.44000000000000006
+   ]
+  ],
+  "selected_round": 2,
+  "status": "confirmed",
+  "history": [
+   {
+    "round": 0,
+    "conditions": 222,
+    "exceeding": 5
+   },
+   {
+    "round": 1,
+    "conditions": 223,
+    "exceeding": 1
+   },
+   {
+    "round": 2,
+    "conditions": 221,
+    "exceeding": 0
+   }
+  ]
+ },
+ "n_instances": 2000,
+ "units": 8,
+ "jobs": {
+  "A": 19,
+  "ref": 2
+ },
+ "reproduction_jobs": 2,
+ "expected_per_scenario_target": {
+  "C|0.4": {
+   "conditions": 54,
+   "slots": 32
+  },
+  "C|0.6": {
+   "conditions": 58,
+   "slots": 36
+  },
+  "G|0.4": {
+   "conditions": 50,
+   "slots": 28
+  },
+  "G|0.6": {
+   "conditions": 59,
+   "slots": 35
+  }
+ },
+ "R4o": {
+  "source_status": "confirmed",
+  "conditions": 221,
+  "slots": 224,
+  "chosen_slots_of_the_selections": 224,
+  "slots_equal_chosen": true,
+  "slots_held_once": true,
+  "source_checks_passed": {
+   "gate": true,
+   "R5n": true,
+   "R8n": true,
+   "R7n": true
+  },
+  "keys_as_s5j": {
+   "time_label_ref": true,
+   "units": true,
+   "replicas": true,
+   "pcm_temperature": true,
+   "rng_streams": true,
+   "tie_dataset": true,
+   "r1j": true,
+   "bootstrap": true
+  },
+  "pools_failed": [],
+  "pass": true
+ },
+ "start_jst": "2026-12-15T21:57:00+09:00",
+ "sha256": {
+  "experiments/S5o_config.json": "9f6b2a438aa1f482fe30033c5145695537fc9c99b30085b87b6966c7b8ddfff0",
+  "experiments/S5o_relaxed_accuracy.py": "41cf641d55d7dcd8f95d9a785758c289a07bd4259e4344e195a6e78211af2980",
+  "experiments/S5j_config.json": "24ee8cf574eadb4e1a390ae7f09e094d47a13634d3177c39980f9c22a08da822",
+  "experiments/S5j_system.py": "a4ca37a69002e03f1e18b617a2e98e2991aa43606e1d65cd413c7708fa4cd587",
+  "experiments/S5i_poolsignoff.py": "458108da1ea035682f18aac0d5f746286896f0f72298a857027686f4eb8c089a",
+  "experiments/S5i_config.json": "43374c438b8579cc0dec5a5cbef9515b61e568c140f199270cc86191c32ea15e",
+  "experiments/S4p_nonisothermal.py": "1da8a9348a07961f92bce943fb5a419a43558cb497bd12355a54168780e4fce8",
+  "experiments/S4n_system_pvt.py": "4ad67138d64f78106ffb0136eb7800a725eb0a0c5d1b3c89bb37aba5bb815210",
+  "experiments/S4r_posthoc_sinh.py": "bb510388df8d117f166dda556146f8aa4e1f65d3736ab5bf95655129e4223182",
+  "experiments/E4_forest_system.py": "133a826f1f4e97204fe41cfe3713fa1db65eece6aaf8299f8f25dc1dd37d8637",
+  "experiments/E5_reliability_cost.py": "6155a0d11ac1d89a11fcc61a8e8243ad0ef8bf672a7e58ecea38dca8c7650004",
+  "experiments/E4_config.json": "8c0675a16d2d68f025e626e1328be51906be9d71a6f6a186f75157d3ba72fcbd",
+  "experiments/E5_config.json": "d8f7c7288414dfd2d59f1904a972f6d4787b96761724445ee57c1c2ddb30fb2e",
+  "src/pcm_acam/row_model.py": "b210ecaf992bee9f721b8e0d5ed321012e070540e9ed0e338969d77327c4b4a2",
+  "src/pcm_acam/pcm_model.py": "50aac8817aab38ced8438151a5864dfac2e64d840c207dc90f85570a4b7ff6c7",
+  "src/pcm_acam/acam.py": "43083ce773a2e444759ead19660e23ca56481651ee6e784ab13f28a7fb0e3b88",
+  "src/pcm_acam/trees.py": "17cb854495f528567f40e45070b61ad14ddae2e6fbecd038fe1d427a6597cb70"
+ }
+}
