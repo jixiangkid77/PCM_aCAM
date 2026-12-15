@@ -94,3 +94,122 @@ The labels are written only if R1n-R4n and R6n pass, every group is decided and 
 - As S5i. The comparison is at equal or better delay and energy (S5e); other conditions would give other M cells. The slot reading without the delay condition is a lower bound, not a decision.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit a6425be (protocol, plan, code and R8n); no amendment. R5n and R7n are the S5i and S5a independent checks, unchanged.
+- Smoke `results/S5n_20261212_2052_smoke` (W15 linear at 0.4 LSB, both scenarios, the smoke budgets): 13 segments of 60 min from 2026-12-12 20:52 JST; decided at 2026-12-13 10:04; decide, R5n, R8n and R7n at 10:15.
+  - Against the dev smoke (reported, not a gate): the output of decide is identical; selections, search statuses, rejected cells, exclusions and state are the same; the 20 confirmation pools are identical byte for byte, and so are the energy rows (147), the rows with exact budget values (116), the data-line rows (583), the Monte Carlo records (1192) and the layouts (35). Of the 36 delay records, 28 are identical and 8 (c40, f028-f034) differ in the last digits: largest relative difference of a deciding metric 1.2e-7, of final_dev_lo 3.1e-2 on a value of 7.4e-12 LSB. Magic's extraction writes the coupling capacitances in a different order on each run (the .ext files differ only in their time stamps, and the capacitances are the same as unordered node pairs), and ngspice then rounds the last digits differently.
+  - R5n passes (1779 values, none differs). R8n passes (12 searches, 10 chosen, 2 none within budget; 713 rows ahead, all proved failing: energy cap 655, clipping 35, exclusion 1, delay 22; 242183 values, largest relative deviation 2.2e-16; Monte Carlo reruns t0 and grid25 identical). R7n passes (pair c40/f028; 846 values, none outside the tolerance).
+  - Labels of the smoke (they do not stand for a smoke; gate pass False): Q1n REDUCED in C (median r_cell 0.696) and in G (0.635), since one group cannot reach 9 of 12; Q1nT HOLDS, 0.798 (C) and 0.672 (G); Q1nD HOLDS, 0.725 and 0.660.
+  - The smoke folder is not kept. The machine was replaced after 10:17 on 2026-12-13, before the folder was committed; the scratch copy of the dev smoke and a main run started at 10:15 (`S5n_20261213_1015`) were lost with it. The values above were taken from the outputs of the smoke at 10:15-10:17.
+- After the replacement (2026-12-13 19:10-19:25) the tools were installed again at the versions of the earlier runs: ngspice-42 (Ubuntu 24.04 package 42+ds-3build1), magic 8.3.105 and netgen 1.5.133 (as in this README), klayout 0.30.14 (pip); Python 3.13.18 with numpy 2.5.3 and scipy 1.18.1 (as in S5m), scikit-learn 1.9.1 and matplotlib 3.11.2. Checked against the committed S5i records:
+  - the Monte Carlo of D0.15|k48|INV_Sn12|2.9098/1.0392 at ff85_v198, both branches, n = 1000 with the stored seeds: equal value for value;
+  - the delay of f000 (U|dac_remap|0.2|40|INV_S|2.6563|0.9487), extracted and simulated again: largest relative difference of a deciding metric 8.9e-12, of final_dev_lo 2.5e-5 on a value of 1.7e-9 LSB; the .ext is the same, and its 41 capacitances are the same as unordered node pairs (the cause above).
+  - A smoke started again at 19:13 was stopped at 19:16 after R1n (pass), for these checks, and its folder removed. The smoke was not repeated; the main run below started at 19:26.
+- Main run `results/S5n_20261213_1926`, 2026-12-13 19:26 to 2026-12-15 20:50 JST (49.4 h), in 43 segments of 60 min of selection budget, two of them cut by restarts (below) (`stdout.log`, `run.log`, `run_info_advance_*.json`, `sel/run.log`, `sel/run_info_run_*.json`):
+  - init at 19:26: R1n passes (48 selections equal to those of the final S5i run, no work requested, counters unchanged, the 42 exclusions of S5i; 10.7 s);
+  - selection, round 0: decided on 2026-12-15 at 14:43 (43.3 h);
+  - pool sign-off, round 0: 222 conditions and 97 pools, 57 of them built here (the last at 19:00); evaluated in 2897 s; 5 exceed;
+  - round 1: the selection with 5 exclusions decided at 20:22 (energies of 10 rows, 10 Monte Carlo jobs, exact budget values in two batches of 5 rows, data-line terms of 4 rows, one layout, f088, and its delay); 8 pools built; 8 new conditions evaluated (100 s); 1 exceeds;
+  - round 2: the selection with 6 exclusions decided at 20:50 with no new work; no pool to build and no new condition; none exceeds; status confirmed;
+  - decisions at 20:51; R5n, R8n and R7n from 20:52.
+  - The budget of a segment is checked between batches (as frozen), so a batch begun near its end runs on: 19 segments ran longer than 65 min, the longest 109 min. When a segment reaches its budget during the pools, the pools already handed to the two processes finish and are stored without a log line: 12 pools of round 0 (4 in each of the segments that ended at 15:12, 16:44 and 18:00 on 2026-12-15). Their files hold the nominal check and the time, and the next segment found them.
+  - Two restarts of the machine, at about 10:09 and 13:56 on 2026-12-15, stopped the selection of a segment (in its 2nd and 13th batch); these two segments have no end line in `stdout.log`. The next segment resumed from the records: the Monte Carlo jobs in progress were run again with the same seeds and inputs; no layout folder was left without its record, no partial file was left, and the tool versions were unchanged.
+  - Copies during the run: from 2026-12-14 12:12, every 20 minutes the processes of the segment were stopped (SIGSTOP) while the changed files were copied to storage outside the machine, and then continued (SIGCONT); 87 copies, each stop 0.4-10.3 s. A copy is the state that a stop of the machine at that moment leaves, which the run-time rule covers; the times in the logs include these stops.
+- Layouts that cannot be built (recorded as not clean, and the search goes on, as in S5f):
+  - f046 (M|supply|0.15|8|INV_Sn4|0.42|1): the routing fails in all 40 variants tried (signal nets with no path);
+  - f060 (M|supply|0.15|8|INV_Sx12|0.84|4): 40 of 2592 variants tried; LVS matches in all of them, and the DRC fails only on the latch-up rules LU.2/LU.3 (diffusion to tap within 15 um) in the abutted arrays; device wpp/lpp 1.455/13.855 um, cell about 63.8 um^2.
+- New records over the copied S5i records (totals of `sel/selections.json` minus the S5i counts):
+  - 61 layouts (f028-f088), 59 of them clean; 60 delay cells (52 M, 8 U; one of them the S5a cell c40), all evaluable;
+  - 454 energy rows; 2092 Monte Carlo clipping records at 250 cell-points (45 cells);
+  - 464 rows with exact budget values; 524 rows with data-line terms;
+  - use of the budgets (totals over the folder): Monte Carlo 273 of 5735 cell-points, energy 474 of 6116 rows, delay 88 of 412 cells, exact budget values 530 of 2466 rows. No budget was reached.
+- Pools: 65 built in this run (57 in round 0, 8 in round 1; 2000 instances each; 353-1465 s each, median 427 s, the slowest at the -40 °C reads); 111 used in all, with those of S5i, S4q and S4r.
+- `sel/edl.json` (147 MB) is stored compressed as `sel/edl.json.gz` (gzip), since it is above the file-size limit of the repository host; the README gives the command that restores it. SHA-256 of `sel/edl.json`: 07ef4f04e1894dfb565fb8459593d85b8f83bbc2bd4ad85ae85b96b3e709a7c1.
+
+### Checks
+- R1n passes (above).
+- R2n passes: 111 pools, none failed.
+- R3n passes: largest deviation 2.5e-10 LSB.
+- R4n passes: R1f-R5f pass and the selection is decided. R1f-R3f are records copied from S5f and S5i; R4f covers the rows with stored S4v values only. R5f: 89 layouts, 87 clean (f046 and f060 unbuildable, as above), controls pass, extraction within 9.1e-13 nm, R2 within tolerance (largest 5.2e-5 LSB), every delay simulation settled, none not evaluable.
+- R6n passes: the S5l part B numbers per scenario, largest relative deviation 0.
+- R5n passes (`independent_check.json`, `independent_check_stdout.txt`):
+  - 3 rounds, 230 distinct conditions (666 rows over the rounds), 2664 drift points, 111 pool files, 768 pool evaluations;
+  - 35183 values that decide the result, none differs; the reported quantities agree;
+  - 76 conditions with the sinh read at the supply node (844 drift points counted over the rounds), all reproduced under the check's own reading;
+  - 36 anchors (stored S4q and S4r values, one year, 2000 instances): largest relative deviation 3.8e-14;
+  - Q1i and Q3i count distinct conditions (S5i amendment 4); over the last round only they read 884/884 and 96/221.
+- R8n passes (`independent_check_selection.json`, `independent_check_selection_stdout.txt`):
+  - 282 searches (224 chosen, 43 none within budget, 15 none), all checked; 9226 rows ahead, all proved failing, none undecidable; the 224 chosen rows pass the budget;
+  - the 6 exclusions are met in the pools;
+  - 462518 values compared; largest relative deviation 8.6e-12 (a delay metric; 6.9e-16 or less for the budget values); the Monte Carlo reruns (t0, grid25) are identical; 24 data-line entries (2544 values) are identical.
+- R7n passes (`sel/s5a/independent_check.json`): the first new U and M cells, f028 (U|dac_remap|0.3|10|INV_Sn2|1.3282|0.4743) and f030 (M|dac_remap|0.3|4|INV_Sn2|0.42|1), at tt27, ss27_m40_v162 and ff27_85_v198 and both drift ends: 846 values compared, none outside the tolerance (largest 0.16 of the tolerance, a settling time); 661 s. The check writes `independent_check.json` and its console output `independent_check_stdout.log` in place of the files copied from S5i (the S5f check of its first pair, kept in `results/S5i_20261211_0436/sel/s5a`) and appends to `independent_check.log`.
+
+### Decisions
+- Gate: R1n-R4n and R6n pass, every group is decided, and the rounds ended with no exceeding record, so the labels are written. R5n, R7n and R8n pass, so they stand. As fixed in the criteria, each holds for a scenario and target only together with S5o.
+- Q1n, with Q1nT and Q1nD (`decision_s5n.json`):
+
+| scenario, target | Q1n | groups with advantage | median r_cell, distinct pairs / distinct cell pairs | Q1nT | Q1nD |
+|---|---|---|---|---|---|
+| C, 0.4 LSB | HOLDS | 11/12 | 0.798 / 0.704 | HOLDS, 0.665 | HOLDS, 0.709 |
+| C, 0.6 LSB | HOLDS | 12/12 | 0.705 / 0.697 | HOLDS, 0.697 | HOLDS, 0.701 |
+| G, 0.4 LSB | HOLDS | 10/12 (1 undetermined) | 0.672 / 0.672 | HOLDS, 0.601 | HOLDS, 0.665 |
+| G, 0.6 LSB | HOLDS | 11/12 | 0.643 / 0.658 | HOLDS, 0.647 | HOLDS, 0.658 |
+
+  - For comparison (same code, final S5i run): C 0.2 LSB 11/12, 0.672 / 0.629; C 0.3 LSB 11/12, 0.798 / 0.771; G 0.2 LSB 10/12, 0.555 / 0.428; G 0.3 LSB 12/12, 0.651 / 0.628.
+  - C at 0.4 LSB: m1 = 0.798 lies 0.002 below the bound of HOLDS. It is the r_cell of one cell pair, U INV_Sn4 k24 2.0576/0.7348 (27.06 um^2) and M INV_Sn4 k8 0.42/2 (21.59 um^2), at both nodes, which 10 of the 22 distinct pairs use; the same cell pair holds the median of S5i at C 0.3 LSB (10 of 21 pairs). m2 = 0.704.
+  - Groups without advantage: C 0.4 LSB W14 nonlinear (r_cell 0.920 for dac_remap>dac_remap and 0.891 for supply>supply); G 0.4 LSB W14 linear (0.864, supply>dac_remap) and W14 nonlinear (undetermined: 3 of its 10 dataset and table cases have no co-design, because the M slot of their array choice ended at the search limit; its one chosen pair is at 0.797); G 0.6 LSB W14 nonlinear (0.810, supply>supply).
+- Q2n: MODEL_HOLDS_AT_SELECTED_CELLS_920/920 (230 conditions, 4 drift points each); SELECTED_CELLS_MEET_BUDGET_IN_POOLS_221/221 after 2 follow-up rounds (6 exclusions); BUDGET_FORMULA_NOT_BELOW_LOOP_100/230.
+  - Round 0: 222 conditions, 5 exceed. Round 1: 8 new conditions, 1 exceeds. Round 2: no new condition, none exceeds.
+  - The 6 excluded rows are all U at the supply node (C 1, G 5). All bind at one year, at a pair read at ff, -40 °C, 1.62 V (programmed at 27 °C in C, at 85 °C in G). Their model values were 0.987-0.999 L, their pool values 1.0004-1.0225 L.
+  - In the other 130 conditions the simulated total of the loop exceeds the formula by up to 1.3 % (more than 1 % in 2); loop / formula is 0.979-1.013 with the terms of this plan and with the replica term of a uniform drift.
+- Q3n, the S5f labels on the selections of this run (`sel/decision.json`; without the S5e comparison). Over both targets (k/24): Q1f CO_DESIGN_EXISTS 24/24 and DELAY_SAFE 24/24, except G with one shared table for breast cancer, digits and synthetic (23/24, 23/23). Q2f CELL_ADVANTAGE 23/24 in C, 22/24 in G (21/24 for G, one shared table, breast cancer). Q3f (provisional, 8-bit table; the 10-bit table where it differs):
+
+| scenario | table copies | dataset | 0.4 LSB | 0.6 LSB | both |
+|---|---|---|---|---|---|
+| C | one shared | iris, wine | 8/12 | 12/12 | 20/24 |
+| C | one shared | breast cancer, digits, synthetic | 5/12 | 12/12 | 17/24 |
+| C | one per feature column | all five | 8/12 | 12/12 | 20/24 |
+| G | one shared | iris, wine | 8/12 | 10/12 | 18/24 |
+| G | one shared | breast cancer | 10/12 (10-bit 11/12) | 11/12 | 21/24 (22/24) |
+| G | one shared | digits | 10/12 | 12/12 | 22/24 |
+| G | one shared | synthetic | 10/12 | 11/12 | 21/24 |
+| G | one per feature column | all five | 8/12 | 10/12 | 18/24 |
+
+### Reported
+- **Part B per scenario and target** (array choices with the 8-bit table; r_cell and the largest M/U delay ratio of the stored comparison, as min / lower quartile / median / upper quartile / max):
+
+| scenario, target | distinct pairs (r_cell <= 0.80) | r_cell | delay ratio | distinct cell pairs (r_cell <= 0.80) |
+|---|---|---|---|---|
+| C, 0.4 LSB | 22 (20) | 0.293 / 0.594 / 0.798 / 0.798 / 0.920 | 0.581 / 0.774 / 0.927 / 0.955 / 0.993 | 10 (8) |
+| C, 0.6 LSB | 23 (23) | 0.523 / 0.594 / 0.705 / 0.787 / 0.798 | 0.535 / 0.774 / 0.893 / 0.960 / 0.993 | 9 (9) |
+| G, 0.4 LSB | 20 (19) | 0.301 / 0.600 / 0.672 / 0.677 / 0.864 | 0.724 / 0.799 / 0.876 / 0.965 / 0.985 | 9 (8) |
+| G, 0.6 LSB | 22 (21) | 0.372 / 0.587 / 0.643 / 0.672 / 0.810 | 0.670 / 0.784 / 0.843 / 0.900 / 0.994 | 10 (9) |
+
+- **Change of the group median r_cell** (`paired_change`): from 0.2 to 0.4 LSB it rises in 19 of 24 groups (median change +0.123, range -0.372 to +0.429); from 0.3 to 0.6 LSB it rises in 6 of 24 (median -0.021, range -0.184 to +0.246). The largest rises are the W14 groups (C W14 nonlinear 0.480 -> 0.906 and G W14 nonlinear 0.368 -> 0.797 from 0.2 to 0.4 LSB; G W14 linear 0.546 -> 0.788 and G W14 nonlinear 0.553 -> 0.799 from 0.3 to 0.6 LSB).
+- **Median layout areas of the chosen cells** (um^2; U / M): C 0.4 LSB 27.06 / 21.59, C 0.6 LSB 27.06 / 19.09, G 0.4 LSB 29.62 / 20.05, G 0.6 LSB 29.85 / 19.20; final S5i: C 0.2 LSB 34.05 / 22.88, C 0.3 LSB 27.06 / 21.59, G 0.2 LSB 54.78 / 30.37, G 0.3 LSB 34.05 / 22.88.
+- **Search statuses per slot type** (both scenarios and targets, 282 searches): U dac_remap 48 chosen; U supply 45 chosen, 3 none; M dac_remap>dac_remap 46 chosen, 2 none within budget; M dac_remap>supply 40 none within budget, 8 none; M supply>dac_remap 45 chosen; M supply>supply 40 chosen, 1 none within budget, 4 none. A U slot with no cell leaves its two M slots unsearched (186 M searches).
+- **Mechanism** (`decision_s5n.json`, `mechanism`; R8n):
+  - budget value over L of the chosen records (as selected), median: C 0.658 (0.4 LSB), 0.629 (0.6 LSB); G 0.884, 0.674 (final S5i: C 0.954, 0.865; G 0.972, 0.958 at 0.2 and 0.3 LSB). Chosen records with Monte Carlo clipping records: C 32 of 55 and 36 of 60, G 19 of 50 and 31 of 59.
+  - delay rejections in the M searches: C 117 and 103, G 110 and 88 (final S5i: C 22 and 108, G 0 and 106). Slot reading without the delay condition, median over the chosen M slots: C 0.710 and 0.705, G 0.648 and 0.643 (with it: 0.798, 0.705, 0.672, 0.643).
+  - rows ahead by first failing condition (R8n, in the order of the check; in the order of the protocol 10 rows move from clipping to budget: clipping 613, budget 39):
+
+| scenario, target, family | searches | rows ahead | energy cap | clipping (Monte Carlo) | budget | exclusion | delay | unbuildable | not evaluable |
+|---|---|---|---|---|---|---|---|---|---|
+| C, 0.4, U | 24 | 70 | 0 | 66 | 3 | 1 | 0 | 0 | 0 |
+| C, 0.4, M | 46 | 2278 | 2063 | 86 | 10 | 0 | 116 | 3 | 0 |
+| C, 0.6, U | 24 | 74 | 0 | 74 | 0 | 0 | 0 | 0 | 0 |
+| C, 0.6, M | 48 | 2802 | 2633 | 60 | 2 | 0 | 103 | 3 | 1 |
+| G, 0.4, U | 24 | 77 | 0 | 68 | 5 | 4 | 0 | 0 | 0 |
+| G, 0.4, M | 44 | 1627 | 1441 | 63 | 9 | 0 | 110 | 3 | 1 |
+| G, 0.6, U | 24 | 99 | 0 | 98 | 0 | 1 | 0 | 0 | 0 |
+| G, 0.6, M | 48 | 2199 | 2001 | 108 | 0 | 0 | 88 | 2 | 0 |
+
+  - At the relaxed targets the budget rarely stops a smaller row: the U searches are held by the Monte Carlo clipping, the M searches by the energy cap and then the delay comparison. No row fails on the model clipping cutoff.
+  - clipped share of instance-levels in the pools at the binding point, median: C 0.0021 and 0.0023, G 0.0013 and 0.0020; largest 0.0038.
+- **Slots changed by the pool sign-off** (round 0 against the final selections): 9 slots in 5 groups, all U slots at the supply node or M slots with such a U as baseline. U supply: 4 hold another cell (C W15 v0.6_b+0.5 0.4 LSB k48 -> k56; G W14 nonlinear 0.4 LSB k24 -> k28; G W15 v1_b+0 0.4 LSB k40 -> k48; G W15 v1_b+0.5 0.6 LSB k24 -> k32), 1 has none (G W15 v0.6_b+0 0.4 LSB: k224, then k256, excluded; no other row passes). M supply>dac_remap: 2 hold another cell after their baseline changed, 1 is no longer searched (the U slot above). M supply>supply: G W14 nonlinear 0.4 LSB had no cell in round 0 and holds M|supply|0.15|16|INV_Sn8|0.84|1 with the new baseline.
+- **Pools against the model.** model / e_sys is 0.965-1.042 over the 920 points (median 1.006).
+- **Margins of the final conditions.** B_sys / L of the 221 conditions of the last round: median 0.711, largest 0.999. 24 lie within 5 % of L and have bootstrap intervals; 15 of these reach above L (largest upper end 1.030). The decision is a point estimate, as frozen.
+- **Terms.** The staleness part of e_rep' is 0.0072-0.0076 LSB at the binding points; e_rep' is 0.0205-0.0465 LSB. The binding point is one year in 204 of 230 conditions and a = 1 in 26.
+- **Tails at the binding point** (share of instance-levels beyond 0.5 and 1 LSB, the larger of the two encodings): at 0.4 LSB median 0.123 and 0.005, largest 0.220 and 0.033; at 0.6 LSB median 0.203 and 0.024, largest 0.500 and 0.120.
+- **Scope.** None of the numbers above shows that the relaxed cells keep the forest accuracy; that is S5o.

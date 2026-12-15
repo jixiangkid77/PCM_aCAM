@@ -117,6 +117,7 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S5k | what the final cells of S5i tolerate, without a new selection: (A) the update threshold of the compensation (r = 0.0025-0.02, centred and one-sided staleness, model and pools); (B) the device-to-device spread of the PCM activation energy held in the cell budget as in S4t; (C) a temperature factor common to all PCM devices, evaluated on the device pools of the binding pair at drift factor a f (factor grid 0.5-2, a projected-device coefficient of -0.3 %/K and Arrhenius with 0.2 eV), with line-voltage limits | `S5k_sensitivity.py` | `S5k_20261211_1504` (smoke: `S5k_20261211_0650_smoke`) |
 | S5l | the S5h array decisions repeated on the final selections of S5i (S5h functions unchanged; S5h-format output in `arrays/`, checked with the S5h independent check), the class changes against S5h, and the cell-level numbers of the final chosen pairs (layout area ratio and post-layout delay ratio) against S5f | `S5l_final_arrays.py` | `S5l_20261211_1619` (smoke: `S5l_20261211_1618_smoke`) |
 | S5m | the S4q candidate spaces extended to relaxed error targets: the S4q space job run unchanged at the 11 pruned combos with the prune limit at 0.6 LSB instead of 0.3 LSB (the rows S4q pruned for error evaluated at -40 C, 85 C and as pairs); no selection | `S5m_space.py` | `S5m_20261211_2201` (smoke: `S5m_20261211_2152_smoke`) |
+| S5n | the final rule of S5i (staleness term, energy cap, Monte Carlo clipping sign-off, delay condition, pool sign-off with follow-up rounds) at the relaxed error targets 0.4 and 0.6 LSB on the S5m spaces, both scenarios: whether the co-design keeps its area advantage over the baseline (median r_cell of the array choices), with the readings without the array choice and without the delay condition; the smoke folder was lost before it was committed, see the Record | `S5n_relaxed.py` | `S5n_20261213_1926` |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -322,9 +323,21 @@ python3 experiments/S5m_space.py init [--smoke]                        # prints 
 python3 experiments/S5m_space.py run --run results/S5m_<stamp>         # two combos per call (about 75 min each); repeat until none is left
 python3 experiments/S5m_space.py check --run results/S5m_<stamp>       # R1m and R2m
 python3 experiments/S5m_independent/s5m_independent_check.py --run results/S5m_<stamp>   # R3m, seconds
+python3 experiments/S5n_relaxed.py init [--smoke]                      # prints results/S5n_<stamp>; R1n, seconds
+python3 experiments/S5n_relaxed.py advance --run results/S5n_<stamp> --budget-min 60   # one segment; repeat until confirmed (about 49 h in all)
+python3 experiments/S5n_relaxed.py decide --run results/S5n_<stamp>
+python3 experiments/S5i_independent/s5i_independent_check.py --run results/S5n_<stamp> --anchors 12   # R5n, about 3 min
+python3 experiments/S5n_independent/s5n_selection_check.py --run results/S5n_<stamp>                  # R8n, about 2 min
+python3 experiments/S5a_independent/s5a_independent_check.py --run results/S5n_<stamp>/sel/s5a        # R7n, about 10 min
 ```
 
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.
+
+In `results/S5n_20261213_1926` the file `sel/edl.json` (147 MB, above the file-size limit of the repository host) is stored as `sel/edl.json.gz`. Restore it before running decide or the checks on that folder:
+
+```bash
+python3 -c "import gzip, shutil; shutil.copyfileobj(gzip.open('results/S5n_20261213_1926/sel/edl.json.gz'), open('results/S5n_20261213_1926/sel/edl.json', 'wb'))"
+```
 
 `S4s_posthoc_checks.py` and `S4s_posthoc_pins_cuts.py` read only the `cells/` folder of a run and write `posthoc_checks/` or `posthoc_pins_cuts/` into it; they stop if that folder exists, hence the copies. S4s runs on Linux (magic and netgen).
 

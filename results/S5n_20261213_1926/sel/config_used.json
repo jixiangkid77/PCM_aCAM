@@ -1,0 +1,82 @@
+{
+  "experiment": "S5f",
+  "title": "The S5e selections with the error budget of the compensation itself (replica estimate, data-line DAC, supply-line DAC) at every point of the drift range",
+  "why": "S1 defined the compensation terms and the rule e_cell <= g sqrt(L^2 - e_add^2); the S4q, S4v and S5e sign-offs use e_cell only; S5e post hoc: at least 39 of the 144 cell records used by the S5e array choice exceed the S1 rule (24 of 48 groups)",
+  "reuse": {
+    "s5e_run": "results/S5e_20261209_1410",
+    "s5e_config": "experiments/S5e_config.json",
+    "s1_config": "experiments/S1_config.json",
+    "s1_run": "results/S1_20261129_2215",
+    "what": "the S5e rule, code and stored records (layouts, delay records, energies, Monte Carlo records, range values) and everything S5e reuses; the S1 formulas, reference setting and replica Monte Carlo settings"
+  },
+  "scenarios": [
+    "C",
+    "G"
+  ],
+  "targets_lsb": [
+    0.2,
+    0.3
+  ],
+  "nodes": [
+    "dac_remap",
+    "supply"
+  ],
+  "rule": {
+    "as_s5e": "U_n per node; M_{u,n} per available baseline and node with energy cap E'(u) and the delay condition against u; pool, area levels, energy cap, clipping rule with Monte Carlo, search order, 8 delay rejections per search (level-wise), new layouts with the S4s generator, the S5a evaluation, the S5e amendments 1-3; the S5e range condition replaced by the budget condition",
+    "budget_condition": "for every error pair (P, R) of the scenario and every drift factor a of the S4v grid: (e(a)/g)^2 + e_add(a)^2 <= L^2; e(a) the group's error column of the pair at a; g the node guard (dac_remap 1, supply 0.91); L = 1.10 r* (U) or r* (M); e_add^2 = e_rep^2 + e_DL^2 + e_SL^2",
+    "setting": {
+      "replicas": 1024,
+      "dl": [
+        "span",
+        8
+      ],
+      "sl_bits": 10,
+      "source": "S1 reference setting"
+    },
+    "e_rep": "S1 replica law 15 q(N, t) rms_l(sqrt(E[(G_l(t)/a_inf)^2])) / dg; S1 replica Monte Carlo (S1 settings and seeds) at t(a) = t0 (a^(-1/0.049) - 1) for every drift factor a of the grid (the named times for the named grid points; t = 0 at a = 1)",
+    "e_dl": "S1 law 15 Delta / sqrt(12) rms_l(1 / M'(theta_l)), Delta = (M(1) - M(0)) / 255; M the input map on the nominal lower-divider curve of the read model R at drift factor a (factor a at dac_remap, 1 at supply); central difference 1e-3",
+    "e_sl": "supply node: S1 law 15 gamma rms_l(g_l / dg), gamma = (1.8 / 1023) a / (2 D), at every a",
+    "levels": "rms over the levels of the column: 16 for e15 columns, the first 15 for e14 columns",
+    "evaluation": "budget value of a pair B = max over the grid of sqrt((e(a)/g)^2 + e_add(a)^2); from stored S4v-format values [max, a_max, e(1), e(a1y), e(a1d), e(a30d)]: lower bound = largest sqrt((e_p/g)^2 + e_add(a_p)^2) over the stored points (without e_DL while e_DL is not computed), upper bound = sqrt((max/g)^2 + max_a e_add(a)^2); a pair fails if its lower bound exceeds L, passes if its upper bound is within L, else it is evaluated exactly; pairs without stored values are evaluated exactly, combo by combo in the S5e order (3 screening combos, then all), a row failing as soon as one pair fails",
+    "prefetch": "run time only: energies of up to 10 pool rows ahead; first-combo exact evaluation of up to 4 rows ahead without stored values; data-line terms of up to 10 rows ahead with stored values",
+    "delay_budget_per_search": 8,
+    "screen_combos": 3,
+    "screen_prefetch_rows": 4,
+    "array_choice": "as S5e (provisional): cost = N A_layout + copies P_table at dac_remap, 0 at supply; P_table = 2^8 x 8 bits x 20.0192 um^2 (the 8-bit data-line DAC of the budget) = 40999.3216 um^2; the S5e table (2^8 x 10 bits, 51249.152 um^2) reported alongside"
+  },
+  "budgets": {
+    "max_new_mc_cellpoints": 200,
+    "max_new_energy_rows": 6000,
+    "max_new_delay_cells": 300,
+    "max_new_exact_rows": 1500,
+    "rule": "if a budget would be exceeded, the pending groups stay undecided and are reported"
+  },
+  "segments": "planned segments (run --budget-min 80); a segment stops starting new work after its budget and the next resumes from the stored records; exact and data-line evaluations in two processes (model evaluation, whose device curves come from short ngspice DC sweeps); every transient ngspice job runs alone",
+  "smoke": {
+    "groups": [
+      "W15|linear|0.2"
+    ],
+    "max_new_mc_cellpoints": 0,
+    "max_new_energy_rows": 300,
+    "max_new_delay_cells": 6,
+    "max_new_exact_rows": 60
+  },
+  "workers": 1,
+  "prefetch_rows": 10,
+  "range_workers": 2,
+  "checks": {
+    "R1f": "with e_add = 0, the selection code of this plan reproduces every S5e selection (status, U_n and M_{u,n} keys, rejections) from the stored records, without new work",
+    "R2f": "the replica Monte Carlo at 1 y reproduces results/S1_20261129_2215/replica.json exactly",
+    "R3f": "e_rep, e_DL and e_SL of this code at tt27, a(1y), 16 levels, reproduce the terms of the S1 tt selections at the reference setting (tt_selection.json) within 1e-9 relative",
+    "R4f": "every exactly evaluated pair with stored S4v-format values satisfies lower bound - 1e-12 <= B <= upper bound + 1e-12",
+    "R5f": "new cells as S5e R3e (controls R3 and R4, extraction within 1 nm of the drawing, lower node at theta within 1e-4 LSB, every case of every evaluable cell settled)",
+    "R6f": "independent check without reading S5f_reselect.py or S5f_terms.py: (a) terms, bounds, decisions, rejections, array choices and labels from the stored records; (b) the S5a independent check on the first new baseline and co-design cells"
+  },
+  "criteria": {
+    "Q1f": "per scenario, table bound and dataset: CO_DESIGN_EXISTS_k/24 and DELAY_SAFE_k/24",
+    "Q2f": "CELL_ADVANTAGE_k/24: A(M*)/A(U*) <= 0.80 (layout areas)",
+    "Q3f": "provisional ARRAY_ADVANTAGE_k/24: r_eff <= 0.80 with the 8-bit table and the supply node at 0",
+    "gate": "labels only if R1f-R5f pass and every group is decided",
+    "reported": "U_n, M_{u,n}, rejections, budget values and terms of the chosen cells; changes against S5e; counts with the 10-bit table; e_rep over the grid"
+  }
+}
