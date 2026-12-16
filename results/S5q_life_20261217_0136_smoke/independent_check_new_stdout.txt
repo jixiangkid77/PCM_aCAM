@@ -1,0 +1,130 @@
+  ref_W14: part ref, 4 units, 6 points, 24 evaluations (0.0 s)
+  ref_W15: part ref, 4 units, 6 points, 24 evaluations (0.0 s)
+  C__M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15__0.2: part A, 4 units, 6 points, 48 evaluations (0.1 s)
+  C__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15__0.2: part A, 4 units, 6 points, 48 evaluations (0.1 s)
+  G__M_dac_remap_0.2_2_INV_Sn2_0.42_2__e14_nl__0.3: part A, 4 units, 6 points, 48 evaluations (0.1 s)
+  G__M_dac_remap_0.2_8_INV_Sx2_1.68_4__e15__0.2: part A, 4 units, 6 points, 48 evaluations (0.1 s)
+  G__M_dac_remap_0.3_4_INV_S_0.84_1__e14_nl__0.3: part A, 4 units, 6 points, 48 evaluations (0.1 s)
+S5q independent check (R3q, R5q) of results/S5q_life_20261217_0136_smoke, form life (smoke)
+  R3q, from the pools: 2 ref jobs and 5 of 17 cell jobs (named), units: split seed 0, device seeds 0 and 1; classes (read law, node, encoding) 2 of 4 (1 s)
+    ok   named jobs: 5 compared
+    ok   job grid and units: 14 compared
+    ok   n_test: 28 compared
+    ok   c_ref: 28 compared
+    ok   a_hat: 168 compared, largest deviation 0 (tolerance 1e-12)
+    ok   correct: 288 compared
+    ok   changed: 288 compared
+    ok   coverage of the grid: 7 compared
+    ok   pool file hashes: 10 compared
+    ok   tie shares: 8 compared, largest deviation 0 (tolerance 1e-09)
+    ok   R2j comparison: 4 compared
+    ok   per-condition table (flags and strings): 170 compared
+    ok   per-condition table: 1020 compared, largest deviation 0 (tolerance 1e-09)
+    ok   per-condition table (intervals): 408 compared, largest deviation 0 (tolerance 1e-09)
+    ok   slot table (flags and strings): 108 compared
+    ok   slot table: 270 compared, largest deviation 0 (tolerance 1e-09)
+    ok   slot table (intervals): 216 compared, largest deviation 0 (tolerance 1e-09)
+    ok   ideal-cell table: 120 compared, largest deviation 0 (tolerance 1e-09)
+    ok   ideal-cell table (intervals): 96 compared, largest deviation 0 (tolerance 1e-09)
+    ok   tie shares (copy of the ref jobs): 16 compared, largest deviation 0 (tolerance 1e-09)
+    ok   labels (flags and strings): 10 compared
+    ok   R1j records: 199 compared
+    ok   R1j summary of the gate: 10 compared, largest deviation 0 (tolerance 1e-15)
+    ok   R1j summary of the gate (flags and strings): 1 compared
+    ok   gate: 1 compared
+    ok   absence of Part B: 62 compared
+    ok   grid of the plan: 19 compared
+    ok   independence: 7 compared
+  Part-B-only items of the S5j check, set apart (5 values, 5 of them differ from what the S5j check expects of a run with Part B):
+      DIFF evaluation errors: 1 compared, 1 differ
+      DIFF error-scale check: 4 compared, 4 differ
+  R5q:
+    ok   plan of the run against the protocol: 12 compared
+    ok   form: 7 compared
+    ok   smoke flag and units: 41 compared
+    ok   S5p selections: 134 compared
+    ok   S5p last round: 7 compared
+    ok   S5p records: slots of the last round against the chosen slots: 492 compared
+    ok   S5p records: pairing of M slots with the U they replace: 170 compared
+    ok   S5p records: totals per scenario and target: 7 compared
+    ok   S5p records: groups with advantage: 10 compared
+    ok   source checks passed: 6 compared
+    ok   R4q record of init against the S5p files and the plans: 35 compared
+    ok   slots of the run against the chosen slots of S5p: 51 compared
+    ok   conditions of the run against confirm_r0.json: 119 compared
+    ok   pools of the jobs: 136 compared
+    ok   slot values against the pairing of the S5p records: 9 compared
+    ok   S5j decision: stored verdicts against our reading: 361 compared
+    ok   R6q (a) inputs: 6 compared
+    ok   R6q (b) against the S5p records: 2 compared
+    ok   copies: 93 compared
+    ok   new cells against the S5p records: 1 compared
+    ok   gate (strings and verdicts): 15 compared
+    ok   gate (counts): 29 compared
+    ok   gate (numbers): 3 compared, largest deviation 0 (tolerance 1e-09)
+    ok   points (structure): 96 compared
+    ok   points (strings and verdicts): 1458 compared
+    ok   points (counts): 528 compared
+    ok   points (numbers): 1465 compared, largest deviation 0 (tolerance 1e-09)
+    ok   per scenario and target (= the label point) (structure): 16 compared
+    ok   per scenario and target (= the label point) (strings and verdicts): 247 compared
+    ok   per scenario and target (= the label point) (counts): 88 compared
+    ok   per scenario and target (= the label point) (numbers): 247 compared, largest deviation 0 (tolerance 1e-09)
+    ok   S5j same reading (structure): 48 compared
+    ok   S5j same reading (strings and verdicts): 5382 compared
+    ok   S5j same reading (counts): 264 compared
+    ok   S5j same reading (numbers): 5508 compared, largest deviation 0 (tolerance 1e-09)
+    ok   new cells (counts): 384 compared
+    ok   new cells (numbers): 108 compared, largest deviation 0 (tolerance 1e-09)
+    ok   new cells (strings and verdicts): 60 compared
+    ok   labels (strings and verdicts): 5 compared
+  ours per point and scenario-target: verdict; Q1 +-0.5 / +-0.25 (equal/open/different); Q2 0.25 / 0.1 (at_most/open/above); point estimates within 0.25 pp
+    S5q life t0|unif C|0.2: FAIL, 2 slots, 4 conditions; 0/1/1; 0/1/1; 4/0/0; 4/0/0; 4/4
+    S5q life t0|unif C|0.3: PASS, 2 slots, 4 conditions; 1/1/0; 0/2/0; 4/0/0; 4/0/0; 4/4
+    S5q life t0|unif G|0.2: FAIL, 2 slots, 4 conditions; 0/1/1; 0/1/1; 4/0/0; 4/0/0; 4/4
+    S5q life t0|unif G|0.3: PASS, 3 slots, 5 conditions; 0/3/0; 0/3/0; 5/0/0; 5/0/0; 5/5
+    S5q life t0|0.25 C|0.2: PASS, 2 slots, 4 conditions; 1/1/0; 1/1/0; 3/1/0; 3/1/0; 3/4
+    S5q life t0|0.25 C|0.3: PASS, 2 slots, 4 conditions; 2/0/0; 2/0/0; 4/0/0; 4/0/0; 4/4
+    S5q life t0|0.25 G|0.2: PASS, 2 slots, 4 conditions; 1/1/0; 1/1/0; 2/2/0; 2/2/0; 2/4
+    S5q life t0|0.25 G|0.3: PASS, 3 slots, 5 conditions; 0/3/0; 0/3/0; 3/2/0; 3/2/0; 3/5
+    S5q life t0|1 C|0.2: PASS, 2 slots, 4 conditions; 2/0/0; 2/0/0; 4/0/0; 4/0/0; 4/4
+    S5q life t0|1 C|0.3: PASS, 2 slots, 4 conditions; 1/1/0; 1/1/0; 3/1/0; 3/1/0; 3/4
+    S5q life t0|1 G|0.2: PASS, 2 slots, 4 conditions; 2/0/0; 1/1/0; 3/1/0; 3/1/0; 4/4
+    S5q life t0|1 G|0.3: PASS, 3 slots, 5 conditions; 1/2/0; 0/3/0; 3/2/0; 3/2/0; 5/5
+    S5q life 1y|unif C|0.2: FAIL, 2 slots, 4 conditions; 0/1/1; 0/1/1; 4/0/0; 4/0/0; 4/4
+    S5q life 1y|unif C|0.3: FAIL, 2 slots, 4 conditions; 0/1/1; 0/1/1; 2/2/0; 2/2/0; 3/4
+    S5q life 1y|unif G|0.2: FAIL, 2 slots, 4 conditions; 0/1/1; 0/1/1; 4/0/0; 4/0/0; 4/4
+    S5q life 1y|unif G|0.3: FAIL, 3 slots, 5 conditions; 0/2/1; 0/2/1; 4/1/0; 4/1/0; 4/5
+    S5q life 1y|0.25 C|0.2: PASS, 2 slots, 4 conditions; 2/0/0; 1/1/0; 1/3/0; 1/3/0; 4/4
+    S5q life 1y|0.25 C|0.3: FAIL, 2 slots, 4 conditions; 0/1/1; 0/1/1; 0/2/2; 0/2/2; 0/4
+    S5q life 1y|0.25 G|0.2: PASS, 2 slots, 4 conditions; 1/1/0; 0/2/0; 2/2/0; 2/2/0; 3/4
+    S5q life 1y|0.25 G|0.3: FAIL, 3 slots, 5 conditions; 0/1/2; 0/1/2; 1/3/1; 1/3/1; 2/5
+    S5q life 1y|1 C|0.2: FAIL, 2 slots, 4 conditions; 0/1/1; 0/1/1; 2/2/0; 2/2/0; 3/4
+    S5q life 1y|1 C|0.3: PASS, 2 slots, 4 conditions; 0/2/0; 0/2/0; 2/2/0; 2/2/0; 4/4
+    S5q life 1y|1 G|0.2: PASS, 2 slots, 4 conditions; 0/2/0; 0/2/0; 3/1/0; 3/1/0; 4/4
+    S5q life 1y|1 G|0.3: FAIL, 3 slots, 5 conditions; 0/2/1; 0/2/1; 2/2/1; 2/2/1; 2/5
+    S5j 1y|unif C|0.2: PASS, 22 slots, 42 conditions; 22/0/0; 18/4/0; 36/6/0; 7/35/0; 42/42
+    S5j 1y|unif C|0.3: PASS, 28 slots, 48 conditions; 27/1/0; 9/19/0; 45/3/0; 24/24/0; 48/48
+    S5j 1y|unif G|0.2: PASS, 19 slots, 35 conditions; 19/0/0; 19/0/0; 35/0/0; 7/28/0; 35/35
+    S5j 1y|unif G|0.3: PASS, 26 slots, 46 conditions; 26/0/0; 21/5/0; 42/4/0; 30/16/0; 46/46
+    S5j 1y|0.25 C|0.2: PASS, 22 slots, 42 conditions; 22/0/0; 21/1/0; 41/1/0; 0/42/0; 42/42
+    S5j 1y|0.25 C|0.3: PASS, 28 slots, 48 conditions; 28/0/0; 21/7/0; 42/6/0; 2/46/0; 46/48
+    S5j 1y|0.25 G|0.2: PASS, 19 slots, 35 conditions; 19/0/0; 19/0/0; 35/0/0; 0/35/0; 35/35
+    S5j 1y|0.25 G|0.3: PASS, 26 slots, 46 conditions; 26/0/0; 24/2/0; 28/18/0; 0/36/10; 46/46
+    S5j 1y|1 C|0.2: PASS, 22 slots, 42 conditions; 22/0/0; 22/0/0; 42/0/0; 2/40/0; 42/42
+    S5j 1y|1 C|0.3: PASS, 28 slots, 48 conditions; 28/0/0; 12/16/0; 31/17/0; 16/32/0; 48/48
+    S5j 1y|1 G|0.2: PASS, 19 slots, 35 conditions; 19/0/0; 6/13/0; 23/12/0; 0/35/0; 35/35
+    S5j 1y|1 G|0.3: PASS, 26 slots, 46 conditions; 26/0/0; 14/12/0; 30/16/0; 4/40/2; 44/46
+  gate (ours): R1q True, R2q True, R4q True, R6q True ((a) True; (b) 12 conditions, 1632 values, 0 differ, other condition []), complete True {'C|0.2': [4, 2, 41, 21], 'C|0.3': [4, 2, 42, 21], 'G|0.2': [4, 2, 34, 17], 'G|0.3': [5, 3, 47, 26]}, copies {'copies': 17, 'from': 'results/S5q_each_20261217_0133_smoke', 'changed': [], 'pass': True}, pass True; labels (ours): {}
+  interval ends on a margin or threshold: 0
+  extended R3q (after the main run), 8 cell jobs: --names C__M_dac_remap_0.2_2_INV_S_0.84_1__e14_nl__0.3,C__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15__0.2,C__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15__0.22,C__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl__0.33,G__M_dac_remap_0.3_2_INV_Sn4_0.84_2__e15__0.2,G__M_dac_remap_0.3_4_INV_S_0.84_1__e14_nl__0.3,G__U_dac_remap_0.3_48_INV_S_2.9098_1.0392__e14_nl__0.33,G__U_supply_0.3_64_INV_Sn8_3.36_1.2__e15__0.22 --all-units
+  reading_shared (ours): {'compared': 0, 'max_dev_pp': None, 'pass': True, 'note': 'smoke: other units, not compared'}
+  new cells at one year, s = 1: C|0.2 2 conditions, 2 slots; C|0.3 0 conditions, 0 slots; G|0.2 1 conditions, 1 slots; G|0.3 2 conditions, 2 slots
+  R3q on the conditions that S5j did not evaluate (5): --names C__M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15__0.2,C__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15__0.2,G__M_dac_remap_0.2_2_INV_Sn2_0.42_2__e14_nl__0.3,G__M_dac_remap_0.2_8_INV_Sx2_1.68_4__e15__0.2,G__M_dac_remap_0.3_4_INV_S_0.84_1__e14_nl__0.3 --out results/S5q_life_20261217_0136_smoke/independent_check_new.json
+  R3q on the jobs computed in this run (4): --names C__M_dac_remap_0.2_2_INV_S_0.84_1__e14_nl__0.3,C__M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15__0.2,G__M_dac_remap_0.2_2_INV_Sn2_0.42_2__e14_nl__0.3,G__M_dac_remap_0.3_2_INV_Sn4_0.84_2__e15__0.2 --out results/S5q_life_20261217_0136_smoke/independent_check_computed.json
+  facts of the protocol (not in R5q): 23 compared, 0 differ
+  note (tie shares): readings that reproduce every stored share of the recomputed forests: ['analog bounds', 'all bounds']; compared with 'analog bounds'
+  9 rules of the protocol applied, 29 readings of this check and 14 of the S5j check are listed in independent_check_new.json (notes)
+  R3q: 3581 values compared, 0 differ; Part-B-only items set apart: 5
+  R5q: 17650 values compared, 0 differ
+R3q: PASS; R5q: PASS (1.1 s; written results/S5q_life_20261217_0136_smoke/independent_check_new.json)

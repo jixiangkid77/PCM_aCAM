@@ -80,3 +80,11 @@ Outcomes from the 95 % interval, as in S5j. Label point: one year, s = 1. Per fo
 - This step does not select cells. A FAIL removes the S5p statements for that form, scenario and target; it does not say which cells would pass.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit 46f06eb (protocol, plan, code and the independent check); no amendment.
+- Smoke runs of the frozen code (2026-12-17 01:33 and 01:36 JST): `results/S5q_each_20261217_0133_smoke` and `results/S5q_life_20261217_0136_smoke`, the second with `--reuse` of the first.
+  - `each`: 15 conditions and 2 reference jobs with 8 units, both reproduction jobs with 300 units (131 s). `life`: 17 conditions; 13 of them, the reference jobs and the reproduction jobs are copies, 4 are computed (2 s).
+  - R1q, R2q and R4q pass in both. R6q passes: (a) 288 values of the reference jobs and all 27 and 28 fields of the two reproduction jobs; (b) 10 conditions and 1360 values (`each`), 12 and 1632 (`life`), none differs. The totals are as planned, the 17 copies are intact, the readings (i) and (ii) agree (22 and 26 conditions and slots of the runs, 266 of the S5j decision; largest deviation 0); reading (iii) is not made in a smoke.
+  - R3q passes in every run of the check: the sample 4554 (`each`) and 5172 (`life`) values, the new conditions (5 in each run) 3229 and 3581, the computed jobs of `life` (4) 3447; 5 Part-B-only values set apart in each. R5q passes: 17092 and 17650 values. None differs.
+  - The verdicts are not read.
