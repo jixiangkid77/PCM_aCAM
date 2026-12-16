@@ -88,3 +88,100 @@ Outcomes from the 95 % interval, as in S5j. Label point: one year, s = 1. Per fo
   - R1q, R2q and R4q pass in both. R6q passes: (a) 288 values of the reference jobs and all 27 and 28 fields of the two reproduction jobs; (b) 10 conditions and 1360 values (`each`), 12 and 1632 (`life`), none differs. The totals are as planned, the 17 copies are intact, the readings (i) and (ii) agree (22 and 26 conditions and slots of the runs, 266 of the S5j decision; largest deviation 0); reading (iii) is not made in a smoke.
   - R3q passes in every run of the check: the sample 4554 (`each`) and 5172 (`life`) values, the new conditions (5 in each run) 3229 and 3581, the computed jobs of `life` (4) 3447; 5 Part-B-only values set apart in each. R5q passes: 17092 and 17650 values. None differs.
   - The verdicts are not read.
+
+- Main run of the form `each`, `results/S5q_each_20261217_0136`: 148 jobs (144 conditions, 2 reference jobs, 2 reproduction jobs), 300 units each, two workers, four segments with a budget of 70 min: 01:36-02:48 (42 jobs), 02:48-04:02 (40), 04:02-05:13 (40), 05:13-05:56 (26). The two cores also ran the pool builds and dev runs of the next step, so a condition took 72-282 s (median 214 s). No error in any segment, and no restart of the machine.
+  - Decide at 05:56. R3q and R5q on the seeded sample at 05:56-05:59 (151 s), on the 50 new conditions until 06:03 (244 s); the extended R3q at 06:03-06:30 (1588 s).
+- Main run of the form `life`, `results/S5q_life_20261217_0556`, started with `--reuse` of the `each` main run: 168 jobs (164 conditions, 2 reference jobs, 2 reproduction jobs). 143 are copies (139 conditions, both reference jobs and both reproduction jobs); the 25 conditions of `life` alone, all of them M cells, were computed in one segment, 05:56-06:45 (93-289 s per condition, median 267 s, next to the checks of the `each` run and the pool builds). No error, no restart.
+  - Decide at 06:46. R3q and R5q on the seeded sample at 06:46-06:47 (92 s), on the 56 new conditions until 06:50 (164 s), on the 25 computed jobs until 06:51 (81 s); the extended R3q at 06:51-07:07 (934 s).
+
+### Checks
+- R1q passes in both runs. `each`: 144 conditions (23 linear read, 121 nonlinear read); `life`: 164 (31 and 133). Losses against `forest_2` of S4p within 7.1e-15 pp, uniform-drift rms 0; nonlinear read against `levels_any` of S5i within 2.4e-10 LSB, same clipping flags; limit check on the 121 and 133 nonlinear conditions, counts equal, rms within 9.1e-10 LSB; replica estimate with zero spread 0; ideal-cell formula 1.1e-16.
+- R2q passes: 864 comparisons (`each`), 984 (`life`).
+- R4q passes (at init) in both: the 144 and 164 conditions hold the 144 and 164 chosen slots of the S5p selections of that form, each held once; the source run is confirmed and is the run of the named form; the S5p gate, R7p, R8p, R10p and R11p passed; no pool failed its check or differs from its recorded hash; the listed keys equal those of the S5j and S5o plans.
+- R6q passes in both.
+  - (a) The two reference jobs equal those of S5j at t0 and one year with `unif`, s = 0.25 and s = 1 (5400 values each); the two reproduction jobs equal the stored S5j jobs in all 27 and 28 fields but the run time (119 and 103 s). In `life` these four jobs are copies, so this is the comparison of the `each` run again.
+  - (b) `each`: the 94 conditions with an S5j name are those conditions, 479400 values, none differs. `life`: 108 conditions, 550800 values, none differs.
+- Complete: the totals are those of the S5p records (`each` 144 conditions and 65 slots with M and U, `life` 164 and 85), and each has an outcome.
+- Copies (`life`): the 143 copied files equal their source files and the hashes recorded at init.
+- Readings: (i) agrees with `decision.json` of the run (209 conditions and slots in `each`, 249 in `life`); (ii) the same reading reproduces the S5j decision (266); (iii) every condition and slot shared with S5j has at one year exactly the mean and interval read from the S5j run (`each` 282 comparisons of conditions and 45 of slots, `life` 324 and 87). Largest deviation 0 in all.
+- R3q passes for `each` in all three runs of the check: the seeded sample (`independent_check.json`: the two reference jobs and 30 conditions on 10 units at all six points, and every statistic, table and label of `decision.json`; 34485 values), the 50 new conditions (`independent_check_new.json`; 41035 values), and the extension (`independent_check_extended.json`; 11 conditions with all 300 units: for each scenario and target, all of which pass, the condition with the highest lower interval end and the U and M conditions of the slot nearest to the margin; 143485 values). None differs; 5 Part-B-only values are set apart in each run, and the run holds no Part B job, map, pooled map or error-scale check.
+- R5q passes for `each` in all three runs: the form, conditions, slots, pairings, pools and totals from the S5p records; the counts, verdicts and labels at all six points; the new cells; the same reading of the S5j decision; the gate entries. 37667 values, none differs.
+- R3q passes for `life` in all four runs of the check: the seeded sample (38713 values), the 56 new conditions (`independent_check_new.json`; 47219), the 25 computed jobs, which are the conditions of `life` alone (`independent_check_computed.json`; 37113), and the extension (11 conditions with all 300 units, chosen by the same rule; 9 of them are those of the `each` run; 147713 values). None differs; 5 Part-B-only values are set apart in each run. R5q passes in all four: 42509 values, none differs.
+
+### Decisions
+- Gate: R1q, R2q, R4q and R6q pass in both runs, both are complete, the copies are intact and the readings agree, so the labels are written. R3q with its extension and R5q pass for both runs, so the labels of `each` stand, and with them those of `life`, which copies from it.
+- Label point, one year with s = 1 (`decision_s5q.json` of each run):
+
+| form | scenario, target | verdict | Q1q at +-0.5 pp: different / open / equal | at +-0.25 pp: different / open / equal | Q2q at 0.25 pp: above / open / at most | at 0.1 pp: above / open / at most | point estimates within 0.25 pp |
+|---|---|---|---|---|---|---|---|
+| `each` | C, 0.2 LSB | PASS | 0 / 0 / 16 | 0 / 1 / 15 | 0 / 0 / 36 | 0 / 32 / 4 | 36 of 36 |
+| `each` | C, 0.3 LSB | PASS | 0 / 0 / 15 | 0 / 10 / 5 | 0 / 15 / 21 | 0 / 34 / 2 | 36 of 36 |
+| `each` | G, 0.2 LSB | PASS | 0 / 0 / 13 | 0 / 0 / 13 | 0 / 10 / 20 | 0 / 30 / 0 | 30 of 30 |
+| `each` | G, 0.3 LSB | PASS | 0 / 0 / 21 | 0 / 15 / 6 | 0 / 14 / 28 | 2 / 35 / 5 | 40 of 42 |
+| `life` | C, 0.2 LSB | PASS | 0 / 0 / 21 | 0 / 0 / 21 | 0 / 0 / 41 | 0 / 37 / 4 | 41 of 41 |
+| `life` | C, 0.3 LSB | PASS | 0 / 0 / 21 | 0 / 10 / 11 | 0 / 15 / 27 | 0 / 40 / 2 | 42 of 42 |
+| `life` | G, 0.2 LSB | PASS | 0 / 0 / 17 | 0 / 0 / 17 | 0 / 10 / 24 | 0 / 34 / 0 | 34 of 34 |
+| `life` | G, 0.3 LSB | PASS | 0 / 0 / 26 | 0 / 15 / 11 | 0 / 15 / 32 | 2 / 41 / 4 | 45 of 47 |
+
+- **Every form, scenario and target passes** under ideal sensing: no slot is resolved different at +-0.5 pp and no condition is resolved above 0.25 pp. With the meaning of a PASS fixed above:
+  - `each`: all 65 slots are shown equal at +-0.5 pp; at +-0.25 pp 39 are shown equal and 26 are open; 105 of 144 conditions are shown at most 0.25 pp and 39 are open.
+  - `life`: all 85 slots equal at +-0.5 pp; at +-0.25 pp 60 equal and 25 open; 124 of 164 conditions at most 0.25 pp and 40 open.
+  - The readings of Q1p and Q2p of S5p (form `each`) and the premise of equal forest accuracy behind the trade-off reading of the form `life` stand under ideal sensing. Nothing here speaks about the leakage that S5p constrains (S5r).
+- **The new cells** (the conditions that S5j did not evaluate, and the slots whose M is one of them) at the label point:
+
+| form | scenario, target | new conditions | Q2q at 0.25 pp: above / open / at most | added loss (pp): min / median / max | slots with a new M | Q1q at +-0.5 pp: different / open / equal | at +-0.25 pp: different / open / equal | M - U (pp): min / median / max |
+|---|---|---|---|---|---|---|---|---|
+| `each` | C, 0.2 LSB | 13 | 0 / 0 / 13 | -0.06 / +0.05 / +0.07 | 13 | 0 / 0 / 13 | 0 / 1 / 12 | -0.10 / -0.06 / +0.03 |
+| `each` | C, 0.3 LSB | 11 | 0 / 0 / 11 | -0.02 / -0.01 / +0.03 | 11 | 0 / 0 / 11 | 0 / 10 / 1 | -0.15 / -0.13 / -0.03 |
+| `each` | G, 0.2 LSB | 12 | 0 / 0 / 12 | +0.04 / +0.04 / +0.05 | 12 | 0 / 0 / 12 | 0 / 0 / 12 | -0.12 / -0.11 / -0.02 |
+| `each` | G, 0.3 LSB | 14 | 0 / 0 / 14 | -0.07 / -0.01 / +0.03 | 14 | 0 / 0 / 14 | 0 / 13 / 1 | -0.32 / -0.22 / +0.04 |
+| `life` | C, 0.2 LSB | 12 | 0 / 0 / 12 | -0.07 / +0.05 / +0.06 | 12 | 0 / 0 / 12 | 0 / 0 / 12 | -0.06 / -0.05 / -0.02 |
+| `life` | C, 0.3 LSB | 16 | 0 / 0 / 16 | -0.02 / -0.01 / +0.01 | 16 | 0 / 0 / 16 | 0 / 10 / 6 | -0.15 / -0.13 / +0.07 |
+| `life` | G, 0.2 LSB | 13 | 0 / 0 / 13 | -0.02 / +0.04 / +0.05 | 13 | 0 / 0 / 13 | 0 / 0 / 13 | -0.12 / -0.11 / -0.00 |
+| `life` | G, 0.3 LSB | 15 | 0 / 1 / 14 | -0.06 / -0.01 / +0.17 | 15 | 0 / 0 / 15 | 0 / 13 / 2 | -0.32 / -0.22 / +0.11 |
+
+  - `each`: all 50 new conditions are shown to add at most 0.25 pp (largest +0.07 pp), and all 50 slots with a new M are shown equal at +-0.5 pp (26 also at +-0.25 pp, 24 open). In 23 of them the interval of M - U lies below zero (M has the lower loss); in none above.
+  - `life`: 55 of 56 new conditions at most 0.25 pp; one is open, G M|dac_remap|0.2|2|INV_Sn2|0.42|2 (W14 nonlinear, 0.3 LSB, read at 85 °C after -40 °C): +0.17 pp [0.02, 0.33]. All 56 slots equal at +-0.5 pp (33 also at +-0.25 pp, 23 open); 23 with M lower, none with M higher.
+  - What I expected before the freeze (Why) holds: the result of S5j carries over to the new cells.
+
+### Reported
+- **Added loss, forest error and M - U at the label point** (min / median / max):
+
+| form | scenario, target | added loss (pp) | U, median and max | M, median and max | forest error (LSB) | over L | M - U (pp) |
+|---|---|---|---|---|---|---|---|
+| `each` | C, 0.2 LSB | -0.06 / +0.05 / +0.13 | +0.10, +0.13 | +0.05, +0.09 | 0.12 / 0.17 / 0.18 | 0.62 / 0.78 / 0.87 | -0.11 / -0.06 / +0.10 |
+| `each` | C, 0.3 LSB | -0.06 / +0.03 / +0.21 | +0.12, +0.21 | -0.01, +0.07 | 0.19 / 0.23 / 0.28 | 0.57 / 0.71 / 0.85 | -0.15 / -0.13 / +0.09 |
+| `each` | G, 0.2 LSB | -0.05 / +0.04 / +0.16 | +0.15, +0.16 | +0.04, +0.05 | 0.14 / 0.16 / 0.19 | 0.70 / 0.78 / 0.85 | -0.12 / -0.11 / -0.02 |
+| `each` | G, 0.3 LSB | -0.09 / +0.01 / +0.27 | +0.21, +0.27 | -0.01, +0.09 | 0.17 / 0.25 / 0.28 | 0.55 / 0.78 / 0.87 | -0.32 / -0.21 / +0.08 |
+| `life` | C, 0.2 LSB | -0.07 / +0.05 / +0.13 | +0.10, +0.13 | +0.05, +0.09 | 0.12 / 0.16 / 0.18 | 0.61 / 0.74 / 0.87 | -0.11 / -0.05 / +0.10 |
+| `life` | C, 0.3 LSB | -0.06 / +0.01 / +0.21 | +0.12, +0.21 | +0.00, +0.11 | 0.19 / 0.23 / 0.28 | 0.57 / 0.70 / 0.85 | -0.15 / -0.08 / +0.09 |
+| `life` | G, 0.2 LSB | -0.05 / +0.04 / +0.16 | +0.15, +0.16 | +0.04, +0.05 | 0.14 / 0.16 / 0.19 | 0.70 / 0.78 / 0.85 | -0.12 / -0.11 / +0.05 |
+| `life` | G, 0.3 LSB | -0.09 / +0.00 / +0.27 | +0.21, +0.27 | -0.01, +0.17 | 0.16 / 0.26 / 0.28 | 0.53 / 0.79 / 0.87 | -0.32 / -0.12 / +0.11 |
+
+  - The final S5i cells read the same way from the S5j run: PASS in all four; added loss at most +0.13 (C 0.2), +0.21 (C 0.3), +0.16 (G 0.2) and +0.27 pp (G 0.3); forest error at most 0.18, 0.28, 0.19 and 0.28 LSB. The largest values of both forms are those of U conditions that S5j also holds.
+  - The ideal cell loses 1.74 pp (W15) and 1.99 pp (W14) at one year with s = 1, as in S5j.
+  - The two conditions shown above 0.1 pp are the two reproduction cells (G U|dac_remap|0.3|48|INV_S|2.9098|1.0392, linear and nonlinear read: +0.27 [0.12, 0.41] and +0.26 [0.12, 0.41] pp), as in S5j.
+- **By family and read temperature** (median and largest added loss at the label point). `each`: M read at -40 °C +0.00 and +0.09 pp (50 conditions), M read at 85 °C +0.04 and +0.05 (15), U read at -40 °C -0.01 and +0.11 (31), U read at 85 °C +0.14 and +0.27 (48). `life`: M read at -40 °C +0.00 and +0.09 (67), M read at 85 °C +0.04 and +0.17 (18); the U conditions are the same 79 as in `each`. As in S5j the cost sits in U cells read at 85 °C.
+- **M - U.** In 26 slots of each form the interval lies below zero (M has the lower loss); in one it lies above (C, W15|v2_b+0|0.2, supply>supply, a pair of S5j cells: +0.10 pp [0.01, 0.19]). The slot nearest to the margin is G, W14|linear|0.3, dac_remap>dac_remap: -0.32 pp [-0.48, -0.16], M lower.
+- **The two forms.** The 139 shared conditions and the 60 slots with the same U and M in both forms have the same mean and interval in both runs (the jobs are copies). `life` adds 20 slots of the type supply>dac_remap (31 against 11); they are equal at +-0.5 pp like the others.
+- **The other points of the grid** (no label; counts as different / open / equal at +-0.5 pp and above / open / at most at 0.25 pp):
+
+| form | point | C, 0.2 LSB | C, 0.3 LSB | G, 0.2 LSB | G, 0.3 LSB |
+|---|---|---|---|---|---|
+| `each` | one year, s = 0.25 | 0 / 0 / 16; 0 / 1 / 35 | 0 / 0 / 15; 0 / 6 / 30 | 0 / 0 / 13; 0 / 0 / 30 | 0 / 0 / 21; 0 / 19 / 23 |
+| `each` | one year, `unif` | 0 / 0 / 16; 0 / 5 / 31 | 0 / 0 / 15; 0 / 2 / 34 | 0 / 0 / 13; 0 / 0 / 30 | 0 / 0 / 21; 0 / 2 / 40 |
+| `each` | t0, s = 1 | 0 / 0 / 16; 0 / 0 / 36 | 0 / 0 / 15; 0 / 0 / 36 | 0 / 0 / 13; 0 / 0 / 30 | 0 / 0 / 21; 0 / 0 / 42 |
+| `each` | t0, s = 0.25 | 0 / 0 / 16; 0 / 0 / 36 | 0 / 0 / 15; 0 / 0 / 36 | 0 / 0 / 13; 0 / 0 / 30 | 0 / 0 / 21; 0 / 0 / 42 |
+| `each` | t0, `unif` | 0 / 0 / 16; 0 / 18 / 18 | 0 / 1 / 14; 0 / 12 / 24 | 0 / 0 / 13; 0 / 13 / 17 | 0 / 0 / 21; 0 / 2 / 40 |
+| `life` | one year, s = 0.25 | 0 / 0 / 21; 0 / 1 / 40 | 0 / 0 / 21; 0 / 6 / 36 | 0 / 0 / 17; 0 / 0 / 34 | 0 / 0 / 26; 0 / 19 / 28 |
+| `life` | one year, `unif` | 0 / 0 / 21; 0 / 6 / 35 | 0 / 0 / 21; 0 / 2 / 40 | 0 / 0 / 17; 0 / 0 / 34 | 0 / 0 / 26; 0 / 3 / 44 |
+| `life` | t0, s = 1 | 0 / 0 / 21; 0 / 0 / 41 | 0 / 0 / 21; 0 / 0 / 42 | 0 / 0 / 17; 0 / 0 / 34 | 0 / 0 / 26; 0 / 0 / 47 |
+| `life` | t0, s = 0.25 | 0 / 0 / 21; 0 / 0 / 41 | 0 / 0 / 21; 0 / 0 / 42 | 0 / 0 / 17; 0 / 0 / 34 | 0 / 0 / 26; 0 / 0 / 47 |
+| `life` | t0, `unif` | 0 / 2 / 19; 0 / 24 / 17 | 0 / 0 / 21; 0 / 13 / 29 | 0 / 0 / 17; 0 / 14 / 20 | 0 / 0 / 26; 0 / 3 / 44 |
+
+  - At no point of the grid is a slot shown different at +-0.5 pp or a condition shown above 0.25 pp, in either form; with the criteria of the label applied at any of the five other points every scenario and target would pass as well. The cells chosen at 0.2 and 0.3 LSB also hold at the lower PCM noise (s = 0.25), where the cells of S5o at 0.4 and 0.6 LSB did not.
+  - The open outcomes gather under `unif` at t0, where the digits set ties inputs with bounds (S5j), and at one year with s = 0.25 in G at 0.3 LSB (19 open conditions in both forms).
+  - The new cells at the other points: no condition above and no slot different; open conditions 1 (one year, s = 0.25), 2 and 3 (one year, `unif`; `each` and `life`), 0 (t0, s = 1 and 0.25), 15 and 17 (t0, `unif`); open slots only under `unif` at t0 (1 and 2).
+- **Datasets.** The largest added loss of one dataset at the label point is on the synthetic set in every scenario and target: +0.48 pp (C 0.2 LSB), +0.63 (C 0.3), +0.51 (G 0.2), +0.74 (G 0.3), each for a U condition at the input remap that both forms hold. Without digits the added loss is at most +0.13, +0.20, +0.19 and +0.25 pp.
+- **Clipping.** The clipped share of the analog bounds in the forests is at most 0.0004.
+- **Reading.** Under ideal sensing the co-design cells that S5p chose with the leakage condition keep the forest accuracy of their baselines within +-0.5 pp in every slot of both forms, and no cell of either form is shown to add more than 0.25 pp to the loss of the ideal cell. The new cells add little (median +0.02 pp in `each` and +0.01 pp in `life`, against medians of +0.10 to +0.21 pp for the U conditions of the four scenarios and targets), in line with the smaller share of the budget that they use. The area statements of S5p therefore rest on equal accuracy under ideal sensing as those of S5i did; whether they also hold with the leakage in the sensing is the question of S5r.

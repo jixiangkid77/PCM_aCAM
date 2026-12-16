@@ -349,9 +349,10 @@ What the outcomes mean:
     (-3.25 % to +0.12 %), on the low side. R2p (b) is taken at decide on the records of the selection and did not
     include them. Reading (post hoc): the screen drops a passing row only if (1 + dev_M) / (1 + dev_U) > 1.038; every
     baseline of this run is a final S5i baseline (R9p) inside the band of R2p (a), so this needs dev_M > +0.43 %, and
-    no record of S5a to S5p reads above +0.17 % (the largest, +0.16 %, is a cell of the run of the form `life`). A low reading of a co-design cell admits more rows to the post-layout
-    evaluation and cannot drop one. A weight of 1.002 means that this cell alone, matched one LSB inside its bounds at
-    85 C, nearly discharges the match line; the row-level evaluation (S5q) has to cover such cells.
+    no record of S5a to S5p reads above +0.17 % (the largest, +0.16 %, is a cell of the run of the form `life`). A
+    low reading of a co-design cell admits more rows to the post-layout evaluation and cannot drop one. A weight of
+    1.002 means that this cell alone, matched one LSB inside its bounds at 85 C, nearly discharges the match line;
+    the row-level evaluation (S5q) has to cover such cells.
 - Main run, form `life`: `results/S5p_life_20261216_1441`, from the records of the run of the form `each`
   (`--records-from`), 2026-12-16 14:41 JST.
   - R1p passes (48 selections equal to the final S5i ones, no work requested, counters equal to those of the run of

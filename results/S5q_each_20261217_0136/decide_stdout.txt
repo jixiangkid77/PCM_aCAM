@@ -1,0 +1,36 @@
+{
+ "gate": {
+  "R1j": true,
+  "R2j": true
+ },
+ "labels": {
+  "Q1j": {
+   "within_0.5pp": "U_AND_M_ACCURACY: equal 65, open 0, different 0 of 65",
+   "within_0.25pp": "U_AND_M_ACCURACY: equal 39, open 26, different 0 of 65"
+  },
+  "Q2j": "CELL_ADDS_AT_MOST_0.25PP: at_most 105, open 39, above 0 of 144",
+  "Q3j": "TWICE_THE_ERROR_ADDS_AT_MOST_0.25PP: at_most 0, open 0, above 0 of 0"
+ },
+ "Q2j_point_estimates": "142/144",
+ "Q3j_point_estimates": "0/0"
+}
+{
+ "gate": {
+  "R1q": true,
+  "R2q": true,
+  "R4q": true,
+  "R6q": true,
+  "complete": true,
+  "copies": true,
+  "reading": true,
+  "reading_s5j": true,
+  "reading_shared": true,
+  "pass": true
+ },
+ "labels_if_gate_passed": {
+  "S5q|each|C|0.2": "PASS: Q1 different 0 of 16 slots (equal 16, open 0; at +-0.25 pp equal 15), Q2 above 0 of 36 conditions (at most 36, open 0)",
+  "S5q|each|C|0.3": "PASS: Q1 different 0 of 15 slots (equal 15, open 0; at +-0.25 pp equal 5), Q2 above 0 of 36 conditions (at most 21, open 15)",
+  "S5q|each|G|0.2": "PASS: Q1 different 0 of 13 slots (equal 13, open 0; at +-0.25 pp equal 13), Q2 above 0 of 30 conditions (at most 20, open 10)",
+  "S5q|each|G|0.3": "PASS: Q1 different 0 of 21 slots (equal 21, open 0; at +-0.25 pp equal 6), Q2 above 0 of 42 conditions (at most 28, open 14)"
+ }
+}
