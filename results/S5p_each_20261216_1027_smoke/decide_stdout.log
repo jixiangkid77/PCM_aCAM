@@ -1,0 +1,75 @@
+{
+ "gate": {
+  "R1i": true,
+  "R2i": true,
+  "R3i": 0.0,
+  "status": "max_rounds"
+ },
+ "labels": {
+  "Q1i": "MODEL_HOLDS_AT_SELECTED_CELLS_28/28",
+  "Q2i": "SELECTED_CELLS_MEET_BUDGET_IN_POOLS_3/6 after 1 follow-up rounds (43 exclusions)",
+  "Q3i": "BUDGET_FORMULA_NOT_BELOW_LOOP_3/7"
+ },
+ "history": [
+  {
+   "round": 0,
+   "conditions": 6,
+   "exceeding": 1
+  },
+  {
+   "round": 1,
+   "conditions": 6,
+   "exceeding": 3
+  }
+ ]
+}
+{
+ "gate": {
+  "R1f": true,
+  "R2f": true,
+  "R3f": true,
+  "R4f": true,
+  "R5f": true,
+  "selection": "decided"
+ }
+}
+Q3f|C|shared|iris ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|C|shared|wine ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|C|shared|breast_cancer ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|C|shared|digits ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 1/1)
+Q3f|C|shared|synthetic ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 1/1)
+Q3f|C|per_feature_column|iris ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|C|per_feature_column|wine ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|C|per_feature_column|breast_cancer ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|C|per_feature_column|digits ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|C|per_feature_column|synthetic ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|G|shared|iris ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|G|shared|wine ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|G|shared|breast_cancer ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 1/1)
+Q3f|G|shared|digits ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 1/1)
+Q3f|G|shared|synthetic ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 1/1)
+Q3f|G|per_feature_column|iris ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|G|per_feature_column|wine ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|G|per_feature_column|breast_cancer ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|G|per_feature_column|digits ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+Q3f|G|per_feature_column|synthetic ARRAY_ADVANTAGE_0/1 (provisional; 10-bit table 0/1; S5e 0/1)
+{
+ "gate": {
+  "R1p": true,
+  "R2p": true,
+  "R3p": true,
+  "R4p": true,
+  "status": "max_rounds",
+  "R6p": true,
+  "R2p_new_records": true,
+  "R5p": true,
+  "R9p": true,
+  "pass": false
+ },
+ "labels": {
+  "Q1p|each|C|0.2": "LOST: ADVANTAGE_GROUPS_0/1 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_0/10, pairs 0, median r_cell none",
+  "Q1p|each|G|0.2": "LOST: ADVANTAGE_GROUPS_0/1 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_0/10, pairs 0, median r_cell none",
+  "Q2p|each|C|0.2": "SMALLEST_BASELINE_0/1; SAME_NODE_1/1",
+  "Q2p|each|G|0.2": "SMALLEST_BASELINE_0/1; SAME_NODE_1/1"
+ }
+}

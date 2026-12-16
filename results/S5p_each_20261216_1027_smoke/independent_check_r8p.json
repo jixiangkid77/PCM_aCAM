@@ -1,0 +1,50 @@
+{
+ "check": "S5p R8p (the S5i independent check, read with the starting exclusions; amendment 1)",
+ "run": "results/S5p_each_20261216_1027_smoke",
+ "s5i_check": {
+  "file": "experiments/S5i_independent/s5i_independent_check.py",
+  "exit_code": 1,
+  "output": "results/S5p_each_20261216_1027_smoke/independent_check.json",
+  "pass": false,
+  "complete": true,
+  "counts": {
+   "rounds": 2,
+   "conditions_distinct": 7,
+   "rows": 12,
+   "drift_points": 48,
+   "pool_files": 14,
+   "pool_evaluations": 28,
+   "instances": 100,
+   "compared_R4i": 1363,
+   "mismatched_R4i": 1,
+   "compared_reported": 423,
+   "mismatched_reported": 1
+  }
+ },
+ "starting_exclusions": {
+  "from": "results/S5i_20261211_0436/state.json",
+  "n": 42
+ },
+ "exclusions_of_this_run": [
+  [
+   "C",
+   "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "e15",
+   0.2
+  ]
+ ],
+ "stored_exclusions": 43,
+ "rounds": 2,
+ "differences_of_the_s5i_check": [
+  {
+   "group": "R4i",
+   "quantity": "state.json: excluded is the union of the exceeding lists of the rounds followed up"
+  },
+  {
+   "group": "reported",
+   "quantity": "state.json: order of excluded"
+  }
+ ],
+ "failures": [],
+ "pass": true
+}

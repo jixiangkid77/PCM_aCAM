@@ -256,3 +256,38 @@ What the outcomes mean:
 - Other margins than 1.05, apart from the forecast at 1.00.
 - The periphery that differs between the nodes beyond the table of the array cost (S5l).
 - Everything listed as not modelled in S5i.
+
+## Record
+
+- Frozen at commit 1dd1505 (protocol, plan, code and R7p). Amendment 1 (check R8p; 26d85ee), in
+  `S5p_amendment_1.json` with its reason and what was known when it was made: the S5i independent check compares the
+  exclusion list with the exceeding conditions of the run alone, and an S5p run starts from the 42 exclusions of the
+  final S5i run; R8p is run with `S5p_independent/s5p_pool_check.py`, which runs that check unchanged and reads its
+  two differences on the exclusion list against the starting exclusions. I had not run the S5i check on an S5p
+  folder before the freeze.
+- Smoke `results/S5p_each_20261216_1027_smoke` (form `each`; W15|linear|0.2, both scenarios; the smoke budgets,
+  100-instance pools, one forced exceedance and one follow-up round as in the S5i smoke): one segment, 2026-12-16
+  10:28 to 11:20 JST; decide and the checks until 11:42.
+  - R1p passes (2 selections equal, no work requested). R2p (a) passes: 1224 values of 204 record keys, model over
+    record -3.25 % to +0.12 %, s = 1.0349 (limit 1.0381).
+  - The selections, the 43 exclusions and the history of the rounds equal those of the first smoke before the
+    freeze. 4 cells were laid out and evaluated (f028 to f031).
+  - decide: R3p to R6p and R9p pass (14 pools; 4 baseline slots equal). R2p (b) passes: the 4 new cells read -0.66 %
+    to -0.23 %; s with the stored records 1.0349. The gate is false, as in every smoke (status `max_rounds`).
+  - The labels, not written in a smoke: Q1p|each LOST in C and G (0 of 1 groups; 0 of 10 array cases with a
+    co-design cell: the array baseline is the supply-node cell, against which no remap row is inside the screen, 0
+    of 94 and 0 of 68 rows with a smaller footprint); Q2p|each 0 of 1 against the smallest baseline and 1 of 1 at
+    the same node (r = 0.725 in C, 0.778 in G; leakage ratios on the records 1.023 and 1.023).
+  - R7p passes (`independent_check_s5p.json`): 12 searches; the 2 chosen co-design cells meet the leakage condition
+    and the footprint condition, stored and recomputed ratios equal; 313 rows ahead in the 8 co-design searches, all
+    proved (first reason: energy cap 132, screen 158, budget 11, clipping 5, exclusion 4, delay 3; no close row); own
+    nominal weights against the stored model weights for 142 cells, largest deviation 0.35 %; 214364 values of the
+    S5n selection check compared, largest relative deviation 2.2e-16.
+  - R8p passes under amendment 1 (`independent_check_r8p.json`): the S5i check compares 1363 values in its group R4i
+    and 423 reported values; its only differences are the two items on the exclusion list (42 at the start, 1 of the
+    run); 36 anchors, largest deviation 3.8e-14.
+  - R10p passes (`r10p.json`; 2 cells in a smoke): model ratios 1.094 and 1.095, record ratios 1.095 and 1.097; both
+    fail the leakage condition on their records. 28 screened cells lie between 1.09 and 1.12.
+  - R11p passes (`sel_smoke/s5a/independent_check.json`): the chosen pair of G, f001
+    (U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697) and f028 (M|dac_remap|0.2|8|INV_Sx2|1.68|4), at the three
+    conditions and both drift ends: 846 values, none outside the tolerance.
