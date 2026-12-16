@@ -1,0 +1,12 @@
+{
+ "amendment": 1,
+ "experiment": "S5p",
+ "date_jst": "2026-12-16",
+ "kind": "check R8p; no change of the rule, the plan or the experiment code",
+ "reason": "R8p is the S5i independent check on the run. That check compares the list 'excluded' of state.json with the union of the exceeding conditions of the rounds of the run, which holds for a run that starts without exclusions (S5i, S5n). An S5p run starts from the 42 exclusions of the final S5i run (protocol, What is done), so its list is those followed by its own, and the check reports two differences that follow from the start alone: the union (group R4i) and the order of the list (group reported). I had not run the S5i check on an S5p folder before the freeze.",
+ "found": "post-freeze smoke results/S5p_each_20261216_1027_smoke: the S5i check compares 1363 values in the group R4i and 423 reported values; one of each differs, both the exclusion list (stored 43 = 42 at the start and 1 of the run; the check's own list 1). Everything else agrees.",
+ "change": "R8p is run with experiments/S5p_independent/s5p_pool_check.py. It runs the S5i independent check unchanged, as its own process, and reads its output. R8p passes if the check finds the run complete and compares values in the group R4i; its only differences are the two items on the exclusion list; in them the stored list is the starting exclusions together with (union) and followed by (order) the check's own list; the stored list has no duplicate; and no starting exclusion is a condition of a round of the run.",
+ "written_by": "the reading script holds no recomputation of the experiment; I wrote it myself. The S5i independent check it runs was written without reading the S5i code and is unchanged.",
+ "known_when_made": "the post-freeze smoke (selections, exclusions and history equal to the first smoke; R7p, R10p and R11p pass on it); no record of a main run",
+ "applies_from": "the post-freeze smoke and every S5p run"
+}
