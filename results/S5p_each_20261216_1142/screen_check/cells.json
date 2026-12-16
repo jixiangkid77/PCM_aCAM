@@ -1,0 +1,1478 @@
+{
+  "cells": [
+    {
+      "name": "f000",
+      "cell": "M|dac_remap|0.3|1|INV_S|1.68|2",
+      "sizes_nm": {
+        "wd": 1680,
+        "ld": 2000,
+        "wp": 420,
+        "lp": 150,
+        "wn": 2000,
+        "ln": 150,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 720,
+      "tried": [
+        {
+          "variant": "D=line1 N=1 P=1 PM=1 order=DPN pm=center gap+0 w+0",
+          "lower_bound_um2": 25.3764,
+          "gap_extra": 0,
+          "area_um2": 25.3764,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 8,
+          "derived_hier": 8,
+          "derived_flat_rules": {
+            "f000_tarr:flat": [
+              "n/psd.2:NSDM"
+            ]
+          },
+          "derived_hier_rules": {
+            "f000_tarr:hier": [
+              "n/psd.2:NSDM"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=line1 N=1 P=1 PM=1 order=DPN pm=center/flip gap+0 w+0",
+          "lower_bound_um2": 25.3764,
+          "gap_extra": 0,
+          "area_um2": 25.3764,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 8,
+          "derived_hier": 8,
+          "derived_flat_rules": {
+            "f000_tarr:flat": [
+              "n/psd.2:NSDM"
+            ]
+          },
+          "derived_hier_rules": {
+            "f000_tarr:hier": [
+              "n/psd.2:NSDM"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=line1 N=1 P=1 PM=1 order=NPD pm=center gap+0 w+0",
+          "lower_bound_um2": 25.4106,
+          "gap_extra": 0,
+          "area_um2": 25.4106,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 8,
+          "derived_hier": 8,
+          "derived_flat_rules": {
+            "f000_tarr:flat": [
+              "n/psd.2:NSDM"
+            ]
+          },
+          "derived_hier_rules": {
+            "f000_tarr:hier": [
+              "n/psd.2:NSDM"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=line1 N=1 P=1 PM=1 order=NPD pm=center/flip gap+0 w+0",
+          "lower_bound_um2": 25.4106,
+          "gap_extra": 0,
+          "area_um2": 25.4106,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 8,
+          "derived_hier": 8,
+          "derived_flat_rules": {
+            "f000_tarr:flat": [
+              "n/psd.2:NSDM"
+            ]
+          },
+          "derived_hier_rules": {
+            "f000_tarr:hier": [
+              "n/psd.2:NSDM"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=line1 N=1 P=1 PM=1 order=PDN pm=left gap+0 w+0",
+          "lower_bound_um2": 25.5132,
+          "gap_extra": 0,
+          "area_um2": 25.5132,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 14.2,
+      "clean": true,
+      "variant": "D=line1 N=1 P=1 PM=1 order=PDN pm=left gap+0 w+0",
+      "variant_fields": {
+        "d": "line1",
+        "nf": 1,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "P",
+          "D",
+          "N"
+        ],
+        "pm_pos": "left",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 7460,
+      "h_nm": 3420,
+      "area_um2": 25.5132,
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              2000
+            ],
+            "l_design": 2000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 1680,
+            "w_design": 1680,
+            "l_drawn": [
+              2000
+            ],
+            "l_design": 2000
+          },
+          "N:Y": {
+            "fingers": 1,
+            "w_drawn": 2000,
+            "w_design": 2000,
+            "l_drawn": [
+              150
+            ],
+            "l_design": 150
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              150
+            ],
+            "l_design": 150
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              150
+            ],
+            "l_design": 150
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          }
+        },
+        "max_abs_dw_nm": 0,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          650,
+          775,
+          820,
+          945,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_f000_arr.log",
+        "drc_f000_arr.tcl",
+        "drc_f000_tarr.log",
+        "drc_f000_tarr.tcl",
+        "ext.log",
+        "f000.gds",
+        "f000.mag",
+        "f000.png",
+        "f000.spice",
+        "f000_arr.mag",
+        "f000_ref.spice",
+        "f000_tap.mag",
+        "f000_tarr.mag",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl"
+      ],
+      "footprint_um2": 15.767399999999999
+    },
+    {
+      "name": "f001",
+      "cell": "M|supply|0.3|8|INV_S|0.42|1",
+      "sizes_nm": {
+        "wd": 420,
+        "ld": 1000,
+        "wp": 1190,
+        "lp": 425,
+        "wn": 2000,
+        "ln": 150,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 576,
+      "tried": [
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DNP pm=center gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DNP pm=center/flip gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DNP pm=left gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DNP pm=left/flip gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NPD pm=center gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NPD pm=center/flip gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NPD pm=right gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NPD pm=right/flip gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PDN pm=center gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PDN pm=center/flip gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PDN pm=right gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PDN pm=right/flip gap+0 w+0",
+          "lower_bound_um2": 15.2874,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DPN pm=center gap+0 w+0",
+          "lower_bound_um2": 15.3172,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DPN pm=center/flip gap+0 w+0",
+          "lower_bound_um2": 15.3172,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DPN pm=left gap+0 w+0",
+          "lower_bound_um2": 15.3172,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DPN pm=left/flip gap+0 w+0",
+          "lower_bound_um2": 15.3172,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DPN pm=right gap+0 w+0",
+          "lower_bound_um2": 15.3172,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DPN pm=right/flip gap+0 w+0",
+          "lower_bound_um2": 15.3172,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NDP pm=center gap+0 w+0",
+          "lower_bound_um2": 15.3172,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NDP pm=center/flip gap+0 w+0",
+          "lower_bound_um2": 15.3172,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PND pm=center gap+0 w+0",
+          "lower_bound_um2": 15.347,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PND pm=center/flip gap+0 w+0",
+          "lower_bound_um2": 15.347,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PND pm=right gap+0 w+0",
+          "lower_bound_um2": 15.347,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PND pm=right/flip gap+0 w+0",
+          "lower_bound_um2": 15.347,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DNP pm=right gap+0 w+0",
+          "lower_bound_um2": 15.3768,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=DNP pm=right/flip gap+0 w+0",
+          "lower_bound_um2": 15.3768,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NPD pm=left gap+0 w+0",
+          "lower_bound_um2": 15.3768,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NPD pm=left/flip gap+0 w+0",
+          "lower_bound_um2": 15.3768,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PDN pm=left gap+0 w+0",
+          "lower_bound_um2": 15.3768,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PDN pm=left/flip gap+0 w+0",
+          "lower_bound_um2": 15.3768,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NDP pm=left gap+0 w+0",
+          "lower_bound_um2": 15.4066,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NDP pm=left/flip gap+0 w+0",
+          "lower_bound_um2": 15.4066,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NDP pm=right gap+0 w+0",
+          "lower_bound_um2": 15.4066,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=NDP pm=right/flip gap+0 w+0",
+          "lower_bound_um2": 15.4066,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PND pm=left gap+0 w+0",
+          "lower_bound_um2": 15.4364,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=2 P=1 PM=1 order=PND pm=left/flip gap+0 w+0",
+          "lower_bound_um2": 15.4364,
+          "route_failures": [
+            "gap+0: signal nets: no path",
+            "gap+200: signal nets: no path",
+            "gap+400: signal nets: no path",
+            "gap+800: signal nets: no path",
+            "gap+1200: signal nets: no path"
+          ]
+        },
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=center gap+0 w+0",
+          "lower_bound_um2": 16.095,
+          "gap_extra": 0,
+          "area_um2": 16.095,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 48,
+          "derived_hier": 48,
+          "derived_flat_rules": {
+            "f001_arr:flat": [
+              "licon.13",
+              "npc.2"
+            ],
+            "f001_tarr:flat": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "derived_hier_rules": {
+            "f001_arr:hier": [
+              "licon.13",
+              "npc.2"
+            ],
+            "f001_tarr:hier": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=center/flip gap+0 w+0",
+          "lower_bound_um2": 16.095,
+          "gap_extra": 0,
+          "area_um2": 16.095,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 48,
+          "derived_hier": 48,
+          "derived_flat_rules": {
+            "f001_arr:flat": [
+              "licon.13",
+              "npc.2"
+            ],
+            "f001_tarr:flat": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "derived_hier_rules": {
+            "f001_arr:hier": [
+              "licon.13",
+              "npc.2"
+            ],
+            "f001_tarr:hier": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=left gap+0 w+0",
+          "lower_bound_um2": 16.095,
+          "gap_extra": 0,
+          "area_um2": 16.095,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 48,
+          "derived_hier": 48,
+          "derived_flat_rules": {
+            "f001_arr:flat": [
+              "licon.13",
+              "npc.2"
+            ],
+            "f001_tarr:flat": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "derived_hier_rules": {
+            "f001_arr:hier": [
+              "licon.13",
+              "npc.2"
+            ],
+            "f001_tarr:hier": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        },
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=left/flip gap+0 w+0",
+          "lower_bound_um2": 16.095,
+          "gap_extra": 0,
+          "area_um2": 16.095,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 48,
+          "derived_hier": 48,
+          "derived_flat_rules": {
+            "f001_arr:flat": [
+              "licon.13",
+              "npc.2"
+            ],
+            "f001_tarr:flat": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "derived_hier_rules": {
+            "f001_arr:hier": [
+              "licon.13",
+              "npc.2"
+            ],
+            "f001_tarr:hier": [
+              "licon.13",
+              "npc.2"
+            ]
+          },
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": false,
+          "drc_list": []
+        }
+      ],
+      "seconds": 182.4,
+      "clean": false,
+      "footprint_um2": 9.82125194
+    },
+    {
+      "name": "f002",
+      "cell": "M|dac_remap|0.3|2|INV_Sn12|0.84|4",
+      "sizes_nm": {
+        "wd": 840,
+        "ld": 4000,
+        "wp": 595,
+        "lp": 210,
+        "wn": 6930,
+        "ln": 520,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 648,
+      "tried": [
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=PDN pm=left gap+0 w+0",
+          "lower_bound_um2": 34.4844,
+          "gap_extra": 0,
+          "area_um2": 34.4844,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 3.6,
+      "clean": true,
+      "variant": "D=stack N=3 P=1 PM=1 order=PDN pm=left gap+0 w+0",
+      "variant_fields": {
+        "d": "stack",
+        "nf": 3,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "P",
+          "D",
+          "N"
+        ],
+        "pm_pos": "left",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 9270,
+      "h_nm": 3720,
+      "area_um2": 34.4844,
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          },
+          "N:Y": {
+            "fingers": 3,
+            "w_drawn": 6930,
+            "w_design": 6930,
+            "l_drawn": [
+              520
+            ],
+            "l_design": 520
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 595,
+            "w_design": 595,
+            "l_drawn": [
+              210
+            ],
+            "l_design": 210
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 595,
+            "w_design": 595,
+            "l_drawn": [
+              210
+            ],
+            "l_design": 210
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          }
+        },
+        "max_abs_dw_nm": 0,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          710,
+          950,
+          880,
+          1120,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_f002_arr.log",
+        "drc_f002_arr.tcl",
+        "drc_f002_tarr.log",
+        "drc_f002_tarr.tcl",
+        "ext.log",
+        "f002.gds",
+        "f002.mag",
+        "f002.png",
+        "f002.spice",
+        "f002_arr.mag",
+        "f002_ref.spice",
+        "f002_tap.mag",
+        "f002_tarr.mag",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl"
+      ],
+      "footprint_um2": 22.447451519999998
+    },
+    {
+      "name": "f003",
+      "cell": "M|dac_remap|0.3|2|INV_Sn8|0.84|4",
+      "sizes_nm": {
+        "wd": 840,
+        "ld": 4000,
+        "wp": 595,
+        "lp": 210,
+        "wn": 5655,
+        "ln": 425,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 648,
+      "tried": [
+        {
+          "variant": "D=stack N=4 P=1 PM=1 order=DPN pm=right gap+0 w+0",
+          "lower_bound_um2": 32.424,
+          "gap_extra": 0,
+          "area_um2": 32.424,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 3.6,
+      "clean": true,
+      "variant": "D=stack N=4 P=1 PM=1 order=DPN pm=right gap+0 w+0",
+      "variant_fields": {
+        "d": "stack",
+        "nf": 4,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "D",
+          "P",
+          "N"
+        ],
+        "pm_pos": "right",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 9650,
+      "h_nm": 3360,
+      "area_um2": 32.424,
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          },
+          "N:Y": {
+            "fingers": 4,
+            "w_drawn": 5660,
+            "w_design": 5655,
+            "l_drawn": [
+              425
+            ],
+            "l_design": 425
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 595,
+            "w_design": 595,
+            "l_drawn": [
+              210
+            ],
+            "l_design": 210
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 595,
+            "w_design": 595,
+            "l_drawn": [
+              210
+            ],
+            "l_design": 210
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          }
+        },
+        "max_abs_dw_nm": 5,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          2670,
+          2375,
+          2840,
+          2545,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_f003_arr.log",
+        "drc_f003_arr.tcl",
+        "drc_f003_tarr.log",
+        "drc_f003_tarr.tcl",
+        "ext.log",
+        "f003.gds",
+        "f003.mag",
+        "f003.png",
+        "f003.spice",
+        "f003_arr.mag",
+        "f003_ref.spice",
+        "f003_tap.mag",
+        "f003_tarr.mag",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl"
+      ],
+      "footprint_um2": 20.48564947
+    },
+    {
+      "name": "f004",
+      "cell": "M|dac_remap|0.3|4|INV_Sn12|0.84|4",
+      "sizes_nm": {
+        "wd": 840,
+        "ld": 4000,
+        "wp": 840,
+        "lp": 300,
+        "wn": 6930,
+        "ln": 520,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 1296,
+      "tried": [
+        {
+          "variant": "D=stack N=4 P=1 PM=1 order=DPN pm=right gap+0 w+0",
+          "lower_bound_um2": 35.1224,
+          "gap_extra": 0,
+          "area_um2": 35.1224,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 4.6,
+      "clean": true,
+      "variant": "D=stack N=4 P=1 PM=1 order=DPN pm=right gap+0 w+0",
+      "variant_fields": {
+        "d": "stack",
+        "nf": 4,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "D",
+          "P",
+          "N"
+        ],
+        "pm_pos": "right",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 10210,
+      "h_nm": 3440,
+      "area_um2": 35.1224,
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          },
+          "N:Y": {
+            "fingers": 4,
+            "w_drawn": 6920,
+            "w_design": 6930,
+            "l_drawn": [
+              520
+            ],
+            "l_design": 520
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              300
+            ],
+            "l_design": 300
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              300
+            ],
+            "l_design": 300
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          }
+        },
+        "max_abs_dw_nm": 10,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          2670,
+          2375,
+          2840,
+          2545,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_f004_arr.log",
+        "drc_f004_arr.tcl",
+        "drc_f004_tarr.log",
+        "drc_f004_tarr.tcl",
+        "ext.log",
+        "f004.gds",
+        "f004.mag",
+        "f004.png",
+        "f004.spice",
+        "f004_arr.mag",
+        "f004_ref.spice",
+        "f004_tap.mag",
+        "f004_tarr.mag",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl"
+      ],
+      "footprint_um2": 23.030544719999998
+    },
+    {
+      "name": "f005",
+      "cell": "M|dac_remap|0.3|8|INV_Sn8|0.84|4",
+      "sizes_nm": {
+        "wd": 840,
+        "ld": 4000,
+        "wp": 1190,
+        "lp": 425,
+        "wn": 5655,
+        "ln": 425,
+        "wpp": 420,
+        "lpp": 4000
+      },
+      "variants": 1296,
+      "tried": [
+        {
+          "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=right gap+0 w+0",
+          "lower_bound_um2": 33.5446,
+          "gap_extra": 0,
+          "area_um2": 33.5446,
+          "drc_errors": 0,
+          "drc_abut": 0,
+          "drc_taps": 0,
+          "derived_flat": 0,
+          "derived_hier": 0,
+          "derived_flat_rules": {},
+          "derived_hier_rules": {},
+          "lvs_unique_no_property_error": true,
+          "devices_equal": true,
+          "lvs_match": true,
+          "clean": true
+        }
+      ],
+      "seconds": 5.2,
+      "clean": true,
+      "variant": "D=stack N=3 P=1 PM=1 order=DPN pm=right gap+0 w+0",
+      "variant_fields": {
+        "d": "stack",
+        "nf": 3,
+        "pf": 1,
+        "pmf": 1,
+        "order": [
+          "D",
+          "P",
+          "N"
+        ],
+        "pm_pos": "right",
+        "pm_flip": false,
+        "gap_extra": 0,
+        "width_extra": 0
+      },
+      "w_nm": 9370,
+      "h_nm": 3580,
+      "area_um2": 33.5446,
+      "drawn": {
+        "devices": {
+          "D:X": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          },
+          "D:Y": {
+            "fingers": 1,
+            "w_drawn": 840,
+            "w_design": 840,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          },
+          "N:Y": {
+            "fingers": 3,
+            "w_drawn": 5655,
+            "w_design": 5655,
+            "l_drawn": [
+              425
+            ],
+            "l_design": 425
+          },
+          "P:X": {
+            "fingers": 1,
+            "w_drawn": 1190,
+            "w_design": 1190,
+            "l_drawn": [
+              425
+            ],
+            "l_design": 425
+          },
+          "P:Z": {
+            "fingers": 1,
+            "w_drawn": 1190,
+            "w_design": 1190,
+            "l_drawn": [
+              425
+            ],
+            "l_design": 425
+          },
+          "PM:Y": {
+            "fingers": 1,
+            "w_drawn": 420,
+            "w_design": 420,
+            "l_drawn": [
+              4000
+            ],
+            "l_design": 4000
+          }
+        },
+        "max_abs_dw_nm": 0,
+        "all_present": true
+      },
+      "checks_of_kept_layout": {
+        "drc_abut": 0,
+        "drc_taps": 0,
+        "derived_flat": 0,
+        "derived_hier": 0,
+        "derived_hier_rules": {},
+        "lvs_unique_no_property_error": true,
+        "devices_equal": true
+      },
+      "controls": {
+        "R3_planted": [
+          "locali",
+          2670,
+          2375,
+          2840,
+          2545,
+          null
+        ],
+        "R3_drc_planted_errors": 32,
+        "R3_messages": [
+          "Local interconnect minimum area < 0.0561um^2 (li.6)",
+          "Local interconnect spacing < 0.17um (li.3)"
+        ],
+        "R3": true,
+        "R4_lvs_match_with_planted_swap": false,
+        "R4": true
+      },
+      "files": [
+        "derived.json",
+        "drc_f005_arr.log",
+        "drc_f005_arr.tcl",
+        "drc_f005_tarr.log",
+        "drc_f005_tarr.tcl",
+        "ext.log",
+        "f005.gds",
+        "f005.mag",
+        "f005.png",
+        "f005.spice",
+        "f005_arr.mag",
+        "f005_ref.spice",
+        "f005_tap.mag",
+        "f005_tarr.mag",
+        "gds.tcl",
+        "lvs_report.txt",
+        "lvs_setup.tcl"
+      ],
+      "footprint_um2": 22.04099461
+    }
+  ]
+}

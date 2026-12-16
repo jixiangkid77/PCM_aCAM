@@ -119,6 +119,7 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S5m | the S4q candidate spaces extended to relaxed error targets: the S4q space job run unchanged at the 11 pruned combos with the prune limit at 0.6 LSB instead of 0.3 LSB (the rows S4q pruned for error evaluated at -40 C, 85 C and as pairs); no selection | `S5m_space.py` | `S5m_20261211_2201` (smoke: `S5m_20261211_2152_smoke`) |
 | S5n | the final rule of S5i (staleness term, energy cap, Monte Carlo clipping sign-off, delay condition, pool sign-off with follow-up rounds) at the relaxed error targets 0.4 and 0.6 LSB on the S5m spaces, both scenarios: whether the co-design keeps its area advantage over the baseline (median r_cell of the array choices), with the readings without the array choice and without the delay condition; the smoke folder was lost before it was committed, see the Record | `S5n_relaxed.py` | `S5n_20261213_1926` |
 | S5o | forest accuracy of the cells chosen in S5n (S5j Part A, unchanged code, on the 221 final conditions of S5n: t0 and one year, uniform drift and the AIHWKit statistics at s = 0.25 and 1): per scenario and target, whether any slot shows baseline and co-design different at ±0.5 pp or any condition adds more than 0.25 pp to the loss of the ideal cell, which the S5n statements depend on; two S5j jobs repeated to show that the environment reproduces S5j | `S5o_relaxed_accuracy.py` | `S5o_20261215_2159` (smoke: `S5o_20261215_2157_smoke`) |
+| S5p | the final rule of S5i at 0.2 and 0.3 LSB with two more conditions on the co-design searches: the post-layout leakage weight of the co-design cell within 5 % of its baseline's (form `each`: at every condition and drift end, as S5a Q5a; form `life`: per condition, the larger drift end of each cell, as a second selection) and a footprint below the baseline's; a nominal leakage model screens the rows before the post-layout evaluation; whether the co-design keeps its area advantage at equal leakage, against the cheapest baseline of the array cases and against a baseline at the same node | `S5p_leakage.py`, `S5p_leak_model.py` | `S5p_each_20261216_1142`, `S5p_life_20261216_1441` (smoke: `S5p_each_20261216_1027_smoke`) |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -335,6 +336,14 @@ python3 experiments/S5o_relaxed_accuracy.py run --run results/S5o_<stamp> --budg
 python3 experiments/S5o_relaxed_accuracy.py decide --run results/S5o_<stamp>
 python3 experiments/S5o_independent/s5o_independent_check.py --run results/S5o_<stamp>   # R3o and R5o, about 2 min; prints the option for the extended R3o
 python3 experiments/S5o_independent/s5o_independent_check.py --run results/S5o_<stamp> --names <names printed by the check> --all-units --out results/S5o_<stamp>/independent_check_extended.json   # extended R3o, about 30 min
+python3 experiments/S5p_leakage.py init --form each [--smoke]          # prints results/S5p_each_<stamp>; R1p and R2p run in the first segment (about 10 min)
+python3 experiments/S5p_leakage.py advance --run results/S5p_each_<stamp> --budget-min 70   # one segment; repeat until confirmed (about 2 h in all)
+python3 experiments/S5p_leakage.py decide --run results/S5p_each_<stamp>
+python3 experiments/S5p_independent/s5p_independent_check.py --run results/S5p_each_<stamp>   # R7p, about 5 min
+python3 experiments/S5p_independent/s5p_pool_check.py --run results/S5p_each_<stamp>          # R8p (the S5i check, amendment 1), about 2 min
+python3 experiments/S5p_leakage.py screen-check --run results/S5p_each_<stamp>                # R10p, about 20 min
+python3 experiments/S5a_independent/s5a_independent_check.py --run results/S5p_each_<stamp>/sel/s5a   # R11p, about 10 min
+python3 experiments/S5p_leakage.py init --form life --records-from results/S5p_each_<stamp>   # prints results/S5p_life_<stamp>; then advance, decide and the four checks as above (about 2 h)
 ```
 
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.

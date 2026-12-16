@@ -291,3 +291,114 @@ What the outcomes mean:
   - R11p passes (`sel_smoke/s5a/independent_check.json`): the chosen pair of G, f001
     (U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697) and f028 (M|dac_remap|0.2|8|INV_Sx2|1.68|4), at the three
     conditions and both drift ends: 846 values, none outside the tolerance.
+- Main run, form `each`: `results/S5p_each_20261216_1142`, from 2026-12-16 11:42 JST.
+  - R1p passes (48 selections equal to the final S5i ones, no work requested, counters equal). R2p (a) passes
+    (s = 1.0349).
+  - Segment 1 (budget 100 min): the selection decided all 48 groups in round 0 at 12:36 (7 new cells, f028 to f034,
+    16.6 to 42.6 um2); the 16 pools of round 0 missing from the S5i and S5n pools were built by 13:25. The segment
+    was then stopped at 13:42 from outside, while it evaluated the 144 conditions of round 0: the job that ran it
+    had a time limit of two hours, and the evaluation of all conditions does not look at the segment budget. Nothing
+    of it had been written; the selection and the pools were stored. Segment 2 (budget 70 min, from 13:44) evaluated
+    the 144 conditions again: none exceeds, status `confirmed` at 14:05 after round 0.
+  - decide: R3p (96 pools), R4p (2.4e-10 LSB), R5p, R6p and R9p pass (96 baseline slots equal to the final S5i
+    ones). R2p (b) passes: the 7 new cells read -0.65 % to -0.23 %; s with the stored records 1.0349. The gate
+    passes; the labels are written.
+  - Labels (form `each`):
+
+    | scenario, target | Q1p | groups with an advantage | array cases with a co-design cell | pairs (distinct cell pairs) | median r_cell (distinct cell pairs) | Q2p smallest baseline; same node |
+    |---|---|---|---|---|---|---|
+    | C, 0.2 | REDUCED | 8 of 12 | 86 of 120 | 14 (5) | 0.672 (0.629) | 10 of 12; 12 of 12 |
+    | C, 0.3 | REDUCED | 5 of 12 (1 undetermined) | 61 of 120 | 10 (4) | 0.794 (0.713) | 10 of 12; 11 of 12 |
+    | G, 0.2 | REDUCED | 8 of 12 | 84 of 120 | 11 (3) | 0.778 (0.381) | 10 of 12; 12 of 12 |
+    | G, 0.3 | HOLDS | 10 of 12 | 100 of 120 | 17 (9) | 0.672 (0.636) | 10 of 12; 12 of 12 |
+
+  - Every group without an advantage lacks a co-design cell in some array cases; every array case without one has
+    a supply-node baseline, apart from 3 cases of C, 0.3 (W14 nonlinear), whose searches ended at the rejection
+    limit (undetermined; none of their rejections is a leakage rejection). The forecast before the freeze gave the
+    same group counts (8, 5, 8, 10).
+  - Chosen pairs: leakage ratios on the records 1.011 to 1.049 (`each`); model ratio over record ratio 0.998 to
+    1.001. Every pair has r_cell <= 0.80.
+  - Against the final S5i selections: of the 78 S5i pairs, 52 have a pair in the same slot here (12 with the same
+    cells); the baselines of 24 S5i pairs have none. The median r_cell of the groups rises in 21 of 38 compared groups
+    (median change +0.007, largest +0.315); 10 groups lose every pair. In G, 0.2 the median of the pairs with a pair
+    in both runs rises by 0.224: the remap co-design cells with D = 0.15 and 0.2 V that S5i chose leak more than
+    their baselines and are replaced by larger cells.
+  - Co-design slots (all four): 65 chosen, 91 none, 2 none within budget. Rejected cells on the records: delay only 77,
+    leakage only 6, both 9; 1 unbuildable. Of the co-design cells of the final S5i run in these slots: kept 15,
+    removed by the screen 75, by the leakage on the records 4, by the footprint 1; 63 slots had none.
+  - R7p passes (`independent_check_s5p.json`, 345 s): 254 searches (96 baseline, 158 co-design); the 65 chosen
+    co-design cells meet the leakage condition (largest ratio 1.049) and the footprint condition, stored and
+    recomputed ratios equal; 5919 rows ahead in the co-design searches, all proved (first reason: screen 3315, energy
+    cap 2232, clipping 139, budget 104, delay 77, exclusion 36, delay and leakage 9, leakage 6, unbuildable 1); one
+    close row (M|supply|0.3|8|INV_Sn4|0.42|1, own ratio 1.0858), proved as unbuildable; own nominal weights against the
+    stored model weights for 604 cells, largest deviation 0.35 %; 230460 values of the S5n selection check, largest
+    relative deviation 2.2e-16. Rows removed by the footprint condition alone 1224 (of 20408 rows with a larger
+    footprint; a lower bound, most of the others cannot be decided on the budget from the stored records), by the
+    screen alone 558.
+  - R8p passes under amendment 1 (`independent_check_r8p.json`): the S5i check compares 8247 values in R4i and 4526
+    reported values (144 conditions, 96 pools of 2000 instances); its only differences are the two items on the
+    exclusion list (42 at the start, none of this run); 36 anchors, largest deviation 3.8e-14.
+  - R10p passes (`r10p.json`): 103 screened pairs (76 cells) lie between 1.09 and 1.12; of the 7 cells with the
+    smallest model ratio (1.0916 to 1.0955) one is unbuildable and 6 were laid out and evaluated: record ratios 1.0927
+    to 1.1984, all above 1.05.
+  - R11p passes (`sel/s5a/independent_check.json`): the chosen pair of G, W15 linear 0.2, f001
+    (U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697) and f032 (M|dac_remap|0.2|8|INV_Sx2|1.68|4), 3 conditions, both drift
+    ends: 846 values, none outside the tolerance.
+  - Found in R10p: the record of M|dac_remap|0.3|8|INV_Sn8|0.84|4 has weight 1.002 at ff27_85_v198, a = 1, where the
+    model reads 0.913 (-8.9 %); M|dac_remap|0.3|2|INV_Sx2|0.42|2 reads -1.8 % there. Both lie outside the band of R2p
+    (-3.25 % to +0.12 %), on the low side. R2p (b) is taken at decide on the records of the selection and did not
+    include them. Reading (post hoc): the screen drops a passing row only if (1 + dev_M) / (1 + dev_U) > 1.038; every
+    baseline of this run is a final S5i baseline (R9p) inside the band of R2p (a), so this needs dev_M > +0.43 %, and
+    no record of S5a to S5p reads above +0.17 % (the largest, +0.16 %, is a cell of the run of the form `life`). A low reading of a co-design cell admits more rows to the post-layout
+    evaluation and cannot drop one. A weight of 1.002 means that this cell alone, matched one LSB inside its bounds at
+    85 C, nearly discharges the match line; the row-level evaluation (S5q) has to cover such cells.
+- Main run, form `life`: `results/S5p_life_20261216_1441`, from the records of the run of the form `each`
+  (`--records-from`), 2026-12-16 14:41 JST.
+  - R1p passes (48 selections equal to the final S5i ones, no work requested, counters equal to those of the run of
+    the form `each`). R2p (a) passes (s = 1.0349).
+  - Segment 1 (14:49 to 16:01, budget 70 min): 47 of 48 groups decided; 5 new cells (f035 to f039, 16.6 to
+    28.5 um2). Segment 2 (from 16:01): the last group decided at 16:01; 4 pools built; 164 conditions evaluated, none
+    exceeds; status `confirmed` at 16:38 after round 0.
+  - decide: R3p (105 pools), R4p, R5p, R6p and R9p pass (96 baseline slots equal to the final S5i ones). R2p (b)
+    passes: the 12 cells evaluated under S5p that this run holds (7 of the run of the form `each`, 5 of this run) read
+    -1.34 % to +0.16 %; s with the stored records 1.0353. The gate passes; the labels are written.
+  - Labels (form `life`):
+
+    | scenario, target | Q1p | groups with an advantage | array cases with a co-design cell | pairs (distinct cell pairs) | median r_cell (distinct cell pairs) | Q2p smallest baseline; same node |
+    |---|---|---|---|---|---|---|
+    | C, 0.2 | HOLDS | 12 of 12 | 120 of 120 | 18 (10) | 0.672 (0.548) | 12 of 12; 12 of 12 |
+    | C, 0.3 | HOLDS | 10 of 12 (1 undetermined) | 117 of 120 | 16 (8) | 0.794 (0.637) | 10 of 12; 11 of 12 |
+    | G, 0.2 | HOLDS | 12 of 12 | 120 of 120 | 15 (6) | 0.778 (0.426) | 12 of 12; 12 of 12 |
+    | G, 0.3 | HOLDS | 12 of 12 | 120 of 120 | 21 (13) | 0.672 (0.628) | 12 of 12; 12 of 12 |
+
+  - In C, 0.3 the two groups without an advantage are W14 linear (a supply > remap pair at r_cell 0.892) and W14
+    nonlinear (3 array cases whose searches ended at the rejection limit, as under the form `each`). The forecast
+    before the freeze gave 12, 11, 12, 12 groups.
+  - 85 co-design slots have a cell (65 under the form `each`): the 65 slots of the form `each` with the same cell in
+    60 of them, and 20 slots in which the form `each` has none, all with a supply-node baseline and a remap co-design
+    cell. In these 20 pairs the co-design cell leaks more than its baseline at one drift end: ratios in the form
+    `each` 1.198 to 1.724, in the form `life` at most 1.05.
+  - Leakage ratios of all chosen pairs in the form `life` 0.838 to 1.050; model ratio over record ratio 0.992 to
+    1.001.
+  - Against the final S5i selections: the baseline of every S5i pair but one (C, 0.3) has a pair here. The median
+    r_cell of a group rises in 15 of 48 groups (largest +0.224; median change 0); no group loses its pairs.
+  - R7p passes (168 s): 254 searches (96 baseline, 158 co-design); the 85 chosen co-design cells meet the leakage
+    condition of the form `life` (largest ratio 1.0495) and the footprint condition, stored and recomputed ratios
+    equal; 2849 rows ahead in the co-design searches, all proved (first reason: energy cap 2174, screen 371, delay 94,
+    budget 84, clipping 83, exclusion 29, leakage 12, delay and leakage 1, unbuildable 1); 11 close rows, each proved
+    by the stored model ratio; own nominal weights against the stored model weights for 157 cells, largest deviation
+    0.019 %; 244323 values of the S5n selection check; the copied records are read from this run folder.
+  - R8p passes under amendment 1: 9283 values in R4i and 5144 reported values (164 conditions, 105 pools); only the
+    two items on the exclusion list differ (42 at the start, none of this run); 36 anchors, largest deviation 3.8e-14.
+  - R10p passes: 329 screened pairs (128 cells) between 1.09 and 1.12; the 6 cells with the smallest model ratio
+    (1.0903 to 1.0949) have record ratios 1.0927 to 1.1972, all above 1.05 (one record from the selection, five made
+    in `screen_check`).
+  - R11p passes: the chosen pair of G, W14 nonlinear 0.3, f018 (U|supply|0.15|64|INV_Sn8|3.36|1.2) and f039
+    (M|dac_remap|0.2|2|INV_Sn2|0.42|2): 846 values, none outside the tolerance.
+- Reading. Under the form `each` the co-design cell is smaller than its baseline at equal leakage against a baseline
+  at the same node in 11 or 12 of 12 groups at every scenario and target (Q2p), but against the cheapest baseline of
+  the array cases only in 8, 5, 8 and 10 of 12 groups (Q1p REDUCED in three of the four): where the cheapest baseline
+  sits at the supply node, its weight falls with drift and no remap co-design cell stays within 5 % at both drift
+  ends. The form `life` keeps the advantage in 12, 10, 12 and 12 groups (HOLDS), with co-design cells that leak up to
+  72 % more than their baselines at one drift end; it is a trade-off, not an advantage at equal leakage. The
+  row-level accuracy of these cells is not decided here.
