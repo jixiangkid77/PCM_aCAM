@@ -1,0 +1,243 @@
+{
+  "title": "S5q: forest accuracy of the cells chosen with the leakage condition of S5p (S5j Part A on the final S5p conditions)",
+  "source_runs": {
+    "each": "results/S5p_each_20261216_1142",
+    "life": "results/S5p_life_20261216_1441"
+  },
+  "time_label_ref": "1y",
+  "units": {
+    "datasets": "the five datasets of E4",
+    "split_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "device_seeds": 6
+  },
+  "replicas": 1024,
+  "part_a": {
+    "times": [
+      "t0",
+      "1y"
+    ],
+    "noise": [
+      "unif",
+      "0.25",
+      "1"
+    ],
+    "kappa": [
+      0,
+      1
+    ]
+  },
+  "part_b": {
+    "groups": [],
+    "times": [
+      "1y"
+    ],
+    "noise": [
+      "unif",
+      "1"
+    ],
+    "kappa": [
+      0,
+      1
+    ],
+    "note": "no Part B in this plan; the entry keeps the layout of the S5j plan, which the S5j code and the S5j independent check read"
+  },
+  "reference": {
+    "times": [
+      "t0",
+      "1y"
+    ],
+    "noise": [
+      "unif",
+      "0.25",
+      "1"
+    ]
+  },
+  "pcm_temperature": {
+    "source": "S4t: Arrhenius conductance, activation-energy spread between devices (Giannopoulos et al., IEDM 2018: 15 meV); the common factor is taken as tracked, the spread is not",
+    "k_eV_per_K": 8.617333262e-05,
+    "kelvin_offset": 273.15
+  },
+  "rng_streams": {
+    "ea_bounds": 81,
+    "ea_replicas": 82,
+    "shuffle": 83,
+    "gaussian": 84
+  },
+  "tie_dataset": [
+    "digits"
+  ],
+  "r1j": {
+    "split": 0,
+    "device_seeds": 5,
+    "limit_noise": [
+      "1",
+      "1+ea15"
+    ]
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "base_seed": 20261211
+  },
+  "criteria": {
+    "equal_margins_pp": [
+      0.5,
+      0.25
+    ],
+    "added_loss_pp": 0.25,
+    "margin_kappa": 2,
+    "margin_loss_pp": 0.25,
+    "tolerances_pp": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "error_bin_lsb": 0.05
+  },
+  "pass_rule": {
+    "q1_margin_pp": 0.5,
+    "q2_added_loss_pp": 0.25,
+    "text": "a scenario and target passes if none of its slots has U and M shown different at +-0.5 pp (Q1q) and none of its conditions is shown to add more than 0.25 pp to the loss of the ideal cell (Q2q); open outcomes are counted and reported and do not fail it (the rule of S5o)"
+  },
+  "also_reported_added_loss_pp": 0.1,
+  "same_as_s5j": [
+    "time_label_ref",
+    "units",
+    "replicas",
+    "pcm_temperature",
+    "rng_streams",
+    "tie_dataset",
+    "r1j",
+    "bootstrap"
+  ],
+  "same_as_s5o": [
+    "part_a",
+    "part_b",
+    "reference",
+    "criteria",
+    "pass_rule.q1_margin_pp",
+    "pass_rule.q2_added_loss_pp",
+    "also_reported_added_loss_pp",
+    "label_point",
+    "reported_points.times",
+    "reported_points.noise",
+    "reproduction.s5j_run",
+    "reproduction.jobs"
+  ],
+  "workers": 2,
+  "smoke": {
+    "groups": [
+      "W15|linear|0.2",
+      "W14|nonlinear|0.3"
+    ],
+    "datasets": [
+      "iris",
+      "wine"
+    ],
+    "split_seeds": [
+      0,
+      1
+    ],
+    "device_seeds": 2,
+    "r1j_device_seeds": 2,
+    "bootstrap_replicates": 200
+  },
+  "criteria_note": "margin_kappa, margin_loss_pp, tolerances_pp and error_bin_lsb belong to Part B of S5j and are not used here; added_loss_pp and equal_margins_pp are the thresholds of Q2q and Q1q",
+  "label_point": {
+    "time": "1y",
+    "noise": "1"
+  },
+  "reported_points": {
+    "times": [
+      "t0",
+      "1y"
+    ],
+    "noise": [
+      "unif",
+      "0.25",
+      "1"
+    ],
+    "note": "every (time, PCM setting) of the grid is read with the counts of Q1q and Q2q, without a label"
+  },
+  "reproduction": {
+    "s5j_run": "results/S5j_20261211_1528",
+    "jobs": [
+      "G__U_dac_remap_0.3_48_INV_S_2.9098_1.0392__e14__0.33",
+      "G__U_dac_remap_0.3_48_INV_S_2.9098_1.0392__e14_nl__0.33"
+    ],
+    "rule": "these two S5j jobs are run again with their own grid in this environment and must equal the stored S5j jobs in every field but the run time; the reference jobs of this run must equal the S5j reference jobs at every common time and PCM setting (counts and a_hat of every unit); every condition of this run that has the name of an S5j condition (scenario, cell, error column, limit) must be that condition (binding pair, read law, node, encoding top, instances, replicas, pool hashes) and must equal its stored S5j job at every common time, PCM setting and kappa (counts, a_hat, test-set sizes and reference counts of every common unit)"
+  },
+  "source_checks": {
+    "gate": "decision_s5p.json",
+    "R7p": "independent_check_s5p.json",
+    "R8p": "independent_check_r8p.json",
+    "R10p": "r10p.json",
+    "R11p": "sel/s5a/independent_check.json"
+  },
+  "reuse": "init --reuse <run>: only from a run of the same kind (main or smoke) with the same SHA-256 of every file listed in its run_info_init.json and a passed gate; a job whose plan entry equals an entry of that run in every field but the output path takes a copy of that run's result file (condition jobs and reproduction jobs are matched separately); the copies are listed in run_info_init.json by output path with the hash recorded at init, and decide requires each copy to equal its source file and that hash",
+  "checks": {
+    "R1q": "R1j of S5j on every job of this run (as R1o of S5o)",
+    "R2q": "R2j of S5j: the ideal cell gives identical counts in every job of an encoding",
+    "R3q": "independent check (experiments/S5q_independent/s5q_independent_check.py), written without reading S5j_system.py, S5o_relaxed_accuracy.py, S5q_accuracy.py, S5i_poolsignoff.py, S5p_leakage.py, S5p_leak_model.py or S5n_relaxed.py: the flow of the S5j independent check on this run with its config_used.json; passes if every compared value agrees except those of the sections that exist only with Part B jobs, which must be absent; run on the seeded sample, on every condition that S5j did not evaluate (--names, independent_check_new.json) and, in a run started with --reuse, on every job that is not a copy (--names, independent_check_computed.json); extended after the main run with all units on every failing condition and slot, or on the nearest ones where a scenario and target passes",
+    "R4q": "the jobs are exactly the conditions of the last round of the confirmed S5p run of the form (every chosen slot of its selections once); the S5p gate and its checks R7p, R8p, R10p and R11p passed; every pool passed its check and its SHA-256 equals the hash in its pool record; the evaluation keys listed in same_as_s5j equal those of the S5j plan and those listed in same_as_s5o equal those of the S5o plan",
+    "R5q": "in the independent check, from the S5p records: conditions, slots, the pairing of every M slot with the U it replaces and the totals; then the counts and verdicts per scenario and target at all six points, the labels and the same reading of the S5j decision, from its own per-condition and per-slot values",
+    "R6q": "reproduction of S5j in this environment (see reproduction)",
+    "complete": "decide stops unless every job and every reproduction job has finished; a scenario and target gets a verdict only if all of its conditions and slots of the S5p records have an outcome",
+    "copies": "decide: every copied result file equals its source file and the hash recorded at init",
+    "readings": "decide: its reading per scenario and target uses the same means and intervals as decision.json of this run; the same reading applied to the S5j run reproduces the S5j decision; the conditions and slots that S5j also holds have at one year the means and intervals read from the S5j run (main runs)",
+    "new_cells": "decide writes the reading of the conditions whose name is not the name of an S5j condition job, and of the slots whose M is one of them (new_cells); R5q recomputes it and checks the names against the S5p and S5j records"
+  },
+  "expected_totals": {
+    "each": {
+      "C|0.2": [
+        36,
+        16
+      ],
+      "C|0.3": [
+        36,
+        15
+      ],
+      "G|0.2": [
+        30,
+        13
+      ],
+      "G|0.3": [
+        42,
+        21
+      ]
+    },
+    "life": {
+      "C|0.2": [
+        41,
+        21
+      ],
+      "C|0.3": [
+        42,
+        21
+      ],
+      "G|0.2": [
+        34,
+        17
+      ],
+      "G|0.3": [
+        47,
+        26
+      ]
+    },
+    "note": "conditions and M slots per scenario and target in the S5p records (each: 144 and 65; life: 164 and 85)"
+  },
+  "run_budget_min": {
+    "main": 70,
+    "note": "segment budget of the run phase (no job starts after it)"
+  }
+}
