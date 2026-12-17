@@ -126,3 +126,227 @@ Outcomes from the 95 % interval, as in S5j. A pair is read at six label points: 
   - R3r passes (32965 values) and R5r passes (13023 values); none differs.
   - Its 30 job files, 12 row-check files, `plan.json` and `decision.json` equal those of the last dev smoke in every field but the run times, the run name and the dates.
   - The verdicts are not read.
+- Main run `results/S5r_20261217_0952` (2026-12-17 09:53 to 2026-12-18 07:22 JST). `init` at 09:53: the totals of this protocol; 71 of the 230 pools existed (66 built ahead in `results/S5r_pools_20261217`, 4 in the S5i run, 1 in the S5n run) and 39 of the 138 instruments (built ahead). The run built the other 159 pools and 99 instruments into its own folder.
+  - 18 segments with a budget of 70 min and two workers, each started 10 to 13 s after the one before had ended, in the order of the stages: the 159 pools in segments 1 to 6 (09:53-17:11; 275-387 s each, median 325 s), the 99 instruments in 7 to 10 (17:11-21:18; 247-374 s, median 291 s), the 8 rebuilds (21:18-21:39; 280-365 s), the 26 row-check jobs (21:39-22:19; 137-256 s, median 172 s) and the 501 jobs in segments 11 to 18 (22:19-07:22; 114-156 s, median 129 s). Every segment ended by its budget, the last by the end of the run, with exit code 0. No error line in any log and no restart of the machine.
+  - Decide at 07:23 (23 s). The independent check as frozen at 07:23-07:30 (409 s): R3r passes, R5r reports 413 differences (amendment 1). The check with amendment 1 at 07:34-07:41 (407 s): R3r and R5r pass.
+- **Amendment 1** (the independent check, R5r; commit 862b94d), in `S5r_amendment_1.json` with its reason, its tests and what was known when it was made. It changes two comparisons of `S5r_independent/s5r_independent_check.py` and nothing in the rule, the plan, the criteria, the experiment code or the recomputation of the check.
+  - The check as frozen on the main run (`independent_check_frozen.json`, `independent_check_frozen_stdout.txt`): R3r 330509 values, none differs; R5r 303186 values, 413 differ. They are of two kinds.
+  - (1) 2 values: the number of seeded row-check jobs in the classes ff 85 °C, linear, M and ff 85 °C, nonlinear, M. The plan holds 2 seeded jobs in each of the twelve classes and the two jobs of the co-design cell of `r10p` at ff 27 > 85 °C, 26 in all, as R4r says. It marks these two `always (r10p)`; the check looked for the mark `always` and so counted them as seeded (3 against 2).
+  - (2) 411 values: the two lists of an entry per scenario and target that hold one item per pair (`dataset_flags`, `failing`), of the source `s5i`. The check compared them item by item in order. `plan.json` lists the pairs of every source sorted by scenario, group and nodes; in R5r the check takes the pairs in the order in which it reads them from the source records, which is that order for the S5p records and another one for the S5i record. The protocol fixes no order. In the same run of R5r the pairs agree when taken by their identity: the identities of all pairs, their 98519 values, 48480 interval ends, 45780 strings and flags, and the failing points of every pair.
+  - Neither case occurred before the freeze. In the smoke the seeded choice of both classes was the cell of `r10p` itself, so no job carried the mark; and its lists of `s5i` hold one item. I had not run R5r on a plan of the size of a main run before the freeze.
+  - The change: a job whose mark starts with `always` is not a seeded choice; both lists are put in the order of the pair identity (group, U node, M node; unique within a source, scenario and target) on both sides before they are compared, in R3r and in R5r. I made these changes myself, knowing the experiment code; the rest of the check is as frozen.
+  - Tests of the changed check. The frozen smoke: 32965 and 13023 values as before, none differs. Scratch copies of the smoke with one planted change each: a list in reverse order passes; a changed cause, a changed M node and a removed item of a `failing` list, and a changed value of a `dataset_flags` item each fail in R3r and R5r at that item; a seeded row-check job marked `always (r10p)` fails in R5r at the count of its class. The main run: R3r 330509 and R5r 303186 values, the same numbers of values as with the check as frozen, none differs (`independent_check.json`, `independent_check_stdout.txt`).
+  - Known when it was made: the complete main run with its decision, every gate entry passing and the printed labels (FAIL for every source, scenario and target). The amendment cannot change a label; it decides whether the labels stand.
+
+### Checks
+- R0r passes at `init`: the four sources are confirmed with their checks (the S5p runs their gate and R7p, R8p, R10p and R11p; the S5i run R4i; `r10p` R10p), the listed keys equal those of the S5j plan, the conditions are those of `S5p_leak_model.py`, and the totals are those of this protocol.
+- R1r passes: 230 pools and 138 instruments, none fails.
+- R2r passes: 501 jobs, 100200 values, none differs.
+- R4r passes in all twelve classes. 624 cases in 26 jobs: 372 plain cases (27 to 39 per class), all within 0.05 in ln, medians +0.0018 to +0.0058, largest 0.033; 252 upper cases (16 to 33 per class), all inside the bracket. SPICE and the rule put 622 of the 624 cases on the same side of the threshold, and 212 of the 214 near it.
+
+| class | jobs | cases | plain: within 0.05 | median | largest | upper: inside | distance from the static rule, min / median / max | same side | near the threshold, same side |
+|---|---|---|---|---|---|---|---|---|---|
+| ff 85 °C, linear, M | 3 | 72 | 39 of 39 | +0.0025 | 0.018 | 33 of 33 | 0.001 / 0.004 / 0.032 | 72 of 72 | 24 of 24 |
+| ff 85 °C, linear, U | 2 | 48 | 28 of 28 | +0.0042 | 0.014 | 20 of 20 | 0.003 / 0.009 / 0.027 | 48 of 48 | 16 of 16 |
+| ff 85 °C, nonlinear, M | 3 | 72 | 39 of 39 | +0.0031 | 0.017 | 33 of 33 | 0.001 / 0.008 / 0.021 | 72 of 72 | 24 of 24 |
+| ff 85 °C, nonlinear, U | 2 | 48 | 29 of 29 | +0.0038 | 0.019 | 19 of 19 | 0.001 / 0.009 / 0.031 | 48 of 48 | 16 of 16 |
+| ss -40 °C, linear, M | 2 | 48 | 31 of 31 | +0.0025 | 0.010 | 17 of 17 | 0.006 / 0.107 / 0.193 | 48 of 48 | 16 of 16 |
+| ss -40 °C, linear, U | 2 | 48 | 30 of 30 | +0.0048 | 0.027 | 18 of 18 | 0.014 / 0.146 / 0.406 | 48 of 48 | 16 of 16 |
+| ss -40 °C, nonlinear, M | 2 | 48 | 30 of 30 | +0.0027 | 0.020 | 18 of 18 | 0.006 / 0.119 / 0.351 | 48 of 48 | 16 of 16 |
+| ss -40 °C, nonlinear, U | 2 | 48 | 31 of 31 | +0.0050 | 0.033 | 17 of 17 | 0.017 / 0.119 / 0.382 | 48 of 48 | 16 of 16 |
+| tt 27 °C, linear, M | 2 | 48 | 28 of 28 | +0.0031 | 0.017 | 20 of 20 | 0.001 / 0.018 / 0.078 | 48 of 48 | 17 of 17 |
+| tt 27 °C, linear, U | 2 | 48 | 28 of 28 | +0.0058 | 0.022 | 20 of 20 | 0.004 / 0.067 / 0.112 | 47 of 48 | 17 of 18 |
+| tt 27 °C, nonlinear, M | 2 | 48 | 32 of 32 | +0.0018 | 0.019 | 16 of 16 | 0.002 / 0.016 / 0.077 | 47 of 48 | 16 of 17 |
+| tt 27 °C, nonlinear, U | 2 | 48 | 27 of 27 | +0.0043 | 0.033 | 21 of 21 | 0.006 / 0.066 / 0.129 | 48 of 48 | 18 of 18 |
+
+  - As before the freeze, the upper cases cross later than the static rule says, least at ff 85 °C (medians 0.004 to 0.009 in ln, largest 0.032) and most at ss -40 °C (medians 0.107 to 0.146, largest 0.406); tt 27 °C lies between (0.016 to 0.067, largest 0.129). `xt` and `xt_nu` bracket every one of them.
+- R6r passes: the 4 pools and 4 instruments built again equal the stored ones array for array.
+- R7r passes: 1002 values, from -0.00013 to +0.0024 of the stored weight of the S5p model; the largest belongs to the co-design cell of `r10p` at ff 85 °C, as in the smoke.
+- Complete: every stage, 501 job files and 26 row-check files.
+- R3r passes (330509 values, none differs; the same with the check as frozen). From the pools and instruments: 36 jobs (every class and condition, every read law) on 10 units at the four points: the counts of correct and of changed predictions of the five arms, the matched and the removed pairs of both readings and the largest S (1440 values each), the nominal weights of both read laws, and the sums, weights and thresholds of the 72 row-check cases of the three sampled jobs that have a row check. From the stored counts of all 501 jobs: every statistic, interval, outcome, cause and label of `decision.json` and the gate entries that follow from the stored files.
+- R5r passes with amendment 1 (303186 values, none differs): the pairs of every source with their cells, error columns and read laws, the jobs and totals, the weight ratios of the records, the plan, and from them the counts, verdicts, causes and labels.
+
+### Decisions
+- Gate: R0r, R1r, R2r, R4r, R6r and R7r pass and the run is complete, so the labels are written. R3r passes. R5r passes with amendment 1 and does not with the check as frozen; the labels stand on that amendment.
+- The labels (`decision.json`; a pair is read at the six label points in `xt` and `xt_nu`):
+
+| source | scenario, target | verdict | pairs | Q1r at ±0.5 pp: different / open / equal | at ±0.25 pp: different / open / equal | Q2r at 0.25 pp: above / open / at most | fail by the leakage | `is` at ±0.5 pp: different / open / equal | pairs with a dataset above 1.0 pp |
+|---|---|---|---|---|---|---|---|---|---|
+| `each` | C, 0.2 LSB | FAIL | 14 | 3 / 0 / 11 | 7 / 7 / 0 | 3 / 8 / 3 | 3 | 0 / 0 / 14 | 10 |
+| `each` | C, 0.3 LSB | FAIL | 10 | 2 / 0 / 8 | 2 / 6 / 2 | 1 / 8 / 1 | 1 | 0 / 0 / 10 | 1 |
+| `each` | G, 0.2 LSB | FAIL | 11 | 1 / 9 / 1 | 10 / 1 / 0 | 9 / 2 / 0 | 9 | 0 / 0 / 11 | 10 |
+| `each` | G, 0.3 LSB | FAIL | 17 | 2 / 1 / 14 | 7 / 10 / 0 | 5 / 10 / 2 | 5 | 0 / 0 / 17 | 14 |
+| `life` | C, 0.2 LSB | FAIL | 18 | 5 / 2 / 11 | 11 / 7 / 0 | 8 / 8 / 2 | 8 | 0 / 0 / 18 | 15 |
+| `life` | C, 0.3 LSB | FAIL | 16 | 5 / 3 / 8 | 8 / 6 / 2 | 6 / 9 / 1 | 6 | 0 / 0 / 16 | 7 |
+| `life` | G, 0.2 LSB | FAIL | 15 | 3 / 11 / 1 | 14 / 1 / 0 | 13 / 2 / 0 | 13 | 0 / 0 / 15 | 14 |
+| `life` | G, 0.3 LSB | FAIL | 21 | 5 / 2 / 14 | 11 / 10 / 0 | 9 / 10 / 2 | 9 | 0 / 0 / 21 | 18 |
+| `s5i` | C, 0.2 LSB | FAIL | 19 | 16 / 1 / 2 | 18 / 1 / 0 | 15 / 2 / 2 | 15 | 0 / 0 / 19 | 16 |
+| `s5i` | C, 0.3 LSB | FAIL | 21 | 20 / 0 / 1 | 20 / 1 / 0 | 19 / 1 / 1 | 19 | 0 / 0 / 21 | 19 |
+| `s5i` | G, 0.2 LSB | FAIL | 17 | 14 / 2 / 1 | 17 / 0 / 0 | 15 / 2 / 0 | 15 | 0 / 0 / 17 | 16 |
+| `s5i` | G, 0.3 LSB | FAIL | 21 | 16 / 2 / 3 | 19 / 2 / 0 | 17 / 2 / 2 | 17 | 0 / 0 / 21 | 19 |
+| `r10p` | C, 0.2 LSB | FAIL | 2 | 2 / 0 / 0 | 2 / 0 / 0 | 0 / 0 / 2 | 0 | 0 / 0 / 2 | 0 |
+
+- **No source, scenario and target passes.** With ideal sensing at the same points (`is`) every pair of every source is equal at ±0.5 pp, so no failing point has the cause `ideal_sensing`; the causes are `leakage` and `M_better`.
+- **`each`** (52 pairs, 20 cell pairs, `each` ratio 1.011-1.049): 18 pairs are above in Q2r and fail by the leakage, 8 are different in Q1r (one of them is among the 18), 27 have no failing point.
+  - The 18 pairs that fail by the leakage are 15 distinct (U, M, error column) and 5 cell pairs, each with U and M at the same node. All 18 fail at ff 85 °C, t0; one also at tt 27 °C, t0. None fails at ss -40 °C or at one year.
+
+| baseline > co-design | slots (above / all) | scenario, target of the slots above | `each` ratio | failing point | ratio there: records; this model | weight U; M | cost U; M (pp) | cost difference `xt`: means; interval ends | `xt_nu`: means; interval ends | M - U `xt` (pp) | Q1r of those slots |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| supply\|0.15\|48\|INV_Sn12\|2.9098\|1.0392 > supply\|0.15\|16\|INV_Sn8\|0.42\|2 | 1 / 1 | C, 0.3 LSB (1) | 1.041 | ff 85 °C, t0 | 1.014; 1.014 | 0.816; 0.827 | +4.18; +4.78 | +0.60; [+0.49, +0.71] | +0.52; [+0.43, +0.61] (1 above, 0 open) | +0.62 | different 1 |
+| dac_remap\|0.2\|96\|INV_Sn4\|4.1151\|1.4697 > dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | 9 / 9 | G, 0.2 LSB (9) | 1.023 | ff 85 °C, t0 | 1.023; 1.022 to 1.023 | 0.756 to 0.768; 0.773 to 0.785 | +2.32 to +2.62; +2.79 to +3.13 | +0.46 to +0.51; [+0.34, +0.63] | +0.32 to +0.35; [+0.23, +0.46] (6 above, 3 open) | +0.48 to +0.53 | open 9 |
+| supply\|0.15\|64\|INV_Sn8\|3.36\|1.2 > supply\|0.15\|16\|INV_Sn8\|0.84\|2 | 1 / 1 | G, 0.3 LSB (1) | 1.021 | ff 85 °C, t0 | 1.009; 1.010 | 0.813; 0.821 | +4.01; +4.43 | +0.42; [+0.34, +0.52] | +0.36; [+0.27, +0.44] (1 above, 0 open) | +0.44 | open 1 |
+| dac_remap\|0.3\|48\|INV_Sn2\|2.9098\|1.0392 > dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | 6 / 18 | C, 0.2 LSB (3), G, 0.3 LSB (3) | 1.037 | ff 85 °C, t0 | 1.037; 1.031 to 1.037 | 0.675 to 0.702; 0.700 to 0.724 | +1.12 to +1.29; +1.47 to +1.68 | +0.35 to +0.40; [+0.26, +0.51] | +0.26 to +0.32; [+0.16, +0.41] (0 above, 6 open) | +0.33 to +0.38 | equal 6 |
+| supply\|0.15\|64\|INV_Sn12\|3.36\|1.2 > supply\|0.15\|16\|INV_Sn12\|0.84\|2 | 1 / 1 | G, 0.3 LSB (1) | 1.021 | ff 85 °C, t0 | 1.009; 1.010 | 0.813; 0.820 | +4.04; +4.42 | +0.38; [+0.31, +0.46] | +0.34; [+0.25, +0.42] (1 above, 0 open) | +0.40 | equal 1 |
+| supply\|0.15\|48\|INV_Sn12\|2.9098\|1.0392 > supply\|0.15\|16\|INV_Sn8\|0.42\|2 | 1 / 1 | C, 0.3 LSB (1) | 1.041 | tt 27 °C, t0 | 1.009; 1.009 | 0.793; 0.800 | +3.17; +3.50 | +0.33; [+0.26, +0.40] | +0.31; [+0.26, +0.37] (1 above, 0 open) | +0.28 | different 1 |
+
+  - In `xt` the cost difference at these 19 points is +0.33 to +0.60 pp; the lower interval ends are 0.256 to 0.494, five of them within 0.02 of the threshold: four slots of the cell pair at the input remap with D = 0.3 V (two error columns, each in C at 0.2 LSB and in G at 0.3 LSB; 0.256 and 0.262) and the point at tt 27 °C (0.262). In `xt_nu` 10 of the 19 are above and 9 open (means +0.26 to +0.52 pp). With the threshold of the sum rule scaled by 0.95 and 1.05 the means are +0.31 to +0.73 and +0.27 to +0.56 pp.
+  - The weight ratio at the failing point is 1.009 to 1.037 in the records and in this model; the smallest, 1.009, belongs to supply-node pairs, whose cells weigh 0.81 to 0.83 at ff 85 °C and lose 4.0 to 4.8 pp to the leakage there.
+  - By the reading fixed before the run this is the third case in all four scenarios and targets (3, 1, 9 and 5 pairs): **the condition on the nominal weight is not sufficient for these pairs.** A weight within 5 % of the baseline's did not keep the cost of the leakage of the co-design cell within 0.25 pp of the baseline's at ff 85 °C right after programming.
+  - The 27 pairs without a failing point are equal in Q1r and open in Q2r; none of them is shown to pay at most 0.25 pp more. In all 45 pairs with U and M at the same node (37 at the input remap, 8 at the supply node) the mean cost difference is above zero at t0 at all three conditions (+0.07 to +0.33 pp at tt 27 °C, +0.05 to +0.26 at ss -40 °C, +0.18 to +0.60 at ff 85 °C) and at one year at tt 27 °C and ff 85 °C (+0.03 to +0.26 and +0.01 to +0.29 pp); the ratio of the records at those points is 1.004 to 1.047 (0.995 to 1.041 at ff 85 °C after one year).
+  - In Q1r, 34 pairs are equal at ±0.5 pp at all six points, 10 are open (M - U +0.44 to +0.53 pp at ff 85 °C, t0) and one is different with M worse (+0.62 pp [0.53, 0.72], the first row of the table). At one year all 52 are equal at ±0.5 pp at the three conditions (M - U -0.31 to +0.29 pp) and none is above in Q2r (30, 52 and 32 at most at ff 85 °C, ss -40 °C and tt 27 °C; the others open; largest +0.29 pp [0.20, 0.37]).
+  - The other 7 pairs that are different in Q1r have a supply-node baseline and a co-design cell at the input remap; M is better at t0 at all three conditions (cause `M_better`; they do not speak about the leakage condition):
+
+| baseline > co-design | scenario, group | ratio of the records at t0; at one year (three conditions) | M - U `xt` at t0: tt 27, ss -40, ff 85 (pp) | at one year | cost U; M at ff 85 °C, t0 (pp) | `is` at t0 |
+|---|---|---|---|---|---|---|
+| supply\|0.15\|128\|INV_Sn12\|4.7518\|1.6971 > dac_remap\|0.3\|4\|INV_S\|0.84\|2 | C, W14\|nonlinear\|0.2 | 0.780 to 0.879; 1.028 to 1.049 | -2.05, -1.62, -2.39 | -0.15, -0.14, -0.07 | +3.88; +1.46 | -0.05 to +0.04 |
+| supply\|0.15\|128\|INV_Sn12\|4.7518\|1.6971 > dac_remap\|0.3\|4\|INV_S\|0.84\|2 | C, W15\|v1_b+0.5\|0.2 | 0.780 to 0.879; 1.028 to 1.049 | -2.06, -1.63, -2.40 | -0.15, -0.14, -0.15 | +3.90; +1.47 | -0.05 to +0.02 |
+| supply\|0.15\|224\|INV_Sn12\|6.286\|2.245 > dac_remap\|0.3\|2\|INV_Sn2\|0.84\|2 | C, W15\|v1_b+0\|0.2 | 0.774 to 0.855; 1.022 to 1.040 | -2.00, -1.66, -2.41 | -0.12, -0.09, -0.11 | +3.80; +1.36 | -0.04 to +0.02 |
+| supply\|0.15\|48\|INV_Sn12\|2.9098\|1.0392 > dac_remap\|0.3\|8\|INV_Sn2\|0.84\|1 | C, W15\|v1_b-0.5\|0.3 | 0.782 to 0.843; 1.020 to 1.022 | -2.21, -1.69, -2.79 | -0.18, -0.31, -0.08 | +4.16; +1.35 | -0.06 to +0.02 |
+| supply\|0.15\|64\|INV_Sn12\|3.36\|1.2 > dac_remap\|0.3\|4\|INV_Sn2\|0.84\|1 | G, W15\|v1_b+0\|0.3 | 0.782 to 0.838; 1.022 to 1.026 | -2.14, -1.69, -2.74 | -0.12, -0.29, -0.06 | +4.01; +1.25 | -0.06 to +0.02 |
+| supply\|0.15\|96\|INV_Sn12\|4.1151\|1.4697 > dac_remap\|0.3\|4\|INV_Sn2\|0.84\|1 | G, W15\|v1_b-0.5\|0.3 | 0.784 to 0.840; 1.029 to 1.033 | -2.07, -1.60, -2.65 | -0.18, -0.27, -0.04 | +3.95; +1.25 | -0.04 to +0.05 |
+| supply\|0.15\|112\|INV_Sn12\|4.4449\|1.5875 > dac_remap\|0.3\|2\|INV_Sn4\|0.84\|2 | G, W15\|v2_b-0.5\|0.2 | 0.774 to 0.851; 1.019 to 1.031 | -2.13, -1.65, -2.54 | -0.07, -0.01, +0.00 | +3.83; +1.25 | -0.04 to +0.03 |
+
+    At t0 the ratio of the records of these pairs is 0.77 to 0.88, and the baseline loses 3.8 to 4.2 pp to the leakage at ff 85 °C against 1.25 to 1.47 pp for the co-design cell; the `each` ratio of 1.02 to 1.05 is that of the one-year end, where they are equal. 6 of them are the only pairs of `each` that are at most in Q2r.
+- **`life`, `s5i`, `r10p`** (contrast):
+
+| source | `each` ratio | pairs | Q1r: different / open / equal | Q2r: above / open / at most | fail by the leakage | largest mean cost difference min / median / max (pp) |
+|---|---|---|---|---|---|---|
+| `each` | at most 1.05 (1.011-1.049) | 52 | 8 / 10 / 34 | 18 / 28 / 6 | 18 | -0.12 / +0.32 / +0.60 |
+| `life` | at most 1.05 (1.011-1.047) | 49 | 5 / 10 / 34 | 18 / 28 / 3 | 18 | -0.10 / +0.33 / +0.60 |
+| `life` | above 1.05 (1.058-1.724) | 21 | 13 / 8 / 0 | 18 / 1 / 2 | 18 | -0.09 / +0.60 / +1.25 |
+| `s5i` | at most 1.05 (1.011-1.041) | 12 | 5 / 1 / 6 | 3 / 6 / 3 | 3 | -0.10 / +0.28 / +0.60 |
+| `s5i` | above 1.05 (1.053-2.001) | 66 | 61 / 4 / 1 | 63 / 1 / 2 | 63 | -0.09 / +1.86 / +2.56 |
+| `r10p` | above 1.05 (1.198-1.198) | 2 | 2 / 0 / 0 | 0 / 0 / 2 | 0 | -0.41 / -0.41 / -0.41 |
+
+  - Of the 87 pairs of `life` and `s5i` with an `each` ratio above 1.05, 81 fail by the leakage (18 of 21 and 63 of 66), at ratios of 1.076 to 2.001 at the failing point and with cost differences up to +1.25 pp (`life`) and +2.56 pp (`s5i`). The pairs at or below 1.05 are those of `each` and fail as there. No point that fails by the leakage has a ratio of the records below 1.
+  - So a larger weight ratio costs accuracy, and the condition of S5p removes most of that cost (largest mean cost difference per pair: median +0.32 pp in `each` against +1.82 pp in `s5i`); it does not bring it below 0.25 pp at ff 85 °C, t0.
+  - The pair of `r10p` (`each` ratio 1.198, at ff 85 °C with a = 1; 1.098 and 1.106 in this model) is different in Q1r with M better at five and six label points (M - U -0.58 to -1.21 pp in `xt`; `is` -0.12 to +0.05 pp) and at most in Q2r. At ff 85 °C, t0 its co-design cell has the larger weight (0.915 and 0.928 against 0.834 and 0.839) and the smaller cost (2.02 and 2.16 pp against 3.13 and 3.31 pp in `xt`). The two cells differ in D (0.3 V against 0.2 V). The nominal weight one LSB inside the bounds does not order the costs of this pair.
+
+### Reported
+- **Cost of the leakage itself** (cost of a cell: its loss with the leakage minus its loss in `is`; mean over the datasets, s = 1; it holds under the sensing premise and applies to U and M alike). Over the 167 cells:
+
+| condition, time | `xt`: cost min / median / max (pp) | at most / open / above 0.25 pp | above 1.0 pp | removed share min / median / max | `xt_nu`: cost min / median / max (pp) | at most / open / above 0.25 pp | above 1.0 pp | removed share |
+|---|---|---|---|---|---|---|---|---|
+| tt 27 °C, t0 | +0.73 / +1.71 / +3.67 | 0 / 0 / 167 | 87 | 0.31 / 0.45 / 0.57 | +0.71 / +1.70 / +3.51 | 0 / 0 / 167 | 87 | 0.31 / 0.44 / 0.56 |
+| tt 27 °C, one year | -0.01 / +0.57 / +2.39 | 10 / 19 / 138 | 42 | 0.10 / 0.31 / 0.53 | -0.01 / +0.56 / +2.34 | 10 / 20 / 137 | 42 | 0.10 / 0.29 / 0.52 |
+| ss -40 °C, t0 | +0.50 / +1.26 / +2.66 | 0 / 0 / 167 | 87 | 0.26 / 0.39 / 0.51 | +0.52 / +1.26 / +2.60 | 0 / 0 / 167 | 87 | 0.26 / 0.39 / 0.51 |
+| ss -40 °C, one year | -0.01 / +0.35 / +1.70 | 16 / 78 / 73 | 9 | 0.08 / 0.24 / 0.47 | -0.00 / +0.34 / +1.70 | 16 / 76 / 75 | 9 | 0.08 / 0.23 / 0.46 |
+| ff 85 °C, t0 | +1.01 / +2.32 / +5.04 | 0 / 0 / 167 | 145 | 0.36 / 0.50 / 0.62 | +0.99 / +2.21 / +4.64 | 0 / 0 / 167 | 132 | 0.35 / 0.48 / 0.60 |
+| ff 85 °C, one year | +0.01 / +0.85 / +3.37 | 7 / 10 / 150 | 51 | 0.13 / 0.37 / 0.58 | +0.03 / +0.82 / +3.21 | 7 / 8 / 152 | 51 | 0.13 / 0.34 / 0.56 |
+
+  - At t0 every cell at every condition is shown to lose more than 0.25 pp to the leakage, and 87, 87 and 145 of the 167 more than 1.0 pp; the rule removes 26 % to 62 % of the matched (sample, row) pairs. After one year the median is 0.35 to 0.85 pp. The largest cost at every point is that of M|dac_remap|0.15|8|INV_Sn4|0.84|4, a cell of `s5i` only.
+  - Per dataset (`xt`, all jobs): at t0 the synthetic set loses 1.7 to 19.3 pp, the other four -0.05 to +2.1 pp; at one year 0.25 to 13.5 pp against -0.53 to +1.5 pp. The dataset flag (a cost difference above 1.0 pp on one dataset at a label point) is set for 35 of the 52 pairs of `each`, 54 of 70 of `life`, 70 of 78 of `s5i` and none of `r10p`, always on the synthetic set at ff 85 °C (127 at t0, 32 at one year).
+  - The nominal weights of the jobs in this model (both drift ends): 0.578 to 0.915 with the linear read, 0.580 to 0.928 with the read law of the job.
+  - Per source, scenario and target:
+
+| source | scenario, target | cells | point | `xt`: cost min / median / max (pp) | at most / open / above 0.25 pp | above 1.0 pp | removed share min / median / max | `xt_nu`: cost min / median / max (pp) | at most / open / above | above 1.0 pp |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `each` | C, 0.2 LSB | 28 | tt 27 °C, t0 | +0.78 / +0.98 / +3.00 | 0 / 0 / 28 | 7 | 0.33 / 0.36 / 0.54 | +0.76 / +0.93 / +2.94 | 0 / 0 / 28 | 7 |
+| `each` | C, 0.2 LSB | 28 | tt 27 °C, one year | +0.21 / +0.52 / +1.48 | 0 / 2 / 26 | 2 | 0.19 / 0.30 / 0.45 | +0.22 / +0.52 / +1.38 | 0 / 2 / 26 | 2 |
+| `each` | C, 0.2 LSB | 28 | ss -40 °C, t0 | +0.55 / +0.66 / +2.26 | 0 / 0 / 28 | 7 | 0.27 / 0.29 / 0.49 | +0.54 / +0.63 / +2.23 | 0 / 0 / 28 | 7 |
+| `each` | C, 0.2 LSB | 28 | ss -40 °C, one year | +0.10 / +0.31 / +1.02 | 1 / 20 / 7 | 0 | 0.15 / 0.24 / 0.37 | +0.11 / +0.30 / +0.98 | 1 / 19 / 8 | 0 |
+| `each` | C, 0.2 LSB | 28 | ff 85 °C, t0 | +1.06 / +1.45 / +3.90 | 0 / 0 / 28 | 22 | 0.39 / 0.43 / 0.58 | +1.05 / +1.28 / +3.74 | 0 / 0 / 28 | 22 |
+| `each` | C, 0.2 LSB | 28 | ff 85 °C, one year | +0.39 / +0.82 / +2.07 | 0 / 0 / 28 | 2 | 0.23 / 0.36 / 0.53 | +0.38 / +0.82 / +1.77 | 0 / 0 / 28 | 2 |
+| `each` | C, 0.3 LSB | 20 | tt 27 °C, t0 | +0.81 / +1.01 / +3.50 | 0 / 0 / 20 | 5 | 0.33 / 0.36 / 0.56 | +0.79 / +1.00 / +3.40 | 0 / 0 / 20 | 5 |
+| `each` | C, 0.3 LSB | 20 | tt 27 °C, one year | +0.49 / +0.62 / +0.77 | 0 / 0 / 20 | 0 | 0.28 / 0.30 / 0.33 | +0.47 / +0.60 / +0.78 | 0 / 0 / 20 | 0 |
+| `each` | C, 0.3 LSB | 20 | ss -40 °C, t0 | +0.56 / +0.69 / +2.55 | 0 / 0 / 20 | 5 | 0.27 / 0.30 / 0.51 | +0.57 / +0.68 / +2.52 | 0 / 0 / 20 | 5 |
+| `each` | C, 0.3 LSB | 20 | ss -40 °C, one year | +0.30 / +0.39 / +0.58 | 0 / 9 / 11 | 0 | 0.23 / 0.24 / 0.27 | +0.31 / +0.39 / +0.58 | 0 / 8 / 12 | 0 |
+| `each` | C, 0.3 LSB | 20 | ff 85 °C, t0 | +1.05 / +1.35 / +4.78 | 0 / 0 / 20 | 16 | 0.39 / 0.42 / 0.61 | +1.06 / +1.31 / +4.50 | 0 / 0 / 20 | 16 |
+| `each` | C, 0.3 LSB | 20 | ff 85 °C, one year | +0.69 / +0.89 / +1.25 | 0 / 0 / 20 | 1 | 0.33 / 0.37 / 0.39 | +0.68 / +0.87 / +1.23 | 0 / 0 / 20 | 1 |
+| `each` | G, 0.2 LSB | 22 | tt 27 °C, t0 | +0.82 / +1.89 / +2.95 | 0 / 0 / 22 | 19 | 0.34 / 0.47 / 0.54 | +0.75 / +1.86 / +2.89 | 0 / 0 / 22 | 19 |
+| `each` | G, 0.2 LSB | 22 | tt 27 °C, one year | +0.41 / +1.23 / +1.46 | 0 / 1 / 21 | 10 | 0.26 / 0.42 / 0.45 | +0.38 / +1.21 / +1.43 | 0 / 1 / 21 | 10 |
+| `each` | G, 0.2 LSB | 22 | ss -40 °C, t0 | +0.53 / +1.39 / +2.20 | 0 / 0 / 22 | 19 | 0.27 / 0.41 / 0.49 | +0.53 / +1.37 / +2.18 | 0 / 0 / 22 | 19 |
+| `each` | G, 0.2 LSB | 22 | ss -40 °C, one year | +0.27 / +0.91 / +1.00 | 0 / 4 / 18 | 0 | 0.22 / 0.36 / 0.38 | +0.26 / +0.89 / +0.98 | 0 / 4 / 18 | 0 |
+| `each` | G, 0.2 LSB | 22 | ff 85 °C, t0 | +1.19 / +2.60 / +3.83 | 0 / 0 / 22 | 22 | 0.40 / 0.52 / 0.58 | +1.07 / +2.45 / +3.68 | 0 / 0 / 22 | 21 |
+| `each` | G, 0.2 LSB | 22 | ff 85 °C, one year | +0.66 / +1.67 / +1.93 | 0 / 0 / 22 | 18 | 0.31 / 0.47 / 0.51 | +0.63 / +1.63 / +1.90 | 0 / 0 / 22 | 18 |
+| `each` | G, 0.3 LSB | 34 | tt 27 °C, t0 | +0.78 / +1.01 / +3.33 | 0 / 0 / 34 | 12 | 0.33 / 0.36 / 0.55 | +0.76 / +0.98 / +3.27 | 0 / 0 / 34 | 12 |
+| `each` | G, 0.3 LSB | 34 | tt 27 °C, one year | +0.22 / +0.51 / +0.72 | 0 / 6 / 28 | 0 | 0.19 / 0.29 / 0.33 | +0.22 / +0.51 / +0.73 | 0 / 6 / 28 | 0 |
+| `each` | G, 0.3 LSB | 34 | ss -40 °C, t0 | +0.55 / +0.70 / +2.52 | 0 / 0 / 34 | 12 | 0.27 / 0.30 / 0.50 | +0.54 / +0.67 / +2.48 | 0 / 0 / 34 | 12 |
+| `each` | G, 0.3 LSB | 34 | ss -40 °C, one year | +0.13 / +0.30 / +0.53 | 2 / 24 / 8 | 0 | 0.15 / 0.23 / 0.26 | +0.13 / +0.29 / +0.53 | 2 / 23 / 9 | 0 |
+| `each` | G, 0.3 LSB | 34 | ff 85 °C, t0 | +1.06 / +1.45 / +4.43 | 0 / 0 / 34 | 28 | 0.39 / 0.43 / 0.60 | +1.05 / +1.33 / +4.20 | 0 / 0 / 34 | 27 |
+| `each` | G, 0.3 LSB | 34 | ff 85 °C, one year | +0.38 / +0.82 / +1.15 | 0 / 2 / 32 | 0 | 0.24 / 0.35 / 0.39 | +0.38 / +0.78 / +1.15 | 0 / 1 / 33 | 0 |
+| `life` | C, 0.2 LSB | 36 | tt 27 °C, t0 | +0.77 / +0.99 / +3.00 | 0 / 0 / 36 | 10 | 0.33 / 0.36 / 0.54 | +0.76 / +0.93 / +2.94 | 0 / 0 / 36 | 10 |
+| `life` | C, 0.2 LSB | 36 | tt 27 °C, one year | -0.01 / +0.51 / +1.48 | 2 / 4 / 30 | 3 | 0.11 / 0.29 / 0.45 | -0.01 / +0.51 / +1.38 | 2 / 4 / 30 | 3 |
+| `life` | C, 0.2 LSB | 36 | ss -40 °C, t0 | +0.55 / +0.65 / +2.26 | 0 / 0 / 36 | 10 | 0.27 / 0.29 / 0.49 | +0.52 / +0.63 / +2.23 | 0 / 0 / 36 | 10 |
+| `life` | C, 0.2 LSB | 36 | ss -40 °C, one year | -0.01 / +0.31 / +1.03 | 3 / 25 / 8 | 0 | 0.08 / 0.23 / 0.37 | -0.00 / +0.30 / +1.02 | 3 / 24 / 9 | 0 |
+| `life` | C, 0.2 LSB | 36 | ff 85 °C, t0 | +1.02 / +1.42 / +3.90 | 0 / 0 / 36 | 28 | 0.38 / 0.43 / 0.58 | +1.04 / +1.28 / +3.74 | 0 / 0 / 36 | 26 |
+| `life` | C, 0.2 LSB | 36 | ff 85 °C, one year | +0.09 / +0.81 / +2.10 | 2 / 1 / 33 | 3 | 0.15 / 0.35 / 0.53 | +0.08 / +0.79 / +1.82 | 2 / 1 / 33 | 3 |
+| `life` | C, 0.3 LSB | 32 | tt 27 °C, t0 | +0.78 / +0.99 / +3.50 | 0 / 0 / 32 | 6 | 0.33 / 0.36 / 0.56 | +0.77 / +0.94 / +3.40 | 0 / 0 / 32 | 6 |
+| `life` | C, 0.3 LSB | 32 | tt 27 °C, one year | -0.01 / +0.57 / +0.77 | 5 / 0 / 27 | 0 | 0.11 / 0.30 / 0.33 | -0.01 / +0.55 / +0.78 | 5 / 0 / 27 | 0 |
+| `life` | C, 0.3 LSB | 32 | ss -40 °C, t0 | +0.54 / +0.66 / +2.55 | 0 / 0 / 32 | 6 | 0.27 / 0.29 / 0.51 | +0.54 / +0.67 / +2.52 | 0 / 0 / 32 | 6 |
+| `life` | C, 0.3 LSB | 32 | ss -40 °C, one year | +0.02 / +0.35 / +0.58 | 5 / 16 / 11 | 0 | 0.08 / 0.24 / 0.27 | +0.01 / +0.35 / +0.58 | 5 / 15 / 12 | 0 |
+| `life` | C, 0.3 LSB | 32 | ff 85 °C, t0 | +1.02 / +1.32 / +4.78 | 0 / 0 / 32 | 23 | 0.39 / 0.43 / 0.61 | +1.04 / +1.25 / +4.50 | 0 / 0 / 32 | 18 |
+| `life` | C, 0.3 LSB | 32 | ff 85 °C, one year | +0.01 / +0.85 / +1.25 | 2 / 3 / 27 | 1 | 0.15 / 0.37 / 0.39 | +0.03 / +0.79 / +1.23 | 2 / 3 / 27 | 1 |
+| `life` | G, 0.2 LSB | 30 | tt 27 °C, t0 | +0.73 / +1.77 / +2.95 | 0 / 0 / 30 | 21 | 0.31 / 0.45 / 0.54 | +0.71 / +1.74 / +2.89 | 0 / 0 / 30 | 21 |
+| `life` | G, 0.2 LSB | 30 | tt 27 °C, one year | +0.02 / +1.10 / +1.46 | 2 / 3 / 25 | 10 | 0.10 / 0.41 / 0.45 | +0.01 / +1.08 / +1.43 | 2 / 3 / 25 | 10 |
+| `life` | G, 0.2 LSB | 30 | ss -40 °C, t0 | +0.50 / +1.29 / +2.20 | 0 / 0 / 30 | 21 | 0.26 / 0.40 / 0.49 | +0.52 / +1.28 / +2.18 | 0 / 0 / 30 | 21 |
+| `life` | G, 0.2 LSB | 30 | ss -40 °C, one year | +0.04 / +0.87 / +1.00 | 3 / 9 / 18 | 0 | 0.08 / 0.35 / 0.38 | +0.04 / +0.85 / +0.98 | 3 / 9 / 18 | 0 |
+| `life` | G, 0.2 LSB | 30 | ff 85 °C, t0 | +1.01 / +2.39 / +3.83 | 0 / 0 / 30 | 28 | 0.36 / 0.50 / 0.58 | +0.99 / +2.28 / +3.68 | 0 / 0 / 30 | 25 |
+| `life` | G, 0.2 LSB | 30 | ff 85 °C, one year | +0.05 / +1.59 / +1.93 | 2 / 1 / 27 | 18 | 0.13 / 0.46 / 0.51 | +0.04 / +1.53 / +1.90 | 2 / 0 / 28 | 18 |
+| `life` | G, 0.3 LSB | 40 | tt 27 °C, t0 | +0.77 / +0.98 / +3.33 | 0 / 0 / 40 | 12 | 0.33 / 0.36 / 0.55 | +0.76 / +0.93 / +3.27 | 0 / 0 / 40 | 12 |
+| `life` | G, 0.3 LSB | 40 | tt 27 °C, one year | +0.01 / +0.51 / +0.72 | 2 / 6 / 32 | 0 | 0.11 / 0.29 / 0.33 | +0.01 / +0.50 / +0.73 | 2 / 6 / 32 | 0 |
+| `life` | G, 0.3 LSB | 40 | ss -40 °C, t0 | +0.55 / +0.66 / +2.52 | 0 / 0 / 40 | 12 | 0.27 / 0.29 / 0.50 | +0.52 / +0.64 / +2.48 | 0 / 0 / 40 | 12 |
+| `life` | G, 0.3 LSB | 40 | ss -40 °C, one year | +0.01 / +0.29 / +0.53 | 4 / 28 / 8 | 0 | 0.08 / 0.23 / 0.26 | +0.01 / +0.29 / +0.53 | 4 / 27 / 9 | 0 |
+| `life` | G, 0.3 LSB | 40 | ff 85 °C, t0 | +1.02 / +1.37 / +4.43 | 0 / 0 / 40 | 30 | 0.38 / 0.43 / 0.60 | +1.04 / +1.26 / +4.20 | 0 / 0 / 40 | 27 |
+| `life` | G, 0.3 LSB | 40 | ff 85 °C, one year | +0.09 / +0.80 / +1.15 | 2 / 2 / 36 | 0 | 0.15 / 0.35 / 0.39 | +0.08 / +0.77 / +1.15 | 2 / 1 / 37 | 0 |
+| `s5i` | C, 0.2 LSB | 37 | tt 27 °C, t0 | +0.77 / +1.82 / +3.00 | 0 / 0 / 37 | 21 | 0.33 / 0.46 / 0.54 | +0.76 / +1.80 / +2.94 | 0 / 0 / 37 | 21 |
+| `s5i` | C, 0.2 LSB | 37 | tt 27 °C, one year | -0.01 / +0.51 / +1.52 | 2 / 5 / 30 | 13 | 0.11 / 0.31 / 0.45 | -0.01 / +0.52 / +1.51 | 2 / 5 / 30 | 13 |
+| `s5i` | C, 0.2 LSB | 37 | ss -40 °C, t0 | +0.55 / +1.29 / +2.26 | 0 / 0 / 37 | 21 | 0.27 / 0.40 / 0.49 | +0.52 / +1.30 / +2.23 | 0 / 0 / 37 | 21 |
+| `s5i` | C, 0.2 LSB | 37 | ss -40 °C, one year | -0.01 / +0.34 / +1.04 | 3 / 18 / 16 | 0 | 0.08 / 0.24 / 0.38 | -0.00 / +0.34 / +1.05 | 3 / 17 / 17 | 0 |
+| `s5i` | C, 0.2 LSB | 37 | ff 85 °C, t0 | +1.02 / +2.43 / +3.90 | 0 / 0 / 37 | 29 | 0.38 / 0.50 / 0.58 | +1.04 / +2.38 / +3.74 | 0 / 0 / 37 | 29 |
+| `s5i` | C, 0.2 LSB | 37 | ff 85 °C, one year | +0.09 / +0.85 / +2.10 | 2 / 2 / 33 | 13 | 0.15 / 0.37 / 0.53 | +0.08 / +0.83 / +1.98 | 2 / 2 / 33 | 13 |
+| `s5i` | C, 0.3 LSB | 38 | tt 27 °C, t0 | +0.78 / +1.95 / +3.50 | 0 / 0 / 38 | 20 | 0.33 / 0.47 / 0.56 | +0.77 / +1.92 / +3.40 | 0 / 0 / 38 | 20 |
+| `s5i` | C, 0.3 LSB | 38 | tt 27 °C, one year | -0.01 / +0.57 / +1.60 | 5 / 3 / 30 | 9 | 0.11 / 0.30 / 0.46 | -0.01 / +0.56 / +1.56 | 5 / 4 / 29 | 9 |
+| `s5i` | C, 0.3 LSB | 38 | ss -40 °C, t0 | +0.54 / +1.41 / +2.55 | 0 / 0 / 38 | 20 | 0.27 / 0.41 / 0.51 | +0.54 / +1.40 / +2.52 | 0 / 0 / 38 | 20 |
+| `s5i` | C, 0.3 LSB | 38 | ss -40 °C, one year | +0.02 / +0.37 / +1.14 | 5 / 15 / 18 | 0 | 0.08 / 0.24 / 0.39 | +0.01 / +0.36 / +1.15 | 5 / 14 / 19 | 0 |
+| `s5i` | C, 0.3 LSB | 38 | ff 85 °C, t0 | +1.02 / +2.79 / +4.78 | 0 / 0 / 38 | 29 | 0.39 / 0.53 / 0.61 | +1.04 / +2.65 / +4.50 | 0 / 0 / 38 | 28 |
+| `s5i` | C, 0.3 LSB | 38 | ff 85 °C, one year | +0.01 / +0.87 / +2.17 | 2 / 3 / 33 | 10 | 0.15 / 0.36 / 0.53 | +0.03 / +0.83 / +2.10 | 2 / 3 / 33 | 10 |
+| `s5i` | G, 0.2 LSB | 32 | tt 27 °C, t0 | +0.73 / +1.77 / +3.67 | 0 / 0 / 32 | 23 | 0.31 / 0.46 / 0.57 | +0.71 / +1.74 / +3.51 | 0 / 0 / 32 | 23 |
+| `s5i` | G, 0.2 LSB | 32 | tt 27 °C, one year | +0.02 / +1.08 / +2.39 | 2 / 5 / 25 | 10 | 0.10 / 0.40 / 0.53 | +0.01 / +1.06 / +2.34 | 2 / 5 / 25 | 10 |
+| `s5i` | G, 0.2 LSB | 32 | ss -40 °C, t0 | +0.50 / +1.30 / +2.66 | 0 / 0 / 32 | 23 | 0.26 / 0.40 / 0.51 | +0.52 / +1.28 / +2.60 | 0 / 0 / 32 | 23 |
+| `s5i` | G, 0.2 LSB | 32 | ss -40 °C, one year | +0.04 / +0.88 / +1.70 | 5 / 9 / 18 | 9 | 0.08 / 0.35 / 0.47 | +0.04 / +0.85 / +1.70 | 5 / 9 / 18 | 9 |
+| `s5i` | G, 0.2 LSB | 32 | ff 85 °C, t0 | +1.01 / +2.40 / +5.04 | 0 / 0 / 32 | 30 | 0.36 / 0.51 / 0.62 | +0.99 / +2.29 / +4.64 | 0 / 0 / 32 | 27 |
+| `s5i` | G, 0.2 LSB | 32 | ff 85 °C, one year | +0.05 / +1.58 / +3.37 | 2 / 3 / 27 | 18 | 0.13 / 0.46 / 0.58 | +0.04 / +1.52 / +3.21 | 2 / 2 / 28 | 18 |
+| `s5i` | G, 0.3 LSB | 40 | tt 27 °C, t0 | +0.77 / +1.83 / +3.33 | 0 / 0 / 40 | 22 | 0.33 / 0.46 / 0.55 | +0.76 / +1.80 / +3.27 | 0 / 0 / 40 | 22 |
+| `s5i` | G, 0.3 LSB | 40 | tt 27 °C, one year | +0.01 / +0.55 / +1.52 | 2 / 5 / 33 | 10 | 0.11 / 0.29 / 0.46 | +0.01 / +0.53 / +1.51 | 2 / 5 / 33 | 10 |
+| `s5i` | G, 0.3 LSB | 40 | ss -40 °C, t0 | +0.55 / +1.32 / +2.52 | 0 / 0 / 40 | 22 | 0.27 / 0.40 / 0.50 | +0.52 / +1.32 / +2.48 | 0 / 0 / 40 | 22 |
+| `s5i` | G, 0.3 LSB | 40 | ss -40 °C, one year | +0.01 / +0.31 / +1.04 | 4 / 20 / 16 | 0 | 0.08 / 0.24 / 0.38 | +0.01 / +0.31 / +1.05 | 4 / 19 / 17 | 0 |
+| `s5i` | G, 0.3 LSB | 40 | ff 85 °C, t0 | +1.02 / +2.42 / +4.43 | 0 / 0 / 40 | 30 | 0.38 / 0.51 / 0.60 | +1.04 / +2.37 / +4.20 | 0 / 0 / 40 | 28 |
+| `s5i` | G, 0.3 LSB | 40 | ff 85 °C, one year | +0.09 / +0.84 / +2.16 | 2 / 1 / 37 | 10 | 0.15 / 0.35 / 0.53 | +0.08 / +0.79 / +1.98 | 2 / 0 / 38 | 10 |
+| `r10p` | C, 0.2 LSB | 4 | tt 27 °C, t0 | +0.92 / +1.52 / +2.09 | 0 / 0 / 4 | 2 | 0.34 / 0.42 / 0.49 | +0.91 / +1.41 / +1.87 | 0 / 0 / 4 | 2 |
+| `r10p` | C, 0.2 LSB | 4 | tt 27 °C, one year | +0.50 / +0.91 / +1.34 | 0 / 0 / 4 | 2 | 0.28 / 0.36 / 0.44 | +0.50 / +0.88 / +1.31 | 0 / 0 / 4 | 2 |
+| `r10p` | C, 0.2 LSB | 4 | ss -40 °C, t0 | +0.57 / +0.98 / +1.42 | 0 / 0 / 4 | 2 | 0.27 / 0.34 / 0.42 | +0.55 / +0.96 / +1.44 | 0 / 0 / 4 | 2 |
+| `r10p` | C, 0.2 LSB | 4 | ss -40 °C, one year | +0.27 / +0.60 / +0.98 | 0 / 2 / 2 | 0 | 0.22 / 0.30 / 0.37 | +0.28 / +0.59 / +0.94 | 0 / 2 / 2 | 0 |
+| `r10p` | C, 0.2 LSB | 4 | ff 85 °C, t0 | +2.02 / +2.64 / +3.31 | 0 / 0 / 4 | 4 | 0.45 / 0.51 / 0.56 | +1.95 / +2.22 / +2.49 | 0 / 0 / 4 | 4 |
+| `r10p` | C, 0.2 LSB | 4 | ff 85 °C, one year | +0.80 / +1.36 / +1.96 | 0 / 0 / 4 | 2 | 0.35 / 0.44 / 0.52 | +0.76 / +1.22 / +1.67 | 0 / 0 / 4 | 2 |
+
+- **M - U and the cost difference at the label points** (means; `decision.json` holds every pair and point with its intervals, per dataset and without digits). `each`: M - U -2.79 to +0.62 pp in `xt` and -2.68 to +0.54 pp in `xt_nu`, both ends at ff 85 °C, t0; in `is` -0.15 to +0.14 pp. `life`: -2.79 to +1.20 pp (`xt`), `is` -0.20 to +0.15 pp. `s5i`: -2.79 to +2.56 pp (`xt`), `is` -0.22 to +0.14 pp. Largest mean cost difference of a pair over the label points and both readings: -0.12 / +0.32 / +0.60 pp (`each`; min / median / max), -0.10 / +0.35 / +1.25 (`life`), -0.10 / +1.82 / +2.56 (`s5i`).
+- **Over the distinct pairs and without digits.** The pairs of a scenario and target are distinct, so those counts are the ones above. Without digits `each` reads 9 / 12 / 31 in Q1r and 25 / 21 / 6 in Q2r (different / open / equal; above / open / at most): 7 pairs that are open in Q2r with digits are above without.
+- **Relation with the weight ratio** (rank correlation of the mean cost difference at s = 1 in `xt` with the ratio of the weights at that condition and drift end, over the 112 distinct pairs of all sources):
+
+| condition, time | distinct pairs | cost difference min / median / max (pp) | ratio of the records, range | rho (records) | rho (this model, linear read) | rho (this model, read law of the pair) |
+|---|---|---|---|---|---|---|
+| tt 27 °C, t0 | 112 | -2.18 / +0.17 / +1.76 | 0.813-1.186 | +0.836 | +0.838 | +0.842 |
+| tt 27 °C, one year | 112 | -0.78 / +0.27 / +1.41 | 0.862-1.795 | +0.578 | +0.577 | +0.707 |
+| ss -40 °C, t0 | 112 | -1.65 / +0.11 / +1.26 | 0.774-1.206 | +0.869 | +0.879 | +0.867 |
+| ss -40 °C, one year | 112 | -0.69 / +0.11 / +0.98 | 0.842-2.001 | +0.613 | +0.610 | +0.739 |
+| ff 85 °C, t0 | 112 | -2.81 / +0.36 / +2.56 | 0.838-1.311 | +0.765 | +0.801 | +0.789 |
+| ff 85 °C, one year | 112 | -1.09 / +0.38 / +2.09 | 0.830-1.752 | +0.631 | +0.630 | +0.727 |
+
+  Every p value is below 3e-11. The ratio orders the cost differences well at t0 (rho +0.77 to +0.87) and less well after one year (+0.58 to +0.63 with the linear weights, +0.71 to +0.74 with the read law of the pair).
+- **Reading.** With the leakage in the sensing, under the sensing premise and for the schematic cells:
+  - The leakage condition of S5p (nominal post-layout weight within 5 % of the baseline's) is not sufficient for equal forest accuracy at the threshold of 0.25 pp: 18 of the 52 pairs of the form `each` pay more than that for the leakage than their baselines at ff 85 °C right after programming (+0.33 to +0.60 pp), one of them also at tt 27 °C. In the other pairs with U and M at the same node the difference has the same sign and is not resolved.
+  - At ±0.5 pp, the margin of S5j and S5q, 34 of the 52 pairs are equal at all six points, 10 are open, one is different with M worse (+0.62 pp) and 7 are different with M better (-1.6 to -2.8 pp at t0). After one year all 52 are equal and none is above.
+  - The condition is not without effect: above a ratio of 1.05, 81 of 87 pairs fail by the leakage, and the largest mean cost difference of a pair has a median of +0.60 pp (`life`) and +1.86 pp (`s5i`) against +0.32 pp in `each`.
+  - The cost of the leakage itself is of first order for every cell of this plan, baselines and co-design cells alike: 0.5 to 5.0 pp at t0 and a median of 0.35 to 0.85 pp after one year. Wherever the area result of S5p is given, it is given with this cost (Criteria); the equal accuracy shown by S5q holds without the leakage.
+  - Not shown by this step: where between 1.00 and 1.05 a limit would have to lie (pairs fail at 1.009 where the cells weigh 0.81, and are open at 1.004), what the post-layout cells do (the forests use the schematic instances), and how much of the cost a sense time other than that of the reference row would remove (the scaled thresholds move the cost difference of the failing points by -0.07 to +0.22 pp).

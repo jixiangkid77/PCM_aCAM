@@ -121,6 +121,7 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S5o | forest accuracy of the cells chosen in S5n (S5j Part A, unchanged code, on the 221 final conditions of S5n: t0 and one year, uniform drift and the AIHWKit statistics at s = 0.25 and 1): per scenario and target, whether any slot shows baseline and co-design different at ±0.5 pp or any condition adds more than 0.25 pp to the loss of the ideal cell, which the S5n statements depend on; two S5j jobs repeated to show that the environment reproduces S5j | `S5o_relaxed_accuracy.py` | `S5o_20261215_2159` (smoke: `S5o_20261215_2157_smoke`) |
 | S5p | the final rule of S5i at 0.2 and 0.3 LSB with two more conditions on the co-design searches: the post-layout leakage weight of the co-design cell within 5 % of its baseline's (form `each`: at every condition and drift end, as S5a Q5a; form `life`: per condition, the larger drift end of each cell, as a second selection) and a footprint below the baseline's; a nominal leakage model screens the rows before the post-layout evaluation; whether the co-design keeps its area advantage at equal leakage, against the cheapest baseline of the array cases and against a baseline at the same node | `S5p_leakage.py`, `S5p_leak_model.py` | `S5p_each_20261216_1142`, `S5p_life_20261216_1441` (smoke: `S5p_each_20261216_1027_smoke`) |
 | S5q | forest accuracy of the cells chosen in S5p under ideal sensing (S5j Part A, unchanged code, on the final conditions of both forms: 144 of `each`, 164 of `life`, 139 in both; t0 and one year, uniform drift and the AIHWKit statistics at s = 0.25 and 1): per form, scenario and target, whether any slot shows baseline and co-design different at ±0.5 pp or any condition adds more than 0.25 pp to the loss of the ideal cell, which the area statements of S5p depend on; the 50 and 56 conditions that S5j never evaluated are read apart; every condition that S5j also ran is compared with its stored job; the `life` run copies the jobs it shares with the `each` run | `S5q_accuracy.py` | `S5q_each_20261217_0136`, `S5q_life_20261217_0556` (smoke: `S5q_each_20261217_0133_smoke`, `S5q_life_20261217_0136_smoke`) |
+| S5r | forest accuracy with the match-line leakage in the sensing (the E4 sum rule on the S5j evaluation; the divider node of a matched bound solved for the linear and the nonlinear read; read-point instruments at the three conditions of the leakage condition; a second reading with the analog upper bounds off) for the chosen pairs of S5p (`each`, `life`), of the final S5i run and of the cell rejected in R10p: per source, scenario and target, whether any pair shows baseline and co-design different at ±0.5 pp or the co-design paying over 0.25 pp more for the leakage than its baseline, at tt 27 °C, ss -40 °C and ff 85 °C, t0 and one year; the cost of the leakage itself; full-row transients against the sum rule | `S5r_row_leakage.py`, `S5r_instrument.py` | `S5r_20261217_0952` (smoke: `S5r_20261217_0901_smoke`; pools and instruments built ahead: `S5r_pools_20261217`) |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -353,6 +354,10 @@ python3 experiments/S5q_independent/s5q_independent_check.py --run results/S5q_e
 python3 experiments/S5q_independent/s5q_independent_check.py --run results/S5q_each_<stamp> --names <names printed by the check> --all-units --out results/S5q_each_<stamp>/independent_check_extended.json   # extended R3q, about 30 min
 python3 experiments/S5q_accuracy.py init --form life --reuse results/S5q_each_<stamp>   # prints results/S5q_life_<stamp>; copies the jobs it shares with the each run; then run, decide and the checks as above
 python3 experiments/S5q_independent/s5q_independent_check.py --run results/S5q_life_<stamp> --names <computed jobs, printed by the check> --out results/S5q_life_<stamp>/independent_check_computed.json   # R3q on every job of the life run that is not a copy
+python3 experiments/S5r_row_leakage.py init [--smoke]            # prints results/S5r_<stamp>; R0r
+python3 experiments/S5r_row_leakage.py run --run results/S5r_<stamp> --budget-min 70   # one segment; repeat until complete (missing pools and instruments, rebuilds, row checks, 501 jobs; two workers; 21.5 h in all with 159 pools and 99 instruments to build)
+python3 experiments/S5r_row_leakage.py decide --run results/S5r_<stamp>
+python3 experiments/S5r_independent/s5r_independent_check.py --run results/S5r_<stamp>   # R3r and R5r (amendment 1), about 7 min
 ```
 
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.
@@ -362,6 +367,8 @@ In `results/S5n_20261213_1926` the file `sel/edl.json` (147 MB, above the file-s
 ```bash
 python3 -c "import gzip, shutil; shutil.copyfileobj(gzip.open('results/S5n_20261213_1926/sel/edl.json.gz'), open('results/S5n_20261213_1926/sel/edl.json', 'wb'))"
 ```
+
+The 138 read-point instruments of S5r (1.6 GB; `results/S5r_pools_20261217/instruments` and `results/S5r_20261217_0952/instruments`) are not in the repository. `decide` and the independent check of S5r read them, and the job records name each file with its hash.
 
 `S4s_posthoc_checks.py` and `S4s_posthoc_pins_cuts.py` read only the `cells/` folder of a run and write `posthoc_checks/` or `posthoc_pins_cuts/` into it; they stop if that folder exists, hence the copies. S4s runs on Linux (magic and netgen).
 
