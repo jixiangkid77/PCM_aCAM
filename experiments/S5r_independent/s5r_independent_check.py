@@ -23,6 +23,11 @@ the sum, the threshold, the threshold arms, the matching and the vote are my own
 --jobs N: at most N jobs from the pools (classes first); --units N: at most N units per job; --names: exactly the
 named jobs. Writes <run>/independent_check.json (or FILE) and prints a summary; exit code 0 only if R3r and R5r pass.
 One process, no circuit simulation, nothing else is written. A part that cannot be evaluated counts as a mismatch.
+
+Amendment 1 (2026-12-18, experiments/S5r_amendment_1.json), made after the main run: two comparisons of R5r were
+corrected (the count of the seeded row-check jobs of a class next to a job that is always checked; the order of the
+two per-pair lists of an entry per scenario and target). No recomputation was changed. These lines were written with
+knowledge of S5r_row_leakage.py; everything else in this file is as frozen.
 """
 
 from __future__ import annotations
@@ -954,6 +959,17 @@ def pair_key(r: dict) -> str:
     return " ".join(str(r.get(k)) for k in ("scenario", "group", "U_node", "M_node"))
 
 
+def by_pair(e: dict) -> dict:
+    """Amendment 1: the two lists of an entry per scenario and target that hold one item per pair ([group, U node,
+    M node, value]) are compared in the order of the pair identity. The protocol fixes no order of the pairs of a
+    source; in R5r mine is that of the source records, which is not that of plan.json for every source."""
+    out = dict(e)
+    for key in ("dataset_flags", "failing"):
+        if isinstance(out.get(key), list):
+            out[key] = sorted(out[key], key=lambda v: json.dumps(v[:3] if isinstance(v, list) else v))
+    return out
+
+
 def stored_consistency(t: Tally, q: str, where: str, s: dict, S: Stats) -> None:
     """The stored combined outcomes and causes of a pair against its own stored readings (no counts involved)."""
     for c, cc in s.get("conditions", {}).items():
@@ -1038,7 +1054,8 @@ def part2(t: Tally, notes: list, cfg: dict, smoke: bool, plan: dict, results: di
         t.exact(f"{what}: per scenario and target", f"sources/{f}/per_scenario_target (keys)", sorted(pst_o),
                 sorted(pst_s))
         for k in set(pst_o) & set(pst_s):
-            t.tree(f"{what}: per scenario and target", f"sources/{f}/per_scenario_target/{k}", pst_o[k], pst_s[k])
+            t.tree(f"{what}: per scenario and target", f"sources/{f}/per_scenario_target/{k}", by_pair(pst_o[k]),
+                   by_pair(pst_s[k]))
     rel = guarded(t, f"{what}: relation", lambda: S.relation(all_pairs), {})
     t.tree(f"{what}: relation with the weight ratio", "relation_with_weight_ratio", rel or {},
            dec.get("relation_with_weight_ratio", {}))
@@ -1614,7 +1631,8 @@ def r5r(t: Tally, notes: list, run: Path, plan: dict, cfg: dict, info: dict, smo
         classes.setdefault((j["condition"], "linear" if j["read"] is None else "nonlinear", j["ks"][0]), []).append(jn)
     rc_jobs = {e["job"]: e for e in plan.get("row_check", [])}
     for cls, members in sorted(classes.items()):
-        n = sum(1 for m in members if m in rc_jobs and rc_jobs[m].get("why") != "always")
+        # amendment 1: plan.json marks a job that is always checked "always (<source>)"; it is not a seeded choice
+        n = sum(1 for m in members if m in rc_jobs and not str(rc_jobs[m].get("why", "")).startswith("always"))
         t.exact(q, f"row_check: jobs of class {'|'.join(cls)}", min(per_cls, len(members)), n)
     al = cfg["row_check"]["always"]
     want = [jn for p in src.get(al["source"], []) for jn in [f"{al['condition']}__{p['cells'][al['family']]}"]]
