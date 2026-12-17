@@ -117,3 +117,12 @@ Outcomes from the 95 % interval, as in S5j. A pair is read at six label points: 
 - This step does not select cells.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit 0505985 (protocol, plan, code and the independent check); no amendment.
+- Smoke of the frozen code, `results/S5r_20261217_0901_smoke` (2026-12-17, 09:01-09:47 JST): 7 pairs (5 distinct), 10 cells, 30 jobs with 8 units, 8 hardware with their 40 pools and 24 instruments (all built ahead), 12 row-check jobs, one pool and one instrument built again.
+  - Two segments. A restart of the machine at 09:37 ended the first, in which the two rebuilds and 9 of the 12 row checks had finished; no partial file was left. The second, started at 09:38, ran the other 3 row checks and the 30 jobs.
+  - R0r, R1r (40 pools, 24 instruments), R2r (960 values), R6r (both rebuilt files equal the stored ones array for array) and R7r (60 values, from -9e-5 to +0.0024 of the stored weight) pass. R4r passes in all twelve classes: 12 to 16 plain cases per class, all 172 within 0.05 in ln (medians +0.002 to +0.008, largest 0.028); 8 to 12 upper cases per class, all 116 inside the bracket; SPICE and the rule put 281 of the 288 cases on the same side of the threshold.
+  - R3r passes (32965 values) and R5r passes (13023 values); none differs.
+  - Its 30 job files, 12 row-check files, `plan.json` and `decision.json` equal those of the last dev smoke in every field but the run times, the run name and the dates.
+  - The verdicts are not read.

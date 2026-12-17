@@ -1,0 +1,4544 @@
+{
+ "sources": {
+  "each": [
+   {
+    "scenario": "C",
+    "group": "W14|nonlinear|0.3",
+    "U_node": "supply",
+    "M_node": "supply",
+    "U": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+    "M": "M|supply|0.15|16|INV_Sn8|0.84|1",
+    "r_cell": 0.7968980510909232,
+    "col": "e14_nl",
+    "read": [
+     1.0,
+     0.0
+    ],
+    "cells": {
+     "U": "U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+     "M": "M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl"
+    },
+    "record_weights": {
+     "U": {
+      "tt27": [
+       0.7949381463520131,
+       0.634653283576686
+      ],
+      "ss27_m40_v162": [
+       0.7664908597812541,
+       0.5880970147068044
+      ],
+      "ff27_85_v198": [
+       0.8179828467380073,
+       0.6724030489610093
+      ]
+     },
+     "M": {
+      "tt27": [
+       0.7979558904784155,
+       0.6396905707395342
+      ],
+      "ss27_m40_v162": [
+       0.7707132515341738,
+       0.5945293341835202
+      ],
+      "ff27_85_v198": [
+       0.82157286370791,
+       0.6792102126444332
+      ]
+     }
+    }
+   },
+   {
+    "scenario": "C",
+    "group": "W15|v0.6_b+0.5|0.2",
+    "U_node": "dac_remap",
+    "M_node": "dac_remap",
+    "U": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "M": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+    "r_cell": 0.671818005603623,
+    "col": "e15|v0.6_b+0.5",
+    "read": [
+     0.6,
+     0.5
+    ],
+    "cells": {
+     "U": "U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+     "M": "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5"
+    },
+    "record_weights": {
+     "U": {
+      "tt27": [
+       0.6325723125683381,
+       0.6325577374767573
+      ],
+      "ss27_m40_v162": [
+       0.5863705612547057,
+       0.5872645693655589
+      ],
+      "ff27_85_v198": [
+       0.6718457904080035,
+       0.6705362830106373
+      ]
+     },
+     "M": {
+      "tt27": [
+       0.642742315596092,
+       0.6388377098317126
+      ],
+      "ss27_m40_v162": [
+       0.5938278539293437,
+       0.5933825560972672
+      ],
+      "ff27_85_v198": [
+       0.6968785590799367,
+       0.6803817528664228
+      ]
+     }
+    }
+   }
+  ],
+  "life": [
+   {
+    "scenario": "C",
+    "group": "W14|nonlinear|0.3",
+    "U_node": "supply",
+    "M_node": "supply",
+    "U": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+    "M": "M|supply|0.15|16|INV_Sn8|0.84|1",
+    "r_cell": 0.7968980510909232,
+    "col": "e14_nl",
+    "read": [
+     1.0,
+     0.0
+    ],
+    "cells": {
+     "U": "U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+     "M": "M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl"
+    },
+    "record_weights": {
+     "U": {
+      "tt27": [
+       0.7949381463520131,
+       0.634653283576686
+      ],
+      "ss27_m40_v162": [
+       0.7664908597812541,
+       0.5880970147068044
+      ],
+      "ff27_85_v198": [
+       0.8179828467380073,
+       0.6724030489610093
+      ]
+     },
+     "M": {
+      "tt27": [
+       0.7979558904784155,
+       0.6396905707395342
+      ],
+      "ss27_m40_v162": [
+       0.7707132515341738,
+       0.5945293341835202
+      ],
+      "ff27_85_v198": [
+       0.82157286370791,
+       0.6792102126444332
+      ]
+     }
+    }
+   },
+   {
+    "scenario": "C",
+    "group": "W15|linear|0.2",
+    "U_node": "supply",
+    "M_node": "dac_remap",
+    "U": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+    "M": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+    "r_cell": 0.712391455831904,
+    "col": "e15",
+    "read": null,
+    "cells": {
+     "U": "U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15",
+     "M": "M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15"
+    },
+    "record_weights": {
+     "U": {
+      "tt27": [
+       0.6376666770816494,
+       0.41676350972929815
+      ],
+      "ss27_m40_v162": [
+       0.5905911023745873,
+       0.3523516108775495
+      ],
+      "ff27_85_v198": [
+       0.6765256046809003,
+       0.4743257037286383
+      ]
+     },
+     "M": {
+      "tt27": [
+       0.642461146581539,
+       0.640495968992152
+      ],
+      "ss27_m40_v162": [
+       0.5882087676789001,
+       0.5883431513604224
+      ],
+      "ff27_85_v198": [
+       0.6905666583603649,
+       0.6787462666356724
+      ]
+     }
+    }
+   }
+  ],
+  "s5i": [
+   {
+    "scenario": "C",
+    "group": "W14|nonlinear|0.3",
+    "U_node": "supply",
+    "M_node": "supply",
+    "U": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+    "M": "M|supply|0.15|16|INV_Sn8|0.84|1",
+    "r_cell": 0.7968980510909232,
+    "col": "e14_nl",
+    "read": [
+     1.0,
+     0.0
+    ],
+    "cells": {
+     "U": "U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+     "M": "M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl"
+    },
+    "record_weights": {
+     "U": {
+      "tt27": [
+       0.7949381463520131,
+       0.634653283576686
+      ],
+      "ss27_m40_v162": [
+       0.7664908597812541,
+       0.5880970147068044
+      ],
+      "ff27_85_v198": [
+       0.8179828467380073,
+       0.6724030489610093
+      ]
+     },
+     "M": {
+      "tt27": [
+       0.7979558904784155,
+       0.6396905707395342
+      ],
+      "ss27_m40_v162": [
+       0.7707132515341738,
+       0.5945293341835202
+      ],
+      "ff27_85_v198": [
+       0.82157286370791,
+       0.6792102126444332
+      ]
+     }
+    }
+   }
+  ],
+  "r10p": [
+   {
+    "scenario": "C",
+    "group": "W14|linear|0.2",
+    "U_node": "dac_remap",
+    "M_node": "dac_remap",
+    "U": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+    "M": "M|dac_remap|0.3|8|INV_Sn8|0.84|4",
+    "r_cell": null,
+    "col": "e14",
+    "read": null,
+    "cells": {
+     "U": "U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14",
+     "M": "M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14"
+    },
+    "record_weights": {
+     "U": {
+      "tt27": [
+       0.7407755517335902,
+       0.7414187464069555
+      ],
+      "ss27_m40_v162": [
+       0.7004357151637192,
+       0.701022592270903
+      ],
+      "ff27_85_v198": [
+       0.8364213311872112,
+       0.8372605556934556
+      ]
+     },
+     "M": {
+      "tt27": [
+       0.6632451272670514,
+       0.638942759015176
+      ],
+      "ss27_m40_v162": [
+       0.594124842102471,
+       0.5904762408876024
+      ],
+      "ff27_85_v198": [
+       1.0023311861845028,
+       0.6948012041236432
+      ]
+     }
+    }
+   },
+   {
+    "scenario": "C",
+    "group": "W14|nonlinear|0.2",
+    "U_node": "dac_remap",
+    "M_node": "dac_remap",
+    "U": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+    "M": "M|dac_remap|0.3|8|INV_Sn8|0.84|4",
+    "r_cell": null,
+    "col": "e14_nl",
+    "read": [
+     1.0,
+     0.0
+    ],
+    "cells": {
+     "U": "U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl",
+     "M": "M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl"
+    },
+    "record_weights": {
+     "U": {
+      "tt27": [
+       0.7407755517335902,
+       0.7414187464069555
+      ],
+      "ss27_m40_v162": [
+       0.7004357151637192,
+       0.701022592270903
+      ],
+      "ff27_85_v198": [
+       0.8364213311872112,
+       0.8372605556934556
+      ]
+     },
+     "M": {
+      "tt27": [
+       0.6632451272670514,
+       0.638942759015176
+      ],
+      "ss27_m40_v162": [
+       0.594124842102471,
+       0.5904762408876024
+      ],
+      "ff27_85_v198": [
+       1.0023311861845028,
+       0.6948012041236432
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "cells": {
+  "U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl": {
+   "ks": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ]
+  },
+  "M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl": {
+   "ks": "M|supply|0.15|16|INV_Sn8|0.84|1",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ]
+  },
+  "U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5": {
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ]
+  },
+  "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5": {
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ]
+  },
+  "U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15": {
+   "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+   "col": "e15",
+   "read": null
+  },
+  "M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15": {
+   "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+   "col": "e15",
+   "read": null
+  },
+  "U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14": {
+   "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+   "col": "e14",
+   "read": null
+  },
+  "M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14": {
+   "ks": "M|dac_remap|0.3|8|INV_Sn8|0.84|4",
+   "col": "e14",
+   "read": null
+  },
+  "U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl": {
+   "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ]
+  },
+  "M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl": {
+   "ks": "M|dac_remap|0.3|8|INV_Sn8|0.84|4",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ]
+  }
+ },
+ "jobs": [
+  {
+   "name": "tt27__M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15",
+   "cell": "M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15",
+   "condition": "tt27",
+   "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    2.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "node": "dac_remap",
+   "col": "e15",
+   "read": null,
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k2_INV_Sn2_0.84x2@tt27",
+   "instrument": "k2_INV_Sn2_0.84x2@tt27",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/tt27__M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15.json"
+  },
+  {
+   "name": "ss27_m40_v162__M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15",
+   "cell": "M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15",
+   "condition": "ss27_m40_v162",
+   "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    2.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "node": "dac_remap",
+   "col": "e15",
+   "read": null,
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k2_INV_Sn2_0.84x2@ss27_v162",
+   "instrument": "k2_INV_Sn2_0.84x2@ssm40_v162",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ss27_m40_v162__M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15.json"
+  },
+  {
+   "name": "ff27_85_v198__M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15",
+   "cell": "M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15",
+   "condition": "ff27_85_v198",
+   "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    2.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "node": "dac_remap",
+   "col": "e15",
+   "read": null,
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k2_INV_Sn2_0.84x2@ff27_v198",
+   "instrument": "k2_INV_Sn2_0.84x2@ff85_v198",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ff27_85_v198__M_dac_remap_0.3_2_INV_Sn2_0.84_2__e15.json"
+  },
+  {
+   "name": "tt27__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "cell": "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "condition": "tt27",
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k8_INV_Sn2_0.84x2@tt27",
+   "instrument": "k8_INV_Sn2_0.84x2@tt27",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/tt27__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "ss27_m40_v162__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "cell": "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "condition": "ss27_m40_v162",
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k8_INV_Sn2_0.84x2@ss27_v162",
+   "instrument": "k8_INV_Sn2_0.84x2@ssm40_v162",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ss27_m40_v162__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "ff27_85_v198__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "cell": "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "condition": "ff27_85_v198",
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k8_INV_Sn2_0.84x2@ff27_v198",
+   "instrument": "k8_INV_Sn2_0.84x2@ff85_v198",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ff27_85_v198__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "tt27__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14",
+   "cell": "M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14",
+   "condition": "tt27",
+   "ks": "M|dac_remap|0.3|8|INV_Sn8|0.84|4",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "node": "dac_remap",
+   "col": "e14",
+   "read": null,
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k8_INV_Sn8_0.84x4@tt27",
+   "instrument": "k8_INV_Sn8_0.84x4@tt27",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/tt27__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14.json"
+  },
+  {
+   "name": "ss27_m40_v162__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14",
+   "cell": "M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14",
+   "condition": "ss27_m40_v162",
+   "ks": "M|dac_remap|0.3|8|INV_Sn8|0.84|4",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "node": "dac_remap",
+   "col": "e14",
+   "read": null,
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k8_INV_Sn8_0.84x4@ss27_v162",
+   "instrument": "k8_INV_Sn8_0.84x4@ssm40_v162",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ss27_m40_v162__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14.json"
+  },
+  {
+   "name": "ff27_85_v198__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14",
+   "cell": "M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14",
+   "condition": "ff27_85_v198",
+   "ks": "M|dac_remap|0.3|8|INV_Sn8|0.84|4",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "node": "dac_remap",
+   "col": "e14",
+   "read": null,
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k8_INV_Sn8_0.84x4@ff27_v198",
+   "instrument": "k8_INV_Sn8_0.84x4@ff85_v198",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ff27_85_v198__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14.json"
+  },
+  {
+   "name": "tt27__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl",
+   "cell": "M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl",
+   "condition": "tt27",
+   "ks": "M|dac_remap|0.3|8|INV_Sn8|0.84|4",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "node": "dac_remap",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k8_INV_Sn8_0.84x4@tt27",
+   "instrument": "k8_INV_Sn8_0.84x4@tt27",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/tt27__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl.json"
+  },
+  {
+   "name": "ss27_m40_v162__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl",
+   "cell": "M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl",
+   "condition": "ss27_m40_v162",
+   "ks": "M|dac_remap|0.3|8|INV_Sn8|0.84|4",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "node": "dac_remap",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k8_INV_Sn8_0.84x4@ss27_v162",
+   "instrument": "k8_INV_Sn8_0.84x4@ssm40_v162",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ss27_m40_v162__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl.json"
+  },
+  {
+   "name": "ff27_85_v198__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl",
+   "cell": "M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl",
+   "condition": "ff27_85_v198",
+   "ks": "M|dac_remap|0.3|8|INV_Sn8|0.84|4",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "node": "dac_remap",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k8_INV_Sn8_0.84x4@ff27_v198",
+   "instrument": "k8_INV_Sn8_0.84x4@ff85_v198",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ff27_85_v198__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl.json"
+  },
+  {
+   "name": "tt27__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "cell": "M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "condition": "tt27",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.84|1",
+   "key": [
+    "M",
+    "supply",
+    0.15,
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k16_INV_Sn8_0.84x1@tt27",
+   "instrument": "k16_INV_Sn8_0.84x1@tt27",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/tt27__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl.json"
+  },
+  {
+   "name": "ss27_m40_v162__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "cell": "M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "condition": "ss27_m40_v162",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.84|1",
+   "key": [
+    "M",
+    "supply",
+    0.15,
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k16_INV_Sn8_0.84x1@ss27_v162",
+   "instrument": "k16_INV_Sn8_0.84x1@ssm40_v162",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ss27_m40_v162__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl.json"
+  },
+  {
+   "name": "ff27_85_v198__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "cell": "M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "condition": "ff27_85_v198",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.84|1",
+   "key": [
+    "M",
+    "supply",
+    0.15,
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k16_INV_Sn8_0.84x1@ff27_v198",
+   "instrument": "k16_INV_Sn8_0.84x1@ff85_v198",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ff27_85_v198__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl.json"
+  },
+  {
+   "name": "tt27__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14",
+   "cell": "U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14",
+   "condition": "tt27",
+   "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+   "key": [
+    "U",
+    "dac_remap",
+    0.2,
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "node": "dac_remap",
+   "col": "e14",
+   "read": null,
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k40_INV_S_2.6563x0.9487@tt27",
+   "instrument": "k40_INV_S_2.6563x0.9487@tt27",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/tt27__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14.json"
+  },
+  {
+   "name": "ss27_m40_v162__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14",
+   "cell": "U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14",
+   "condition": "ss27_m40_v162",
+   "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+   "key": [
+    "U",
+    "dac_remap",
+    0.2,
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "node": "dac_remap",
+   "col": "e14",
+   "read": null,
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k40_INV_S_2.6563x0.9487@ss27_v162",
+   "instrument": "k40_INV_S_2.6563x0.9487@ssm40_v162",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ss27_m40_v162__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14.json"
+  },
+  {
+   "name": "ff27_85_v198__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14",
+   "cell": "U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14",
+   "condition": "ff27_85_v198",
+   "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+   "key": [
+    "U",
+    "dac_remap",
+    0.2,
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "node": "dac_remap",
+   "col": "e14",
+   "read": null,
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k40_INV_S_2.6563x0.9487@ff27_v198",
+   "instrument": "k40_INV_S_2.6563x0.9487@ff85_v198",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ff27_85_v198__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14.json"
+  },
+  {
+   "name": "tt27__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl",
+   "cell": "U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl",
+   "condition": "tt27",
+   "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+   "key": [
+    "U",
+    "dac_remap",
+    0.2,
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "node": "dac_remap",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k40_INV_S_2.6563x0.9487@tt27",
+   "instrument": "k40_INV_S_2.6563x0.9487@tt27",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/tt27__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl.json"
+  },
+  {
+   "name": "ss27_m40_v162__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl",
+   "cell": "U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl",
+   "condition": "ss27_m40_v162",
+   "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+   "key": [
+    "U",
+    "dac_remap",
+    0.2,
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "node": "dac_remap",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k40_INV_S_2.6563x0.9487@ss27_v162",
+   "instrument": "k40_INV_S_2.6563x0.9487@ssm40_v162",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ss27_m40_v162__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl.json"
+  },
+  {
+   "name": "ff27_85_v198__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl",
+   "cell": "U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl",
+   "condition": "ff27_85_v198",
+   "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487",
+   "key": [
+    "U",
+    "dac_remap",
+    0.2,
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "node": "dac_remap",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k40_INV_S_2.6563x0.9487@ff27_v198",
+   "instrument": "k40_INV_S_2.6563x0.9487@ff85_v198",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ff27_85_v198__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl.json"
+  },
+  {
+   "name": "tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "cell": "U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "condition": "tt27",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "key": [
+    "U",
+    "dac_remap",
+    0.3,
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k48_INV_Sn2_2.9098x1.0392@tt27",
+   "instrument": "k48_INV_Sn2_2.9098x1.0392@tt27",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "ss27_m40_v162__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "cell": "U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "condition": "ss27_m40_v162",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "key": [
+    "U",
+    "dac_remap",
+    0.3,
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k48_INV_Sn2_2.9098x1.0392@ss27_v162",
+   "instrument": "k48_INV_Sn2_2.9098x1.0392@ssm40_v162",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ss27_m40_v162__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "cell": "U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "condition": "ff27_85_v198",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "key": [
+    "U",
+    "dac_remap",
+    0.3,
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k48_INV_Sn2_2.9098x1.0392@ff27_v198",
+   "instrument": "k48_INV_Sn2_2.9098x1.0392@ff85_v198",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "tt27__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "cell": "U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "condition": "tt27",
+   "ks": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+   "key": [
+    "U",
+    "supply",
+    0.15,
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k28_INV_Sn8_2.2224x0.7937@tt27",
+   "instrument": "k28_INV_Sn8_2.2224x0.7937@tt27",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/tt27__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl.json"
+  },
+  {
+   "name": "ss27_m40_v162__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "cell": "U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "condition": "ss27_m40_v162",
+   "ks": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+   "key": [
+    "U",
+    "supply",
+    0.15,
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k28_INV_Sn8_2.2224x0.7937@ss27_v162",
+   "instrument": "k28_INV_Sn8_2.2224x0.7937@ssm40_v162",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ss27_m40_v162__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl.json"
+  },
+  {
+   "name": "ff27_85_v198__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "cell": "U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "condition": "ff27_85_v198",
+   "ks": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+   "key": [
+    "U",
+    "supply",
+    0.15,
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k28_INV_Sn8_2.2224x0.7937@ff27_v198",
+   "instrument": "k28_INV_Sn8_2.2224x0.7937@ff85_v198",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ff27_85_v198__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl.json"
+  },
+  {
+   "name": "tt27__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15",
+   "cell": "U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15",
+   "condition": "tt27",
+   "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+   "key": [
+    "U",
+    "supply",
+    0.3,
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "node": "supply",
+   "col": "e15",
+   "read": null,
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k24_INV_Sn8_2.0576x0.7348@tt27",
+   "instrument": "k24_INV_Sn8_2.0576x0.7348@tt27",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/tt27__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15.json"
+  },
+  {
+   "name": "ss27_m40_v162__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15",
+   "cell": "U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15",
+   "condition": "ss27_m40_v162",
+   "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+   "key": [
+    "U",
+    "supply",
+    0.3,
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "node": "supply",
+   "col": "e15",
+   "read": null,
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k24_INV_Sn8_2.0576x0.7348@ss27_v162",
+   "instrument": "k24_INV_Sn8_2.0576x0.7348@ssm40_v162",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ss27_m40_v162__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15.json"
+  },
+  {
+   "name": "ff27_85_v198__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15",
+   "cell": "U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15",
+   "condition": "ff27_85_v198",
+   "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+   "key": [
+    "U",
+    "supply",
+    0.3,
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "node": "supply",
+   "col": "e15",
+   "read": null,
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k24_INV_Sn8_2.0576x0.7348@ff27_v198",
+   "instrument": "k24_INV_Sn8_2.0576x0.7348@ff85_v198",
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ]
+   ],
+   "r2r_units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ]
+   ],
+   "replicas": 1024,
+   "grid": {
+    "times": [
+     "t0",
+     "1y"
+    ],
+    "noise": [
+     "unif",
+     "1"
+    ]
+   },
+   "threshold_arms": {
+    "xt_lo": 0.95,
+    "xt_hi": 1.05
+   },
+   "out": "results/S5r_20261217_0901_smoke/jobs/ff27_85_v198__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15.json"
+  }
+ ],
+ "pools": {
+  "k16_INV_Sn8_0.84x1@tt27": {
+   "hw": [
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/pools/k16_INV_Sn8_0.84x1@tt27.npz",
+   "sha256": "542301e424304c666f589e9fbb348655c958ab55d7f9ca542415ff5db3e8459a"
+  },
+  "k16_INV_Sn8_0.84x1@ss27_v162": {
+   "hw": [
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "tag": "ss27_v162",
+   "file": "results/S5r_pools_20261217/pools/k16_INV_Sn8_0.84x1@ss27_v162.npz",
+   "sha256": "d43617a95d672d75dcafd861bde5af897fa434c2af7704e2a7b17efaaafc026e"
+  },
+  "k16_INV_Sn8_0.84x1@ssm40_v162": {
+   "hw": [
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/pools/k16_INV_Sn8_0.84x1@ssm40_v162.npz",
+   "sha256": "6ddf6c1cc5cc59dad5ec85cf44b7b8d94f8afdc9c7bef9d6b3084d23e4fa682a"
+  },
+  "k16_INV_Sn8_0.84x1@ff27_v198": {
+   "hw": [
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "tag": "ff27_v198",
+   "file": "results/S5r_pools_20261217/pools/k16_INV_Sn8_0.84x1@ff27_v198.npz",
+   "sha256": "b1040b61c292ef060e02ab6a78d1d86396d537609c2fc8b4358a3d67cddfaf45"
+  },
+  "k16_INV_Sn8_0.84x1@ff85_v198": {
+   "hw": [
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/pools/k16_INV_Sn8_0.84x1@ff85_v198.npz",
+   "sha256": "ffe07f3208b2a9485490a00c930df1b336930c1a3985a067ebaf2d82db3b0c02"
+  },
+  "k24_INV_Sn8_2.0576x0.7348@tt27": {
+   "hw": [
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/pools/k24_INV_Sn8_2.0576x0.7348@tt27.npz",
+   "sha256": "5bb90282ddfb59be8bc3f91ea9468a9728fdce705157a5d3cd47cb2a2c59f57f"
+  },
+  "k24_INV_Sn8_2.0576x0.7348@ss27_v162": {
+   "hw": [
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "tag": "ss27_v162",
+   "file": "results/S5r_pools_20261217/pools/k24_INV_Sn8_2.0576x0.7348@ss27_v162.npz",
+   "sha256": "d676df5d7e4dc59e5460eabb04a5313b1f4bf48508fc7b63ae79c25bee7b8e91"
+  },
+  "k24_INV_Sn8_2.0576x0.7348@ssm40_v162": {
+   "hw": [
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/pools/k24_INV_Sn8_2.0576x0.7348@ssm40_v162.npz",
+   "sha256": "65c5f9de479910b831ab7ddac86021ee9e03926dcd204e451a88cddcfbd4ee28"
+  },
+  "k24_INV_Sn8_2.0576x0.7348@ff27_v198": {
+   "hw": [
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "tag": "ff27_v198",
+   "file": "results/S5r_pools_20261217/pools/k24_INV_Sn8_2.0576x0.7348@ff27_v198.npz",
+   "sha256": "9973760cec09ce40ff17c418b243e443609cc2ad3cd3a41ad6a622568acb1851"
+  },
+  "k24_INV_Sn8_2.0576x0.7348@ff85_v198": {
+   "hw": [
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/pools/k24_INV_Sn8_2.0576x0.7348@ff85_v198.npz",
+   "sha256": "3817f01b99510d52e6a62eee5094b7fa08790772e26d6e04494756d9e82d21be"
+  },
+  "k28_INV_Sn8_2.2224x0.7937@tt27": {
+   "hw": [
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/pools/k28_INV_Sn8_2.2224x0.7937@tt27.npz",
+   "sha256": "d08c2dc9664ac86733c4d49f89b49719be35ac37915fa4b4ed4802ae80008095"
+  },
+  "k28_INV_Sn8_2.2224x0.7937@ss27_v162": {
+   "hw": [
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "tag": "ss27_v162",
+   "file": "results/S5r_pools_20261217/pools/k28_INV_Sn8_2.2224x0.7937@ss27_v162.npz",
+   "sha256": "43b8d86479c207501514f8f5c5a1e2188f4b96a1aaebc0a4a7730a8d84bd5874"
+  },
+  "k28_INV_Sn8_2.2224x0.7937@ssm40_v162": {
+   "hw": [
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/pools/k28_INV_Sn8_2.2224x0.7937@ssm40_v162.npz",
+   "sha256": "9c3ae46f8d70bd24af5657df9db089d5510cec035467e52b10879ae2e5721fe0"
+  },
+  "k28_INV_Sn8_2.2224x0.7937@ff27_v198": {
+   "hw": [
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "tag": "ff27_v198",
+   "file": "results/S5r_pools_20261217/pools/k28_INV_Sn8_2.2224x0.7937@ff27_v198.npz",
+   "sha256": "1f0644176d2ee28557951a13eaa7b60c24420a6956a295cbfeeef90aa1b6d5b7"
+  },
+  "k28_INV_Sn8_2.2224x0.7937@ff85_v198": {
+   "hw": [
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/pools/k28_INV_Sn8_2.2224x0.7937@ff85_v198.npz",
+   "sha256": "c9942c67f1ecb7a7260486739aa4b54aaef54eba3ef4ee6074985b836c476daa"
+  },
+  "k2_INV_Sn2_0.84x2@tt27": {
+   "hw": [
+    2.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/pools/k2_INV_Sn2_0.84x2@tt27.npz",
+   "sha256": "3edd98a4ad5664109ab4cbd0352d625da4880580a9fe07ca1140d52ddda594dd"
+  },
+  "k2_INV_Sn2_0.84x2@ss27_v162": {
+   "hw": [
+    2.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ss27_v162",
+   "file": "results/S5r_pools_20261217/pools/k2_INV_Sn2_0.84x2@ss27_v162.npz",
+   "sha256": "7b4c8095509e77b59a21791806adbc657f723007e183153105e42783c49f3ab1"
+  },
+  "k2_INV_Sn2_0.84x2@ssm40_v162": {
+   "hw": [
+    2.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/pools/k2_INV_Sn2_0.84x2@ssm40_v162.npz",
+   "sha256": "6a7fe713f501564c2ba5beafc7dfbc777ceb6e549e3d8e58e2e87e7e51d21241"
+  },
+  "k2_INV_Sn2_0.84x2@ff27_v198": {
+   "hw": [
+    2.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ff27_v198",
+   "file": "results/S5r_pools_20261217/pools/k2_INV_Sn2_0.84x2@ff27_v198.npz",
+   "sha256": "63fb1cf509e31da418ed9ce293d039e1e8fc7fa86708bec742d222412fe77ee5"
+  },
+  "k2_INV_Sn2_0.84x2@ff85_v198": {
+   "hw": [
+    2.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/pools/k2_INV_Sn2_0.84x2@ff85_v198.npz",
+   "sha256": "643923d2237ca09086351fa6be321495bc8822280e0fb264319586cd45a01fcb"
+  },
+  "k40_INV_S_2.6563x0.9487@tt27": {
+   "hw": [
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/pools/k40_INV_S_2.6563x0.9487@tt27.npz",
+   "sha256": "3b631e78476df86b4b1fadeb865e7cefd543d87531f6ee425be959df00dbd2f3"
+  },
+  "k40_INV_S_2.6563x0.9487@ss27_v162": {
+   "hw": [
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "tag": "ss27_v162",
+   "file": "results/S5r_pools_20261217/pools/k40_INV_S_2.6563x0.9487@ss27_v162.npz",
+   "sha256": "323c3d4e0924c4521d7651562105ab3e9f8ca649a2ac69841d9abf51cef0311d"
+  },
+  "k40_INV_S_2.6563x0.9487@ssm40_v162": {
+   "hw": [
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/pools/k40_INV_S_2.6563x0.9487@ssm40_v162.npz",
+   "sha256": "45a6951b12ec957f81ac721060bbc1022fc1e73bf3e57f203c7e661cd0b1d482"
+  },
+  "k40_INV_S_2.6563x0.9487@ff27_v198": {
+   "hw": [
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "tag": "ff27_v198",
+   "file": "results/S5r_pools_20261217/pools/k40_INV_S_2.6563x0.9487@ff27_v198.npz",
+   "sha256": "4285d63ce671ef3fda050bbba2faf26ab867a9854e15fc448823004d2f5d1c23"
+  },
+  "k40_INV_S_2.6563x0.9487@ff85_v198": {
+   "hw": [
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/pools/k40_INV_S_2.6563x0.9487@ff85_v198.npz",
+   "sha256": "d853fcc0264d73c15e8594de5961102a3d305b46292b733a3631a6b9a87d2f7c"
+  },
+  "k48_INV_Sn2_2.9098x1.0392@tt27": {
+   "hw": [
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/pools/k48_INV_Sn2_2.9098x1.0392@tt27.npz",
+   "sha256": "ef371fef8963b57aee563e3ac34be53b9fae857c20cd6c8a382b6dcdacd8b9cd"
+  },
+  "k48_INV_Sn2_2.9098x1.0392@ss27_v162": {
+   "hw": [
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "tag": "ss27_v162",
+   "file": "results/S5r_pools_20261217/pools/k48_INV_Sn2_2.9098x1.0392@ss27_v162.npz",
+   "sha256": "b3be92987fde0363a7a5a51e4f3ead5c18c993316d7187f800dd62fa56c1ee78"
+  },
+  "k48_INV_Sn2_2.9098x1.0392@ssm40_v162": {
+   "hw": [
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/pools/k48_INV_Sn2_2.9098x1.0392@ssm40_v162.npz",
+   "sha256": "c2b6ed9e802a51f7b72a0a4882e127a56ffa8d90cf15a92904f544c813ebaa1c"
+  },
+  "k48_INV_Sn2_2.9098x1.0392@ff27_v198": {
+   "hw": [
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "tag": "ff27_v198",
+   "file": "results/S5r_pools_20261217/pools/k48_INV_Sn2_2.9098x1.0392@ff27_v198.npz",
+   "sha256": "3642d4d863966f1fe5730dd992509ae8641972e89360b34ea80f8155765227b7"
+  },
+  "k48_INV_Sn2_2.9098x1.0392@ff85_v198": {
+   "hw": [
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/pools/k48_INV_Sn2_2.9098x1.0392@ff85_v198.npz",
+   "sha256": "f6866897cafcd84b478d1d3ebaee9ea17bcfcff69478bf4b58835df76f7d99c5"
+  },
+  "k8_INV_Sn2_0.84x2@tt27": {
+   "hw": [
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/pools/k8_INV_Sn2_0.84x2@tt27.npz",
+   "sha256": "bc4094483649bc1c0da9b823799cf75462d64f6bbfc3d15d27aca66b4f16924b"
+  },
+  "k8_INV_Sn2_0.84x2@ss27_v162": {
+   "hw": [
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ss27_v162",
+   "file": "results/S5r_pools_20261217/pools/k8_INV_Sn2_0.84x2@ss27_v162.npz",
+   "sha256": "bf7609220829883966f5b7f3828919237badbfe478137a985c904648eaf1d86d"
+  },
+  "k8_INV_Sn2_0.84x2@ssm40_v162": {
+   "hw": [
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/pools/k8_INV_Sn2_0.84x2@ssm40_v162.npz",
+   "sha256": "78050d6e05b792eed7673b7219e301c1ede52c7920f68adabb72430b1c43602c"
+  },
+  "k8_INV_Sn2_0.84x2@ff27_v198": {
+   "hw": [
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ff27_v198",
+   "file": "results/S5r_pools_20261217/pools/k8_INV_Sn2_0.84x2@ff27_v198.npz",
+   "sha256": "048101c09f4380b26a026e3fd45a5da23b840ef9ce63adc0fc7a304162244b1c"
+  },
+  "k8_INV_Sn2_0.84x2@ff85_v198": {
+   "hw": [
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5i_20261211_0436/pools/k8_INV_Sn2_0.84x2@ff85_v198.npz",
+   "sha256": "ed67edc431a73fd43dc74c02efdd6e633acff8d4ac6735585763b3a1b903b6bd"
+  },
+  "k8_INV_Sn8_0.84x4@tt27": {
+   "hw": [
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/pools/k8_INV_Sn8_0.84x4@tt27.npz",
+   "sha256": "d5d0c1e02dd96d0c390e6d28597f5e75796eff5b803f61ee09ef683c79ec6367"
+  },
+  "k8_INV_Sn8_0.84x4@ss27_v162": {
+   "hw": [
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "tag": "ss27_v162",
+   "file": "results/S5r_pools_20261217/pools/k8_INV_Sn8_0.84x4@ss27_v162.npz",
+   "sha256": "f703bce48ddd0fa6bb0cecf6685fdc27e285c04d16d2b27db2b5743bef9903e7"
+  },
+  "k8_INV_Sn8_0.84x4@ssm40_v162": {
+   "hw": [
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/pools/k8_INV_Sn8_0.84x4@ssm40_v162.npz",
+   "sha256": "f01a92879e7663f89bbc3c9a91b10cfa2e8e1ccab7d572b83207bedcf7f242e4"
+  },
+  "k8_INV_Sn8_0.84x4@ff27_v198": {
+   "hw": [
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "tag": "ff27_v198",
+   "file": "results/S5r_pools_20261217/pools/k8_INV_Sn8_0.84x4@ff27_v198.npz",
+   "sha256": "0856ee2a11f8946e856dfa74b8a58a3e5e1c21cfd50b0ecf8949bc07690b124d"
+  },
+  "k8_INV_Sn8_0.84x4@ff85_v198": {
+   "hw": [
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/pools/k8_INV_Sn8_0.84x4@ff85_v198.npz",
+   "sha256": "968e3e37b10bbc48539e10391b89ccd8abf5ab3b3a01c251d0e76ef99b7afd8f"
+  }
+ },
+ "instruments": {
+  "k16_INV_Sn8_0.84x1@tt27": {
+   "hw": [
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/instruments/k16_INV_Sn8_0.84x1@tt27.npz",
+   "sha256": "9e4199d4481ea14d43769c88e11dd7f2d4670e04aebaae2f4830143906b81988"
+  },
+  "k16_INV_Sn8_0.84x1@ssm40_v162": {
+   "hw": [
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/instruments/k16_INV_Sn8_0.84x1@ssm40_v162.npz",
+   "sha256": "e410ffa21c6b52e52058c897137c3caaf3403a425287065625cff97d1777b5a1"
+  },
+  "k16_INV_Sn8_0.84x1@ff85_v198": {
+   "hw": [
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/instruments/k16_INV_Sn8_0.84x1@ff85_v198.npz",
+   "sha256": "e4b3749f18f8baef9a89fe6788708adf2d13b22f095474fb410d220be62a576c"
+  },
+  "k24_INV_Sn8_2.0576x0.7348@tt27": {
+   "hw": [
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/instruments/k24_INV_Sn8_2.0576x0.7348@tt27.npz",
+   "sha256": "1bcd11d1b5bac163fe34d4489e202b2b20996bf218988344aed61133ca87ca0f"
+  },
+  "k24_INV_Sn8_2.0576x0.7348@ssm40_v162": {
+   "hw": [
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/instruments/k24_INV_Sn8_2.0576x0.7348@ssm40_v162.npz",
+   "sha256": "02fe4667cf9e83b6807ad67925d739aa2a3b3296066e52ce4fedfa2f48388cb7"
+  },
+  "k24_INV_Sn8_2.0576x0.7348@ff85_v198": {
+   "hw": [
+    24.0,
+    "INV_Sn8",
+    2.0576,
+    0.7348
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/instruments/k24_INV_Sn8_2.0576x0.7348@ff85_v198.npz",
+   "sha256": "7a9a30f02e367ba64d8f64448e71acaa8e51631045a6e9adde8d34a8c85485a2"
+  },
+  "k28_INV_Sn8_2.2224x0.7937@tt27": {
+   "hw": [
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/instruments/k28_INV_Sn8_2.2224x0.7937@tt27.npz",
+   "sha256": "2f21a593f7110deac3df8d3fcb72bdac763aaf75ec4978eef39a3fe2e7ba7932"
+  },
+  "k28_INV_Sn8_2.2224x0.7937@ssm40_v162": {
+   "hw": [
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/instruments/k28_INV_Sn8_2.2224x0.7937@ssm40_v162.npz",
+   "sha256": "d2bccfdd64106f0dad2e7f2b58ef2324cc9a90d00e7bd0ab4717776bf0648f2b"
+  },
+  "k28_INV_Sn8_2.2224x0.7937@ff85_v198": {
+   "hw": [
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/instruments/k28_INV_Sn8_2.2224x0.7937@ff85_v198.npz",
+   "sha256": "4fb87fc7311dd5f1a979aaf9b808124963d893775bfc2b408f70293b7993c1a5"
+  },
+  "k2_INV_Sn2_0.84x2@tt27": {
+   "hw": [
+    2.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/instruments/k2_INV_Sn2_0.84x2@tt27.npz",
+   "sha256": "66b9359aff6196f81b2126ad1ecaf8ccb31919ff16dee4af5cae7b7252b83366"
+  },
+  "k2_INV_Sn2_0.84x2@ssm40_v162": {
+   "hw": [
+    2.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/instruments/k2_INV_Sn2_0.84x2@ssm40_v162.npz",
+   "sha256": "38b661321c29026c6b88ef7031d544670c6268c3444a2e8d0d4b31e5aa529dc7"
+  },
+  "k2_INV_Sn2_0.84x2@ff85_v198": {
+   "hw": [
+    2.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/instruments/k2_INV_Sn2_0.84x2@ff85_v198.npz",
+   "sha256": "8551a0115a96836c35f5f689a7516a24750ffdecc2c4c4bef02bfa2627c0d9e8"
+  },
+  "k40_INV_S_2.6563x0.9487@tt27": {
+   "hw": [
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/instruments/k40_INV_S_2.6563x0.9487@tt27.npz",
+   "sha256": "68be411fd49372fe3bbb86ab631526d89409a08b0771e767ce1d9f9882618591"
+  },
+  "k40_INV_S_2.6563x0.9487@ssm40_v162": {
+   "hw": [
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/instruments/k40_INV_S_2.6563x0.9487@ssm40_v162.npz",
+   "sha256": "d0c964790227402a29551009bb6e76374baeaa5fcc787c74a5e9c30a38f35ef3"
+  },
+  "k40_INV_S_2.6563x0.9487@ff85_v198": {
+   "hw": [
+    40.0,
+    "INV_S",
+    2.6563,
+    0.9487
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/instruments/k40_INV_S_2.6563x0.9487@ff85_v198.npz",
+   "sha256": "1129748656c3d62299bb698e00afb99d0ea0325a75a68e6ebb0c4e13aef17c5e"
+  },
+  "k48_INV_Sn2_2.9098x1.0392@tt27": {
+   "hw": [
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/instruments/k48_INV_Sn2_2.9098x1.0392@tt27.npz",
+   "sha256": "9a77bcfeaa08f4bc776235a30a2ec215e735145e10897ccbf06e939a7d607254"
+  },
+  "k48_INV_Sn2_2.9098x1.0392@ssm40_v162": {
+   "hw": [
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/instruments/k48_INV_Sn2_2.9098x1.0392@ssm40_v162.npz",
+   "sha256": "b987e8f0489f3bc40cc0094170b30e521878c10c7322c9d958431d221dc9c998"
+  },
+  "k48_INV_Sn2_2.9098x1.0392@ff85_v198": {
+   "hw": [
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/instruments/k48_INV_Sn2_2.9098x1.0392@ff85_v198.npz",
+   "sha256": "bf01ef8d02c4abcd28af4836b8011f2c430d03777faf1fbb30f66e235741923d"
+  },
+  "k8_INV_Sn2_0.84x2@tt27": {
+   "hw": [
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/instruments/k8_INV_Sn2_0.84x2@tt27.npz",
+   "sha256": "d0ca39a77fe8f51434d2093adb80129be717366e627cb608baa2fa60faba045d"
+  },
+  "k8_INV_Sn2_0.84x2@ssm40_v162": {
+   "hw": [
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/instruments/k8_INV_Sn2_0.84x2@ssm40_v162.npz",
+   "sha256": "8189fc0f8117c88513987f2274e9bb665ca31bb9061e2735a02058c67a920480"
+  },
+  "k8_INV_Sn2_0.84x2@ff85_v198": {
+   "hw": [
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/instruments/k8_INV_Sn2_0.84x2@ff85_v198.npz",
+   "sha256": "7bc76d1227bbda20e98efe0143ec78a0e754b5945556a21cf59ac64cec87ac5b"
+  },
+  "k8_INV_Sn8_0.84x4@tt27": {
+   "hw": [
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "tag": "tt27",
+   "file": "results/S5r_pools_20261217/instruments/k8_INV_Sn8_0.84x4@tt27.npz",
+   "sha256": "19e4ecfd825063e4b4b707f5f63facd2705f3897bb0deed00a0bc0b086eec2f4"
+  },
+  "k8_INV_Sn8_0.84x4@ssm40_v162": {
+   "hw": [
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "tag": "ssm40_v162",
+   "file": "results/S5r_pools_20261217/instruments/k8_INV_Sn8_0.84x4@ssm40_v162.npz",
+   "sha256": "4c191a32da5cff3c45d64ba6ac90b8f9fe80cb289ce1a949be9e4879bbe8d497"
+  },
+  "k8_INV_Sn8_0.84x4@ff85_v198": {
+   "hw": [
+    8.0,
+    "INV_Sn8",
+    0.84,
+    4.0
+   ],
+   "tag": "ff85_v198",
+   "file": "results/S5r_pools_20261217/instruments/k8_INV_Sn8_0.84x4@ff85_v198.npz",
+   "sha256": "525cb9c64ccce17d3cd70181e9da66660ffc158b872f41d2b38207c9c774c490"
+  }
+ },
+ "row_check": [
+  {
+   "job": "ff27_85_v198__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14",
+   "class": [
+    "ff27_85_v198",
+    "linear",
+    "M"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/ff27_85_v198__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14.json"
+  },
+  {
+   "job": "ff27_85_v198__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14",
+   "class": [
+    "ff27_85_v198",
+    "linear",
+    "U"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/ff27_85_v198__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14.json"
+  },
+  {
+   "job": "ff27_85_v198__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl",
+   "class": [
+    "ff27_85_v198",
+    "nonlinear",
+    "M"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/ff27_85_v198__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14_nl.json"
+  },
+  {
+   "job": "ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "class": [
+    "ff27_85_v198",
+    "nonlinear",
+    "U"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5.json"
+  },
+  {
+   "job": "ss27_m40_v162__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14",
+   "class": [
+    "ss27_m40_v162",
+    "linear",
+    "M"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/ss27_m40_v162__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14.json"
+  },
+  {
+   "job": "ss27_m40_v162__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15",
+   "class": [
+    "ss27_m40_v162",
+    "linear",
+    "U"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/ss27_m40_v162__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15.json"
+  },
+  {
+   "job": "ss27_m40_v162__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "class": [
+    "ss27_m40_v162",
+    "nonlinear",
+    "M"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/ss27_m40_v162__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl.json"
+  },
+  {
+   "job": "ss27_m40_v162__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl",
+   "class": [
+    "ss27_m40_v162",
+    "nonlinear",
+    "U"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/ss27_m40_v162__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl.json"
+  },
+  {
+   "job": "tt27__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14",
+   "class": [
+    "tt27",
+    "linear",
+    "M"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/tt27__M_dac_remap_0.3_8_INV_Sn8_0.84_4__e14.json"
+  },
+  {
+   "job": "tt27__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14",
+   "class": [
+    "tt27",
+    "linear",
+    "U"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/tt27__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14.json"
+  },
+  {
+   "job": "tt27__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "class": [
+    "tt27",
+    "nonlinear",
+    "M"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/tt27__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl.json"
+  },
+  {
+   "job": "tt27__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl",
+   "class": [
+    "tt27",
+    "nonlinear",
+    "U"
+   ],
+   "why": "seeded choice",
+   "out": "results/S5r_20261217_0901_smoke/rows/tt27__U_dac_remap_0.2_40_INV_S_2.6563_0.9487__e14_nl.json"
+  }
+ ],
+ "rebuild": {
+  "pools": [
+   "k40_INV_S_2.6563x0.9487@ssm40_v162"
+  ],
+  "instruments": [
+   "k28_INV_Sn8_2.2224x0.7937@ff85_v198"
+  ]
+ },
+ "totals": {
+  "pairs": {
+   "each": 2,
+   "life": 2,
+   "s5i": 1,
+   "r10p": 2
+  },
+  "distinct": {
+   "each": 2,
+   "life": 2,
+   "s5i": 1,
+   "r10p": 2
+  },
+  "distinct_all": 5,
+  "cells": 10,
+  "jobs": 30,
+  "hardware": 8,
+  "pools": 40,
+  "instruments": 24
+ },
+ "R0r": {
+  "each": {
+   "status": "confirmed",
+   "checks": {
+    "gate": true,
+    "R7p": true,
+    "R8p": true,
+    "R10p": true,
+    "R11p": true
+   },
+   "pass": true
+  },
+  "life": {
+   "status": "confirmed",
+   "checks": {
+    "gate": true,
+    "R7p": true,
+    "R8p": true,
+    "R10p": true,
+    "R11p": true
+   },
+   "pass": true
+  },
+  "s5i": {
+   "status": "confirmed",
+   "checks": {
+    "R4i": true
+   },
+   "pass": true
+  },
+  "r10p": {
+   "status": "confirmed",
+   "checks": {
+    "R10p": true
+   },
+   "pass": true
+  }
+ }
+}

@@ -1,0 +1,275 @@
+{
+ "title": "S5r: forest accuracy with the match-line leakage in the sensing, for the cells of the chosen pairs of S5p (both forms) and of the final S5i run and for a cell rejected in check R10p, at the three conditions of the leakage condition",
+ "sources": {
+  "each": "results/S5p_each_20261216_1142",
+  "life": "results/S5p_life_20261216_1441",
+  "s5i": "results/S5i_20261211_0436",
+  "r10p": "results/S5p_each_20261216_1142"
+ },
+ "source_kind": {
+  "each": "s5p",
+  "life": "s5p",
+  "s5i": "s5i",
+  "r10p": "r10p"
+ },
+ "sources_note": "each: the main rule of S5p; life: its second form (trade-off reading); s5i: the final S5i run, selected without a leakage condition (contrast); r10p: the cell of check R10p of the S5p run of the form each with the largest post-layout weight (rejected on its weights), with its baseline at every slot in which that baseline is final (contrast)",
+ "conditions": {
+  "tt27": [
+   "tt27",
+   "tt27"
+  ],
+  "ss27_m40_v162": [
+   "ss27_v162",
+   "ssm40_v162"
+  ],
+  "ff27_85_v198": [
+   "ff27_v198",
+   "ff85_v198"
+  ]
+ },
+ "conditions_note": "programming point > read point of the three conditions of the leakage condition of S5p (S5a); the same for U and M of a pair",
+ "pool_sources": [
+  "results/S5r_pools_20261217",
+  "results/S5i_20261211_0436",
+  "results/S5n_20261213_1926",
+  "results/S5p_each_20261216_1142",
+  "results/S5p_life_20261216_1441"
+ ],
+ "instrument_sources": [
+  "results/S5r_pools_20261217"
+ ],
+ "units": {
+  "datasets": "the five datasets of E4",
+  "split_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "device_seeds": 6
+ },
+ "replicas": 1024,
+ "pcm_temperature": {
+  "source": "S4t: Arrhenius conductance, activation-energy spread between devices (Giannopoulos et al., IEDM 2018: 15 meV); the common factor is taken as tracked, the spread is not",
+  "k_eV_per_K": 8.617333262e-05,
+  "kelvin_offset": 273.15
+ },
+ "rng_streams": {
+  "ea_bounds": 81,
+  "ea_replicas": 82,
+  "shuffle": 83,
+  "gaussian": 84
+ },
+ "tie_dataset": [
+  "digits"
+ ],
+ "bootstrap": {
+  "replicates": 2000,
+  "base_seed": 20261211
+ },
+ "same_as_s5j": [
+  "units",
+  "replicas",
+  "pcm_temperature",
+  "rng_streams",
+  "tie_dataset",
+  "bootstrap"
+ ],
+ "grid": {
+  "times": [
+   "t0",
+   "1y"
+  ],
+  "noise": [
+   "unif",
+   "1"
+  ]
+ },
+ "label": {
+  "times": [
+   "t0",
+   "1y"
+  ],
+  "noise": "1",
+  "note": "a pair is read at the three conditions and both times with s = 1 (six points): different or above if it is so at any of them, equal or at most if at all of them, else open"
+ },
+ "criteria": {
+  "q1_margin_pp": 0.5,
+  "q1_reported_margin_pp": 0.25,
+  "q2_tol_pp": 0.25,
+  "cost_tol_pp": 0.25,
+  "cost_large_pp": 1.0,
+  "dataset_flag_pp": 1.0
+ },
+ "r2r": {
+  "split": 0,
+  "device_seeds": 5
+ },
+ "row_check": {
+  "jobs_per_class": 2,
+  "always": {
+   "source": "r10p",
+   "family": "M",
+   "condition": "ff27_85_v198"
+  },
+  "units": [
+   [
+    "breast_cancer",
+    0,
+    0
+   ],
+   [
+    "digits",
+    0,
+    0
+   ]
+  ],
+  "points": [
+   [
+    "t0",
+    "unif"
+   ],
+   [
+    "1y",
+    "1"
+   ]
+  ],
+  "cases_spread": 2,
+  "s_range": [
+   0.3,
+   3.0
+  ],
+  "cases_near": 2,
+  "near": [
+   0.9,
+   1.1
+  ],
+  "tol_ln": 0.05,
+  "share": 0.9,
+  "median_tol_ln": 0.02,
+  "t_stop_reference_s": 2e-05,
+  "t_stop_over_slowest": 1.5,
+  "seed": 20261217,
+  "cases_upper": 2,
+  "upper_part": 0.02,
+  "min_plain_cases_per_class": 12,
+  "t_stop_cap_over_ts": 6.0
+ },
+ "rebuild": {
+  "pools": 4,
+  "instruments": 4
+ },
+ "workers": 2,
+ "smoke": {
+  "groups": {
+   "each": [
+    "W14|nonlinear|0.3",
+    "W15|v0.6_b+0.5|0.2"
+   ],
+   "life": [
+    "W15|linear|0.2",
+    "W14|nonlinear|0.3"
+   ],
+   "s5i": [
+    "W14|nonlinear|0.3"
+   ]
+  },
+  "scenarios": [
+   "C"
+  ],
+  "only_pairs_of": {
+   "s5i": "each"
+  },
+  "note": "each, life and s5i: the pairs of the groups listed for the source in the scenarios of the smoke, of s5i only those that each also holds (same U, M and error column); r10p: all its pairs",
+  "datasets": [
+   "iris",
+   "wine"
+  ],
+  "split_seeds": [
+   0,
+   1
+  ],
+  "device_seeds": 2,
+  "bootstrap_replicates": 200,
+  "row_check_per_class": 1,
+  "rebuild": {
+   "pools": 1,
+   "instruments": 1
+  }
+ },
+ "source_checks": {
+  "s5p": {
+   "gate": "decision_s5p.json",
+   "R7p": "independent_check_s5p.json",
+   "R8p": "independent_check_r8p.json",
+   "R10p": "r10p.json",
+   "R11p": "sel/s5a/independent_check.json"
+  },
+  "s5i": {
+   "R4i": "independent_check.json"
+  },
+  "r10p": {
+   "R10p": "r10p.json"
+  }
+ },
+ "r10p_rule": "of the rows of r10p.json with status evaluated, the co-design cell with the largest post-layout leakage weight at any condition and drift end; paired with its baseline at every slot of the last round in which that baseline is final",
+ "v_mid_over_vdd": 0.75,
+ "threshold_arms": {
+  "xt_lo": 0.95,
+  "xt_hi": 1.05
+ },
+ "threshold_arms_note": "as the arm xt with the sensing threshold times the factor; reported only",
+ "r7r": {
+  "tol": 0.01
+ },
+ "r3r": {
+  "jobs": 36,
+  "units": 10,
+  "seed": 20261217,
+  "note": "every class of read law, node, encoding and family, with the conditions taken in turn; every one of the ten read laws; the rest by seeded choice; 2 units per dataset by seeded choice; a smoke run: every job and unit"
+ },
+ "expected_totals": {
+  "pairs": {
+   "each": 52,
+   "life": 70,
+   "s5i": 78,
+   "r10p": 2
+  },
+  "distinct": {
+   "each": 43,
+   "life": 61,
+   "s5i": 69,
+   "r10p": 2
+  },
+  "distinct_all": 112,
+  "cells": 167,
+  "jobs": 501,
+  "hardware": 46,
+  "pools": 230,
+  "instruments": 138
+ },
+ "r1r": {
+  "instances": [
+   0,
+   1,
+   1000,
+   2000
+  ],
+  "tol_v": 1e-09,
+  "chain_tol_ln_w": 0.002,
+  "n_instances": 2000,
+  "upper_bound_cut_lsb": 3.0,
+  "note": "the values that S5r_instrument.py and the E4 plan use; init stops if they differ"
+ },
+ "arms": {
+  "is": "ideal sensing (S5j)",
+  "xt": "the E4 sum rule, every matched analog bound with its static weight",
+  "xt_nu": "as xt with the analog upper bounds at w0 (no leakage through the inverter-driven pull-downs)"
+ }
+}
