@@ -1,0 +1,24 @@
+{
+ "title": "S5t: the S5h array decisions and the cell-level numbers on the final selections of S5p (the S5l step on the cells chosen with the leakage condition)",
+ "forms": {"each": "results/S5p_each_20261216_1142", "life": "results/S5p_life_20261216_1441"},
+ "source_checks": {"gate": "decision_s5p.json", "R7p": "independent_check_s5p.json", "R8p": "independent_check_r8p.json",
+                   "R10p": "r10p.json", "R11p": "sel/s5a/independent_check.json"},
+ "s5g_run": "results/S5g_20261211_0031",
+ "layout_runs": ["results/S4s_20261206_0117", "results/S4x_20261208_1920", "results/S5f_20261210_1835", "results/S5e_20261209_1410", "results/S5i_20261211_0436/sel"],
+ "e6_overhead": "results/E6_20261024_1032/overhead.csv",
+ "r_max": 0.80,
+ "s5f_tables_um2": {"lut8": 40999.3216, "lut10": 51249.152},
+ "grid_points_per_axis": 9,
+ "smoke_groups": ["W15|linear|0.2", "W14|nonlinear|0.3"],
+ "compare": {"s5h_run": "results/S5l_20261211_1619/arrays", "s5f_run": "results/S5i_20261211_0436/sel"},
+ "s5l_run": "results/S5l_20261211_1619",
+ "keys_note": "s5g_run, layout_runs, e6_overhead, r_max, s5f_tables_um2 and grid_points_per_axis have the meaning they have in S5h_config.json and the values of S5l_config.json. The plan that the S5h functions read is these keys with s5f_run = <S5p run of the form>/sel and that folder added to layout_runs; it is written to config_used.json of the run. compare.s5h_run names the S5h-format output of the S5l run (the array decisions on the final selections of S5i) and compare.s5f_run the selection folder of the S5i run: the keys keep the names that the S5l code reads, so in the S5l-format files of a run 'against_s5h' means against S5l and 's5f' means the final selections of S5i",
+ "checks": {
+  "R1t": "as R1l: at (T, M0, S) = (40999.3216, 0, 0) and (51249.152, 0, 0) the code reproduces the 480 array choices stored by the S5p decide phase with the 8-bit and the 10-bit table: U*, and either M* and r_eff (within 1e-12 relative, no tie) where a co-design cell is chosen, or no co-design cell where the stored status is no_M",
+  "R2t": "as R2l on the full box; no two layouts of a cell differ in area",
+  "R3t": "the S5h independent check (experiments/S5h_independent/s5h_independent_check.py, unchanged) with config_used.json of the run as its --config, on the folder arrays/ of the run",
+  "R4t": "as R4l: for every chosen pair the stored r_cell equals the ratio of the layout areas within 1e-12 relative, and the stored delay comparison equals that of the selection record",
+  "R5t": "the plan of S5l with the S5t code (S5i selections) reproduces the stored S5l run: arrays/decision.json and decision.json equal field for field apart from the dates",
+  "R6t": "the S5p run is of the form, confirmed, and passed its gate and R7p, R8p, R10p and R11p; the S5l run passed its gate and R3l"
+ }
+}
