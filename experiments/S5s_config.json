@@ -1,0 +1,51 @@
+{
+ "title": "S5s: what the final cells of S5p tolerate - the S5k step (update threshold, activation-energy spread in the cell budget, PCM temperature factor) on the confirmed S5p runs",
+ "source_runs": {
+  "each": "results/S5p_each_20261216_1142",
+  "life": "results/S5p_life_20261216_1441"
+ },
+ "source_checks": {
+  "gate": "decision_s5p.json",
+  "R7p": "independent_check_s5p.json",
+  "R8p": "independent_check_r8p.json",
+  "R10p": "r10p.json",
+  "R11p": "sel/s5a/independent_check.json"
+ },
+ "s5k_run": "results/S5k_20261211_1504",
+ "s5k_checks": {
+  "gate": "decision.json",
+  "R4k": "independent_check.json"
+ },
+ "reproduction": {
+  "key": [
+   "scenario",
+   "ks",
+   "col",
+   "L",
+   "pair"
+  ],
+  "not_compared": [
+   "slots"
+  ],
+  "tolerance_rel": 1e-09
+ },
+ "criteria": {
+  "i_update_thresholds_r": [
+   "0.0025",
+   "0.005"
+  ],
+  "iii_none_within_at_every_factor": "arrhenius_0.2eV",
+  "iii_fewer_than_half_within_at_every_factor": "projected_coefficient",
+  "note": "the three conditions of the restatement, over all conditions of a run: (i) every condition within the budget at these update thresholds, centred staleness, model lower bound and pool value; (ii) no condition with an activation-energy record tolerating the literature spread of the S5k plan (15 meV) in the S4t book-keeping; (iii) no condition within at every factor of its scenario for the first option, and fewer than half of the conditions (both read laws together; twice the count below the number of conditions) for the second"
+ },
+ "keys_note": "everything else is the plan of S5k (experiments/S5k_config.json), read unchanged by the S5k code, the smoke of 6 conditions included; of that plan only s5i_run and s5i_smoke_run are replaced, by the S5p run of the form",
+ "checks": {
+  "R1s": "R1k of the S5k protocol on the S5p run: with the update threshold of the run the budget values equal the stored ones (model lower bound, pool value) within 1e-9; at the tolerated r and spread the budget of the limiting point equals L within 1e-9 L; the counts of S5i amendment 2 on the 175 S5f records",
+  "R2s": "R2k: the activation-energy term per meV equals the S4t values within 1e-3 LSB",
+  "R3s": "R3k: pool error at factor 1 equal to the stored one within 1e-12 LSB; the other path within 1e-9 LSB; the data-line formula within 2 %",
+  "R4s": "the S5k independent check (experiments/S5k_independent/s5k_independent_check.py, unchanged) on the run, with --all --amendment-2",
+  "R5s": "every condition of the run that the S5k run also holds (same scenario, cell, error column, limit and binding pair) has the values of the S5k record, every number within 1e-9 relative and every flag and string equal; the slot lists are not compared",
+  "R6s": "the S5p run is of the form, is confirmed and passed its gate and R7p, R8p, R10p and R11p; the conditions are the final conditions of that run and hold exactly its chosen slots, each once; the S5k run passed its gate and R4k",
+  "R7s": "independent check of what this step adds (experiments/S5s_independent/s5s_independent_check.py, written without reading S5s_tolerance.py or S5k_sensitivity.py): the conditions of the run against the final conditions of the S5p run, the pairing with the S5k run, R5s, the numbers of the shared and the new conditions, the list of the new ones and the values listed with them, every count and quartile of decision_s5s.json, and the three conditions of the restatement"
+ }
+}
