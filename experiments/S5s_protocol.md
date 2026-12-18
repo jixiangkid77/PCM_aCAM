@@ -69,3 +69,288 @@ Counts with no pass mark, as in S5k, per form:
 - No selection is repeated: a design made for a wider range of factors or a larger update threshold would choose other cells.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit cda4e31 (2026-12-18). The smokes and the main runs used the frozen plan and code (hashes in `run_info.json` and `decision_s5s.json`).
+- Smoke of the frozen code: `results/S5s_each_20261218_0950_smoke` and `results/S5s_life_20261218_0952_smoke`, 6 conditions each. The gate, R4s and R7s pass on both (table below). As fixed, neither the labels nor the three conditions are read on a smoke.
+- Main runs, one after the other on two workers: `results/S5s_each_20261218_0953` (144 conditions, 649 s) and `results/S5s_life_20261218_1011` (164 conditions, 948 s).
+- A first main run of `life` (started 10:04) was stopped by a restart of the machine at 10:11, before the S5k code had written a result (it writes its records at the end of a run). Its folder held only the copy of the plan and the first line of the log and is not kept. The run was started again unchanged at 10:11; the numbers of `life` are those of this second run.
+- numpy printed the RuntimeWarnings named under Known, once per worker process (`stdout.log`). The infinite values in the condition records (660 and 688) all belong to the 0.2 eV option, as in S5k: points at which a level has no usable instance.
+- The main runs hold the values of the dev runs: `conditions.json`, `decision.json` and `decision_s5s.json` are equal apart from dates and file hashes.
+- No amendment.
+
+### Checks
+
+|  | `each`, smoke | `life`, smoke | `each` | `life` |
+| --- | --- | --- | --- | --- |
+| run folder | `S5s_each_20261218_0950_smoke` | `S5s_life_20261218_0952_smoke` | `S5s_each_20261218_0953` | `S5s_life_20261218_1011` |
+| conditions | 6 | 6 | 144 | 164 |
+| time of the run (s) | 26.1 | 27.0 | 648.8 | 947.6 |
+| R1s: largest deviation (model, pools, tolerated r, tolerated spread) | pass: 2.22e-16 | pass: 1.11e-16 | pass: 2.22e-16 | pass: 2.22e-16 |
+| R1s: counts of S5i amendment 2 (r = 0.011, 0.005, 0.0025) | not computed | not computed | 13, 2, 0 of 175 | 13, 2, 0 of 175 |
+| R2s: term per meV (LSB) | pass: 0.11607, 0.18148 | pass: 0.11607, 0.18148 | pass: 0.11607, 0.18148 | pass: 0.11607, 0.18148 |
+| R3s: pool error at factor 1 / other path (LSB) / data-line formula | pass: 0 / 0 / 0.041 % | pass: 0 / 1.52e-10 / 0.041 % | pass: 0 / 2.44e-10 / 0.071 % | pass: 0 / 2.44e-10 / 0.071 % |
+| R5s: shared conditions; values (numbers) compared; differing; largest relative deviation | pass: 2; 1124 (1015); 0; 0 | pass: 4; 2250 (2033); 0; 0 | pass: 94; 54360 (48558); 0; 0 | pass: 108; 62462 (55790); 0; 0 |
+| R5s: shared conditions whose slot lists differ (not compared) | 0 | 0 | 0 | 0 |
+| R6s: source run confirmed and checked; conditions / slots / chosen slots of the source run | pass: 144 / 144 / 144 | pass: 164 / 164 / 164 | pass: 144 / 144 / 144 | pass: 164 / 164 / 164 |
+| summary equals the S5k decision | pass | pass | pass | pass |
+| gate | pass | pass | pass | pass |
+| R4s: values compared; differing; pool evaluations; time (s) | pass: 3561; 0; 360; 42 | pass: 3559; 0; 360; 43 | pass: 83397; 0; 10944; 1457 | pass: 94957; 0; 12432; 1660 |
+| R4s: counts of amendment 2 by the check | 13, 2, 0 | 13, 2, 0 | 13, 2, 0 | 13, 2, 0 |
+| R7s: values compared; differing | pass: 2070; 0 | pass: 3166; 0 | pass: 56769; 0 | pass: 65109; 0 |
+| infinite values in `conditions.json`, by device option | {} | {} | {arrhenius_0.2eV: 660} | {arrhenius_0.2eV: 688} |
+
+All checks pass in the four runs. The labels of the main runs stand.
+
+### Results
+
+#### Conditions
+
+|  | `each` | `life` | S5k run |
+| --- | --- | --- | --- |
+| conditions | 144 | 164 | 171 |
+| C U | 41 | 41 | 41 |
+| C M | 31 | 42 | 49 |
+| G U | 38 | 38 | 38 |
+| G M | 34 | 43 | 43 |
+| shared with the S5k run | 94 | 108 |  |
+| new | 50 | 56 |  |
+| new, C M | 24 | 28 |  |
+| new, G M | 26 | 28 |  |
+| new, C U | 0 | 0 |  |
+| new, G U | 0 | 0 |  |
+
+#### Q1s: update threshold (centred staleness; one-sided in brackets)
+
+| r | updates in the first year (drift alone) | `each` within | exceed: model / pools | largest B/L | `life` within | exceed: model / pools | largest B/L | S5k run within |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.0025 | 280 | 144 of 144 (144) | 0 / 0 | 0.9970 | 164 of 164 (164) | 0 / 0 | 0.9970 | 171 of 171 (171) |
+| 0.005 | 140 | 144 of 144 (133) | 0 / 0 | 0.9991 | 164 of 164 (147) | 0 / 0 | 0.9991 | 171 of 171 (154) |
+| 0.011 | 64 | 128 of 144 (81) | 2 / 16 | 1.0102 | 142 of 164 (95) | 2 / 22 | 1.0102 | 148 of 171 (89) |
+| 0.02 | 35 | 94 of 144 (50) | 43 / 47 | 1.0418 | 108 of 164 (62) | 46 / 53 | 1.0418 | 113 of 171 (53) |
+
+The new conditions, per update threshold (one-sided in brackets):
+
+| r | `each` new within | largest B/L | `life` new within | largest B/L |
+| --- | --- | --- | --- | --- |
+| 0.0025 | 50 of 50 (50) | 0.9741 | 56 of 56 (56) | 0.9741 |
+| 0.005 | 50 of 50 (50) | 0.9750 | 56 of 56 (56) | 0.9750 |
+| 0.011 | 50 of 50 (50) | 0.9801 | 56 of 56 (56) | 0.9801 |
+| 0.02 | 50 of 50 (34) | 0.9947 | 56 of 56 (40) | 0.9947 |
+
+Use of the limit at the update threshold of the run (the larger of model lower bound and pool value over L; read from the condition records):
+
+| conditions | `each`: n; median; largest | `life`: n; median; largest |
+| --- | --- | --- |
+| shared, baseline cells (U) | 79; 0.981; 0.997 | 79; 0.981; 0.997 |
+| shared, co-design cells (M) | 15; 0.977; 0.997 | 29; 0.959; 0.997 |
+| new (all M) | 50; 0.786; 0.974 | 56; 0.784; 0.974 |
+
+Tolerated r (min / q1 / median / q3 / max):
+
+| conditions | `each` | `life` | S5k run |
+| --- | --- | --- | --- |
+| all | n 144: 0.005745 / 0.01301 / 0.02855 / 0.04965 / 0.07548 | n 164: 0.005745 / 0.01301 / 0.03071 / 0.0525 / 0.07548 | n 171: 0.005745 / 0.01301 / 0.02262 / 0.04521 / 0.07548 |
+| shared with S5k | n 94: 0.005745 / 0.01187 / 0.01884 / 0.03044 / 0.07548 | n 108: 0.005745 / 0.01128 / 0.01885 / 0.03481 / 0.07548 |  |
+| new | n 50: 0.0224 / 0.0389 / 0.04376 / 0.06088 / 0.07093 | n 56: 0.0224 / 0.0389 / 0.04961 / 0.06111 / 0.07169 |  |
+| C U | n 41: 0.006556 / 0.01878 / 0.02187 / 0.05429 / 0.07548 | n 41: 0.006556 / 0.01878 / 0.02187 / 0.05429 / 0.07548 |  |
+| C M | n 31: 0.01418 / 0.04367 / 0.04432 / 0.06086 / 0.07093 | n 42: 0.01418 / 0.04371 / 0.04516 / 0.06088 / 0.0711 |  |
+| G U | n 38: 0.007298 / 0.01113 / 0.01301 / 0.02036 / 0.0358 | n 38: 0.007298 / 0.01113 / 0.01301 / 0.02036 / 0.0358 |  |
+| G M | n 34: 0.005745 / 0.02721 / 0.0389 / 0.06649 / 0.06679 | n 43: 0.005745 / 0.01433 / 0.03876 / 0.05835 / 0.07169 |  |
+
+#### Q2s: activation-energy spread in the cell budget (the S4t book-keeping)
+
+|  | `each` | `life` | S5k run |
+| --- | --- | --- | --- |
+| conditions with a record | 144 | 164 | 171 |
+| tolerating 15 meV | 0 | 0 | 0 |
+| tolerated spread, all (meV) | 0.0869 / 0.23 / 0.652 / 1.15 / 2.32 | 0.0869 / 0.225 / 0.652 / 1.15 / 2.32 | 0.0869 / 0.247 / 0.81 / 1.17 / 2.32 |
+| tolerated spread, shared (meV) | 0.0869 / 0.211 / 0.404 / 1.01 / 2.32 | 0.0869 / 0.197 / 0.437 / 1.01 / 2.32 |  |
+| tolerated spread, new (meV) | 0.374 / 0.652 / 1.12 / 1.19 / 1.88 | 0.374 / 0.652 / 1.14 / 1.6 / 1.88 |  |
+| tolerated spread, C U (meV) | 0.159 / 0.51 / 1.01 / 1.98 / 2.32 | 0.159 / 0.51 / 1.01 / 1.98 / 2.32 |  |
+| tolerated spread, C M (meV) | 0.367 / 1.15 / 1.16 / 1.6 / 1.88 | 0.367 / 1.15 / 1.19 / 1.6 / 1.88 |  |
+| tolerated spread, G U (meV) | 0.115 / 0.182 / 0.215 / 0.34 / 0.6 | 0.115 / 0.182 / 0.215 / 0.34 / 0.6 |  |
+| tolerated spread, G M (meV) | 0.0869 / 0.455 / 0.652 / 1.12 / 1.12 | 0.0869 / 0.237 / 0.65 / 0.98 / 1.2 |  |
+| smallest span at 15 meV, all (K) | 0.913 / 2.18 / 3.59 / 7.39 / 11 | 0.913 / 2.07 / 3.61 / 7.63 / 11 | 0.913 / 2.04 / 3.51 / 5.9 / 11 |
+| smallest span at 15 meV, new (K) | 3.53 / 3.94 / 6.46 / 7.64 / 10.4 | 3.53 / 4.2 / 7.11 / 8.9 / 10.4 |  |
+| tolerated spread of M over that of its baseline U, per slot | n 65: 0.264 / 0.727 / 1.13 / 3.72 / 5.65 | n 85: 0.264 / 0.726 / 1.13 / 3.59 / 7.56 |  |
+
+#### Q3s: a common temperature factor of the PCM (pools of the binding pair)
+
+| device option | read law | form | conditions | within at the own pair | not realisable at the own pair | within at every factor of the scenario | of them C / G | new: within at every factor | S5k run: within at every factor |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| projected_coefficient | linear read | `each` | 23 | 18 of 23 | 0 | 8 | 4 of 11 / 4 of 12 | 3 of 6 | 8 of 34 |
+| projected_coefficient | linear read | `life` | 31 | 23 of 31 | 0 | 13 | 8 of 15 / 5 of 16 | 8 of 12 | 8 of 34 |
+| projected_coefficient | nonlinear read | `each` | 121 | 83 of 121 | 0 | 33 | 24 of 61 / 9 of 60 | 31 of 44 | 10 of 137 |
+| projected_coefficient | nonlinear read | `life` | 133 | 91 of 133 | 0 | 38 | 29 of 68 / 9 of 65 | 31 of 44 | 10 of 137 |
+| arrhenius_0.2eV | linear read | `each` | 23 | 1 of 23 | 12 | 0 | 0 of 11 / 0 of 12 | 0 of 6 | 0 of 34 |
+| arrhenius_0.2eV | linear read | `life` | 31 | 1 of 31 | 12 | 0 | 0 of 15 / 0 of 16 | 0 of 12 | 0 of 34 |
+| arrhenius_0.2eV | nonlinear read | `each` | 121 | 9 of 121 | 51 | 0 | 0 of 61 / 0 of 60 | 0 of 44 | 0 of 137 |
+| arrhenius_0.2eV | nonlinear read | `life` | 133 | 10 of 133 | 52 | 0 | 0 of 68 / 0 of 65 | 0 of 44 | 0 of 137 |
+
+Tolerated range of the factor (grid 0.5 to 2; min / q1 / median / q3 / max):
+
+|  | `each` | `life` | S5k run |
+| --- | --- | --- | --- |
+| not within at factor 1 | 0 | 0 | 0 |
+| low end | 0.5 / 0.8 / 1 / 1 / 1 | 0.5 / 0.8 / 0.95 / 1 / 1 | 0.5 / 0.9 / 1 / 1 / 1 |
+| high end | 1.25 / 1.75 / 2 / 2 / 2 | 1.25 / 1.75 / 2 / 2 / 2 | 1 / 1.75 / 2 / 2 / 2 |
+| low end at the end of the grid / high end at the end of the grid | 1 / 103 | 2 / 122 | 2 / 105 |
+| dac_remap: low end; high end | n 105: 0.6 / 0.8 / 0.9 / 1 / 1; 1.25 / 2 / 2 / 2 / 2 | n 125: 0.5 / 0.8 / 0.9 / 1 / 1; 1.25 / 2 / 2 / 2 / 2 |  |
+| supply: low end; high end | n 39: 0.5 / 1 / 1 / 1 / 1; 1.5 / 1.5 / 1.75 / 1.88 / 2 | n 39: 0.5 / 1 / 1 / 1 / 1; 1.5 / 1.5 / 1.75 / 1.88 / 2 |  |
+| new: low end; high end | 0.6 / 0.8 / 0.8 / 0.8 / 1; 1.25 / 1.81 / 2 / 2 / 2 | 0.5 / 0.8 / 0.8 / 0.8 / 1; 1.25 / 1.94 / 2 / 2 / 2 |  |
+| temperature difference between replicas and array, projected_coefficient (K) | 0.503 / 1.78 / 2.9 / 4.84 / 7.37 | 0.503 / 1.78 / 2.99 / 5.2 / 7.37 | 0.503 / 1.78 / 2.26 / 4.56 / 7.37 |
+| temperature difference between replicas and array, arrhenius_0.2eV (K) | 0.0354 / 0.174 / 0.3 / 0.443 / 1.17 | 0.0354 / 0.174 / 0.301 / 0.433 / 1.16 | 0.0354 / 0.154 / 0.303 / 0.504 / 1.15 |
+
+#### The three conditions of the restatement (over all conditions of the run)
+
+|  | `each` | `life` | S5k run (for reference) |
+| --- | --- | --- | --- |
+| (i) within at r = 0.0025 and 0.005, centred | 144 and 144 of 144: holds | 164 and 164 of 164: holds | 171 and 171 of 171 |
+| (ii) tolerating 15 meV | 0 of 144: holds | 0 of 164: holds | 0 of 171 |
+| (iii) within at every factor: Arrhenius 0.2 eV; -0.3 % per K | 0 and 41 of 144: holds | 0 and 51 of 164: holds | 0 and 18 of 171 |
+| all three | hold | hold |  |
+
+Labels:
+
+- `S5s|each|Q1k|r=0.0025`: MEET_BUDGET_144/144 (280 updates in the first year for drift alone)
+- `S5s|each|Q1k|r=0.005`: MEET_BUDGET_144/144 (140 updates in the first year for drift alone)
+- `S5s|each|Q1k|r=0.011`: MEET_BUDGET_128/144 (64 updates in the first year for drift alone)
+- `S5s|each|Q1k|r=0.02`: MEET_BUDGET_94/144 (35 updates in the first year for drift alone)
+- `S5s|each|Q2k`: S4T_BOOKKEEPING_CELLS_TOLERATING_15MEV_0/144
+- `S5s|each|Q3k`: PROJECTED_COEFFICIENT_AT_BINDING_PAIR_POOLS_WITHIN_BUDGET_AT_EVERY_FACTOR_OF_THE_SCENARIO_8/23 (linear read)
+- `S5s|life|Q1k|r=0.0025`: MEET_BUDGET_164/164 (280 updates in the first year for drift alone)
+- `S5s|life|Q1k|r=0.005`: MEET_BUDGET_164/164 (140 updates in the first year for drift alone)
+- `S5s|life|Q1k|r=0.011`: MEET_BUDGET_142/164 (64 updates in the first year for drift alone)
+- `S5s|life|Q1k|r=0.02`: MEET_BUDGET_108/164 (35 updates in the first year for drift alone)
+- `S5s|life|Q2k`: S4T_BOOKKEEPING_CELLS_TOLERATING_15MEV_0/164
+- `S5s|life|Q3k`: PROJECTED_COEFFICIENT_AT_BINDING_PAIR_POOLS_WITHIN_BUDGET_AT_EVERY_FACTOR_OF_THE_SCENARIO_13/31 (linear read)
+
+#### The new conditions of the form `each` (50)
+
+| scenario and cell | column | L | binding pair | tolerated r | tolerated spread (meV) | smallest span (K) | factor range | -0.3 % per K: every factor |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C M\|dac_remap\|0.3\|16\|INV_Sn2\|0.84\|1 | e14_nl | 0.3 | sf27_v198>sf85_v198 | 0.07093 | 1.88 | 10.4 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|2\|INV_Sn2\|0.84\|2 | e15\|v1_b+0 | 0.2 | sf27_v198>sf85_v198 | 0.0456 | 1.2 | 6.77 | 0.8 to 1.25 | yes |
+| C M\|dac_remap\|0.3\|4\|INV_S\|0.84\|2 | e14_nl | 0.2 | sf27_v162>sf85_v162 | 0.0489 | 1.3 | 7.3 | 0.8 to 1.75 | yes |
+| C M\|dac_remap\|0.3\|4\|INV_S\|0.84\|2 | e15\|v1_b+0.5 | 0.2 | fs27_v198>fsm40_v198 | 0.04432 | 1.16 | 6.54 | 0.7 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15 | 0.2 | ff27_v162>ffm40_v162 | 0.04376 | 1.15 | 6.46 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b+0 | 0.2 | ff27_v162>ffm40_v162 | 0.04361 | 1.14 | 6.44 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b+0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04365 | 1.14 | 6.44 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b-0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04355 | 1.14 | 6.43 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b+0 | 0.2 | ff27_v162>ffm40_v162 | 0.04371 | 1.15 | 6.45 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b+0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04372 | 1.15 | 6.45 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b-0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04369 | 1.15 | 6.45 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b+0 | 0.2 | ff27_v162>ffm40_v162 | 0.04375 | 1.15 | 6.46 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b+0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04375 | 1.15 | 6.46 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b-0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04374 | 1.15 | 6.46 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15 | 0.3 | ff27_v162>ffm40_v162 | 0.06089 | 1.6 | 8.92 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v0.6_b+0 | 0.3 | ff27_v162>ffm40_v162 | 0.06078 | 1.6 | 8.9 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v0.6_b+0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06081 | 1.6 | 8.91 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v0.6_b-0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06073 | 1.59 | 8.9 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v1_b+0 | 0.3 | ff27_v162>ffm40_v162 | 0.06085 | 1.6 | 8.91 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v1_b+0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06086 | 1.6 | 8.91 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v1_b-0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06083 | 1.6 | 8.91 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v2_b+0 | 0.3 | ff27_v162>ffm40_v162 | 0.06088 | 1.6 | 8.92 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v2_b+0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06089 | 1.6 | 8.92 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v2_b-0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06088 | 1.6 | 8.92 | 0.8 to 2 | yes |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v0.6_b+0 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v0.6_b+0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v0.6_b-0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.03876 | 0.65 | 3.58 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v1_b+0 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v1_b+0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v1_b-0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v2_b+0 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v2_b+0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v2_b-0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.3\|4\|INV_Sn2\|0.84\|1 | e14_nl | 0.3 | ff85_v162>ffm40_v162 | 0.0323 | 0.541 | 4.37 | 1 to 2 | no |
+| G M\|dac_remap\|0.3\|4\|INV_S\|0.84\|1 | e14 | 0.3 | ff85_v162>ffm40_v162 | 0.03087 | 0.517 | 4.32 | 1 to 2 | no |
+| G M\|dac_remap\|0.3\|4\|INV_S\|0.84\|1 | e14_nl | 0.3 | ff85_v162>ffm40_v162 | 0.03058 | 0.512 | 4.32 | 1 to 2 | no |
+| G M\|dac_remap\|0.3\|4\|INV_S\|0.84\|2 | e14 | 0.2 | fs85_v198>fsm40_v198 | 0.02698 | 0.452 | 3.53 | 0.9 to 2 | no |
+| G M\|dac_remap\|0.3\|4\|INV_S\|0.84\|2 | e14_nl | 0.2 | fs85_v198>fsm40_v198 | 0.02604 | 0.436 | 3.53 | 0.9 to 2 | no |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15 | 0.3 | ff85_v198>ffm40_v198 | 0.06679 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b+0 | 0.3 | ff85_v198>ffm40_v198 | 0.06652 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b+0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06657 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b-0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06641 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b+0 | 0.3 | ff85_v198>ffm40_v198 | 0.06669 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b+0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06671 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b-0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06666 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b+0 | 0.3 | ff85_v198>ffm40_v198 | 0.06676 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b+0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06677 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b-0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06676 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|supply\|0.2\|8\|INV_Sx4\|0.84\|2 | e15\|v2_b-0.5 | 0.3 | ff85_v162>ffm40_v162 | 0.0224 | 0.374 | 3.81 | 1 to 1.5 | no |
+
+None of them is within at every Arrhenius factor of its scenario: 0 of 50.
+
+#### The new conditions of the form `life` (56)
+
+| scenario and cell | column | L | binding pair | tolerated r | tolerated spread (meV) | smallest span (K) | factor range | -0.3 % per K: every factor |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C M\|dac_remap\|0.3\|2\|INV_Sn2\|0.84\|2 | e14 | 0.2 | sf27_v198>sf85_v198 | 0.04893 | 1.33 | 7.46 | 0.8 to 1.25 | yes |
+| C M\|dac_remap\|0.3\|2\|INV_Sn2\|0.84\|2 | e15 | 0.2 | sf27_v198>sf85_v198 | 0.0456 | 1.2 | 6.77 | 0.8 to 1.25 | yes |
+| C M\|dac_remap\|0.3\|4\|INV_S\|0.84\|1 | e14 | 0.3 | sf27_v198>sf85_v198 | 0.0711 | 1.88 | 10.4 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|4\|INV_S\|0.84\|1 | e15 | 0.3 | ff27_v162>ffm40_v162 | 0.06111 | 1.6 | 8.95 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|4\|INV_S\|0.84\|1 | e15\|v1_b+0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06108 | 1.6 | 8.95 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|4\|INV_S\|0.84\|1 | e15\|v2_b+0 | 0.3 | ff27_v162>ffm40_v162 | 0.06111 | 1.6 | 8.95 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|4\|INV_S\|0.84\|1 | e15\|v2_b+0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06111 | 1.6 | 8.95 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|4\|INV_S\|0.84\|1 | e15\|v2_b-0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.0611 | 1.6 | 8.95 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15 | 0.2 | ff27_v162>ffm40_v162 | 0.04376 | 1.15 | 6.46 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b+0 | 0.2 | ff27_v162>ffm40_v162 | 0.04361 | 1.14 | 6.44 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b+0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04365 | 1.14 | 6.44 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b-0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04355 | 1.14 | 6.43 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b+0 | 0.2 | ff27_v162>ffm40_v162 | 0.04371 | 1.15 | 6.45 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b+0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04372 | 1.15 | 6.45 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b-0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04369 | 1.15 | 6.45 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b+0 | 0.2 | ff27_v162>ffm40_v162 | 0.04375 | 1.15 | 6.46 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b+0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04375 | 1.15 | 6.46 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b-0.5 | 0.2 | ff27_v162>ffm40_v162 | 0.04374 | 1.15 | 6.46 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15 | 0.3 | ff27_v162>ffm40_v162 | 0.06089 | 1.6 | 8.92 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v0.6_b+0 | 0.3 | ff27_v162>ffm40_v162 | 0.06078 | 1.6 | 8.9 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v0.6_b+0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06081 | 1.6 | 8.91 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v0.6_b-0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06073 | 1.59 | 8.9 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v1_b+0 | 0.3 | ff27_v162>ffm40_v162 | 0.06085 | 1.6 | 8.91 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v1_b+0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06086 | 1.6 | 8.91 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v1_b-0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06083 | 1.6 | 8.91 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v2_b+0 | 0.3 | ff27_v162>ffm40_v162 | 0.06088 | 1.6 | 8.92 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v2_b+0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06089 | 1.6 | 8.92 | 0.8 to 2 | yes |
+| C M\|dac_remap\|0.3\|8\|INV_Sx2\|0.84\|1 | e15\|v2_b-0.5 | 0.3 | ff27_v162>ffm40_v162 | 0.06088 | 1.6 | 8.92 | 0.8 to 2 | yes |
+| G M\|dac_remap\|0.2\|2\|INV_Sn2\|0.42\|2 | e14_nl | 0.3 | sfm40_v162>sf85_v162 | 0.05029 | 0.844 | 4.67 | 0.9 to 1.5 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v0.6_b+0 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v0.6_b+0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v0.6_b-0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.03876 | 0.65 | 3.58 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v1_b+0 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v1_b+0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v1_b-0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v2_b+0 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v2_b+0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.2\|8\|INV_Sx2\|1.68\|4 | e15\|v2_b-0.5 | 0.2 | sfm40_v162>sf85_v162 | 0.0389 | 0.652 | 3.59 | 0.8 to 1.75 | no |
+| G M\|dac_remap\|0.3\|2\|INV_Sn2\|0.84\|2 | e14 | 0.2 | sf85_v198>sfm40_v198 | 0.02294 | 0.383 | 3.62 | 0.9 to 2 | no |
+| G M\|dac_remap\|0.3\|2\|INV_Sn2\|0.84\|2 | e15 | 0.3 | sf85_v198>sfm40_v198 | 0.07169 | 1.2 | 7.68 | 0.5 to 2 | yes |
+| G M\|dac_remap\|0.3\|4\|INV_S\|0.84\|1 | e14 | 0.3 | ff85_v162>ffm40_v162 | 0.03087 | 0.517 | 4.32 | 1 to 2 | no |
+| G M\|dac_remap\|0.3\|4\|INV_S\|0.84\|1 | e14_nl | 0.3 | ff85_v162>ffm40_v162 | 0.03058 | 0.512 | 4.32 | 1 to 2 | no |
+| G M\|dac_remap\|0.3\|4\|INV_S\|0.84\|2 | e14 | 0.2 | fs85_v198>fsm40_v198 | 0.02698 | 0.452 | 3.53 | 0.9 to 2 | no |
+| G M\|dac_remap\|0.3\|4\|INV_S\|0.84\|2 | e14_nl | 0.2 | fs85_v198>fsm40_v198 | 0.02604 | 0.436 | 3.53 | 0.9 to 2 | no |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15 | 0.3 | ff85_v198>ffm40_v198 | 0.06679 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b+0 | 0.3 | ff85_v198>ffm40_v198 | 0.06652 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b+0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06657 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v0.6_b-0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06641 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b+0 | 0.3 | ff85_v198>ffm40_v198 | 0.06669 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b+0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06671 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v1_b-0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06666 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b+0 | 0.3 | ff85_v198>ffm40_v198 | 0.06676 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b+0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06677 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|dac_remap\|0.3\|8\|INV_Sn2\|0.84\|2 | e15\|v2_b-0.5 | 0.3 | ff85_v198>ffm40_v198 | 0.06676 | 1.12 | 7.64 | 0.6 to 2 | yes |
+| G M\|supply\|0.2\|8\|INV_Sx4\|0.84\|2 | e15\|v2_b-0.5 | 0.3 | ff85_v162>ffm40_v162 | 0.0224 | 0.374 | 3.81 | 1 to 1.5 | no |
+
+None of them is within at every Arrhenius factor of its scenario: 0 of 56.
+
+### Reading
+- **The restatement.** The three conditions hold for both forms. The statements that rest on S5k therefore carry over to the final cells of S5p:
+  - Every final condition stays within its limit when the compensation is updated at r = 0.005 or tighter with centred staleness, that is with about 140 updates or more in the first year for drift alone (`each` 144 of 144, `life` 164 of 164). At r = 0.011 (64 updates) 128 of 144 and 142 of 164 do, at r = 0.02 (35 updates) 94 of 144 and 108 of 164.
+  - No final cell holds a spread of 15 meV of the activation energy inside its cell budget (the S4t book-keeping); the largest tolerated spread is 2.32 meV. The spread stays at system level, as in S5j.
+  - The sign-off assumes a PCM without a common temperature factor between programming and read. No condition is within at every Arrhenius factor (0.2 eV) of its scenario; for a projected-device coefficient of -0.3 % per K, 41 of 144 (`each`) and 51 of 164 (`life`) are.
+- **Numbers of the form `each`.** Tolerated r at least 0.0057, median 0.0286. One-sided staleness at r = 0.005: 133 of 144 within. Tolerated spread 0.087 to 2.32 meV, median 0.65 meV. Tolerated factor: lower end 0.5 to 1 (median 1), upper end 1.25 to 2 (median 2; 103 of 144 at the end of the grid).
+- **Against S5k.** The conditions that the S5k run also holds are unchanged to the last digit (R5s). The new conditions are all co-design cells that S5p brought in with the leakage condition. At the update threshold of the run they use a median of 0.79 (`each`) and 0.78 (`life`) of their limit (largest 0.974); the shared conditions use 0.96 to 0.98 in the median (largest 0.997). They are within at all four update thresholds with centred staleness, tolerate r of 0.022 and more, and most of them are within at every factor for -0.3 % per K (34 of 50, 39 of 56). This moves the share for -0.3 % per K from 18 of 171 (S5k) to 41 of 144 and 51 of 164, and the median tolerated r from 0.023 to 0.029 and 0.031. The minima do not move: the smallest tolerated r (0.0057) and the smallest tolerated spread (0.087 meV) belong to conditions that the S5k run already held.
+- **What this step does not say.** The room of the new cells is what the leakage condition of S5p left over; its area cost is in the S5p Record. Nothing is selected here, and a design made for a larger update threshold or for a PCM with a temperature factor would choose other cells.

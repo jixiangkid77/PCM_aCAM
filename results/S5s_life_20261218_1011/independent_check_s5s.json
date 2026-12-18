@@ -1,0 +1,233 @@
+{
+ "check": "R7s",
+ "experiment": "S5s",
+ "run": "results/S5s_life_20261218_1011",
+ "written_without_reading": [
+  "experiments/S5s_tolerance.py",
+  "experiments/S5k_sensitivity.py"
+ ],
+ "pass": true,
+ "values_compared": 65109,
+ "n_mismatches": 0,
+ "parts": {
+  "header": {
+   "values": 56,
+   "numbers": 35,
+   "list_lengths": 5,
+   "mismatches": 0
+  },
+  "R6s": {
+   "values": 18,
+   "numbers": 4,
+   "list_lengths": 0,
+   "mismatches": 0
+  },
+  "conditions": {
+   "values": 1283,
+   "numbers": 430,
+   "list_lengths": 297,
+   "mismatches": 0
+  },
+  "pairing": {
+   "values": 58,
+   "numbers": 0,
+   "list_lengths": 1,
+   "mismatches": 0
+  },
+  "R5s": {
+   "values": 8,
+   "numbers": 0,
+   "list_lengths": 0,
+   "mismatches": 0
+  },
+  "R5s (shared records)": {
+   "values": 61941,
+   "numbers": 55269,
+   "list_lengths": 521,
+   "mismatches": 0,
+   "differences_run_vs_s5k": 0
+  },
+  "subsets": {
+   "values": 321,
+   "numbers": 320,
+   "list_lengths": 0,
+   "mismatches": 0
+  },
+  "new_conditions_detail": {
+   "values": 448,
+   "numbers": 280,
+   "list_lengths": 1,
+   "mismatches": 0
+  },
+  "criteria": {
+   "values": 11,
+   "numbers": 7,
+   "list_lengths": 0,
+   "mismatches": 0
+  },
+  "s5k_run_all": {
+   "values": 148,
+   "numbers": 147,
+   "list_lengths": 0,
+   "mismatches": 0
+  },
+  "summary": {
+   "values": 70,
+   "numbers": 67,
+   "list_lengths": 0,
+   "mismatches": 0
+  },
+  "decision_json": {
+   "values": 722,
+   "numbers": 527,
+   "list_lengths": 3,
+   "mismatches": 0
+  },
+  "gate": {
+   "values": 25,
+   "numbers": 0,
+   "list_lengths": 0,
+   "mismatches": 0
+  }
+ },
+ "mismatches": [],
+ "compared_by_position": [
+  "conditions.json against the rows of the S5p run (the order is that of the run)",
+  "lists inside a condition record (factor grid, factors of the scenario, temps, read, slots in the copied fields)",
+  "new_conditions and new_conditions_detail (order of the run, fixed by the protocol)",
+  "nothing else: ea_slot_ratios is paired by scenario and slot"
+ ],
+ "notes": [],
+ "readings": [
+  {
+   "topic": "final conditions of the S5p run",
+   "reading": "the rows of confirm_r<selected_round>.json named by state.json; a smoke run holds the first smoke.max_conditions of them, in that order"
+  },
+  {
+   "topic": "chosen slots",
+   "reading": "decision_s5p.json selection_statuses.groups: for a group key '<scenario>|<group>' every node of U and M whose status is 'chosen' gives the slot '<group> <U or M> <node>' of that scenario; a row's slot is (row scenario, slot string)"
+  },
+  {
+   "topic": "source checks",
+   "reading": "gate: decision_s5p.json gate.pass is true and gate.status is 'confirmed'; R7p, R8p, R10p, R11p: the field 'pass' of the files named in the plan is true; S5k: decision.json gate.pass and independent_check.json pass"
+  },
+  {
+   "topic": "R5s tolerance",
+   "reading": "|a - b| <= tolerance_rel * max(1, |a|, |b|); ints and floats are both numbers; a bool is a flag and never equal to a number; lists element by element by position (the lists of a record, such as the factor grid and the factors of the scenario, have an order fixed by the S5k plan)"
+  },
+  {
+   "topic": "R5s counts",
+   "reading": "values: every leaf compared, every key present on one side only and the length of every list; numbers: leaves that are numbers on both sides and the list lengths (the protocol)"
+  },
+  {
+   "topic": "decision quartiles",
+   "reading": "numpy percentiles 25/50/75 (linear), minimum and maximum over the finite values; n their number; null if there is none (the S5k decision). A subset with no condition is null as a whole"
+  },
+  {
+   "topic": "update threshold",
+   "reading": "within: model_over_L <= 1 and pool_over_L <= 1 (centred); within_one_sided the same with the one-sided values; worst_over_L the largest centred model or pool value over L"
+  },
+  {
+   "topic": "activation-energy spread",
+   "reading": "sigma_meV over ea.tolerated, smallest_span_K over ea.smallest_span.span_K; tolerating the literature value: sigma >= literature_sigma_meV; all three over the conditions with an activation-energy record (ea not null in conditions.json); conditions_with_a_record is their number; a condition without a record has null spread and span in new_conditions_detail"
+  },
+  {
+   "topic": "temperature factor",
+   "reading": "linear read: the copied field read is null; pair_with_two_temperatures from the tags of the binding pair; within_at_own_pair (and in decision.json not_feasible_at_own_pair and the quartiles of the worst value at the own pair) over the pairs with two temperatures; within at every factor: all_scenario_factors_within is true"
+  },
+  {
+   "topic": "tolerated factor range, replica-array difference",
+   "reading": "over all conditions of the subset (not only the linear-read ones); not_within_at_factor_1 counts a null tolerated range"
+  },
+  {
+   "topic": "shared conditions in subsets",
+   "reading": "the values of the shared conditions are those of the run's records (equal to the S5k records when R5s passes)"
+  },
+  {
+   "topic": "new_conditions",
+   "reading": "the name '<scenario> <ks> <col> <L> <pair>' (single spaces; L as the shortest decimal, Python's repr); new_conditions and new_conditions_detail by position (order of the run)"
+  },
+  {
+   "topic": "new_conditions_detail",
+   "reading": "per new condition: r_tolerated = update.r_tolerated, sigma_meV = ea.tolerated.sigma_meV, smallest_span_K = ea.smallest_span.span_K, factor_low / factor_high from factor.tolerated (null if the range is null), and per device option factor.options.<o>.all_scenario_factors_within"
+  },
+  {
+   "topic": "criteria",
+   "reading": "over all conditions of the run: (i) within (centred, model and pool) at the thresholds of the plan block, holds if equal to the number of conditions; (ii) the count tolerating the literature spread over the conditions with an activation-energy record, holds if 0; (iii) within at every factor of the scenario per option, holds if the first named option has 0 and 2 x the count of the second is smaller than the number of conditions; all_hold = (i) and (ii) and (iii)"
+  },
+  {
+   "topic": "updates in the first year",
+   "reading": "ceil(|ln a(1 y)| / -ln(1 - r)) with a(1 y) of the stored points of the S5p rows of the run"
+  },
+  {
+   "topic": "gate.pass and labels",
+   "reading": "gate.pass = R1s and R2s and R3s and R5s and R6s and the summary equals the decision; labels are the S5k labels of decision.json under 'S5s|<form>|Q1k|r=...', 'S5s|<form>|Q2k', 'S5s|<form>|Q3k', and empty unless the gate passes"
+  }
+ ],
+ "readings_met": [],
+ "R5s_ours": {
+  "shared": 108,
+  "values": 62462,
+  "numbers": 55790,
+  "mismatches": 0,
+  "largest_rel_dev": 0.0,
+  "slot_lists_differ": 0,
+  "pass": true,
+  "slot_lists_differ_as_sets": 0,
+  "list_lengths": 521,
+  "first_differences": []
+ },
+ "R6s_ours": {
+  "form": "life",
+  "form_of_source": "life",
+  "source_status": "confirmed",
+  "round": 0,
+  "conditions": 164,
+  "slots": 164,
+  "chosen_slots_of_the_selections": 164,
+  "slots_equal_chosen": true,
+  "slots_held_once": true,
+  "conditions_distinct": true,
+  "source_checks_passed": {
+   "gate": true,
+   "R7p": true,
+   "R8p": true,
+   "R10p": true,
+   "R11p": true
+  },
+  "s5k_checks_passed": {
+   "gate": true,
+   "R4k": true
+  },
+  "pass": true
+ },
+ "summary_equals_the_decision_ours": true,
+ "criteria_ours": {
+  "conditions": 164,
+  "i": {
+   "within_centred": {
+    "0.0025": 164,
+    "0.005": 164
+   },
+   "holds": true
+  },
+  "ii": {
+   "tolerating_literature_sigma": 0,
+   "conditions_with_a_record": 164,
+   "holds": true
+  },
+  "iii": {
+   "within_at_every_factor_of_the_scenario": {
+    "arrhenius_0.2eV": 0,
+    "projected_coefficient": 51
+   },
+   "holds": true
+  },
+  "all_hold": true
+ },
+ "pairing_ours": {
+  "shared": 108,
+  "new": 56
+ },
+ "seconds": 0.22
+}

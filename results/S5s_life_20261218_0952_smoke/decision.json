@@ -1,0 +1,348 @@
+{
+ "gate": {
+  "R1k": {
+   "max_model_dev": 1.1102230246251565e-16,
+   "max_pool_dev": 1.1102230246251565e-16,
+   "max_tolerated_r_dev": 0.0,
+   "max_tolerated_sigma_dev": 0.0,
+   "amendment_2": {
+    "0.011": [
+     13,
+     1.0106
+    ],
+    "0.005": [
+     2,
+     1.0005
+    ],
+    "0.0025": [
+     0,
+     0.9997
+    ],
+    "computed": false
+   },
+   "pass": true
+  },
+  "R2k": {
+   "values": {
+    "sf27_v198>sfm40_v198": 0.1160703688408129,
+    "sf85_v198>sfm40_v198": 0.18148049995504467
+   },
+   "pass": true
+  },
+  "R3k": {
+   "max_dev_lsb": 0.0,
+   "max_other_path_dev_lsb": 1.5247469953294512e-10,
+   "max_dl_curve_dev": 0.0004119348062278094,
+   "pass": true
+  },
+  "pass": true
+ },
+ "labels": {
+  "Q1k": {
+   "r=0.0025": "MEET_BUDGET_6/6 (280 updates in the first year for drift alone)",
+   "r=0.005": "MEET_BUDGET_6/6 (140 updates in the first year for drift alone)",
+   "r=0.011": "MEET_BUDGET_6/6 (64 updates in the first year for drift alone)",
+   "r=0.02": "MEET_BUDGET_6/6 (35 updates in the first year for drift alone)"
+  },
+  "Q2k": "S4T_BOOKKEEPING_CELLS_TOLERATING_15MEV_0/6",
+  "Q3k": "PROJECTED_COEFFICIENT_AT_BINDING_PAIR_POOLS_WITHIN_BUDGET_AT_EVERY_FACTOR_OF_THE_SCENARIO_2/3 (linear read)"
+ },
+ "labels_if_gate_passed": {
+  "Q1k": {
+   "r=0.0025": "MEET_BUDGET_6/6 (280 updates in the first year for drift alone)",
+   "r=0.005": "MEET_BUDGET_6/6 (140 updates in the first year for drift alone)",
+   "r=0.011": "MEET_BUDGET_6/6 (64 updates in the first year for drift alone)",
+   "r=0.02": "MEET_BUDGET_6/6 (35 updates in the first year for drift alone)"
+  },
+  "Q2k": "S4T_BOOKKEEPING_CELLS_TOLERATING_15MEV_0/6",
+  "Q3k": "PROJECTED_COEFFICIENT_AT_BINDING_PAIR_POOLS_WITHIN_BUDGET_AT_EVERY_FACTOR_OF_THE_SCENARIO_2/3 (linear read)"
+ },
+ "conditions": 6,
+ "update_threshold_of_the_run": 0.0025,
+ "update_threshold": {
+  "0.0025": {
+   "updates_first_year_drift_only": 280,
+   "exceed_model": 0,
+   "exceed_pool": 0,
+   "exceed_either": 0,
+   "worst_over_L": 0.9243600642936759,
+   "exceed_either_one_sided": 0
+  },
+  "0.005": {
+   "updates_first_year_drift_only": 140,
+   "exceed_model": 0,
+   "exceed_pool": 0,
+   "exceed_either": 0,
+   "worst_over_L": 0.9264644634493115,
+   "exceed_either_one_sided": 0
+  },
+  "0.011": {
+   "updates_first_year_drift_only": 64,
+   "exceed_model": 0,
+   "exceed_pool": 0,
+   "exceed_either": 0,
+   "worst_over_L": 0.9371649559870934,
+   "exceed_either_one_sided": 0
+  },
+  "0.02": {
+   "updates_first_year_drift_only": 35,
+   "exceed_model": 0,
+   "exceed_pool": 0,
+   "exceed_either": 0,
+   "worst_over_L": 0.9675917907375314,
+   "exceed_either_one_sided": 3
+  }
+ },
+ "r_tolerated": {
+  "all": {
+   "n": 6,
+   "min": 0.026588934165746928,
+   "q1": 0.02672384352095965,
+   "median": 0.036055264206643504,
+   "q3": 0.045546127438835224,
+   "max": 0.04892982012381243
+  },
+  "C U": null,
+  "C M": {
+   "n": 6,
+   "min": 0.026588934165746928,
+   "q1": 0.02672384352095965,
+   "median": 0.036055264206643504,
+   "q3": 0.045546127438835224,
+   "max": 0.04892982012381243
+  },
+  "G U": null,
+  "G M": null
+ },
+ "ea_in_cell_budget": {
+  "C U": {
+   "sigma_meV": null,
+   "smallest_span_K": null,
+   "smallest_span_K_by_programming_temperature": {
+    "-40": null,
+    "27": null,
+    "85": null
+   }
+  },
+  "C M": {
+   "sigma_meV": {
+    "n": 6,
+    "min": 0.9905920118844138,
+    "q1": 0.9937852509506342,
+    "median": 1.1039378033800786,
+    "q3": 1.2985279528141653,
+    "max": 1.694660385054518
+   },
+   "smallest_span_K": {
+    "n": 6,
+    "min": 4.054931366067933,
+    "q1": 4.075970568386481,
+    "median": 5.422989852089501,
+    "q3": 6.949504618792147,
+    "max": 7.457076099975382
+   },
+   "smallest_span_K_by_programming_temperature": {
+    "-40": null,
+    "27": {
+     "n": 6,
+     "min": 4.054931366067933,
+     "q1": 4.075970568386481,
+     "median": 5.422989852089501,
+     "q3": 6.949504618792147,
+     "max": 7.457076099975382
+    },
+    "85": null
+   }
+  },
+  "G U": {
+   "sigma_meV": null,
+   "smallest_span_K": null,
+   "smallest_span_K_by_programming_temperature": {
+    "-40": null,
+    "27": null,
+    "85": null
+   }
+  },
+  "G M": {
+   "sigma_meV": null,
+   "smallest_span_K": null,
+   "smallest_span_K_by_programming_temperature": {
+    "-40": null,
+    "27": null,
+    "85": null
+   }
+  }
+ },
+ "ea_slot_ratios": [],
+ "ea_ratio_M_over_U": null,
+ "temperature_factor": {
+  "projected_coefficient": {
+   "linear_read": {
+    "conditions": 3,
+    "pair_with_two_temperatures": 3,
+    "within_at_own_pair": 3,
+    "not_feasible_at_own_pair": 0,
+    "within_at_every_factor_of_the_scenario": 2,
+    "by_scenario": {
+     "C": {
+      "conditions": 3,
+      "within_at_every_factor": 2
+     },
+     "G": {
+      "conditions": 0,
+      "within_at_every_factor": 0
+     }
+    },
+    "worst_budget_over_L_at_own_pair": {
+     "n": 3,
+     "min": 0.6232016852802833,
+     "q1": 0.6668070330223266,
+     "median": 0.71041238076437,
+     "q3": 0.7214634559493185,
+     "max": 0.7325145311342671
+    }
+   },
+   "nonlinear_read": {
+    "conditions": 3,
+    "pair_with_two_temperatures": 3,
+    "within_at_own_pair": 3,
+    "not_feasible_at_own_pair": 0,
+    "within_at_every_factor_of_the_scenario": 0,
+    "by_scenario": {
+     "C": {
+      "conditions": 3,
+      "within_at_every_factor": 0
+     },
+     "G": {
+      "conditions": 0,
+      "within_at_every_factor": 0
+     }
+    },
+    "worst_budget_over_L_at_own_pair": {
+     "n": 3,
+     "min": 0.7073901268294358,
+     "q1": 0.7090515105112813,
+     "median": 0.7107128941931269,
+     "q3": 0.7119977885989917,
+     "max": 0.7132826830048564
+    }
+   }
+  },
+  "arrhenius_0.2eV": {
+   "linear_read": {
+    "conditions": 3,
+    "pair_with_two_temperatures": 3,
+    "within_at_own_pair": 0,
+    "not_feasible_at_own_pair": 0,
+    "within_at_every_factor_of_the_scenario": 0,
+    "by_scenario": {
+     "C": {
+      "conditions": 3,
+      "within_at_every_factor": 0
+     },
+     "G": {
+      "conditions": 0,
+      "within_at_every_factor": 0
+     }
+    },
+    "worst_budget_over_L_at_own_pair": {
+     "n": 3,
+     "min": 1.9815043210799115,
+     "q1": 3.287401080041475,
+     "median": 4.593297839003038,
+     "q3": 4.880130548999233,
+     "max": 5.166963258995427
+    }
+   },
+   "nonlinear_read": {
+    "conditions": 3,
+    "pair_with_two_temperatures": 3,
+    "within_at_own_pair": 1,
+    "not_feasible_at_own_pair": 0,
+    "within_at_every_factor_of_the_scenario": 0,
+    "by_scenario": {
+     "C": {
+      "conditions": 3,
+      "within_at_every_factor": 0
+     },
+     "G": {
+      "conditions": 0,
+      "within_at_every_factor": 0
+     }
+    },
+    "worst_budget_over_L_at_own_pair": {
+     "n": 3,
+     "min": 0.9497677607021919,
+     "q1": 1.1878444791865506,
+     "median": 1.4259211976709092,
+     "q3": 1.7037016153701205,
+     "max": 1.981482033069332
+    }
+   }
+  }
+ },
+ "tolerated_factor_range": {
+  "not_within_at_factor_1": 0,
+  "low": {
+   "n": 6,
+   "min": 0.8,
+   "q1": 0.8250000000000001,
+   "median": 0.95,
+   "q3": 1.0,
+   "max": 1.0
+  },
+  "high": {
+   "n": 6,
+   "min": 1.25,
+   "q1": 1.4375,
+   "median": 2.0,
+   "q3": 2.0,
+   "max": 2.0
+  },
+  "low_at_grid_end": 0,
+  "high_at_grid_end": 4,
+  "by_node": {
+   "dac_remap": {
+    "low": {
+     "n": 6,
+     "min": 0.8,
+     "q1": 0.8250000000000001,
+     "median": 0.95,
+     "q3": 1.0,
+     "max": 1.0
+    },
+    "high": {
+     "n": 6,
+     "min": 1.25,
+     "q1": 1.4375,
+     "median": 2.0,
+     "q3": 2.0,
+     "max": 2.0
+    }
+   },
+   "supply": {
+    "low": null,
+    "high": null
+   }
+  }
+ },
+ "replica_array_temperature_difference_K": {
+  "projected_coefficient": {
+   "n": 6,
+   "min": 2.602006480022127,
+   "q1": 2.64905416977109,
+   "median": 3.56744600851322,
+   "q3": 4.564089645536205,
+   "max": 4.80772670893544
+  },
+  "arrhenius_0.2eV": {
+   "n": 6,
+   "min": 0.4314221440025427,
+   "q1": 0.43922282218597725,
+   "median": 0.5914955313996753,
+   "q3": 0.7567426735540991,
+   "max": 0.7971385853464815
+  }
+ },
+ "end_jst": "2026-12-18T09:52:30+09:00"
+}

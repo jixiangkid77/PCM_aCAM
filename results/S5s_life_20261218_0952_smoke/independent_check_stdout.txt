@@ -1,0 +1,28 @@
+S5k check R4k: results/S5s_life_20261218_0952_smoke (written without reading experiments/S5k_sensitivity.py)
+  S5i run S5p_life_20261216_1441 (round 0, status confirmed), 6 final conditions, pools of 2000 instances, update threshold 0.0025
+  condition   0 C M|dac_remap|0.2|2|INV_S|0.84|1 sf27_v198>sf85_v198: part C from the pools, 60 evaluations, 6.9 s
+  condition   1 C M|dac_remap|0.2|2|INV_S|0.84|2 sf27_v162>sf85_v162: part C from the pools, 60 evaluations, 6.8 s
+  condition   2 C M|dac_remap|0.2|8|INV_S|0.84|2 sf27_v162>sf85_v162: part C from the pools, 60 evaluations, 7.1 s
+  condition   3 C M|dac_remap|0.2|8|INV_S|0.84|2 sf27_v162>sf85_v162: part C from the pools, 60 evaluations, 6.5 s
+  condition   4 C M|dac_remap|0.3|2|INV_Sn2|0.84|2 sf27_v198>sf85_v198: part C from the pools, 60 evaluations, 7.1 s
+  condition   5 C M|dac_remap|0.3|2|INV_Sn2|0.84|2 sf27_v198>sf85_v198: part C from the pools, 60 evaluations, 6.9 s
+  amendment 2 on S5p_life_20261216_1441: r = 0.011: 13 records, largest 1.01064 L, r = 0.005: 2 records, largest 1.00050 L, r = 0.0025: 0 records, largest 0.99970 L (175 records)
+  part C from the pools: 6 of 6 conditions (360 pool evaluations)
+  part      values  numbers  identical  flags/counts/strings  largest abs. diff.  largest rel. dev.  pool error (LSB)  check dev.
+  header        45       12         12                    33           0.000e+00          0.000e+00         0.000e+00   0.000e+00
+  A            132      132        132                     0           0.000e+00          0.000e+00         0.000e+00   0.000e+00
+  B            108       72         72                    36           0.000e+00          0.000e+00         0.000e+00   0.000e+00
+  C           1800     1538       1538                   262           0.000e+00          0.000e+00         0.000e+00   0.000e+00
+  C_pools     1266     1266       1266                     0           0.000e+00          0.000e+00         0.000e+00   0.000e+00
+  decision     208       92         92                   116           0.000e+00          0.000e+00         0.000e+00   0.000e+00
+  total 3559 values compared, 0 mismatches; 0 numbers not identical to the last digit
+  stored entries not recomputed: {'decision: end_jst': 1, 'decision: supply': 2}
+  note: config_used.json of the run differs from experiments/S5k_config.json; the check uses the configuration of the run
+  note: gate.R1k.pass is true although the third part of R1k (the counts of S5i amendment 2 on the S5f records) was not computed in this run (amendment_2.computed is false; the stored numbers are those of the configuration). The labels of this run therefore do not rest on the full R1k
+  note: ea_slot_ratios holds 0 of the 6 M slots: a slot is left out where its baseline U is not among the conditions or tolerates no spread. decision.json does not say how many were left out, so the quartiles of the ratio read as if they covered every slot
+  note: the label Q2k says CELLS; it counts the 6 conditions, which hold 4 different cells
+  note: numbers the protocol quotes from the dev run on the S5i smoke run ('Known before the freeze') that our values of this run do not show: first option within at the own pair: ours 6, protocol 3; Arrhenius within at the own pair: ours 1, protocol 0; Arrhenius not realisable: ours 0, protocol 2; tolerated spread: ours 0.99 to 1.69 meV, protocol 0 to 1.2 meV; input remap: C M|dac_remap|0.2|2|INV_S|0.84|1 holds from 0.9 to 2; the protocol says the cells at the input remap held from 0.7 or 0.8 up to 2; input remap: C M|dac_remap|0.2|2|INV_S|0.84|2 holds from 1 to 2; the protocol says the cells at the input remap held from 0.7 or 0.8 up to 2; input remap: C M|dac_remap|0.2|8|INV_S|0.84|2 holds from 1 to 2; the protocol says the cells at the input remap held from 0.7 or 0.8 up to 2; input remap: C M|dac_remap|0.2|8|INV_S|0.84|2 holds from 1 to 2; the protocol says the cells at the input remap held from 0.7 or 0.8 up to 2; input remap: C M|dac_remap|0.3|2|INV_Sn2|0.84|2 holds from 0.8 to 1.25; the protocol says the cells at the input remap held from 0.7 or 0.8 up to 2; input remap: C M|dac_remap|0.3|2|INV_Sn2|0.84|2 holds from 0.8 to 1.25; the protocol says the cells at the input remap held from 0.7 or 0.8 up to 2
+  note: the hash of experiments/S5k_sensitivity.py in run_info.json was not verified: this check does not open that file
+  note: the two readings of the share rule (per drift point; against the smallest share at f = 1) and of the budget condition (B <= L; B / L <= 1) give the same flags at every factor of this run
+  written: results/S5s_life_20261218_0952_smoke/independent_check.json
+R4k PASS (43 s)

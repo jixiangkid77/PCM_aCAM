@@ -1,0 +1,4633 @@
+{
+ "conditions": [
+  {
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|2|INV_S|0.84|1",
+   "col": "e14_nl",
+   "L": 0.3,
+   "pair": "sf27_v198>sf85_v198",
+   "slots": [
+    "W14|nonlinear|0.3 M supply>dac_remap"
+   ],
+   "read": [
+    1.0,
+    0.0
+   ],
+   "r1k": {
+    "model_dev": 0.0,
+    "pool_dev": 1.1102230246251565e-16,
+    "tolerated_r_dev": 0.0
+   },
+   "update": {
+    "per_r": {
+     "0.0025": {
+      "model_over_L": 0.9002201357478556,
+      "pool_over_L": 0.8914171116964102,
+      "model_over_L_one_sided": 0.9011810848699635,
+      "pool_over_L_one_sided": 0.8923875402238015
+     },
+     "0.005": {
+      "model_over_L": 0.9011810848699635,
+      "pool_over_L": 0.8923875402238015,
+      "model_over_L_one_sided": 0.9050146780099593,
+      "pool_over_L_one_sided": 0.8962587470327712
+     },
+     "0.011": {
+      "model_over_L": 0.9060851775222728,
+      "pool_over_L": 0.8973396921706134,
+      "model_over_L_one_sided": 0.9243936240618106,
+      "pool_over_L_one_sided": 0.9158229885875384
+     },
+     "0.02": {
+      "model_over_L": 0.9201893534255512,
+      "pool_over_L": 0.9115791904036734,
+      "model_over_L_one_sided": 0.9785376646480142,
+      "pool_over_L_one_sided": 0.9704453283694409
+     }
+    },
+    "r_tolerated_model": 0.045386684892327354,
+    "r_tolerated_pool": 0.04723118051406857,
+    "r_tolerated": 0.045386684892327354
+   },
+   "ea": {
+    "tolerated": {
+     "sigma_meV": 1.694660385054518,
+     "source": "model",
+     "pair": "fs27_v198>fsm40_v198",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.10966791961742775,
+     "span_K": 9.438290202411736,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    },
+    "smallest_span": {
+     "sigma_meV": 2.113690555085598,
+     "source": "model",
+     "pair": "sf27_v198>sf85_v198",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.06180210395505054,
+     "span_K": 7.00933644645869,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    }
+   },
+   "factor": {
+    "temps_c": [
+     27.0,
+     85.0
+    ],
+    "linear_read": false,
+    "grid": [
+     {
+      "factor": 0.5,
+      "points": {
+       "1": {
+        "a_total": 0.5,
+        "e_sys": 0.2610802335712731,
+        "share_ok": 0.9963,
+        "e_DL": 0.02092533082687647,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8754340652426195,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6623137670374541
+       },
+       "1d": {
+        "a_total": 0.3317617974219606,
+        "e_sys": 0.39174209883565186,
+        "share_ok": 0.9963,
+        "e_DL": 0.021550806332184785,
+        "e_SL": 0.0,
+        "budget_over_L": 1.3118908340200233,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6278734817236259
+       },
+       "30d": {
+        "a_total": 0.28083562261082295,
+        "e_sys": 0.446649237769497,
+        "share_ok": 0.9963,
+        "e_DL": 0.02180261487085375,
+        "e_SL": 0.0,
+        "budget_over_L": 1.496065636561001,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6151408426635568
+       },
+       "1y": {
+        "a_total": 0.24847284741730613,
+        "e_sys": 0.48716626249272876,
+        "share_ok": 0.9963,
+        "e_DL": 0.021952165618134522,
+        "e_SL": 0.0,
+        "budget_over_L": 1.6321364315527207,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6061702605294674
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.6321364315527207,
+      "within": false
+     },
+     {
+      "factor": 0.6,
+      "points": {
+       "1": {
+        "a_total": 0.6,
+        "e_sys": 0.20734494294521158,
+        "share_ok": 0.9963,
+        "e_DL": 0.020639885104913706,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6975497164527815,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6793538086044666
+       },
+       "1d": {
+        "a_total": 0.3981141569063527,
+        "e_sys": 0.33254454691812885,
+        "share_ok": 0.9963,
+        "e_DL": 0.021282924640439876,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1155850968449146,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6425861484349641
+       },
+       "30d": {
+        "a_total": 0.33700274713298756,
+        "e_sys": 0.38660759787608284,
+        "share_ok": 0.9963,
+        "e_DL": 0.021531269227583173,
+        "e_SL": 0.0,
+        "budget_over_L": 1.2969933165066674,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6291045846446643
+       },
+       "1y": {
+        "a_total": 0.29816741690076737,
+        "e_sys": 0.4268661128345953,
+        "share_ok": 0.9963,
+        "e_DL": 0.021693126006848345,
+        "e_SL": 0.0,
+        "budget_over_L": 1.4322501524375104,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6196438588914569
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.4322501524375104,
+      "within": false
+     },
+     {
+      "factor": 0.7,
+      "points": {
+       "1": {
+        "a_total": 0.7,
+        "e_sys": 0.16583843642311163,
+        "share_ok": 0.9963,
+        "e_DL": 0.020397553636109456,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5606773838710671,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6947735182823035
+       },
+       "1d": {
+        "a_total": 0.4644665163907448,
+        "e_sys": 0.2837872501223213,
+        "share_ok": 0.9963,
+        "e_DL": 0.02104988983630958,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9542138845673406,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6557536728034942
+       },
+       "30d": {
+        "a_total": 0.3931698716551521,
+        "e_sys": 0.33655805339785955,
+        "share_ok": 0.9963,
+        "e_DL": 0.021299342647147487,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1313374812817212,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6415492231644775
+       },
+       "1y": {
+        "a_total": 0.34786198638422855,
+        "e_sys": 0.37624014904705994,
+        "share_ok": 0.9963,
+        "e_DL": 0.021482824385767752,
+        "e_SL": 0.0,
+        "budget_over_L": 1.2647069771305028,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6316146538040701
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.2647069771305028,
+      "within": false
+     },
+     {
+      "factor": 0.8,
+      "points": {
+       "1": {
+        "a_total": 0.8,
+        "e_sys": 0.13452974207969906,
+        "share_ok": 0.9963,
+        "e_DL": 0.020186834235759888,
+        "e_SL": 0.0,
+        "budget_over_L": 0.45801060372850366,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.708981910108493
+       },
+       "1d": {
+        "a_total": 0.530818875875137,
+        "e_sys": 0.24302673143099324,
+        "share_ok": 0.9963,
+        "e_DL": 0.02083446965193,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8196539818504583,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6677712203498484
+       },
+       "30d": {
+        "a_total": 0.44933699617731676,
+        "e_sys": 0.2941298959229896,
+        "share_ok": 0.9963,
+        "e_DL": 0.021093207272221127,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9912143980116214,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6528637623054984
+       },
+       "1y": {
+        "a_total": 0.39755655586768984,
+        "e_sys": 0.33299429165078187,
+        "share_ok": 0.9963,
+        "e_DL": 0.021282498823036906,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1218710460151757,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6424696465876882
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.1218710460151757,
+      "within": false
+     },
+     {
+      "factor": 0.9,
+      "points": {
+       "1": {
+        "a_total": 0.9,
+        "e_sys": 0.11254811399296069,
+        "share_ok": 0.9963,
+        "e_DL": 0.020009683764514962,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3864559743321831,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7222478007780266
+       },
+       "1d": {
+        "a_total": 0.5971712353595291,
+        "e_sys": 0.20868366545310058,
+        "share_ok": 0.9963,
+        "e_DL": 0.020653798322303494,
+        "e_SL": 0.0,
+        "budget_over_L": 0.706669204343468,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6788961660585181
+       },
+       "30d": {
+        "a_total": 0.5055041206994814,
+        "e_sys": 0.25774911702218417,
+        "share_ok": 0.9963,
+        "e_DL": 0.02091346206477092,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8713986178479037,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6633034577529882
+       },
+       "1y": {
+        "a_total": 0.447251125351151,
+        "e_sys": 0.2955894386735602,
+        "share_ok": 0.9963,
+        "e_DL": 0.021093700387570823,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9986292570489869,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.652460769295928
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.9986292570489869,
+      "within": true
+     },
+     {
+      "factor": 1.0,
+      "points": {
+       "1": {
+        "a_total": 1.0,
+        "e_sys": 0.09951086821099124,
+        "share_ok": 0.9963,
+        "e_DL": 0.019854868703944355,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3443270910108761,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.734755764397176
+       },
+       "1d": {
+        "a_total": 0.6635235948439212,
+        "e_sys": 0.17972133632148043,
+        "share_ok": 0.9963,
+        "e_DL": 0.020490296622751165,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6118140800190106,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6893069866308225
+       },
+       "30d": {
+        "a_total": 0.5616712452216459,
+        "e_sys": 0.22633289193140366,
+        "share_ok": 0.9963,
+        "e_DL": 0.02075223939046339,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7682986456042025,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6730426450697672
+       },
+       "1y": {
+        "a_total": 0.49694569483461226,
+        "e_sys": 0.26294947168963123,
+        "share_ok": 0.9963,
+        "e_DL": 0.02093806220071799,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8914171116964102,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6617615663341775
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.8914171116964102,
+      "within": true
+     },
+     {
+      "factor": 1.1,
+      "points": {
+       "1": {
+        "a_total": 1.1,
+        "e_sys": 0.09467810003784226,
+        "share_ok": 0.9963,
+        "e_DL": 0.01970752921302811,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3287383920293355,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7466404732234896
+       },
+       "1d": {
+        "a_total": 0.7298759543283134,
+        "e_sys": 0.1554729062664724,
+        "share_ok": 0.9963,
+        "e_DL": 0.02034537471394462,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5328605199631186,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6991310521960168
+       },
+       "30d": {
+        "a_total": 0.6178383697438106,
+        "e_sys": 0.19912309031689357,
+        "share_ok": 0.9963,
+        "e_DL": 0.02059784432726146,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6793992090555773,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6822087737630185
+       },
+       "1y": {
+        "a_total": 0.5466402643180736,
+        "e_sys": 0.2343013105838567,
+        "share_ok": 0.9963,
+        "e_DL": 0.020799643106722054,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7976709445237562,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6704974322060303
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.7976709445237562,
+      "within": true
+     },
+     {
+      "factor": 1.25,
+      "points": {
+       "1": {
+        "a_total": 1.25,
+        "e_sys": 0.09905596599305187,
+        "share_ok": 0.9963,
+        "e_DL": 0.019515635231892862,
+        "e_SL": 0.0,
+        "budget_over_L": 0.34265011014356744,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.763511881194113
+       },
+       "1d": {
+        "a_total": 0.8294044935549015,
+        "e_sys": 0.12711774673860896,
+        "share_ok": 0.9963,
+        "e_DL": 0.02013442966336838,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4413764829706543,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7129709542059935
+       },
+       "30d": {
+        "a_total": 0.7020890565270574,
+        "e_sys": 0.16508468344131813,
+        "share_ok": 0.9963,
+        "e_DL": 0.020407401828171502,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5689916435814598,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6950814022219427
+       },
+       "1y": {
+        "a_total": 0.6211821185432653,
+        "e_sys": 0.19762348538689498,
+        "share_ok": 0.9963,
+        "e_DL": 0.02058952533938775,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6783504948840862,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6827385688807445
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.6783504948840862,
+      "within": true
+     },
+     {
+      "factor": 1.5,
+      "points": {
+       "1": {
+        "a_total": 1.5,
+        "e_sys": 0.12107068209237451,
+        "share_ok": 0.9963,
+        "e_DL": 0.01925471837818776,
+        "e_SL": 0.0,
+        "budget_over_L": 0.41369243329825883,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7896456712236634
+       },
+       "1d": {
+        "a_total": 0.9952853922658818,
+        "e_sys": 0.09993219522944247,
+        "share_ok": 0.9963,
+        "e_DL": 0.019866246691427218,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3551209900547007,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7341808925425045
+       },
+       "30d": {
+        "a_total": 0.8425068678324689,
+        "e_sys": 0.12407104715047144,
+        "share_ok": 0.9963,
+        "e_DL": 0.020123259708651812,
+        "e_SL": 0.0,
+        "budget_over_L": 0.43801052381976036,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.714724077036822
+       },
+       "1y": {
+        "a_total": 0.7454185422519184,
+        "e_sys": 0.15042675667614933,
+        "share_ok": 0.9963,
+        "e_DL": 0.020300664302292,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5267900806552392,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7013586250124715
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.5267900806552392,
+      "within": true
+     },
+     {
+      "factor": 1.75,
+      "points": {
+       "1": {
+        "a_total": 1.75,
+        "e_sys": 0.14686408326667538,
+        "share_ok": 0.9963,
+        "e_DL": 0.019042513290535308,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4978347636089947,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8139126821292888
+       },
+       "1d": {
+        "a_total": 1.161166290976862,
+        "e_sys": 0.09509266685053314,
+        "share_ok": 0.9963,
+        "e_DL": 0.019631046460557945,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3398833861271277,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7536467635044827
+       },
+       "30d": {
+        "a_total": 0.9829246791378803,
+        "e_sys": 0.10112515937600196,
+        "share_ok": 0.9963,
+        "e_DL": 0.01988146231838793,
+        "e_SL": 0.0,
+        "budget_over_L": 0.36651193384148706,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7326674046615764
+       },
+       "1y": {
+        "a_total": 0.8696549659605715,
+        "e_sys": 0.11825670536407036,
+        "share_ok": 0.9963,
+        "e_DL": 0.020060707469482873,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4258645490114947,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7183098026871274
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.4978347636089947,
+      "within": true
+     },
+     {
+      "factor": 2.0,
+      "points": {
+       "1": {
+        "a_total": 2.0,
+        "e_sys": 0.1712481397926694,
+        "share_ok": 0.9963,
+        "e_DL": 0.01885503714499654,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5778822660676538,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.836781921690519
+       },
+       "1d": {
+        "a_total": 1.3270471896878424,
+        "e_sys": 0.1047008232133392,
+        "share_ok": 0.9963,
+        "e_DL": 0.019429860090662783,
+        "e_SL": 0.0,
+        "budget_over_L": 0.36981456352673664,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7718024120173848
+       },
+       "30d": {
+        "a_total": 1.1233424904432918,
+        "e_sys": 0.09457176670752007,
+        "share_ok": 0.9963,
+        "e_DL": 0.01968106828152076,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3464002645060031,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7493361897968445
+       },
+       "1y": {
+        "a_total": 0.9938913896692245,
+        "e_sys": 0.1000603174121192,
+        "share_ok": 0.9963,
+        "e_DL": 0.019853930889292014,
+        "e_SL": 0.0,
+        "budget_over_L": 0.37030948939230174,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7340103942753986
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.5778822660676538,
+      "within": true
+     }
+    ],
+    "tolerated": {
+     "low": 0.9,
+     "high": 2.0,
+     "low_at_grid_end": false,
+     "high_at_grid_end": true,
+     "first_outside_low": 0.8,
+     "first_outside_high": null,
+     "alpha_per_K_at_low": 0.0019157088122605359,
+     "alpha_per_K_at_high": -0.008620689655172414
+    },
+    "options": {
+     "projected_coefficient": {
+      "own_pair": {
+       "factor": 1.2106537530266344,
+       "points": {
+        "1": {
+         "a_total": 1.2106537530266344,
+         "e_sys": 0.09688904583879274,
+         "share_ok": 0.9963,
+         "e_DL": 0.01955415140621829,
+         "e_SL": 0.0,
+         "budget_over_L": 0.3357202281294144,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.7591850444644084
+        },
+        "1d": {
+         "a_total": 0.8032973303195172,
+         "e_sys": 0.1336588107772194,
+         "share_ok": 0.9963,
+         "e_DL": 0.020205860056866747,
+         "e_SL": 0.0,
+         "budget_over_L": 0.4623830261687447,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.709433629770162
+        },
+        "30d": {
+         "a_total": 0.6799894009947287,
+         "e_sys": 0.17328362272938666,
+         "share_ok": 0.9963,
+         "e_DL": 0.020459554678699362,
+         "e_SL": 0.0,
+         "budget_over_L": 0.5954832460510279,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.6917953684380292
+        },
+        "1y": {
+         "a_total": 0.6016291705019519,
+         "e_sys": 0.20657831888467296,
+         "share_ok": 0.9963,
+         "e_DL": 0.02064205617939311,
+         "e_SL": 0.0,
+         "budget_over_L": 0.7073901268294358,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.6796166504656124
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 0.7073901268294358,
+       "within": true
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.832639467110741,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 1.079691408716382
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.8914171116964102
+       },
+       {
+        "factor": 1.2106537530266344,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.7073901268294358
+       }
+      ],
+      "all_scenario_factors_within": false
+     },
+     "arrhenius_0.2eV": {
+      "own_pair": {
+       "factor": 3.498111838329489,
+       "points": {
+        "1": {
+         "a_total": 3.498111838329489,
+         "e_sys": 0.2836930891798819,
+         "share_ok": 0.9963,
+         "e_DL": 0.01815622991712971,
+         "e_SL": 0.0,
+         "budget_over_L": 0.9497677607021919,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.9574402821329513
+        },
+        "1d": {
+         "a_total": 2.3210797421344602,
+         "e_sys": 0.19935196057783428,
+         "share_ok": 0.9963,
+         "e_DL": 0.018670453974157557,
+         "e_SL": 0.0,
+         "budget_over_L": 0.6754312303082648,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.8645977138340122
+        },
+        "30d": {
+         "a_total": 1.9647888321591052,
+         "e_sys": 0.16794685557358718,
+         "share_ok": 0.9963,
+         "e_DL": 0.018881633465202635,
+         "e_SL": 0.0,
+         "budget_over_L": 0.5776473526774188,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.8336326586544258
+        },
+        "1y": {
+         "a_total": 1.7383716181078308,
+         "e_sys": 0.1456808778615963,
+         "share_ok": 0.9963,
+         "e_DL": 0.01904926247444011,
+         "e_SL": 0.0,
+         "budget_over_L": 0.511220407967634,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.8128179644379379
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 0.9497677607021919,
+       "within": true
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.1083842954000101,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 3.175363784642048
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.8914171116964102
+       },
+       {
+        "factor": 3.498111838329489,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.9497677607021919
+       }
+      ],
+      "all_scenario_factors_within": false
+     }
+    },
+    "r3k_dev": 0.0,
+    "r3k_other_path_dev": 0.0,
+    "dl_curve_dev": 0.0002841894069525175,
+    "share_ok_at_1": 0.9963,
+    "replica_array_difference_K": {
+     "projected_coefficient": 4.591164915407175,
+     "arrhenius_0.2eV": 0.7612318518351162
+    }
+   }
+  },
+  {
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|2|INV_S|0.84|2",
+   "col": "e14_nl",
+   "L": 0.2,
+   "pair": "sf27_v162>sf85_v162",
+   "slots": [
+    "W14|nonlinear|0.2 M supply>dac_remap"
+   ],
+   "read": [
+    1.0,
+    0.0
+   ],
+   "r1k": {
+    "model_dev": 0.0,
+    "pool_dev": 0.0,
+    "tolerated_r_dev": 0.0
+   },
+   "update": {
+    "per_r": {
+     "0.0025": {
+      "model_over_L": 0.9243600642936759,
+      "pool_over_L": 0.9228091166970043,
+      "model_over_L_one_sided": 0.9264644634493115,
+      "pool_over_L_one_sided": 0.9249170446221203
+     },
+     "0.005": {
+      "model_over_L": 0.9264644634493115,
+      "pool_over_L": 0.9249170446221203,
+      "model_over_L_one_sided": 0.9348346893050499,
+      "pool_over_L_one_sided": 0.9333011484650416
+     },
+     "0.011": {
+      "model_over_L": 0.9371649559870934,
+      "pool_over_L": 0.9356352345483722,
+      "model_over_L_one_sided": 0.9765668984312077,
+      "pool_over_L_one_sided": 0.9750989921590758
+     },
+     "0.02": {
+      "model_over_L": 0.9675917907375314,
+      "pool_over_L": 0.966110247798231,
+      "model_over_L_one_sided": 1.088809341529102,
+      "pool_over_L_one_sided": 1.0874929515169895
+     }
+    },
+    "r_tolerated_model": 0.026588934165746928,
+    "r_tolerated_pool": 0.026847028261297815,
+    "r_tolerated": 0.026588934165746928
+   },
+   "ea": {
+    "tolerated": {
+     "sigma_meV": 1.003364968149295,
+     "source": "model",
+     "pair": "fs27_v198>fsm40_v198",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.10966791961742775,
+     "span_K": 5.6607823351699835,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    },
+    "smallest_span": {
+     "sigma_meV": 1.234654599764115,
+     "source": "model",
+     "pair": "sf27_v162>sf85_v162",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.06180210395505054,
+     "span_K": 4.054931366067933,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    }
+   },
+   "factor": {
+    "temps_c": [
+     27.0,
+     85.0
+    ],
+    "linear_read": false,
+    "grid": [
+     {
+      "factor": 0.5,
+      "points": {
+       "1": {
+        "a_total": 0.5,
+        "e_sys": 0.17667320522733673,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.0197939948491842,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8941350300485258,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7091430400757268
+       },
+       "1d": {
+        "a_total": 0.3317617974219606,
+        "e_sys": 0.28172170059070234,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.020466805898995303,
+        "e_SL": 0.0,
+        "budget_over_L": 1.4208701375250061,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6645288259641124
+       },
+       "30d": {
+        "a_total": 0.28083562261082295,
+        "e_sys": 0.326850957134643,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.020744089716389132,
+        "e_SL": 0.0,
+        "budget_over_L": 1.6487122613087686,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.648625518158921
+       },
+       "1y": {
+        "a_total": 0.24847284741730613,
+        "e_sys": 0.3603995968730698,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.020963224696395298,
+        "e_SL": 0.0,
+        "budget_over_L": 1.8183969666826796,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6376114732379197
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.8183969666826796,
+      "within": false
+     },
+     {
+      "factor": 0.6,
+      "points": {
+       "1": {
+        "a_total": 0.6,
+        "e_sys": 0.13488368314607777,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.0194944239376286,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6882498627808878,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7320632304078507
+       },
+       "1d": {
+        "a_total": 0.3981141569063527,
+        "e_sys": 0.23364292539853096,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.02015696415164184,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1828375942366602,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.683302803851204
+       },
+       "30d": {
+        "a_total": 0.33700274713298756,
+        "e_sys": 0.2775254655417728,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.02044152184329735,
+        "e_SL": 0.0,
+        "budget_over_L": 1.404514677967525,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6660830813189353
+       },
+       "1y": {
+        "a_total": 0.29816741690076737,
+        "e_sys": 0.3105407771927239,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.02064848624275979,
+        "e_SL": 0.0,
+        "budget_over_L": 1.5716019630083378,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6542130257065765
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.5716019630083378,
+      "within": false
+     },
+     {
+      "factor": 0.7,
+      "points": {
+       "1": {
+        "a_total": 0.7,
+        "e_sys": 0.10353907852647073,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019259335431668724,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5353769042549641,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7532649362555099
+       },
+       "1d": {
+        "a_total": 0.4644665163907448,
+        "e_sys": 0.1946255247580796,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019906833804817458,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9905080527244492,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7004666520780252
+       },
+       "30d": {
+        "a_total": 0.3931698716551521,
+        "e_sys": 0.236880045308728,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.02018978280173699,
+        "e_SL": 0.0,
+        "budget_over_L": 1.2040349100072583,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6819652302047328
+       },
+       "1y": {
+        "a_total": 0.34786198638422855,
+        "e_sys": 0.26906663147503446,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.020392787372957213,
+        "e_SL": 0.0,
+        "budget_over_L": 1.367004872630751,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6692618700131655
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.367004872630751,
+      "within": false
+     },
+     {
+      "factor": 0.8,
+      "points": {
+       "1": {
+        "a_total": 0.8,
+        "e_sys": 0.08094605235370202,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019069735464058223,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4269014114324987,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7731701490266121
+       },
+       "1d": {
+        "a_total": 0.530818875875137,
+        "e_sys": 0.16251495164871643,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.01968375227663974,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8331781141217868,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7164245968034938
+       },
+       "30d": {
+        "a_total": 0.44933699617731676,
+        "e_sys": 0.20285130276490163,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019971375311487797,
+        "e_SL": 0.0,
+        "budget_over_L": 1.0370116471242161,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6966708382158827
+       },
+       "1y": {
+        "a_total": 0.39755655586768984,
+        "e_sys": 0.2340054866567859,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.020170643014942816,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1947886585794523,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6831522671220909
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.1947886585794523,
+      "within": false
+     },
+     {
+      "factor": 0.9,
+      "points": {
+       "1": {
+        "a_total": 0.9,
+        "e_sys": 0.06653546451324019,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.018900625821259513,
+        "e_SL": 0.0,
+        "budget_over_L": 0.359098736263192,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7920582458925173
+       },
+       "1d": {
+        "a_total": 0.5971712353595291,
+        "e_sys": 0.13591071660094764,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019502699282700757,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7039344668945272,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7314413430225328
+       },
+       "30d": {
+        "a_total": 0.5055041206994814,
+        "e_sys": 0.17405278651200407,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.01977593048988987,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8965723521408538,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7104595185114354
+       },
+       "1y": {
+        "a_total": 0.447251125351151,
+        "e_sys": 0.2040144573431968,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019970900678177264,
+        "e_SL": 0.0,
+        "budget_over_L": 1.0482856314075937,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6961422244945611
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.0482856314075937,
+      "within": false
+     },
+     {
+      "factor": 1.0,
+      "points": {
+       "1": {
+        "a_total": 1.0,
+        "e_sys": 0.0600039783529912,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.018761867918171415,
+        "e_SL": 0.0,
+        "budget_over_L": 0.32887533758896015,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.810125353554255
+       },
+       "1d": {
+        "a_total": 0.6635235948439212,
+        "e_sys": 0.11389971784198429,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019344699014764485,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5982523356712489,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7456999266732298
+       },
+       "30d": {
+        "a_total": 0.5616712452216459,
+        "e_sys": 0.14952446515358747,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019607713592214502,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7779821253952726,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7235115512969054
+       },
+       "1y": {
+        "a_total": 0.49694569483461226,
+        "e_sys": 0.17814517876025648,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019798661499011654,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9228091166970043,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7084098216683413
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.9228091166970043,
+      "within": true
+     },
+     {
+      "factor": 1.1,
+      "points": {
+       "1": {
+        "a_total": 1.1,
+        "e_sys": 0.06016759662969604,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.01863252851233746,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3294383555371867,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8275158004287337
+       },
+       "1d": {
+        "a_total": 0.7298759543283134,
+        "e_sys": 0.09591437784706813,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019195791495910615,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5132474420280473,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7593329338065614
+       },
+       "30d": {
+        "a_total": 0.6178383697438106,
+        "e_sys": 0.12859483863474117,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019450708645080823,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6779229671557833,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7359564276340212
+       },
+       "1y": {
+        "a_total": 0.5466402643180736,
+        "e_sys": 0.15571229908127826,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019654707646533043,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8149847013830406,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7200824516394985
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.8149847013830406,
+      "within": true
+     },
+     {
+      "factor": 1.25,
+      "points": {
+       "1": {
+        "a_total": 1.25,
+        "e_sys": 0.06820018832977565,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.018475745689841193,
+        "e_SL": 0.0,
+        "budget_over_L": 0.36628176544900193,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8525689662883269
+       },
+       "1d": {
+        "a_total": 0.8294044935549015,
+        "e_sys": 0.07586787036612984,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.01900626613465223,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4208931897542961,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7788197172768161
+       },
+       "30d": {
+        "a_total": 0.7020890565270574,
+        "e_sys": 0.10298107715468155,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019254180232203228,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5577644012921977,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7536928989319724
+       },
+       "1y": {
+        "a_total": 0.6211821185432653,
+        "e_sys": 0.12745143264229444,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019455327267231235,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6811342078352917,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7366807725578899
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.6811342078352917,
+      "within": true
+     },
+     {
+      "factor": 1.5,
+      "points": {
+       "1": {
+        "a_total": 1.5,
+        "e_sys": 0.08888466655395037,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.018261127904913015,
+        "e_SL": 0.0,
+        "budget_over_L": 0.46389188238671225,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8922346638672357
+       },
+       "1d": {
+        "a_total": 0.9952853922658818,
+        "e_sys": 0.060147152198249995,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.01876566378680881,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3513794685204203,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.809289919314219
+       },
+       "30d": {
+        "a_total": 0.8425068678324689,
+        "e_sys": 0.07383131629031445,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.018998943797256095,
+        "e_SL": 0.0,
+        "budget_over_L": 0.42662168592831934,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7813105401568461
+       },
+       "1y": {
+        "a_total": 0.7454185422519184,
+        "e_sys": 0.09224589693505805,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.019170413060959287,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5199082890272373,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7624471748262356
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.5199082890272373,
+      "within": true
+     },
+     {
+      "factor": 1.75,
+      "points": {
+       "1": {
+        "a_total": 1.75,
+        "e_sys": 0.11098274855833494,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.018089845116193957,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5704885488529862,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.930083755118098
+       },
+       "1d": {
+        "a_total": 1.161166290976862,
+        "e_sys": 0.0626395741126323,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.018562724151804686,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3618411997664401,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8378676554243519
+       },
+       "30d": {
+        "a_total": 0.9829246791378803,
+        "e_sys": 0.06059568260425153,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.01878658406787996,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3705736052667481,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8070917188339999
+       },
+       "1y": {
+        "a_total": 0.8696549659605715,
+        "e_sys": 0.0700542402901689,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.018953595935341738,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4243291853974031,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7864215146292316
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.5704885488529862,
+      "within": true
+     },
+     {
+      "factor": 2.0,
+      "points": {
+       "1": {
+        "a_total": 2.0,
+        "e_sys": 0.13330635502080898,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.0179357941102974,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6794510909606719,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.9668029056801254
+       },
+       "1d": {
+        "a_total": 1.3270471896878424,
+        "e_sys": 0.07411931904954407,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.018402552988028616,
+        "e_SL": 0.0,
+        "budget_over_L": 0.41234689867373897,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.865037266204622
+       },
+       "30d": {
+        "a_total": 1.1233424904432918,
+        "e_sys": 0.06094186405099037,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.018606218320356225,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3717634173703508,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8314901121469899
+       },
+       "1y": {
+        "a_total": 0.9938913896692245,
+        "e_sys": 0.060192410383919044,
+        "share_ok": 0.9973333333333333,
+        "e_DL": 0.018771458391469438,
+        "e_SL": 0.0,
+        "budget_over_L": 0.38441087522522094,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8090422720294714
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.6794510909606719,
+      "within": true
+     }
+    ],
+    "tolerated": {
+     "low": 1.0,
+     "high": 2.0,
+     "low_at_grid_end": false,
+     "high_at_grid_end": true,
+     "first_outside_low": 0.9,
+     "first_outside_high": null,
+     "alpha_per_K_at_low": -0.0,
+     "alpha_per_K_at_high": -0.008620689655172414
+    },
+    "options": {
+     "projected_coefficient": {
+      "own_pair": {
+       "factor": 1.2106537530266344,
+       "points": {
+        "1": {
+         "a_total": 1.2106537530266344,
+         "e_sys": 0.06551717837777146,
+         "share_ok": 0.9973333333333333,
+         "e_DL": 0.01851205465536132,
+         "e_SL": 0.0,
+         "budget_over_L": 0.35387396171351615,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.8461030665369278
+        },
+        "1d": {
+         "a_total": 0.8032973303195172,
+         "e_sys": 0.08034157945017682,
+         "share_ok": 0.9973333333333333,
+         "e_DL": 0.019061987578498127,
+         "e_SL": 0.0,
+         "budget_over_L": 0.44121989812282425,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.7738079450016939
+        },
+        "30d": {
+         "a_total": 0.6799894009947287,
+         "e_sys": 0.10907675267570549,
+         "share_ok": 0.9973333333333333,
+         "e_DL": 0.019312745957497154,
+         "e_SL": 0.0,
+         "budget_over_L": 0.5860661122325911,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.7491369176513956
+        },
+        "1y": {
+         "a_total": 0.6016291705019519,
+         "e_sys": 0.13429593540348309,
+         "share_ok": 0.9973333333333333,
+         "e_DL": 0.019496518853368252,
+         "e_SL": 0.0,
+         "budget_over_L": 0.7132826830048564,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.7324213717185455
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 0.7132826830048564,
+       "within": true
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.832639467110741,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 1.1444055743171127
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.9228091166970043
+       },
+       {
+        "factor": 1.2106537530266344,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.7132826830048564
+       }
+      ],
+      "all_scenario_factors_within": false
+     },
+     "arrhenius_0.2eV": {
+      "own_pair": {
+       "factor": 3.498111838329489,
+       "points": {
+        "1": {
+         "a_total": 3.498111838329489,
+         "e_sys": 0.2840016007095016,
+         "share_ok": 0.9973333333333333,
+         "e_DL": 0.01729933155140659,
+         "e_SL": 0.0,
+         "budget_over_L": 1.4259211976709092,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 1.1837786801209824
+        },
+        "1d": {
+         "a_total": 2.3210797421344602,
+         "e_sys": 0.1631981367518144,
+         "share_ok": 0.9973333333333333,
+         "e_DL": 0.01776556475815471,
+         "e_SL": 0.0,
+         "budget_over_L": 0.835435789145833,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 1.0131135076864128
+        },
+        "30d": {
+         "a_total": 1.9647888321591052,
+         "e_sys": 0.13012948214996026,
+         "share_ok": 0.9973333333333333,
+         "e_DL": 0.017960241688146198,
+         "e_SL": 0.0,
+         "budget_over_L": 0.6841869589467955,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.9616788514614573
+        },
+        "1y": {
+         "a_total": 1.7383716181078308,
+         "e_sys": 0.1099524984935249,
+         "share_ok": 0.9973333333333333,
+         "e_DL": 0.01809828085535987,
+         "e_SL": 0.0,
+         "budget_over_L": 0.599009069559387,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.928353124298271
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 1.4259211976709092,
+       "within": false
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.1083842954000101,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 3.7100951048380524
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.9228091166970043
+       },
+       {
+        "factor": 3.498111838329489,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 1.4259211976709092
+       }
+      ],
+      "all_scenario_factors_within": false
+     }
+    },
+    "r3k_dev": 0.0,
+    "r3k_other_path_dev": 0.0,
+    "dl_curve_dev": 0.00019059305242996594,
+    "share_ok_at_1": 0.9973333333333333,
+    "replica_array_difference_K": {
+     "projected_coefficient": 2.602006480022127,
+     "arrhenius_0.2eV": 0.4314221440025427
+    }
+   }
+  },
+  {
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_S|0.84|2",
+   "col": "e14",
+   "L": 0.2,
+   "pair": "sf27_v162>sf85_v162",
+   "slots": [
+    "W14|linear|0.2 M dac_remap>dac_remap"
+   ],
+   "read": null,
+   "r1k": {
+    "model_dev": 0.0,
+    "pool_dev": 5.551115123125783e-17,
+    "tolerated_r_dev": 0.0
+   },
+   "update": {
+    "per_r": {
+     "0.0025": {
+      "model_over_L": 0.9235515563825795,
+      "pool_over_L": 0.9196820913494692,
+      "model_over_L_one_sided": 0.9256577936095481,
+      "pool_over_L_one_sided": 0.9217971700555092
+     },
+     "0.005": {
+      "model_over_L": 0.9256577936095481,
+      "pool_over_L": 0.9217971700555092,
+      "model_over_L_one_sided": 0.934035248351873,
+      "pool_over_L_one_sided": 0.9302093941774582
+     },
+     "0.011": {
+      "model_over_L": 0.9363675045440047,
+      "pool_over_L": 0.9325512186567638,
+      "model_over_L_one_sided": 0.9758016478502304,
+      "pool_over_L_one_sided": 0.9721401790891443
+     },
+     "0.02": {
+      "model_over_L": 0.9668194362642587,
+      "pool_over_L": 0.963123820799064,
+      "model_over_L_one_sided": 1.0881230312040606,
+      "pool_over_L_one_sided": 1.0848407269682316
+     }
+    },
+    "r_tolerated_model": 0.02672384352095965,
+    "r_tolerated_pool": 0.027358709476166285,
+    "r_tolerated": 0.02672384352095965
+   },
+   "ea": {
+    "tolerated": {
+     "sigma_meV": 0.9905920118844138,
+     "source": "model",
+     "pair": "fs27_v198>fsm40_v198",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.10966791961742775,
+     "span_K": 5.590062005041489,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    },
+    "smallest_span": {
+     "sigma_meV": 1.2409748358808728,
+     "source": "model",
+     "pair": "sf27_v162>sf85_v162",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.06180210395505054,
+     "span_K": 4.075970568386481,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    }
+   },
+   "factor": {
+    "temps_c": [
+     27.0,
+     85.0
+    ],
+    "linear_read": true,
+    "grid": [
+     {
+      "factor": 0.5,
+      "points": {
+       "1": {
+        "a_total": 0.5,
+        "e_sys": 0.1760252019510998,
+        "share_ok": 0.9997,
+        "e_DL": 0.01979178153608787,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8909329483651203,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7093919323168325
+       },
+       "1d": {
+        "a_total": 0.3317617974219606,
+        "e_sys": 0.28117045680585895,
+        "share_ok": 0.9997,
+        "e_DL": 0.020464619657150906,
+        "e_SL": 0.0,
+        "budget_over_L": 1.4181369611140875,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6647161860425647
+       },
+       "30d": {
+        "a_total": 0.28083562261082295,
+        "e_sys": 0.3263477281957672,
+        "share_ok": 0.9997,
+        "e_DL": 0.02073562161823359,
+        "e_SL": 0.0,
+        "budget_over_L": 1.6462155470049633,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6487977152309555
+       },
+       "1y": {
+        "a_total": 0.24847284741730613,
+        "e_sys": 0.3599296567785184,
+        "share_ok": 0.9997,
+        "e_DL": 0.020960708173675548,
+        "e_SL": 0.0,
+        "budget_over_L": 1.8160677578048405,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.637774880747935
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.8160677578048405,
+      "within": false
+     },
+     {
+      "factor": 0.6,
+      "points": {
+       "1": {
+        "a_total": 0.6,
+        "e_sys": 0.13427249948573888,
+        "share_ok": 0.9997,
+        "e_DL": 0.01949558114972183,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6852564520586087,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7323580360283672
+       },
+       "1d": {
+        "a_total": 0.3981141569063527,
+        "e_sys": 0.2330394416922201,
+        "share_ok": 0.9997,
+        "e_DL": 0.020147577248835633,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1798535654288647,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.683512327979931
+       },
+       "30d": {
+        "a_total": 0.33700274713298756,
+        "e_sys": 0.27696962930209396,
+        "share_ok": 0.9997,
+        "e_DL": 0.020439474060196614,
+        "e_SL": 0.0,
+        "budget_over_L": 1.4017682319235043,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6662724502844037
+       },
+       "1y": {
+        "a_total": 0.29816741690076737,
+        "e_sys": 0.3100205623184259,
+        "share_ok": 0.9997,
+        "e_DL": 0.020654550552046465,
+        "e_SL": 0.0,
+        "budget_over_L": 1.569034212823513,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6543905090424396
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.569034212823513,
+      "within": false
+     },
+     {
+      "factor": 0.7,
+      "points": {
+       "1": {
+        "a_total": 0.7,
+        "e_sys": 0.10313020801739252,
+        "share_ok": 0.9997,
+        "e_DL": 0.019253733531164496,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5333952676394096,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7536138725031954
+       },
+       "1d": {
+        "a_total": 0.4644665163907448,
+        "e_sys": 0.1939865345095955,
+        "share_ok": 0.9997,
+        "e_DL": 0.019902259222458335,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9873670375573252,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7007007462308754
+       },
+       "30d": {
+        "a_total": 0.3931698716551521,
+        "e_sys": 0.2362799726216521,
+        "share_ok": 0.9997,
+        "e_DL": 0.020171163495889276,
+        "e_SL": 0.0,
+        "budget_over_L": 1.201075774925001,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6821731772190764
+       },
+       "1y": {
+        "a_total": 0.34786198638422855,
+        "e_sys": 0.2685015101960905,
+        "share_ok": 0.9997,
+        "e_DL": 0.02039291136513632,
+        "e_SL": 0.0,
+        "budget_over_L": 1.3642242001703349,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6694545413747629
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.3642242001703349,
+      "within": false
+     },
+     {
+      "factor": 0.8,
+      "points": {
+       "1": {
+        "a_total": 0.8,
+        "e_sys": 0.08105590395918578,
+        "share_ok": 0.9997,
+        "e_DL": 0.019063672016714623,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4274154173168819,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7735838083751683
+       },
+       "1d": {
+        "a_total": 0.530818875875137,
+        "e_sys": 0.16186689816008404,
+        "share_ok": 0.9997,
+        "e_DL": 0.019685172289693825,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8300191249156653,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7166864731670942
+       },
+       "30d": {
+        "a_total": 0.44933699617731676,
+        "e_sys": 0.2022185200104832,
+        "share_ok": 0.9997,
+        "e_DL": 0.019959596987488067,
+        "e_SL": 0.0,
+        "budget_over_L": 1.0339116830360107,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6968988405087001
+       },
+       "1y": {
+        "a_total": 0.39755655586768984,
+        "e_sys": 0.23340238341326774,
+        "share_ok": 0.9997,
+        "e_DL": 0.02016400764427441,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1918329865060835,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6833617321710623
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.1918329865060835,
+      "within": false
+     },
+     {
+      "factor": 0.9,
+      "points": {
+       "1": {
+        "a_total": 0.9,
+        "e_sys": 0.06765848732638831,
+        "share_ok": 0.9997,
+        "e_DL": 0.018899974852613723,
+        "e_SL": 0.0,
+        "budget_over_L": 0.364305996304255,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7925488566456111
+       },
+       "1d": {
+        "a_total": 0.5971712353595291,
+        "e_sys": 0.1352967455875893,
+        "share_ok": 0.9997,
+        "e_DL": 0.019502987524700397,
+        "e_SL": 0.0,
+        "budget_over_L": 0.700971594823396,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7317342901685814
+       },
+       "30d": {
+        "a_total": 0.5055041206994814,
+        "e_sys": 0.17340418636899235,
+        "share_ok": 0.9997,
+        "e_DL": 0.019764505009954005,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8934185314591062,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7107103987371701
+       },
+       "1y": {
+        "a_total": 0.447251125351151,
+        "e_sys": 0.2033826235168183,
+        "share_ok": 0.9997,
+        "e_DL": 0.019968138790734738,
+        "e_SL": 0.0,
+        "budget_over_L": 1.0452104218414338,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6963699438698177
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.0452104218414338,
+      "within": false
+     },
+     {
+      "factor": 1.0,
+      "points": {
+       "1": {
+        "a_total": 1.0,
+        "e_sys": 0.06265134809934854,
+        "share_ok": 0.9997,
+        "e_DL": 0.018745300444004544,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3409711171201564,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8107070456824158
+       },
+       "1d": {
+        "a_total": 0.6635235948439212,
+        "e_sys": 0.11338984517474787,
+        "share_ok": 0.9997,
+        "e_DL": 0.019336057435331774,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5958190011841782,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7460274814472525
+       },
+       "30d": {
+        "a_total": 0.5616712452216459,
+        "e_sys": 0.14888554060766887,
+        "share_ok": 0.9997,
+        "e_DL": 0.01959268239920015,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7749031680028617,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7237873453816037
+       },
+       "1y": {
+        "a_total": 0.49694569483461226,
+        "e_sys": 0.17749761439946088,
+        "share_ok": 0.9997,
+        "e_DL": 0.019794643890952344,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9196820913494692,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7086571559348614
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.9196820913494692,
+      "within": true
+     },
+     {
+      "factor": 1.1,
+      "points": {
+       "1": {
+        "a_total": 1.1,
+        "e_sys": 0.06459858438760704,
+        "share_ok": 0.9997,
+        "e_DL": 0.018622588454873985,
+        "e_SL": 0.0,
+        "budget_over_L": 0.34977322319780807,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.828205504721161
+       },
+       "1d": {
+        "a_total": 0.7298759543283134,
+        "e_sys": 0.09561879367512482,
+        "share_ok": 0.9997,
+        "e_DL": 0.019194940241939226,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5118659642857306,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7596999148239443
+       },
+       "30d": {
+        "a_total": 0.6178383697438106,
+        "e_sys": 0.1280041786272478,
+        "share_ok": 0.9997,
+        "e_DL": 0.019439475706469977,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6751144782068428,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7362602212263686
+       },
+       "1y": {
+        "a_total": 0.5466402643180736,
+        "e_sys": 0.15506764438345952,
+        "share_ok": 0.9997,
+        "e_DL": 0.019653349050662475,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8119052189946536,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7203518052093949
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.8119052189946536,
+      "within": true
+     },
+     {
+      "factor": 1.25,
+      "points": {
+       "1": {
+        "a_total": 1.25,
+        "e_sys": 0.07538935191585783,
+        "share_ok": 0.9997,
+        "e_DL": 0.01846289390821893,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3999470975880484,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8534596835582279
+       },
+       "1d": {
+        "a_total": 0.8294044935549015,
+        "e_sys": 0.07621816095071823,
+        "share_ok": 0.9997,
+        "e_DL": 0.019013599868810287,
+        "e_SL": 0.0,
+        "budget_over_L": 0.42248065694388715,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7792544818448623
+       },
+       "30d": {
+        "a_total": 0.7020890565270574,
+        "e_sys": 0.10257916078939935,
+        "share_ok": 0.9997,
+        "e_DL": 0.019252136990687615,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5559080048120993,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7540426523537388
+       },
+       "1y": {
+        "a_total": 0.6211821185432653,
+        "e_sys": 0.12686524711501446,
+        "share_ok": 0.9997,
+        "e_DL": 0.019450156043582002,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6783891659173478,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7369855742440984
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.6783891659173478,
+      "within": true
+     },
+     {
+      "factor": 1.5,
+      "points": {
+       "1": {
+        "a_total": 1.5,
+        "e_sys": 0.10137837772265633,
+        "share_ok": 0.9997,
+        "e_DL": 0.018240390556237444,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5240267578646773,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.893588231186553
+       },
+       "1d": {
+        "a_total": 0.9952853922658818,
+        "e_sys": 0.06271432773639496,
+        "share_ok": 0.9997,
+        "e_DL": 0.018747677592370532,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3624028662801991,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8098666163205626
+       },
+       "30d": {
+        "a_total": 0.8425068678324689,
+        "e_sys": 0.07430380583138596,
+        "share_ok": 0.9997,
+        "e_DL": 0.018977575380234476,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4286438881502308,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7817549826093422
+       },
+       "1y": {
+        "a_total": 0.7454185422519184,
+        "e_sys": 0.09202202396657198,
+        "share_ok": 0.9997,
+        "e_DL": 0.01916876634297902,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5189139962388781,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7628238010946736
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.5240267578646773,
+      "within": true
+     },
+     {
+      "factor": 1.75,
+      "points": {
+       "1": {
+        "a_total": 1.75,
+        "e_sys": 0.13077097791897144,
+        "share_ok": 0.9997,
+        "e_DL": 0.018045897912332493,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6670940244514149,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.9320971528067962
+       },
+       "1d": {
+        "a_total": 1.161166290976862,
+        "e_sys": 0.06818703121338252,
+        "share_ok": 0.9997,
+        "e_DL": 0.0185533644093713,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3860883881182667,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8386336064943967
+       },
+       "30d": {
+        "a_total": 0.9829246791378803,
+        "e_sys": 0.06295554756308959,
+        "share_ok": 0.9997,
+        "e_DL": 0.018765968798406422,
+        "e_SL": 0.0,
+        "budget_over_L": 0.38025589868903786,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8076567749045551
+       },
+       "1y": {
+        "a_total": 0.8696549659605715,
+        "e_sys": 0.07081067182187989,
+        "share_ok": 0.9997,
+        "e_DL": 0.018945109925072205,
+        "e_SL": 0.0,
+        "budget_over_L": 0.42744717087691275,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.78688679063643
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.6670940244514149,
+      "within": true
+     },
+     {
+      "factor": 2.0,
+      "points": {
+       "1": {
+        "a_total": 2.0,
+        "e_sys": 0.1628984414571589,
+        "share_ok": 0.9997,
+        "e_DL": 0.017889525580398268,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8250729021678646,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.9696961071883112
+       },
+       "1d": {
+        "a_total": 1.3270471896878424,
+        "e_sys": 0.08279687907733273,
+        "share_ok": 0.9997,
+        "e_DL": 0.018380044235948172,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4517195034545939,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.866052001108562
+       },
+       "30d": {
+        "a_total": 1.1233424904432918,
+        "e_sys": 0.06579841493332601,
+        "share_ok": 0.9997,
+        "e_DL": 0.01859626493987243,
+        "e_SL": 0.0,
+        "budget_over_L": 0.39190151387348526,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8322078680498544
+       },
+       "1y": {
+        "a_total": 0.9938913896692245,
+        "e_sys": 0.06273598881993085,
+        "share_ok": 0.9997,
+        "e_DL": 0.018758627919892436,
+        "e_SL": 0.0,
+        "budget_over_L": 0.39443203902381835,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.809618100388365
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.8250729021678646,
+      "within": true
+     }
+    ],
+    "tolerated": {
+     "low": 1.0,
+     "high": 2.0,
+     "low_at_grid_end": false,
+     "high_at_grid_end": true,
+     "first_outside_low": 0.9,
+     "first_outside_high": null,
+     "alpha_per_K_at_low": -0.0,
+     "alpha_per_K_at_high": -0.008620689655172414
+    },
+    "options": {
+     "projected_coefficient": {
+      "own_pair": {
+       "factor": 1.2106537530266344,
+       "points": {
+        "1": {
+         "a_total": 1.2106537530266344,
+         "e_sys": 0.07197356221006396,
+         "share_ok": 0.9997,
+         "e_DL": 0.018506212741509095,
+         "e_SL": 0.0,
+         "budget_over_L": 0.38394491689059035,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.846936110367934
+        },
+        "1d": {
+         "a_total": 0.8032973303195172,
+         "e_sys": 0.08047614010653734,
+         "share_ok": 0.9997,
+         "e_DL": 0.019047072840664016,
+         "e_SL": 0.0,
+         "budget_over_L": 0.44181645768444705,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.7742237719022805
+        },
+        "30d": {
+         "a_total": 0.6799894009947287,
+         "e_sys": 0.10860789996185914,
+         "share_ok": 0.9997,
+         "e_DL": 0.019290679873816698,
+         "e_SL": 0.0,
+         "budget_over_L": 0.5838669722145703,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.7494743840627379
+        },
+        "1y": {
+         "a_total": 0.6016291705019519,
+         "e_sys": 0.1336864043627877,
+         "share_ok": 0.9997,
+         "e_DL": 0.019493598862016383,
+         "e_SL": 0.0,
+         "budget_over_L": 0.71041238076437,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.7327165612296763
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 0.71041238076437,
+       "within": true
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.832639467110741,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 1.1414007288500947
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.9196820913494692
+       },
+       {
+        "factor": 1.2106537530266344,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.71041238076437
+       }
+      ],
+      "all_scenario_factors_within": false
+     },
+     "arrhenius_0.2eV": {
+      "own_pair": {
+       "factor": 3.498111838329489,
+       "points": {
+        "1": {
+         "a_total": 3.498111838329489,
+         "e_sys": 0.39545330655211836,
+         "share_ok": 0.9997,
+         "e_DL": 0.01723899400562014,
+         "e_SL": 0.0,
+         "budget_over_L": 1.9815043210799115,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 1.195316270859703
+        },
+        "1d": {
+         "a_total": 2.3210797421344602,
+         "e_sys": 0.2086842546560543,
+         "share_ok": 0.9997,
+         "e_DL": 0.01769774122272989,
+         "e_SL": 0.0,
+         "budget_over_L": 1.0586689681709807,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 1.0174425061380483
+        },
+        "30d": {
+         "a_total": 1.9647888321591052,
+         "e_sys": 0.15818954268423563,
+         "share_ok": 0.9997,
+         "e_DL": 0.01790589475225536,
+         "e_SL": 0.0,
+         "budget_over_L": 0.8187302954442257,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.9644348117643092
+        },
+        "1y": {
+         "a_total": 1.7383716181078308,
+         "e_sys": 0.12934687680626442,
+         "share_ok": 0.9997,
+         "e_DL": 0.018064253409083186,
+         "e_SL": 0.0,
+         "budget_over_L": 0.6890628910420756,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.9303309916958312
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 1.9815043210799115,
+       "within": false
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.1083842954000101,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 3.708306261417718
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.9196820913494692
+       },
+       {
+        "factor": 3.498111838329489,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 1.9815043210799115
+       }
+      ],
+      "all_scenario_factors_within": false
+     }
+    },
+    "r3k_dev": 0.0,
+    "r3k_other_path_dev": 0.0,
+    "dl_curve_dev": 0.0004119348062278094,
+    "share_ok_at_1": 0.9997,
+    "replica_array_difference_K": {
+     "projected_coefficient": 2.652028181103143,
+     "arrhenius_0.2eV": 0.43971592408830285
+    }
+   }
+  },
+  {
+   "scenario": "C",
+   "ks": "M|dac_remap|0.2|8|INV_S|0.84|2",
+   "col": "e14_nl",
+   "L": 0.2,
+   "pair": "sf27_v162>sf85_v162",
+   "slots": [
+    "W14|nonlinear|0.2 M dac_remap>dac_remap"
+   ],
+   "read": [
+    1.0,
+    0.0
+   ],
+   "r1k": {
+    "model_dev": 0.0,
+    "pool_dev": 5.551115123125783e-17,
+    "tolerated_r_dev": 0.0
+   },
+   "update": {
+    "per_r": {
+     "0.0025": {
+      "model_over_L": 0.9235515563825795,
+      "pool_over_L": 0.9199325426337255,
+      "model_over_L_one_sided": 0.9256577936095481,
+      "pool_over_L_one_sided": 0.9220470468311057
+     },
+     "0.005": {
+      "model_over_L": 0.9256577936095481,
+      "pool_over_L": 0.9220470468311057,
+      "model_over_L_one_sided": 0.934035248351873,
+      "pool_over_L_one_sided": 0.9304570118299994
+     },
+     "0.011": {
+      "model_over_L": 0.9363675045440047,
+      "pool_over_L": 0.9327982146562209,
+      "model_over_L_one_sided": 0.9758016478502304,
+      "pool_over_L_one_sided": 0.9723771190474874
+     },
+     "0.02": {
+      "model_over_L": 0.9668194362642587,
+      "pool_over_L": 0.9633629783410848,
+      "model_over_L_one_sided": 1.0881230312040606,
+      "pool_over_L_one_sided": 1.0850530571066925
+     }
+    },
+    "r_tolerated_model": 0.02672384352095965,
+    "r_tolerated_pool": 0.02731814419317273,
+    "r_tolerated": 0.02672384352095965
+   },
+   "ea": {
+    "tolerated": {
+     "sigma_meV": 0.9905920118844138,
+     "source": "model",
+     "pair": "fs27_v198>fsm40_v198",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.10966791961742775,
+     "span_K": 5.590062005041489,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    },
+    "smallest_span": {
+     "sigma_meV": 1.2409748358808728,
+     "source": "model",
+     "pair": "sf27_v162>sf85_v162",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.06180210395505054,
+     "span_K": 4.075970568386481,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    }
+   },
+   "factor": {
+    "temps_c": [
+     27.0,
+     85.0
+    ],
+    "linear_read": false,
+    "grid": [
+     {
+      "factor": 0.5,
+      "points": {
+       "1": {
+        "a_total": 0.5,
+        "e_sys": 0.17607738936382686,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.01979178153608787,
+        "e_SL": 0.0,
+        "budget_over_L": 0.891190721206155,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7093919323168325
+       },
+       "1d": {
+        "a_total": 0.3317617974219606,
+        "e_sys": 0.28121296417835606,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.020464619657150906,
+        "e_SL": 0.0,
+        "budget_over_L": 1.4183476571408538,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6647161860425647
+       },
+       "30d": {
+        "a_total": 0.28083562261082295,
+        "e_sys": 0.32638969209101143,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.02073562161823359,
+        "e_SL": 0.0,
+        "budget_over_L": 1.6464235215517977,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6487977152309555
+       },
+       "1y": {
+        "a_total": 0.24847284741730613,
+        "e_sys": 0.3599719505614879,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.020960708173675548,
+        "e_SL": 0.0,
+        "budget_over_L": 1.816277315003633,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.637774880747935
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.816277315003633,
+      "within": false
+     },
+     {
+      "factor": 0.6,
+      "points": {
+       "1": {
+        "a_total": 0.6,
+        "e_sys": 0.13433615030967982,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.01949558114972183,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6855682563646605,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7323580360283672
+       },
+       "1d": {
+        "a_total": 0.3981141569063527,
+        "e_sys": 0.23308437278407587,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.020147577248835633,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1800754307048826,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.683512327979931
+       },
+       "30d": {
+        "a_total": 0.33700274713298756,
+        "e_sys": 0.27701226011629665,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.020439474060196614,
+        "e_SL": 0.0,
+        "budget_over_L": 1.4019788135007367,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6662724502844037
+       },
+       "1y": {
+        "a_total": 0.29816741690076737,
+        "e_sys": 0.3100625733667781,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.020654550552046465,
+        "e_SL": 0.0,
+        "budget_over_L": 1.5692417339516536,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6543905090424396
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.5692417339516536,
+      "within": false
+     },
+     {
+      "factor": 0.7,
+      "points": {
+       "1": {
+        "a_total": 0.7,
+        "e_sys": 0.10320995537853252,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019253733531164496,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5337807495857432,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7536138725031954
+       },
+       "1d": {
+        "a_total": 0.4644665163907448,
+        "e_sys": 0.19403570371350173,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019902259222458335,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9876085436388813,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7007007462308754
+       },
+       "30d": {
+        "a_total": 0.3931698716551521,
+        "e_sys": 0.2363246597514135,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.020171163495889276,
+        "e_SL": 0.0,
+        "budget_over_L": 1.2012955509469803,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6821731772190764
+       },
+       "1y": {
+        "a_total": 0.34786198638422855,
+        "e_sys": 0.26854443459132044,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.02039291136513632,
+        "e_SL": 0.0,
+        "budget_over_L": 1.3644354061809438,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6694545413747629
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.3644354061809438,
+      "within": false
+     },
+     {
+      "factor": 0.8,
+      "points": {
+       "1": {
+        "a_total": 0.8,
+        "e_sys": 0.08115552048159759,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019063672016714623,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4278877334186161,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7735838083751683
+       },
+       "1d": {
+        "a_total": 0.530818875875137,
+        "e_sys": 0.16192214038467972,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019685172289693825,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8302884549332776,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7166864731670942
+       },
+       "30d": {
+        "a_total": 0.44933699617731676,
+        "e_sys": 0.2022665638195344,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019959596987488067,
+        "e_SL": 0.0,
+        "budget_over_L": 1.0341466015133665,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6968988405087001
+       },
+       "1y": {
+        "a_total": 0.39755655586768984,
+        "e_sys": 0.23344728652647098,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.02016400764427441,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1920528271907522,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6833617321710623
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.1920528271907522,
+      "within": false
+     },
+     {
+      "factor": 0.9,
+      "points": {
+       "1": {
+        "a_total": 0.9,
+        "e_sys": 0.06777703450110215,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.018899974852613723,
+        "e_SL": 0.0,
+        "budget_over_L": 0.36485647370568797,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7925488566456111
+       },
+       "1d": {
+        "a_total": 0.5971712353595291,
+        "e_sys": 0.13536000916423235,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019502987524700397,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7012768672984732,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7317342901685814
+       },
+       "30d": {
+        "a_total": 0.5055041206994814,
+        "e_sys": 0.17345688899995748,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019764505009954005,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8936742609227535,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7107103987371701
+       },
+       "1y": {
+        "a_total": 0.447251125351151,
+        "e_sys": 0.20343051994652764,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019968138790734738,
+        "e_SL": 0.0,
+        "budget_over_L": 1.0454434218809816,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.6963699438698177
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.0454434218809816,
+      "within": false
+     },
+     {
+      "factor": 1.0,
+      "points": {
+       "1": {
+        "a_total": 1.0,
+        "e_sys": 0.06277937630759182,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.018745300444004544,
+        "e_SL": 0.0,
+        "budget_over_L": 0.34155932059128374,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8107070456824158
+       },
+       "1d": {
+        "a_total": 0.6635235948439212,
+        "e_sys": 0.11346318755112943,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019336057435331774,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5961679550972601,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7460274814472525
+       },
+       "30d": {
+        "a_total": 0.5616712452216459,
+        "e_sys": 0.14894426217434018,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.01959268239920015,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7751852330871574,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7237873453816037
+       },
+       "1y": {
+        "a_total": 0.49694569483461226,
+        "e_sys": 0.17754952118044254,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019794643890952344,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9199325426337255,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7086571559348614
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.9199325426337255,
+      "within": true
+     },
+     {
+      "factor": 1.1,
+      "points": {
+       "1": {
+        "a_total": 1.1,
+        "e_sys": 0.06472321557164172,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.018622588454873985,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3503487489523034,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.828205504721161
+       },
+       "1d": {
+        "a_total": 0.7298759543283134,
+        "e_sys": 0.09570419459783916,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019194940241939226,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5122648186119512,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7596999148239443
+       },
+       "30d": {
+        "a_total": 0.6178383697438106,
+        "e_sys": 0.128070358528223,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019439475706469977,
+        "e_SL": 0.0,
+        "budget_over_L": 0.67542818520719,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7362602212263686
+       },
+       "1y": {
+        "a_total": 0.5466402643180736,
+        "e_sys": 0.1551246174225755,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019653349050662475,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8121772586864213,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7203518052093949
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.8121772586864213,
+      "within": true
+     },
+     {
+      "factor": 1.25,
+      "points": {
+       "1": {
+        "a_total": 1.25,
+        "e_sys": 0.07549699801632416,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.01846289390821893,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4004544156938451,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8534596835582279
+       },
+       "1d": {
+        "a_total": 0.8294044935549015,
+        "e_sys": 0.07632379294656536,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019013599868810287,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4229571352604814,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7792544818448623
+       },
+       "30d": {
+        "a_total": 0.7020890565270574,
+        "e_sys": 0.10265929246227407,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019252136990687615,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5562776845507115,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7540426523537388
+       },
+       "1y": {
+        "a_total": 0.6211821185432653,
+        "e_sys": 0.12693191769244297,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.019450156043582002,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6787008770601528,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7369855742440984
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.6787008770601528,
+      "within": true
+     },
+     {
+      "factor": 1.5,
+      "points": {
+       "1": {
+        "a_total": 1.5,
+        "e_sys": 0.10145915883583717,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.018240390556237444,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5244174663453884,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.893588231186553
+       },
+       "1d": {
+        "a_total": 0.9952853922658818,
+        "e_sys": 0.06284221377978502,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.018747677592370532,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3629562793519489,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8098666163205626
+       },
+       "30d": {
+        "a_total": 0.8425068678324689,
+        "e_sys": 0.07441204937418708,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.018977575380234476,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4291130633347129,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7817549826093422
+       },
+       "1y": {
+        "a_total": 0.7454185422519184,
+        "e_sys": 0.09211048771316031,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.01916876634297902,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5193062312247948,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.7628238010946736
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.5244174663453884,
+      "within": true
+     },
+     {
+      "factor": 1.75,
+      "points": {
+       "1": {
+        "a_total": 1.75,
+        "e_sys": 0.13083310679039065,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.018045897912332493,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6673985066078032,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.9320971528067962
+       },
+       "1d": {
+        "a_total": 1.161166290976862,
+        "e_sys": 0.06830547454908346,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.0185533644093713,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3866114446466613,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8386336064943967
+       },
+       "30d": {
+        "a_total": 0.9829246791378803,
+        "e_sys": 0.063082913730246,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.018765968798406422,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3807832380515697,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8076567749045551
+       },
+       "1y": {
+        "a_total": 0.8696549659605715,
+        "e_sys": 0.07092407082750493,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.018945109925072205,
+        "e_SL": 0.0,
+        "budget_over_L": 0.42791692927792735,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.78688679063643
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.6673985066078032,
+      "within": true
+     },
+     {
+      "factor": 2.0,
+      "points": {
+       "1": {
+        "a_total": 2.0,
+        "e_sys": 0.16294645088291362,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.017889525580398268,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8253098718335201,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.9696961071883112
+       },
+       "1d": {
+        "a_total": 1.3270471896878424,
+        "e_sys": 0.08289527291866992,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.018380044235948172,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4521704180772142,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.866052001108562
+       },
+       "30d": {
+        "a_total": 1.1233424904432918,
+        "e_sys": 0.06592091470582305,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.01859626493987243,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3924158333632653,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.8322078680498544
+       },
+       "1y": {
+        "a_total": 0.9938913896692245,
+        "e_sys": 0.06286382712935856,
+        "share_ok": 0.9996333333333334,
+        "e_DL": 0.018758627919892436,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3949405589602968,
+        "read_voltage_v": 0.2,
+        "line_voltage_v": 0.809618100388365
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.8253098718335201,
+      "within": true
+     }
+    ],
+    "tolerated": {
+     "low": 1.0,
+     "high": 2.0,
+     "low_at_grid_end": false,
+     "high_at_grid_end": true,
+     "first_outside_low": 0.9,
+     "first_outside_high": null,
+     "alpha_per_K_at_low": -0.0,
+     "alpha_per_K_at_high": -0.008620689655172414
+    },
+    "options": {
+     "projected_coefficient": {
+      "own_pair": {
+       "factor": 1.2106537530266344,
+       "points": {
+        "1": {
+         "a_total": 1.2106537530266344,
+         "e_sys": 0.07208607722691684,
+         "share_ok": 0.9996333333333334,
+         "e_DL": 0.018506212741509095,
+         "e_SL": 0.0,
+         "budget_over_L": 0.3844722630113896,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.846936110367934
+        },
+        "1d": {
+         "a_total": 0.8032973303195172,
+         "e_sys": 0.0805764370889613,
+         "share_ok": 0.9996333333333334,
+         "e_DL": 0.019047072840664016,
+         "e_SL": 0.0,
+         "budget_over_L": 0.442273229427738,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.7742237719022805
+        },
+        "30d": {
+         "a_total": 0.6799894009947287,
+         "e_sys": 0.108684061083402,
+         "share_ok": 0.9996333333333334,
+         "e_DL": 0.019290679873816698,
+         "e_SL": 0.0,
+         "budget_over_L": 0.584221166365441,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.7494743840627379
+        },
+        "1y": {
+         "a_total": 0.6016291705019519,
+         "e_sys": 0.13375028000200076,
+         "share_ok": 0.9996333333333334,
+         "e_DL": 0.019493598862016383,
+         "e_SL": 0.0,
+         "budget_over_L": 0.7107128941931269,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.7327165612296763
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 0.7107128941931269,
+       "within": true
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.832639467110741,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 1.1416243821111196
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.9199325426337255
+       },
+       {
+        "factor": 1.2106537530266344,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.7107128941931269
+       }
+      ],
+      "all_scenario_factors_within": false
+     },
+     "arrhenius_0.2eV": {
+      "own_pair": {
+       "factor": 3.498111838329489,
+       "points": {
+        "1": {
+         "a_total": 3.498111838329489,
+         "e_sys": 0.3954488393961122,
+         "share_ok": 0.9996333333333334,
+         "e_DL": 0.01723899400562014,
+         "e_SL": 0.0,
+         "budget_over_L": 1.981482033069332,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 1.195316270859703
+        },
+        "1d": {
+         "a_total": 2.3210797421344602,
+         "e_sys": 0.20871746705275962,
+         "share_ok": 0.9996333333333334,
+         "e_DL": 0.01769774122272989,
+         "e_SL": 0.0,
+         "budget_over_L": 1.05883263878546,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 1.0174425061380483
+        },
+        "30d": {
+         "a_total": 1.9647888321591052,
+         "e_sys": 0.15823936617756432,
+         "share_ok": 0.9996333333333334,
+         "e_DL": 0.01790589475225536,
+         "e_SL": 0.0,
+         "budget_over_L": 0.8189709619509907,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.9644348117643092
+        },
+        "1y": {
+         "a_total": 1.7383716181078308,
+         "e_sys": 0.12940974830856017,
+         "share_ok": 0.9996333333333334,
+         "e_DL": 0.018064253409083186,
+         "e_SL": 0.0,
+         "budget_over_L": 0.6893579463928824,
+         "read_voltage_v": 0.2,
+         "line_voltage_v": 0.9303309916958312
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 1.981482033069332,
+       "within": false
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.1083842954000101,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 3.7086332381646105
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.9199325426337255
+       },
+       {
+        "factor": 3.498111838329489,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 1.981482033069332
+       }
+      ],
+      "all_scenario_factors_within": false
+     }
+    },
+    "r3k_dev": 0.0,
+    "r3k_other_path_dev": 0.0,
+    "dl_curve_dev": 0.0004119348062278094,
+    "share_ok_at_1": 0.9996333333333334,
+    "replica_array_difference_K": {
+     "projected_coefficient": 2.6480628326604054,
+     "arrhenius_0.2eV": 0.43905845488520207
+    }
+   }
+  },
+  {
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+   "col": "e14",
+   "L": 0.2,
+   "pair": "sf27_v198>sf85_v198",
+   "slots": [
+    "W14|linear|0.2 M supply>dac_remap"
+   ],
+   "read": null,
+   "r1k": {
+    "model_dev": 1.1102230246251565e-16,
+    "pool_dev": 1.1102230246251565e-16,
+    "tolerated_r_dev": 0.0
+   },
+   "update": {
+    "per_r": {
+     "0.0025": {
+      "model_over_L": 0.7099115369492582,
+      "pool_over_L": 0.7023414955173851,
+      "model_over_L_one_sided": 0.7126494677378705,
+      "pool_over_L_one_sided": 0.7051088213169717
+     },
+     "0.005": {
+      "model_over_L": 0.7126494677378705,
+      "pool_over_L": 0.7051088213169717,
+      "model_over_L_one_sided": 0.7234975868382137,
+      "pool_over_L_one_sided": 0.716071186539898
+     },
+     "0.011": {
+      "model_over_L": 0.7265060333974799,
+      "pool_over_L": 0.7191107026007046,
+      "model_over_L_one_sided": 0.7766696652658698,
+      "pool_over_L_one_sided": 0.7697564257452725
+     },
+     "0.02": {
+      "model_over_L": 0.7653539934796918,
+      "pool_over_L": 0.7583376038198627,
+      "model_over_L_one_sided": 0.9138044889546595,
+      "pool_over_L_one_sided": 0.9079360275182526
+     }
+    },
+    "r_tolerated_model": 0.04892982012381243,
+    "r_tolerated_pool": 0.049452938149151346,
+    "r_tolerated": 0.04892982012381243
+   },
+   "ea": {
+    "tolerated": {
+     "sigma_meV": 1.3298670575485998,
+     "source": "model",
+     "pair": "ff27_v162>ffm40_v162",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.10966791961742775,
+     "span_K": 7.457076099975382,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    },
+    "smallest_span": {
+     "sigma_meV": 1.3298670575485998,
+     "source": "model",
+     "pair": "ff27_v162>ffm40_v162",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.10966791961742775,
+     "span_K": 7.457076099975382,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    }
+   },
+   "factor": {
+    "temps_c": [
+     27.0,
+     85.0
+    ],
+    "linear_read": true,
+    "grid": [
+     {
+      "factor": 0.5,
+      "points": {
+       "1": {
+        "a_total": 0.5,
+        "e_sys": 0.1307667368400152,
+        "share_ok": 0.9999,
+        "e_DL": 0.01916097176573529,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6678502209290277,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7635361984113925
+       },
+       "1d": {
+        "a_total": 0.3317617974219606,
+        "e_sys": 0.22428557644451008,
+        "share_ok": 0.9999,
+        "e_DL": 0.01978894241621577,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1364912364816897,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7086935268384541
+       },
+       "30d": {
+        "a_total": 0.28083562261082295,
+        "e_sys": 0.266503667264557,
+        "share_ok": 0.9999,
+        "e_DL": 0.020076265329610904,
+        "e_SL": 0.0,
+        "budget_over_L": 1.3499581519499386,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.6895492221390475
+       },
+       "1y": {
+        "a_total": 0.24847284741730613,
+        "e_sys": 0.29857827968407885,
+        "share_ok": 0.9999,
+        "e_DL": 0.020282195286880845,
+        "e_SL": 0.0,
+        "budget_over_L": 1.512413067472369,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.6764281818730375
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.512413067472369,
+      "within": false
+     },
+     {
+      "factor": 0.6,
+      "points": {
+       "1": {
+        "a_total": 0.6,
+        "e_sys": 0.09659589134805334,
+        "share_ok": 0.9999,
+        "e_DL": 0.018902036914456938,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5015458011449545,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7922848303541475
+       },
+       "1d": {
+        "a_total": 0.3981141569063527,
+        "e_sys": 0.18056015870242995,
+        "share_ok": 0.9999,
+        "e_DL": 0.019506482027300334,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9212945366808164,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7315782919683013
+       },
+       "30d": {
+        "a_total": 0.33700274713298756,
+        "e_sys": 0.22041609446480753,
+        "share_ok": 0.9999,
+        "e_DL": 0.01976978658607939,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1229683716202694,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.710577217447601
+       },
+       "1y": {
+        "a_total": 0.29816741690076737,
+        "e_sys": 0.251120332037666,
+        "share_ok": 0.9999,
+        "e_DL": 0.019965687818386257,
+        "e_SL": 0.0,
+        "budget_over_L": 1.2786264581031561,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.696249293069406
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.2786264581031561,
+      "within": false
+     },
+     {
+      "factor": 0.7,
+      "points": {
+       "1": {
+        "a_total": 0.7,
+        "e_sys": 0.07459508830740677,
+        "share_ok": 0.9999,
+        "e_DL": 0.018688993532593526,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3964713129551775,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8191881587117253
+       },
+       "1d": {
+        "a_total": 0.4644665163907448,
+        "e_sys": 0.14617122164136126,
+        "share_ok": 0.9999,
+        "e_DL": 0.01926852605050221,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7534283860008787,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7527492321353478
+       },
+       "30d": {
+        "a_total": 0.3931698716551521,
+        "e_sys": 0.18346053291454315,
+        "share_ok": 0.9999,
+        "e_DL": 0.019527298461009028,
+        "e_SL": 0.0,
+        "budget_over_L": 0.942169065349667,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7299382478693932
+       },
+       "1y": {
+        "a_total": 0.34786198638422855,
+        "e_sys": 0.21264595404145437,
+        "share_ok": 0.9999,
+        "e_DL": 0.019722214465775764,
+        "e_SL": 0.0,
+        "budget_over_L": 1.0902137684339983,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7144349296282696
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.0902137684339983,
+      "within": false
+     },
+     {
+      "factor": 0.8,
+      "points": {
+       "1": {
+        "a_total": 0.8,
+        "e_sys": 0.06506151650248809,
+        "share_ok": 0.9999,
+        "e_DL": 0.01852336420223596,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3517808391590267,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8447135155128699
+       },
+       "1d": {
+        "a_total": 0.530818875875137,
+        "e_sys": 0.11886651434625124,
+        "share_ok": 0.9999,
+        "e_DL": 0.019074226497169517,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6217303581594195,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7726299123762638
+       },
+       "30d": {
+        "a_total": 0.44933699617731676,
+        "e_sys": 0.15332655695608,
+        "share_ok": 0.9999,
+        "e_DL": 0.019320467054927605,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7960925338933235,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7480475078267956
+       },
+       "1y": {
+        "a_total": 0.39755655586768984,
+        "e_sys": 0.18088467504993982,
+        "share_ok": 0.9999,
+        "e_DL": 0.019505544775553506,
+        "e_SL": 0.0,
+        "budget_over_L": 0.935883364348911,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7313938391827478
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.935883364348911,
+      "within": true
+     },
+     {
+      "factor": 0.9,
+      "points": {
+       "1": {
+        "a_total": 0.9,
+        "e_sys": 0.06784506305026,
+        "share_ok": 0.9999,
+        "e_DL": 0.018379025031629404,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3645070487114059,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8691850477370573
+       },
+       "1d": {
+        "a_total": 0.5971712353595291,
+        "e_sys": 0.09739203707968501,
+        "share_ok": 0.9999,
+        "e_DL": 0.01890534087228463,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5198916228652068,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7914997224330537
+       },
+       "30d": {
+        "a_total": 0.5055041206994814,
+        "e_sys": 0.1285458204539942,
+        "share_ok": 0.9999,
+        "e_DL": 0.019134739255399314,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6774656003843247,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7651770706157888
+       },
+       "1y": {
+        "a_total": 0.447251125351151,
+        "e_sys": 0.15434278286777836,
+        "share_ok": 0.9999,
+        "e_DL": 0.019322938787659436,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8082457161725298,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7473942703446387
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.8082457161725298,
+      "within": true
+     },
+     {
+      "factor": 1.0,
+      "points": {
+       "1": {
+        "a_total": 1.0,
+        "e_sys": 0.0798969381797626,
+        "share_ok": 0.9999,
+        "e_DL": 0.018251171169661656,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4210255449663966,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.892846358031317
+       },
+       "1d": {
+        "a_total": 0.6635235948439212,
+        "e_sys": 0.08122469346226459,
+        "share_ok": 0.9999,
+        "e_DL": 0.01876114331762791,
+        "e_SL": 0.0,
+        "budget_over_L": 0.44492422128976483,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8095552454607959
+       },
+       "30d": {
+        "a_total": 0.5616712452216459,
+        "e_sys": 0.10820312403552576,
+        "share_ok": 0.9999,
+        "e_DL": 0.01898940498544385,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5817373320139788,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7815162820125424
+       },
+       "1y": {
+        "a_total": 0.49694569483461226,
+        "e_sys": 0.13201760347398314,
+        "share_ok": 0.9999,
+        "e_DL": 0.01916560732985044,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7023414955173851,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7626222092981619
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.7023414955173851,
+      "within": true
+     },
+     {
+      "factor": 1.1,
+      "points": {
+       "1": {
+        "a_total": 1.1,
+        "e_sys": 0.09770845032914613,
+        "share_ok": 0.9999,
+        "e_DL": 0.01814045112840563,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5062087423650011,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.9158906105781545
+       },
+       "1d": {
+        "a_total": 0.7298759543283134,
+        "e_sys": 0.07040043168638754,
+        "share_ok": 0.9999,
+        "e_DL": 0.018638126341266617,
+        "e_SL": 0.0,
+        "budget_over_L": 0.39599468797357185,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8269415233068689
+       },
+       "30d": {
+        "a_total": 0.6178383697438106,
+        "e_sys": 0.09179477032136213,
+        "share_ok": 0.9999,
+        "e_DL": 0.01885669273689027,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5062132481703296,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7972031080026591
+       },
+       "1y": {
+        "a_total": 0.5466402643180736,
+        "e_sys": 0.11324713603331785,
+        "share_ok": 0.9999,
+        "e_DL": 0.019024693936026064,
+        "e_SL": 0.0,
+        "budget_over_L": 0.614862336641225,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7772125306733195
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.614862336641225,
+      "within": true
+     },
+     {
+      "factor": 1.25,
+      "points": {
+       "1": {
+        "a_total": 1.25,
+        "e_sys": 0.1312685325514071,
+        "share_ok": 0.9999,
+        "e_DL": 0.017989268527596153,
+        "e_SL": 0.0,
+        "budget_over_L": 0.669494507471173,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.9496407887750016
+       },
+       "1d": {
+        "a_total": 0.8294044935549015,
+        "e_sys": 0.064688324149744,
+        "share_ok": 0.9999,
+        "e_DL": 0.018479133892848124,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3706389365582387,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8520062116585462
+       },
+       "30d": {
+        "a_total": 0.7020890565270574,
+        "e_sys": 0.07426516644557149,
+        "share_ok": 0.9999,
+        "e_DL": 0.018690220386112816,
+        "e_SL": 0.0,
+        "budget_over_L": 0.42816056190613294,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8197342475594849
+       },
+       "1y": {
+        "a_total": 0.6211821185432653,
+        "e_sys": 0.09093685160523617,
+        "share_ok": 0.9999,
+        "e_DL": 0.01885291169295481,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5138170438216096,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7981187247459633
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.669494507471173,
+      "within": true
+     },
+     {
+      "factor": 1.5,
+      "points": {
+       "1": {
+        "a_total": 1.5,
+        "e_sys": 0.20091309006966115,
+        "share_ok": 0.9999,
+        "e_DL": 0.017777716375476774,
+        "e_SL": 0.0,
+        "budget_over_L": 1.0131139047741822,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 1.0047044454936211
+       },
+       "1d": {
+        "a_total": 0.9952853922658818,
+        "e_sys": 0.07917736173766171,
+        "share_ok": 0.9999,
+        "e_DL": 0.018258986514493012,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4350665575880804,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8917461389884971
+       },
+       "30d": {
+        "a_total": 0.8425068678324689,
+        "e_sys": 0.06485950857755415,
+        "share_ok": 0.9999,
+        "e_DL": 0.018450373399065575,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3877947755284966,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8552287956424641
+       },
+       "1y": {
+        "a_total": 0.7454185422519184,
+        "e_sys": 0.06866872159197758,
+        "share_ok": 0.9999,
+        "e_DL": 0.018617463560137486,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4182516645566876,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8309301348878466
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.0131139047741822,
+      "within": false
+     },
+     {
+      "factor": 1.75,
+      "points": {
+       "1": {
+        "a_total": 1.75,
+        "e_sys": 0.28471344447235064,
+        "share_ok": 0.9999,
+        "e_DL": 0.01759054694709329,
+        "e_SL": 0.0,
+        "budget_over_L": 1.4295545390628956,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 1.059399820421594
+       },
+       "1d": {
+        "a_total": 1.161166290976862,
+        "e_sys": 0.11054281963571279,
+        "share_ok": 0.9999,
+        "e_DL": 0.018077784369457325,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5812786001933807,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.9297513332587559
+       },
+       "30d": {
+        "a_total": 0.9829246791378803,
+        "e_sys": 0.07735209129610303,
+        "share_ok": 0.9999,
+        "e_DL": 0.01826882688861229,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4411721730052751,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8888546296122447
+       },
+       "1y": {
+        "a_total": 0.8696549659605715,
+        "e_sys": 0.06583688551006421,
+        "share_ok": 0.9999,
+        "e_DL": 0.018414307077315492,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4064774631049978,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8618547167190913
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.4295545390628956,
+      "within": false
+     },
+     {
+      "factor": 2.0,
+      "points": {
+       "1": {
+        "a_total": 2.0,
+        "e_sys": 0.3783659804843769,
+        "share_ok": 0.9999,
+        "e_DL": 0.017431731213328167,
+        "e_SL": 0.0,
+        "budget_over_L": 1.8963026844494164,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 1.1145050521986928
+       },
+       "1d": {
+        "a_total": 1.3270471896878424,
+        "e_sys": 0.15103316154171167,
+        "share_ok": 0.9999,
+        "e_DL": 0.017923630827713626,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7762271511664878,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.9667177446123068
+       },
+       "30d": {
+        "a_total": 1.1233424904432918,
+        "e_sys": 0.10245538638403626,
+        "share_ok": 0.9999,
+        "e_DL": 0.018117804192005055,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5543820977774064,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.9211986112248246
+       },
+       "1y": {
+        "a_total": 0.9938913896692245,
+        "e_sys": 0.07896701466484303,
+        "share_ok": 0.9999,
+        "e_DL": 0.018256883964439218,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4610986374642782,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8914206227689878
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.8963026844494164,
+      "within": false
+     }
+    ],
+    "tolerated": {
+     "low": 0.8,
+     "high": 1.25,
+     "low_at_grid_end": false,
+     "high_at_grid_end": false,
+     "first_outside_low": 0.7,
+     "first_outside_high": 1.5,
+     "alpha_per_K_at_low": 0.004310344827586205,
+     "alpha_per_K_at_high": -0.0034482758620689655
+    },
+    "options": {
+     "projected_coefficient": {
+      "own_pair": {
+       "factor": 1.2106537530266344,
+       "points": {
+        "1": {
+         "a_total": 1.2106537530266344,
+         "e_sys": 0.12180376636658,
+         "share_ok": 0.9999,
+         "e_DL": 0.01803279566118502,
+         "e_SL": 0.0,
+         "budget_over_L": 0.6232016852802833,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 0.9408618905375973
+        },
+        "1d": {
+         "a_total": 0.8032973303195172,
+         "e_sys": 0.0649661200425749,
+         "share_ok": 0.9999,
+         "e_DL": 0.018520366110412002,
+         "e_SL": 0.0,
+         "budget_over_L": 0.37190294080709674,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 0.8455357878649338
+        },
+        "30d": {
+         "a_total": 0.6799894009947287,
+         "e_sys": 0.07802988589678746,
+         "share_ok": 0.9999,
+         "e_DL": 0.018722967549713677,
+         "e_SL": 0.0,
+         "budget_over_L": 0.44461871284659216,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 0.8139271272871401
+        },
+        "1y": {
+         "a_total": 0.6016291705019519,
+         "e_sys": 0.09614168425217848,
+         "share_ok": 0.9999,
+         "e_DL": 0.018896866223892268,
+         "e_SL": 0.0,
+         "budget_over_L": 0.5370216458769907,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 0.792736366289921
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 0.6232016852802833,
+       "within": true
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.832639467110741,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.8915758649413953
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.7023414955173851
+       },
+       {
+        "factor": 1.2106537530266344,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.6232016852802833
+       }
+      ],
+      "all_scenario_factors_within": true
+     },
+     "arrhenius_0.2eV": {
+      "own_pair": {
+       "factor": 3.498111838329489,
+       "points": {
+        "1": {
+         "a_total": 3.498111838329489,
+         "e_sys": 0.9182975531471178,
+         "share_ok": 0.9999,
+         "e_DL": 0.017062561197272702,
+         "e_SL": 0.0,
+         "budget_over_L": 4.593297839003038,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 1.471920895739698
+        },
+        "1d": {
+         "a_total": 2.3210797421344602,
+         "e_sys": 0.504754657827003,
+         "share_ok": 0.9999,
+         "e_DL": 0.017275796644582262,
+         "e_SL": 0.0,
+         "budget_over_L": 2.530042435062841,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 1.1865756319880674
+        },
+        "30d": {
+         "a_total": 1.9647888321591052,
+         "e_sys": 0.36477564881192553,
+         "share_ok": 0.9999,
+         "e_DL": 0.01744996630566547,
+         "e_SL": 0.0,
+         "budget_over_L": 1.8359874364754736,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 1.1066999978303842
+        },
+        "1y": {
+         "a_total": 1.7383716181078308,
+         "e_sys": 0.2805578318587916,
+         "share_ok": 0.9999,
+         "e_DL": 0.017598417295043096,
+         "e_SL": 0.0,
+         "budget_over_L": 1.4226540007173605,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 1.0568509050390886
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 4.593297839003038,
+       "within": false
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.1083842954000101,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 3.507721252037792
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.7023414955173851
+       },
+       {
+        "factor": 3.498111838329489,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 4.593297839003038
+       }
+      ],
+      "all_scenario_factors_within": false
+     }
+    },
+    "r3k_dev": 0.0,
+    "r3k_other_path_dev": 1.5247469953294512e-10,
+    "dl_curve_dev": 0.00013929612761520715,
+    "share_ok_at_1": 0.9999,
+    "replica_array_difference_K": {
+     "projected_coefficient": 4.80772670893544,
+     "arrhenius_0.2eV": 0.7971385853464815
+    }
+   }
+  },
+  {
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+   "col": "e15",
+   "L": 0.2,
+   "pair": "sf27_v198>sf85_v198",
+   "slots": [
+    "W15|linear|0.2 M supply>dac_remap"
+   ],
+   "read": null,
+   "r1k": {
+    "model_dev": 0.0,
+    "pool_dev": 0.0,
+    "tolerated_r_dev": 0.0
+   },
+   "update": {
+    "per_r": {
+     "0.0025": {
+      "model_over_L": 0.7197061769418192,
+      "pool_over_L": 0.7116938077141878,
+      "model_over_L_one_sided": 0.7227286633224123,
+      "pool_over_L_one_sided": 0.7147501770537108
+     },
+     "0.005": {
+      "model_over_L": 0.7227286633224123,
+      "pool_over_L": 0.7147501770537108,
+      "model_over_L_one_sided": 0.7346942761626549,
+      "pool_over_L_one_sided": 0.7268471464047155
+     },
+     "0.011": {
+      "model_over_L": 0.7380098832975819,
+      "pool_over_L": 0.7301983858208813,
+      "model_over_L_one_sided": 0.7931350122486117,
+      "pool_over_L_one_sided": 0.7858716450318817
+     },
+     "0.02": {
+      "model_over_L": 0.7807249925419544,
+      "pool_over_L": 0.773345077433189,
+      "model_over_L_one_sided": 0.9426318752267523,
+      "pool_over_L_one_sided": 0.9365286685435816
+     }
+    },
+    "r_tolerated_model": 0.04559927495433785,
+    "r_tolerated_pool": 0.04613695237943219,
+    "r_tolerated": 0.04559927495433785
+   },
+   "ea": {
+    "tolerated": {
+     "sigma_meV": 1.2045106386108624,
+     "source": "model",
+     "pair": "ff27_v162>ffm40_v162",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.1160703688408129,
+     "span_K": 6.77000913579252,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    },
+    "smallest_span": {
+     "sigma_meV": 1.2045106386108624,
+     "source": "model",
+     "pair": "ff27_v162>ffm40_v162",
+     "a": 0.49694569483461226,
+     "lsb_per_meV": 0.1160703688408129,
+     "span_K": 6.77000913579252,
+     "t_prog_c": 27.0,
+     "capped_at_pair": false,
+     "dev": 0.0
+    }
+   },
+   "factor": {
+    "temps_c": [
+     27.0,
+     85.0
+    ],
+    "linear_read": true,
+    "grid": [
+     {
+      "factor": 0.5,
+      "points": {
+       "1": {
+        "a_total": 0.5,
+        "e_sys": 0.1317832849981073,
+        "share_ok": 0.9971875,
+        "e_DL": 0.019691925694026426,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6740399552664801,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7635361984113925
+       },
+       "1d": {
+        "a_total": 0.3317617974219606,
+        "e_sys": 0.22839773067999886,
+        "share_ok": 0.9971875,
+        "e_DL": 0.020419612958153945,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1583088018793541,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7086935268384541
+       },
+       "30d": {
+        "a_total": 0.28083562261082295,
+        "e_sys": 0.272378751120799,
+        "share_ok": 0.9971875,
+        "e_DL": 0.02074645130208419,
+        "e_SL": 0.0,
+        "budget_over_L": 1.3807985987327105,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.6895492221390475
+       },
+       "1y": {
+        "a_total": 0.24847284741730613,
+        "e_sys": 0.3059098484159823,
+        "share_ok": 0.9971875,
+        "e_DL": 0.020980440578580173,
+        "e_SL": 0.0,
+        "budget_over_L": 1.5507045381529088,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.6764281818730375
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.5507045381529088,
+      "within": false
+     },
+     {
+      "factor": 0.6,
+      "points": {
+       "1": {
+        "a_total": 0.6,
+        "e_sys": 0.09717424971769104,
+        "share_ok": 0.9971875,
+        "e_DL": 0.019390994544894773,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5059010226079412,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7922848303541475
+       },
+       "1d": {
+        "a_total": 0.3981141569063527,
+        "e_sys": 0.1830540794278232,
+        "share_ok": 0.9971875,
+        "e_DL": 0.020090935546815947,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9353759796684356,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7315782919683013
+       },
+       "30d": {
+        "a_total": 0.33700274713298756,
+        "e_sys": 0.2243760136722286,
+        "share_ok": 0.9971875,
+        "e_DL": 0.020395219601129975,
+        "e_SL": 0.0,
+        "budget_over_L": 1.1445976585764885,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.710577217447601
+       },
+       "1y": {
+        "a_total": 0.29816741690076737,
+        "e_sys": 0.25633205433107814,
+        "share_ok": 0.9971875,
+        "e_DL": 0.020616756524195284,
+        "e_SL": 0.0,
+        "budget_over_L": 1.3066899122241011,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.696249293069406
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.3066899122241011,
+      "within": false
+     },
+     {
+      "factor": 0.7,
+      "points": {
+       "1": {
+        "a_total": 0.7,
+        "e_sys": 0.0760793000404874,
+        "share_ok": 0.9971875,
+        "e_DL": 0.01914498238646813,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4053757070491149,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8191881587117253
+       },
+       "1d": {
+        "a_total": 0.4644665163907448,
+        "e_sys": 0.1475856628508213,
+        "share_ok": 0.9971875,
+        "e_DL": 0.019818686562879852,
+        "e_SL": 0.0,
+        "budget_over_L": 0.762545006270241,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7527492321353478
+       },
+       "30d": {
+        "a_total": 0.3931698716551521,
+        "e_sys": 0.18605431452684154,
+        "share_ok": 0.9971875,
+        "e_DL": 0.02011623916676739,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9573983306205448,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7299382478693932
+       },
+       "1y": {
+        "a_total": 0.34786198638422855,
+        "e_sys": 0.21630516015171863,
+        "share_ok": 0.9971875,
+        "e_DL": 0.02033630384090318,
+        "e_SL": 0.0,
+        "budget_over_L": 1.110943921889519,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7144349296282696
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.110943921889519,
+      "within": false
+     },
+     {
+      "factor": 0.8,
+      "points": {
+       "1": {
+        "a_total": 0.8,
+        "e_sys": 0.06924662868586967,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018953720541114338,
+        "e_SL": 0.0,
+        "budget_over_L": 0.3732602113842125,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8447135155128699
+       },
+       "1d": {
+        "a_total": 0.530818875875137,
+        "e_sys": 0.11963577372811524,
+        "share_ok": 0.9971875,
+        "e_DL": 0.019593111337385838,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6281181340862022,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7726299123762638
+       },
+       "30d": {
+        "a_total": 0.44933699617731676,
+        "e_sys": 0.15494717355471047,
+        "share_ok": 0.9971875,
+        "e_DL": 0.019874971170497004,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8069577525861317,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7480475078267956
+       },
+       "1y": {
+        "a_total": 0.39755655586768984,
+        "e_sys": 0.18338971285970937,
+        "share_ok": 0.9971875,
+        "e_DL": 0.020087504884949443,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9513367302962444,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7313938391827478
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.9513367302962444,
+      "within": true
+     },
+     {
+      "factor": 0.9,
+      "points": {
+       "1": {
+        "a_total": 0.9,
+        "e_sys": 0.07595291373526918,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018779350883866994,
+        "e_SL": 0.0,
+        "budget_over_L": 0.40435434441498064,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8691850477370573
+       },
+       "1d": {
+        "a_total": 0.5971712353595291,
+        "e_sys": 0.09796708397009969,
+        "share_ok": 0.9971875,
+        "e_DL": 0.0193977264532096,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5257972180525354,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7914997224330537
+       },
+       "30d": {
+        "a_total": 0.5055041206994814,
+        "e_sys": 0.1295114808551084,
+        "share_ok": 0.9971875,
+        "e_DL": 0.019661990663161356,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6856276149786801,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7651770706157888
+       },
+       "1y": {
+        "a_total": 0.447251125351151,
+        "e_sys": 0.15599359957366984,
+        "share_ok": 0.9971875,
+        "e_DL": 0.01987750107700203,
+        "e_SL": 0.0,
+        "budget_over_L": 0.8199921721909472,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7473942703446387
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.8199921721909472,
+      "within": true
+     },
+     {
+      "factor": 1.0,
+      "points": {
+       "1": {
+        "a_total": 1.0,
+        "e_sys": 0.09222773694409898,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018628672656282253,
+        "e_SL": 0.0,
+        "budget_over_L": 0.48144499208525765,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.892846358031317
+       },
+       "1d": {
+        "a_total": 0.6635235948439212,
+        "e_sys": 0.08218375396924346,
+        "share_ok": 0.9971875,
+        "e_DL": 0.019231492129015825,
+        "e_SL": 0.0,
+        "budget_over_L": 0.45300957366536,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8095552454607959
+       },
+       "30d": {
+        "a_total": 0.5616712452216459,
+        "e_sys": 0.10882064131239305,
+        "share_ok": 0.9971875,
+        "e_DL": 0.01949574936956639,
+        "e_SL": 0.0,
+        "budget_over_L": 0.588761575806672,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7815162820125424
+       },
+       "1y": {
+        "a_total": 0.49694569483461226,
+        "e_sys": 0.13306365122520228,
+        "share_ok": 0.9971875,
+        "e_DL": 0.01969820852275768,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7116938077141878,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7626222092981619
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.7116938077141878,
+      "within": true
+     },
+     {
+      "factor": 1.1,
+      "points": {
+       "1": {
+        "a_total": 1.1,
+        "e_sys": 0.11446246788604947,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018491042749985632,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5886884474393228,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.9158906105781545
+       },
+       "1d": {
+        "a_total": 0.7298759543283134,
+        "e_sys": 0.07250240066079476,
+        "share_ok": 0.9971875,
+        "e_DL": 0.019088384506060072,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4094402206654506,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8269415233068689
+       },
+       "30d": {
+        "a_total": 0.6178383697438106,
+        "e_sys": 0.09241892214549768,
+        "share_ok": 0.9971875,
+        "e_DL": 0.019340099295888508,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5137822524679877,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7972031080026591
+       },
+       "1y": {
+        "a_total": 0.5466402643180736,
+        "e_sys": 0.11392608416748418,
+        "share_ok": 0.9971875,
+        "e_DL": 0.01953305312271615,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6230381440809221,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7772125306733195
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.6230381440809221,
+      "within": true
+     },
+     {
+      "factor": 1.25,
+      "points": {
+       "1": {
+        "a_total": 1.25,
+        "e_sys": 0.1554037365082897,
+        "share_ok": 0.9971875,
+        "e_DL": 0.01829956050851718,
+        "e_SL": 0.0,
+        "budget_over_L": 0.7890466327305524,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.9496407887750016
+       },
+       "1d": {
+        "a_total": 0.8294044935549015,
+        "e_sys": 0.06995397316472364,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018900417967512902,
+        "e_SL": 0.0,
+        "budget_over_L": 0.39797837278522025,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8520062116585462
+       },
+       "30d": {
+        "a_total": 0.7020890565270574,
+        "e_sys": 0.07578699270449885,
+        "share_ok": 0.9971875,
+        "e_DL": 0.01914989757810385,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4402833845143489,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8197342475594849
+       },
+       "1y": {
+        "a_total": 0.6211821185432653,
+        "e_sys": 0.09157455193198981,
+        "share_ok": 0.9971875,
+        "e_DL": 0.019333322628960127,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5226386004348658,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.7981187247459633
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 0.7890466327305524,
+      "within": true
+     },
+     {
+      "factor": 1.5,
+      "points": {
+       "1": {
+        "a_total": 1.5,
+        "e_sys": 0.23948161539540844,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018019943662739603,
+        "e_SL": 0.0,
+        "budget_over_L": 1.205142634622524,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 1.0047044454936211
+       },
+       "1d": {
+        "a_total": 0.9952853922658818,
+        "e_sys": 0.09130598382447953,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018638172677365325,
+        "e_SL": 0.0,
+        "budget_over_L": 0.49418750010043544,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8917461389884971
+       },
+       "30d": {
+        "a_total": 0.8425068678324689,
+        "e_sys": 0.0706325182237469,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018867672540206968,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4179872367801794,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8552287956424641
+       },
+       "1y": {
+        "a_total": 0.7454185422519184,
+        "e_sys": 0.07115945900220874,
+        "share_ok": 0.9971875,
+        "e_DL": 0.01906150001231756,
+        "e_SL": 0.0,
+        "budget_over_L": 0.4356999463325381,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8309301348878466
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.205142634622524,
+      "within": false
+     },
+     {
+      "factor": 1.75,
+      "points": {
+       "1": {
+        "a_total": 1.75,
+        "e_sys": 0.3389309603095243,
+        "share_ok": 0.9971875,
+        "e_DL": 0.01776874710831259,
+        "e_SL": 0.0,
+        "budget_over_L": 1.7000625910501768,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 1.059399820421594
+       },
+       "1d": {
+        "a_total": 1.161166290976862,
+        "e_sys": 0.13018217506950863,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018413068031748636,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6777006534503878,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.9297513332587559
+       },
+       "30d": {
+        "a_total": 0.9829246791378803,
+        "e_sys": 0.08895243843854457,
+        "share_ok": 0.9971875,
+        "e_DL": 0.01865186373747051,
+        "e_SL": 0.0,
+        "budget_over_L": 0.49759471037625086,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8888546296122447
+       },
+       "1y": {
+        "a_total": 0.8696549659605715,
+        "e_sys": 0.0726958784142138,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018825723402928537,
+        "e_SL": 0.0,
+        "budget_over_L": 0.44174276850951905,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8618547167190913
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 1.7000625910501768,
+      "within": false
+     },
+     {
+      "factor": 2.0,
+      "points": {
+       "1": {
+        "a_total": 2.0,
+        "e_sys": 0.44745260658514374,
+        "share_ok": 0.9971875,
+        "e_DL": 0.017556359404807757,
+        "e_SL": 0.0,
+        "budget_over_L": 2.24132019803499,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 1.1145050521986928
+       },
+       "1d": {
+        "a_total": 1.3270471896878424,
+        "e_sys": 0.17936455541147292,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018213312847644735,
+        "e_SL": 0.0,
+        "budget_over_L": 0.9163522214486473,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.9667177446123068
+       },
+       "30d": {
+        "a_total": 1.1233424904432918,
+        "e_sys": 0.12029157025162406,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018460835861376708,
+        "e_SL": 0.0,
+        "budget_over_L": 0.6413746144227035,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.9211986112248246
+       },
+       "1y": {
+        "a_total": 0.9938913896692245,
+        "e_sys": 0.09103593997959133,
+        "share_ok": 0.9971875,
+        "e_DL": 0.018633566538723938,
+        "e_SL": 0.0,
+        "budget_over_L": 0.5196421968788058,
+        "read_voltage_v": 0.3,
+        "line_voltage_v": 0.8914206227689878
+       }
+      },
+      "feasible": true,
+      "worst_budget_over_L": 2.24132019803499,
+      "within": false
+     }
+    ],
+    "tolerated": {
+     "low": 0.8,
+     "high": 1.25,
+     "low_at_grid_end": false,
+     "high_at_grid_end": false,
+     "first_outside_low": 0.7,
+     "first_outside_high": 1.5,
+     "alpha_per_K_at_low": 0.004310344827586205,
+     "alpha_per_K_at_high": -0.0034482758620689655
+    },
+    "options": {
+     "projected_coefficient": {
+      "own_pair": {
+       "factor": 1.2106537530266344,
+       "points": {
+        "1": {
+         "a_total": 1.2106537530266344,
+         "e_sys": 0.1439015877182504,
+         "share_ok": 0.9971875,
+         "e_DL": 0.018353372324637858,
+         "e_SL": 0.0,
+         "budget_over_L": 0.7325145311342671,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 0.9408618905375973
+        },
+        "1d": {
+         "a_total": 0.8032973303195172,
+         "e_sys": 0.06926763211967273,
+         "share_ok": 0.9971875,
+         "e_DL": 0.018948934360910236,
+         "e_SL": 0.0,
+         "budget_over_L": 0.3950238670065934,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 0.8455357878649338
+        },
+        "30d": {
+         "a_total": 0.6799894009947287,
+         "e_sys": 0.07919567024446572,
+         "share_ok": 0.9971875,
+         "e_DL": 0.019189714555665753,
+         "e_SL": 0.0,
+         "budget_over_L": 0.45507666488545795,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 0.8139271272871401
+        },
+        "1y": {
+         "a_total": 0.6016291705019519,
+         "e_sys": 0.09672242917097293,
+         "share_ok": 0.9971875,
+         "e_DL": 0.019388024375605672,
+         "e_SL": 0.0,
+         "budget_over_L": 0.5453781288033883,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 0.792736366289921
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 0.7325145311342671,
+       "within": true
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.832639467110741,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.9056644157773688
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.7116938077141878
+       },
+       {
+        "factor": 1.2106537530266344,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.7325145311342671
+       }
+      ],
+      "all_scenario_factors_within": true
+     },
+     "arrhenius_0.2eV": {
+      "own_pair": {
+       "factor": 3.498111838329489,
+       "points": {
+        "1": {
+         "a_total": 3.498111838329489,
+         "e_sys": 1.0330507261740847,
+         "share_ok": 0.9971875,
+         "e_DL": 0.016970021630748965,
+         "e_SL": 0.0,
+         "budget_over_L": 5.166963258995427,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 1.471920895739698
+        },
+        "1d": {
+         "a_total": 2.3210797421344602,
+         "e_sys": 0.5898639791979828,
+         "share_ok": 0.9971875,
+         "e_DL": 0.017342892190024068,
+         "e_SL": 0.0,
+         "budget_over_L": 2.955186022537779,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 1.1865756319880674
+        },
+        "30d": {
+         "a_total": 1.9647888321591052,
+         "e_sys": 0.4318725772275445,
+         "share_ok": 0.9971875,
+         "e_DL": 0.01758304813048118,
+         "e_SL": 0.0,
+         "budget_over_L": 2.170637452739707,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 1.1066999978303842
+        },
+        "1y": {
+         "a_total": 1.7383716181078308,
+         "e_sys": 0.33405129193420097,
+         "share_ok": 0.9971875,
+         "e_DL": 0.017779316392204324,
+         "e_SL": 0.0,
+         "budget_over_L": 1.688732794697279,
+         "read_voltage_v": 0.3,
+         "line_voltage_v": 1.0568509050390886
+        }
+       },
+       "feasible": true,
+       "worst_budget_over_L": 5.166963258995427,
+       "within": false
+      },
+      "scenario_factors": [
+       {
+        "factor": 0.1083842954000101,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 3.671204458053355
+       },
+       {
+        "factor": 1.0,
+        "within": true,
+        "feasible": true,
+        "worst_budget_over_L": 0.7116938077141878
+       },
+       {
+        "factor": 3.498111838329489,
+        "within": false,
+        "feasible": true,
+        "worst_budget_over_L": 5.166963258995427
+       }
+      ],
+      "all_scenario_factors_within": false
+     }
+    },
+    "r3k_dev": 0.0,
+    "r3k_other_path_dev": 1.5247469953294512e-10,
+    "dl_curve_dev": 7.093103956368196e-05,
+    "share_ok_at_1": 0.9971875,
+    "replica_array_difference_K": {
+     "projected_coefficient": 4.482863835923296,
+     "arrhenius_0.2eV": 0.7432751387110476
+    }
+   }
+  }
+ ]
+}
