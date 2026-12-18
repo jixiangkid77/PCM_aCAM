@@ -1,0 +1,47 @@
+{
+ "experiment": "S5v",
+ "form": "each",
+ "smoke": true,
+ "source_run": "results/S5u_each_20261218_1321",
+ "stored_run": "results/S5o_20261215_2159",
+ "names": "run_info_init.json, decision.json and decision_s5q.json are written by the S5q code and keep its names: R1q...R6q are R1v...R6v, S5j stands for the stored run (S5o), and the labels S5q|each|... are the labels S5v|each|... of decision_s5v.json, which carries the source tags 'S5v each' and 'S5o'",
+ "R4v": {
+  "plan_against_s5q": {
+   "leaves_that_differ": 61,
+   "not_named": [],
+   "named_without_a_difference": [],
+   "pass": true
+  },
+  "source": {
+   "experiment": "S5u",
+   "form": "each",
+   "smoke": false,
+   "pass": true
+  },
+  "stored_run_gate_passed": true,
+  "new_conditions": {
+   "conditions": 19,
+   "evaluated_by_s5o": 15,
+   "new": 4,
+   "new_per_scenario_target": {
+    "C|0.4": 2,
+    "G|0.4": 2
+   },
+   "new_names": [
+    "C__M_dac_remap_0.3_8_INV_Sx2_0.84_1__e15__0.4",
+    "C__M_supply_0.2_16_INV_Sn4_0.42_1__e14_nl__0.4",
+    "G__M_dac_remap_0.3_16_INV_Sn2_0.84_1__e14_nl__0.4",
+    "G__M_dac_remap_0.3_8_INV_Sx2_0.84_1__e15__0.4"
+   ],
+   "new_are_those_of_decision_s5u": true,
+   "new_listed_by_decision_s5u": 33
+  },
+  "counts_as_expected": false,
+  "pass": true
+ },
+ "sha256": {
+  "experiments/S5v_config.json": "99a7bd65b79425c7a292ef39567c08518576bc222f0949d48ed2ca4e4dfa49a0",
+  "experiments/S5v_relaxed_leak_accuracy.py": "5f517c58d9ad58ace4bd649e350ad10cd117297f42d6a4a32a655adf6db93d9c"
+ },
+ "start_jst": "2026-12-18T21:13:26+09:00"
+}

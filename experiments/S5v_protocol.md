@@ -96,3 +96,102 @@ Outcomes from the 95 % interval, as in S5j. Label point: one year, s = 1.
 - The statistics are those of S5j: no correction for the number of conditions and slots per scenario and target, and percentile intervals over ten splits per dataset, which cover somewhat less than 95 %. A FAIL decided by one interval just beyond its threshold is reported with that interval.
 - This step does not select cells. A FAIL removes the S5u statements for that scenario and target; it does not say which cells would pass.
 - Only the form `each` exists at the relaxed targets (S5u).
+
+## Record (after the freeze)
+
+### Run
+- Frozen at commit e0eb7e7 (protocol, plan, code and the independent check); no amendment.
+- Smoke of the frozen code (2026-12-18 21:13 to 21:15 JST), `results/S5v_each_20261218_2113_smoke`: 19 conditions and 2 reference jobs with 8 units, both reproduction jobs with 300 units (102 s each).
+  - R1v, R2v and R4v pass. R6v passes: (a) 288 values of the reference jobs and all 27 and 28 fields of the two reproduction jobs; (b) 15 conditions and 3840 values, none differs. The totals are as planned, the readings (i) and (ii) agree (26 conditions and slots of the run, 352 of the S5o decision; largest deviation 0); reading (iii) is not made in a smoke.
+  - R3v passes on the sample (5530 values) and on its 4 new conditions (3539); R5v passes (21563 values of the S5q part and 20759 of the comparisons of this step). None differs; 6 Part-B-only items are set apart; the 63 counted facts of this protocol are recomputed, none differs.
+  - Every decision file equals that of the last smoke before the freeze, apart from the time. The verdicts are not read.
+- Main run `results/S5v_each_20261218_2116` (2026-12-18 21:16 to 2026-12-19 00:23 JST): 168 jobs (164 conditions, 2 reference jobs, 2 reproduction jobs), 300 units each, two workers, segments with a budget of 70 min.
+  - Segment 1 started at 21:16:43. At 21:50:27 the platform restarted the machine, so this segment has no end record (`run_info_run_<time>.json`). 30 result files were stored by then, the last at 21:49:27; all 30 were read back and are complete. The two jobs that were running were lost and computed again.
+  - The run phase was started again at 21:50:58 and resumed from the stored result files, as it does after every segment: 21:50-23:01 (46 jobs), 23:01-00:12 (80 jobs), 00:12-00:23 (12 jobs, the last two of them the reproduction jobs). Nothing else was repeated or changed; the plan, the job list and `s5v.json` are those written at `init`.
+  - From 21:26 to 22:44 the two cores also ran a dev run of the next step. The 56 condition jobs that ended by then took 91-249 s (median 198 s), the 110 after that 99-130 s (median 107 s). No error in any segment.
+  - Decide at 00:24. R3v and R5v on the seeded sample at 00:24-00:26 (124 s), on the 33 new conditions until 00:28 (132 s); the extended R3v at 00:28-00:49 (1266 s). During the checks the other core ran the dev run of the next step again.
+
+### Checks
+- R1v passes: 164 conditions (24 with the linear read, 140 with the nonlinear read). Losses against `forest_2` of S4p within 6.6e-15 pp, uniform-drift rms 0; nonlinear read against `levels_any` of S5i within 2.3e-10 LSB, same clipping flags; limit check on the 140 nonlinear conditions, counts equal, rms within 1.3e-9 LSB; replica estimate with zero spread 0; ideal-cell formula 1.1e-16.
+- R2v passes: 984 comparisons.
+- R4v passes. (1) The plan differs from the S5q plan in 61 leaves, all under listed keys, and every listed key holds a difference; the source is the S5u main run of the form `each`; the gate of the S5o run passed. (2) R4q: the 164 conditions hold the 164 chosen slots of the S5u selections, each once; the source run is confirmed; the S5u gate, R7u, R8u, R10u, R11u and R12u passed; no pool failed its check or differs from its recorded hash; the listed keys equal those of the S5j and S5o plans. (3) 131 conditions have an S5o job of their name and 33 have none (15, 4, 13 and 1 per scenario and target, as planned); the 33 are those that `decision_s5u.json` lists. At `decide` the new conditions counted again are those recorded at `init`.
+- R6v passes.
+  - (a) The two reference jobs equal those of S5o at t0 and one year with `unif`, s = 0.25 and s = 1 (5400 values each); the two reproduction jobs equal the stored S5o jobs in all 27 and 28 fields but the run time (104 and 105 s).
+  - (b) All 131 conditions with an S5o name are those conditions; 1,257,600 values, none differs. Every count, a_hat, test-set size and reference count that S5o stored for these conditions is reproduced.
+- Complete: the totals are those of the S5u records (164 conditions and 71 slots with M and U), and each has an outcome. No result file is a copy.
+- Readings: (i) agrees with `decision.json` of the run (235 conditions and slots); (ii) the same reading reproduces the S5o decision (352); (iii) every condition and slot shared with S5o has at one year exactly the mean and interval read from the S5o run (393 comparisons of conditions and 114 of slots). Largest deviation 0 in all. New and shared cells: 33 and 131 conditions, named as they are at every point.
+- R3v passes in all three runs of the check: the seeded sample (`independent_check.json`: the two reference jobs and 30 conditions on 10 units at all six points, and every statistic, table and label of `decision.json`; 37532 values), the 33 new conditions (`independent_check_new.json`; 38540 values), and the extension (`independent_check_extended.json`; 11 conditions with all 300 units: for G at 0.6 LSB the two conditions above 0.25 pp; for each of the three scenarios and targets that pass, the condition with the highest lower interval end and the U and M conditions of the slot nearest to the margin, two of these three slots with a new M; 146532 values). None differs; 10 Part-B-only items are set apart in each run (the pooled maps and nine bins of the error-scale check), and the run holds no Part B job, map, pooled map or error-scale check.
+- R5v passes in all three runs: the conditions, slots, pairings, pools and totals from the S5u records; the counts, verdicts and labels at all six points; the new and the shared cells; the reading against S5o and the same reading of the S5o run; the gate entries and the record of `init`; `decision_s5v.json` against `decision_s5q.json`. 44704 values of the S5q part and 41860 of the comparisons of this step, none differs. The 63 counted facts of this protocol are recomputed from the S5u, S5o and S5n records; none differs. What could not be seen to pass before the freeze (the totals, the counts of R4v and the labels of a complete main run) passes here.
+
+### Decisions
+- Gate: R1v, R2v, R4v and R6v pass, the run is complete, no result file is a copy, the readings agree and the new and shared cells are as named, so the labels are written. R3v with its extension and R5v pass, so the labels stand.
+- Label point, one year with s = 1 (`decision_s5v.json`):
+
+| scenario, target | verdict | Q1v at +-0.5 pp: different / open / equal | at +-0.25 pp: different / open / equal | Q2v at 0.25 pp: above / open / at most | at 0.1 pp: above / open / at most | point estimates within 0.25 pp |
+|---|---|---|---|---|---|---|
+| C, 0.4 LSB | PASS | 0 / 0 / 16 | 0 / 12 / 4 | 0 / 19 / 20 | 1 / 35 / 3 | 38 of 39 |
+| C, 0.6 LSB | PASS | 0 / 0 / 20 | 0 / 2 / 18 | 0 / 38 / 6 | 7 / 34 / 3 | 36 of 44 |
+| G, 0.4 LSB | PASS | 0 / 0 / 17 | 0 / 13 / 4 | 0 / 16 / 23 | 2 / 36 / 1 | 36 of 39 |
+| G, 0.6 LSB | FAIL | 0 / 2 / 16 | 0 / 13 / 5 | 2 / 25 / 15 | 16 / 25 / 1 | 25 of 42 |
+
+- **C at 0.4 and 0.6 LSB and G at 0.4 LSB pass** under ideal sensing: no slot is resolved different at +-0.5 pp and no condition is resolved above 0.25 pp. With the meaning of a PASS fixed above:
+  - C at 0.4 LSB: all 16 slots are shown equal at +-0.5 pp (4 also at +-0.25 pp, 12 open); 20 of 39 conditions are shown at most 0.25 pp and 19 are open.
+  - C at 0.6 LSB: all 20 slots equal at +-0.5 pp (18 also at +-0.25 pp); 6 of 44 conditions at most 0.25 pp and 38 open, with 8 point estimates above 0.25 pp (largest +0.46 pp [0.12, 0.80], a U condition that S5o also holds).
+  - G at 0.4 LSB: all 17 slots equal at +-0.5 pp (4 also at +-0.25 pp, 13 open); 23 of 39 conditions at most 0.25 pp and 16 open.
+  - For these three the readings of Q1u and Q2u of S5u rest on equal forest accuracy under ideal sensing, as those of S5n did after S5o.
+- **G at 0.6 LSB fails, as fixed before the run**, on Q2v: two conditions are shown above 0.25 pp, the linear and the nonlinear read of G U|dac_remap|0.3|10|INV_Sn2|1.3282|0.4743 at the limit 0.66 (both +0.64 pp [0.44, 0.85]). Both are baseline cells that S5n and S5u hold and that S5o evaluated; their values here are those of S5o (R6v (b)). No M condition is above there: the two M conditions that failed in S5o are not final conditions of S5u (they are the reproduction jobs of this run, and they reproduce). No slot is different; two are open at +-0.5 pp, both with an M that S5o evaluated (W15|linear|0.6, dac_remap>dac_remap, -0.36 pp [-0.51, -0.22]; W15|v0.6_b+0.5|0.6, supply>dac_remap, +0.26 pp [-0.04, 0.55]). As the S5u protocol says, 0.6 LSB in G is not a usable design point.
+- **The new cells** (the 33 conditions that S5o did not evaluate, and the 33 slots whose M is one of them) at the label point:
+
+| scenario, target | new conditions | Q2v at 0.25 pp: above / open / at most | at 0.1 pp: above / open / at most | added loss (pp): min / median / max | slots with a new M | Q1v at +-0.5 pp: different / open / equal | at +-0.25 pp: different / open / equal | M - U (pp): min / median / max |
+|---|---|---|---|---|---|---|---|---|
+| C, 0.4 LSB | 15 | 0 / 2 / 13 | 0 / 14 / 1 | -0.06 / -0.01 / +0.16 | 15 | 0 / 0 / 15 | 0 / 11 / 4 | -0.25 / -0.13 / +0.08 |
+| C, 0.6 LSB | 4 | 0 / 3 / 1 | 2 / 1 / 1 | -0.06 / +0.21 / +0.30 | 4 | 0 / 0 / 4 | 0 / 0 / 4 | -0.06 / +0.02 / +0.06 |
+| G, 0.4 LSB | 13 | 0 / 1 / 12 | 0 / 13 / 0 | -0.06 / -0.02 / +0.16 | 13 | 0 / 0 / 13 | 0 / 11 / 2 | -0.28 / -0.26 / +0.01 |
+| G, 0.6 LSB | 1 | 0 / 1 / 0 | 0 / 1 / 0 | +0.13 / +0.13 / +0.13 | 1 | 0 / 0 / 1 | 0 / 0 / 1 | +0.02 / +0.02 / +0.02 |
+
+  - No new condition is shown above 0.25 pp: 26 of the 33 are shown at most 0.25 pp and 7 are open. All 33 slots with a new M are shown equal at +-0.5 pp (11 also at +-0.25 pp, 22 open). In 12 of them the interval of M - U lies below zero (M has the lower loss); in none above.
+  - At 0.4 LSB (28 conditions) 25 are at most 0.25 pp and 3 open (largest +0.16 pp [-0.05, 0.40], C M|supply|0.2|16|INV_Sn4|0.42|1, W14 nonlinear); the median is -0.02 pp. What I expected before the freeze (Why) holds: the new cells at 0.4 LSB read like the cells that S5o found to hold.
+  - At 0.6 LSB (5 conditions), which I did not predict, one is at most 0.25 pp and four are open; the largest are the linear and the nonlinear read of C M|dac_remap|0.3|8|INV_Sn2|0.84|0.5 (W14, read at 85 °C after 27 °C; both +0.30 pp [0.14, 0.45], shown above 0.1 pp and open at 0.25 pp). All five slots are equal at +-0.25 pp.
+  - The two values of the main-kind dev run (Known) are reproduced: -0.06 pp [-0.21, 0.09] and +0.13 pp [-0.07, 0.32].
+- **The shared cells** (131 conditions, 38 slots with an M that S5o evaluated): Q2v 2 above, 91 open and 38 at most 0.25 pp; Q1v 36 equal and 2 open at +-0.5 pp. They are the values of S5o.
+
+### Reported
+- **Added loss, forest error and M - U at the label point** (min / median / max):
+
+| scenario, target | added loss (pp) | U, median and max | M, median and max | forest error (LSB) | over L | M - U (pp) |
+|---|---|---|---|---|---|---|
+| C, 0.4 LSB | -0.06 / +0.06 / +0.25 | +0.12, +0.25 | -0.01, +0.16 | 0.19 / 0.24 / 0.38 | 0.43 / 0.54 / 0.86 | -0.25 / -0.13 / +0.08 |
+| C, 0.6 LSB | -0.06 / +0.22 / +0.46 | +0.12, +0.46 | +0.22, +0.43 | 0.19 / 0.38 / 0.53 | 0.29 / 0.60 / 0.81 | -0.18 / +0.09 / +0.13 |
+| G, 0.4 LSB | -0.10 / +0.03 / +0.35 | +0.23, +0.35 | -0.02, +0.16 | 0.25 / 0.32 / 0.39 | 0.59 / 0.74 / 0.88 | -0.28 / -0.25 / +0.01 |
+| G, 0.6 LSB | -0.10 / +0.15 / +0.64 | +0.31, +0.64 | -0.03, +0.38 | 0.26 / 0.39 / 0.57 | 0.41 / 0.59 / 0.86 | -0.36 / -0.34 / +0.26 |
+
+  - The final S5n cells read the same way from the S5o run: PASS, PASS, PASS and FAIL; added loss at most +0.25, +0.46, +0.35 and +0.64 pp; forest error at most 0.38, 0.53, 0.39 and 0.57 LSB. The largest values of this run are those of U conditions that S5o also holds.
+  - The ideal cell loses 1.74 pp (W15) and 1.99 pp (W14) at one year with s = 1, as in S5j, S5o and S5q.
+- **Against S5o** (label point; conditions and slots; Q1v different / open / equal at +-0.5 pp; Q2v above / open / at most at 0.25 pp):
+
+| scenario, target | S5o (final S5n cells) | this run (final S5u cells) | of them shared with S5o | of them new |
+|---|---|---|---|---|
+| C, 0.4 LSB | PASS; 54 and 32; 0 / 0 / 32; 0 / 22 / 32 | PASS; 39 and 16; 0 / 0 / 16; 0 / 19 / 20 | 24 and 1; 0 / 0 / 1; 0 / 17 / 7 | 15 and 15; 0 / 0 / 15; 0 / 2 / 13 |
+| C, 0.6 LSB | PASS; 58 and 36; 0 / 5 / 31; 0 / 41 / 17 | PASS; 44 and 20; 0 / 0 / 20; 0 / 38 / 6 | 40 and 16; 0 / 0 / 16; 0 / 35 / 5 | 4 and 4; 0 / 0 / 4; 0 / 3 / 1 |
+| G, 0.4 LSB | PASS; 50 and 28; 0 / 0 / 28; 0 / 27 / 23 | PASS; 39 and 17; 0 / 0 / 17; 0 / 16 / 23 | 26 and 4; 0 / 0 / 4; 0 / 15 / 11 | 13 and 13; 0 / 0 / 13; 0 / 1 / 12 |
+| G, 0.6 LSB | FAIL; 59 and 35; 0 / 7 / 28; 4 / 33 / 22 | FAIL; 42 and 18; 0 / 2 / 16; 2 / 25 / 15 | 41 and 17; 0 / 2 / 15; 2 / 24 / 15 | 1 and 1; 0 / 0 / 1; 0 / 1 / 0 |
+
+  - The shared columns are what the stored S5o values fixed before the run (Known). The leakage condition removed 90 conditions of S5n and brought 33; none of the 33 is shown to cost accuracy.
+- **By family and read temperature** (median and largest added loss at the label point): M read at -40 °C -0.02 and +0.43 pp (53 conditions), M read at 85 °C +0.22 and +0.38 (18), U read at -40 °C +0.08 and +0.46 (45), U read at 85 °C +0.23 and +0.64 (48). The new M conditions: median -0.02 pp, largest +0.30; the U conditions have medians of +0.12, +0.12, +0.23 and +0.31 pp in the four scenarios and targets.
+- **M - U.** In 22 of the 71 slots the interval lies below zero (M has the lower loss), 12 of them with a new M; in one it lies above (C, W15|v0.6_b+0|0.6, supply>supply, a pair of S5o cells: +0.13 pp [0.04, 0.23], equal at +-0.25 pp). The slot nearest to the margin is G, W15|v0.6_b+0.5|0.6, supply>dac_remap, a pair of S5o cells: +0.26 pp [-0.04, 0.55], open.
+- **The other points of the grid** (no label; counts as different / open / equal at +-0.5 pp and above / open / at most at 0.25 pp):
+
+| point | C, 0.4 LSB | C, 0.6 LSB | G, 0.4 LSB | G, 0.6 LSB |
+|---|---|---|---|---|
+| one year, s = 0.25 | 0 / 1 / 15; 2 / 10 / 27 | 0 / 2 / 18; 7 / 23 / 14 | 0 / 1 / 16; 0 / 22 / 17 | 0 / 2 / 16; 6 / 23 / 13 |
+| one year, `unif` | 0 / 2 / 14; 0 / 6 / 33 | 0 / 3 / 17; 3 / 12 / 29 | 0 / 1 / 16; 0 / 3 / 36 | 0 / 3 / 15; 1 / 11 / 30 |
+| t0, s = 1 | 0 / 0 / 16; 0 / 0 / 39 | 0 / 0 / 20; 0 / 0 / 44 | 0 / 0 / 17; 0 / 0 / 39 | 0 / 0 / 18; 0 / 2 / 40 |
+| t0, s = 0.25 | 0 / 0 / 16; 0 / 0 / 39 | 0 / 0 / 20; 0 / 0 / 44 | 0 / 0 / 17; 0 / 0 / 39 | 0 / 0 / 18; 0 / 2 / 40 |
+| t0, `unif` | 0 / 0 / 16; 0 / 11 / 28 | 0 / 0 / 20; 0 / 26 / 18 | 0 / 0 / 17; 0 / 2 / 37 | 0 / 0 / 18; 0 / 2 / 40 |
+
+  - At one year with the lower PCM noise (s = 0.25) 15 conditions are shown above 0.25 pp (C 0.4 LSB 2, C 0.6 LSB 7, G 0.6 LSB 6; 12 U and 3 M; up to +1.06 pp [0.68, 1.49]), and under `unif` at one year 4 U conditions at 0.6 LSB (up to +0.83 pp [0.37, 1.30]). These are the counts and the cells of S5o: every one of the 19 is a condition that S5o also holds. With the criteria of the label applied at s = 0.25, C at both targets and G at 0.6 LSB would fail and G at 0.4 LSB would pass, as in S5o.
+  - No slot is shown different at +-0.5 pp at any point of the grid. The five slots that S5o showed different at other points (M lower by 0.87 to 1.02 pp) are not chosen slots of S5u.
+  - The new cells at the other points: no condition above and no slot different at any of them; open conditions 8 (one year, s = 0.25), 4 (one year, `unif`), 0 (t0, s = 1 and s = 0.25) and 2 (t0, `unif`); one open slot at one year under each of s = 0.25 and `unif`.
+- **Datasets.** The largest added loss of one dataset at the label point: +1.20 pp (C 0.4 LSB, wine), +1.60 (C 0.6 LSB, wine), +1.08 (G 0.4 LSB, wine), +1.72 (G 0.6 LSB, synthetic), each for a condition that S5o also holds. Without digits the added loss is at most +0.39, +0.65, +0.37 and +0.71 pp.
+- **Clipping.** The clipped share of the analog bounds in the forests is at most 0.0006.
+- **Reading.** Under ideal sensing the co-design cells that S5u chose with the leakage condition at the relaxed targets keep the forest accuracy of their baselines within +-0.5 pp in every slot, and none of the 33 cells that the leakage condition brought in is shown to add more than 0.25 pp to the loss of the ideal cell. C at 0.4 and 0.6 LSB and G at 0.4 LSB pass, as they did for the cells of S5n; G at 0.6 LSB fails through two baseline conditions, as it did in S5o, and stays set aside. The area readings of S5u (REDUCED in all four scenario-target cells) therefore rest on equal accuracy under ideal sensing in the three usable cells. At 0.6 LSB the pass is one of open outcomes (38 of 44 conditions open in C), and the readings at s = 0.25 and under `unif` say what S5o said: a quieter PCM tolerates less cell error, and the relaxed baselines lose accuracy first. What the leakage does in the sensing at the relaxed targets is not measured.

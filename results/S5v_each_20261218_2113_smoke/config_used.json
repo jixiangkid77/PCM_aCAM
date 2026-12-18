@@ -1,0 +1,251 @@
+{
+ "title": "S5v: forest accuracy of the cells chosen with the leakage condition at the relaxed targets (S5j Part A on the final S5u conditions)",
+ "source_runs": {
+  "each": "results/S5u_each_20261218_1321"
+ },
+ "time_label_ref": "1y",
+ "units": {
+  "datasets": "the five datasets of E4",
+  "split_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "device_seeds": 6
+ },
+ "replicas": 1024,
+ "part_a": {
+  "times": [
+   "t0",
+   "1y"
+  ],
+  "noise": [
+   "unif",
+   "0.25",
+   "1"
+  ],
+  "kappa": [
+   0,
+   1
+  ]
+ },
+ "part_b": {
+  "groups": [],
+  "times": [
+   "1y"
+  ],
+  "noise": [
+   "unif",
+   "1"
+  ],
+  "kappa": [
+   0,
+   1
+  ],
+  "note": "no Part B in this plan; the entry keeps the layout of the S5j plan, which the S5j code and the S5j independent check read"
+ },
+ "reference": {
+  "times": [
+   "t0",
+   "1y"
+  ],
+  "noise": [
+   "unif",
+   "0.25",
+   "1"
+  ]
+ },
+ "pcm_temperature": {
+  "source": "S4t: Arrhenius conductance, activation-energy spread between devices (Giannopoulos et al., IEDM 2018: 15 meV); the common factor is taken as tracked, the spread is not",
+  "k_eV_per_K": 8.617333262e-05,
+  "kelvin_offset": 273.15
+ },
+ "rng_streams": {
+  "ea_bounds": 81,
+  "ea_replicas": 82,
+  "shuffle": 83,
+  "gaussian": 84
+ },
+ "tie_dataset": [
+  "digits"
+ ],
+ "r1j": {
+  "split": 0,
+  "device_seeds": 5,
+  "limit_noise": [
+   "1",
+   "1+ea15"
+  ]
+ },
+ "bootstrap": {
+  "replicates": 2000,
+  "base_seed": 20261211
+ },
+ "criteria": {
+  "equal_margins_pp": [
+   0.5,
+   0.25
+  ],
+  "added_loss_pp": 0.25,
+  "margin_kappa": 2,
+  "margin_loss_pp": 0.25,
+  "tolerances_pp": [
+   0.1,
+   0.25,
+   0.5
+  ],
+  "error_bin_lsb": 0.05
+ },
+ "pass_rule": {
+  "q1_margin_pp": 0.5,
+  "q2_added_loss_pp": 0.25,
+  "text": "a scenario and target passes if none of its slots has U and M shown different at +-0.5 pp (Q1v) and none of its conditions is shown to add more than 0.25 pp to the loss of the ideal cell (Q2v); open outcomes are counted and reported and do not fail it (the rule of S5o)"
+ },
+ "also_reported_added_loss_pp": 0.1,
+ "same_as_s5j": [
+  "time_label_ref",
+  "units",
+  "replicas",
+  "pcm_temperature",
+  "rng_streams",
+  "tie_dataset",
+  "r1j",
+  "bootstrap"
+ ],
+ "same_as_s5o": [
+  "part_a",
+  "part_b",
+  "reference",
+  "criteria",
+  "pass_rule.q1_margin_pp",
+  "pass_rule.q2_added_loss_pp",
+  "also_reported_added_loss_pp",
+  "label_point",
+  "reported_points.times",
+  "reported_points.noise"
+ ],
+ "workers": 2,
+ "smoke": {
+  "groups": [
+   "W15|linear|0.4",
+   "W15|linear|0.6",
+   "W14|nonlinear|0.4"
+  ],
+  "datasets": [
+   "iris",
+   "wine"
+  ],
+  "split_seeds": [
+   0,
+   1
+  ],
+  "device_seeds": 2,
+  "r1j_device_seeds": 2,
+  "bootstrap_replicates": 200
+ },
+ "criteria_note": "margin_kappa, margin_loss_pp, tolerances_pp and error_bin_lsb belong to Part B of S5j and are not used here; added_loss_pp and equal_margins_pp are the thresholds of Q2v and Q1v",
+ "label_point": {
+  "time": "1y",
+  "noise": "1"
+ },
+ "reported_points": {
+  "times": [
+   "t0",
+   "1y"
+  ],
+  "noise": [
+   "unif",
+   "0.25",
+   "1"
+  ],
+  "note": "every (time, PCM setting) of the grid is read with the counts of Q1v and Q2v, without a label"
+ },
+ "reproduction": {
+  "s5j_run": "results/S5o_20261215_2159",
+  "jobs": [
+   "G__M_dac_remap_0.2_4_INV_S_0.42_1__e14__0.6",
+   "G__M_dac_remap_0.2_4_INV_S_0.42_1__e14_nl__0.6"
+  ],
+  "key_note": "the key s5j_run keeps the name that the S5q code reads; in this plan it names the stored run of this step, the S5o main run",
+  "rule": "these two S5o jobs, which are not conditions of this run, are run again with their own grid and units in this environment and must equal the stored S5o jobs in every field but the run time; the reference jobs of this run must equal the S5o reference jobs at every time and PCM setting (counts and a_hat of every unit); every condition of this run that has the name of an S5o condition (scenario, cell, error column, limit) must be that condition (binding pair, read law, node, encoding top, instances, replicas, pool hashes) and must equal its stored S5o job at every time, PCM setting and kappa (counts, a_hat, test-set sizes and reference counts of every unit)"
+ },
+ "source_checks": {
+  "gate": "decision_s5u.json",
+  "R7u": "independent_check_s5p.json",
+  "R8u": "independent_check_r8p.json",
+  "R10u": "r10p.json",
+  "R11u": "sel/s5a/independent_check.json",
+  "R12u": "independent_check_s5u.json"
+ },
+ "checks": {
+  "R1v": "R1j of S5j on every job of this run (as R1o of S5o and R1q of S5q)",
+  "R2v": "R2j of S5j: the ideal cell gives identical counts in every job of an encoding",
+  "R3v": "independent check (experiments/S5v_independent/s5v_independent_check.py), written without reading S5j_system.py, S5o_relaxed_accuracy.py, S5q_accuracy.py, S5v_relaxed_leak_accuracy.py, S5i_poolsignoff.py, S5p_leakage.py, S5p_leak_model.py, S5n_relaxed.py or S5u_relaxed_leakage.py: the flow of the S5j independent check on this run with its config_used.json; passes if every compared value agrees except those of the sections that exist only with Part B jobs, which must be absent; run on the seeded sample, on every condition that S5o did not evaluate (--names, independent_check_new.json) and, after the main run, with all units on every failing condition and slot, or on the nearest ones where a scenario and target passes",
+  "R4v": "the jobs are exactly the conditions of the last round of the confirmed S5u run (every chosen slot of its selections once); the S5u gate and its checks R7u, R8u, R10u, R11u and R12u passed; every pool passed its check and its SHA-256 equals the hash in its pool record; the evaluation keys listed in same_as_s5j equal those of the S5j plan and those listed in same_as_s5o equal those of the S5o plan; the plan of this run equals the S5q plan in every key but those listed in differs_from_s5q; the conditions that S5o did not evaluate are as many as expected_new says (main run)",
+  "R5v": "in the independent check, from the S5u records: conditions, slots, the pairing of every M slot with the U it replaces and the totals; then the counts and verdicts per scenario and target at all six points, the labels, the reading of the new cells and the same reading of the S5o run, from its own per-condition and per-slot values; compared with decision_s5q.json and decision_s5v.json",
+  "R6v": "reproduction of S5o in this environment (see reproduction)",
+  "complete": "decide stops unless every job and every reproduction job has finished; a scenario and target gets a verdict only if all of its conditions and slots of the S5u records have an outcome",
+  "readings": "decide: its reading per scenario and target uses the same means and intervals as decision.json of this run; the same reading applied to the S5o run reproduces the means and intervals of its decision.json; the conditions and slots that S5o also holds have at one year the means and intervals read from the S5o run (main runs)",
+  "new_cells": "decide writes the reading of the conditions whose name is not the name of an S5o condition job, and of the slots whose M is one of them (new_cells), and the same for the other conditions and slots (shared_cells); R5v recomputes both and checks the names against the S5u and S5o records"
+ },
+ "expected_totals": {
+  "each": {
+   "C|0.4": [
+    39,
+    16
+   ],
+   "C|0.6": [
+    44,
+    20
+   ],
+   "G|0.4": [
+    39,
+    17
+   ],
+   "G|0.6": [
+    42,
+    18
+   ]
+  },
+  "note": "conditions and M slots per scenario and target in the S5u records (164 and 71)"
+ },
+ "run_budget_min": {
+  "main": 70,
+  "note": "segment budget of the run phase (no job starts after it)"
+ },
+ "expected_new": {
+  "conditions": 164,
+  "evaluated_by_s5o": 131,
+  "new": 33,
+  "new_per_scenario_target": {
+   "C|0.4": 15,
+   "C|0.6": 4,
+   "G|0.4": 13,
+   "G|0.6": 1
+  },
+  "note": "final conditions of the S5u run with and without an S5o condition job of their name (counted from the S5u and S5o records before the freeze; S5u Record: 33 new)"
+ },
+ "differs_from_s5q": [
+  "title",
+  "source_runs",
+  "pass_rule.text",
+  "same_as_s5o",
+  "smoke.groups",
+  "criteria_note",
+  "reported_points.note",
+  "reproduction",
+  "source_checks",
+  "reuse",
+  "checks",
+  "expected_totals",
+  "expected_new",
+  "differs_from_s5q"
+ ]
+}
