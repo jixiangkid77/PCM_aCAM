@@ -1,0 +1,17 @@
+S5u R12u independent check: results/S5u_each_20261218_1321 (reference results/S5n_20261213_1926, smoke False)
+  1_header                 compared     91  mismatches    0
+  2_dry_round              compared    733  mismatches    0
+  3_starting_exclusions    compared     26  mismatches    0
+  4_R9u                    compared      8  mismatches    0
+  5_R6u                    compared    952  mismatches    0
+  6_decision_s5u           compared    252  mismatches    0
+  7_final_conditions       compared     46  mismatches    0
+  plan: "experiments/S5u_config.json"
+  targets_of_plan: ["0.4", "0.6"]
+  dry_round: {"groups": 48, "cells_compared": 282, "counters_from": "results/S5n_20261213_1926"}
+  exclusions: {"reference": 6, "run": 6, "added_by_this_run": 0}
+  R9: {"baseline_slots": 96, "equal": 96, "changed_by_an_exclusion_of_this_run": 0, "unexplained": 0}
+  R6: {"reference_leaves": 947, "values_compared": 947, "mismatches": 0, "max_rel_dev": 0.0}
+  final_conditions: {"conditions": 164, "in_the_final_conditions_of_s5n": 131, "new": 33, "new_by_scenario_and_target": {"C|0.4": 15, "C|0.6": 4, "G|0.4": 13, "G|0.6": 1}, "reference_conditions": 221, "selected_round": 0}
+PASS
+written: results/S5u_each_20261218_1321/independent_check_s5u.json

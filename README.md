@@ -124,6 +124,7 @@ The co-design and sign-off experiments use the E-series laws as a cost model. Ea
 | S5r | forest accuracy with the match-line leakage in the sensing (the E4 sum rule on the S5j evaluation; the divider node of a matched bound solved for the linear and the nonlinear read; read-point instruments at the three conditions of the leakage condition; a second reading with the analog upper bounds off) for the chosen pairs of S5p (`each`, `life`), of the final S5i run and of the cell rejected in R10p: per source, scenario and target, whether any pair shows baseline and co-design different at ±0.5 pp or the co-design paying over 0.25 pp more for the leakage than its baseline, at tt 27 °C, ss -40 °C and ff 85 °C, t0 and one year; the cost of the leakage itself; full-row transients against the sum rule | `S5r_row_leakage.py`, `S5r_instrument.py` | `S5r_20261217_0952` (smoke: `S5r_20261217_0901_smoke`; pools and instruments built ahead: `S5r_pools_20261217`) |
 | S5s | what the final cells of S5p tolerate, both forms (the S5k step on the cells chosen with the leakage condition; S5k code and plan unchanged, with the confirmed S5p run in the place of the S5i run): update threshold of the compensation, activation-energy spread in the cell budget and a common temperature factor of the PCM; every condition that the S5k run also holds is compared with it value for value; counts and quartiles for the shared and the new conditions; three conditions fixed beforehand say whether the statements that rest on S5k carry over to the final cells | `S5s_tolerance.py` | `S5s_each_20261218_0953`, `S5s_life_20261218_1011` (smoke: `S5s_each_20261218_0950_smoke`, `S5s_life_20261218_0952_smoke`) |
 | S5t | the S5h array decisions and the cell-level numbers on the final selections of S5p, both forms (the S5l step on the cells chosen with the leakage condition; S5h functions and S5l code unchanged apart from the loop of part A, which reads an array case whose cheapest baseline has no co-design cell; S5h-format output in `arrays/`, checked with the S5h independent check): the classes over the periphery box, the class changes against S5l, and the chosen pairs with r_cell and delay ratio against the final selections of S5i; a reference run reproduces S5l with the same code | `S5t_final_arrays.py` | `S5t_each_20261218_0904`, `S5t_life_20261218_0904` (reference: `S5t_s5i_20261218_0903`; smoke: `S5t_each_20261218_0903_smoke`, `S5t_life_20261218_0903_smoke`) |
+| S5u | the relaxed-target selections with the leakage and footprint conditions of S5p (0.4 and 0.6 LSB, form `each`): the S5p code unchanged, at the targets of S5n and from the records, the exclusions and the selections of the final S5n run; per scenario and target the class of the area advantage on the chosen pairs of the array choices and the groups with a smaller co-design cell, read against S5n; the final conditions that S5n did not hold | `S5u_relaxed_leakage.py` | `S5u_each_20261218_1321` (smoke: `S5u_each_20261218_1225_smoke`) |
 | S1 | error budget of the compensation circuit | `S1_budget.py` | `S1_20261129_2215` |
 
 The decisions of every step are in its `decision.json` and in the Record of its protocol.
@@ -367,6 +368,14 @@ python3 experiments/S5s_independent/s5s_independent_check.py --run results/S5s_<
 python3 experiments/S5t_final_arrays.py --form each [--smoke]             # prints results/S5t_each_<stamp>; seconds. --form life the same; --form s5i is the reference run (R5t)
 python3 experiments/S5h_independent/s5h_independent_check.py --run results/S5t_<form>_<stamp>/arrays --config results/S5t_<form>_<stamp>/config_used.json   # R3t
 python3 experiments/S5t_independent/s5t_independent_check.py --run results/S5t_<form>_<stamp>   # R7t
+python3 experiments/S5u_relaxed_leakage.py init [--smoke]                 # prints results/S5u_each_<stamp>; the dry round and the model check run in the first segment (about 10 min)
+python3 experiments/S5u_relaxed_leakage.py advance --run results/S5u_each_<stamp> --budget-min 50   # one segment; repeat until confirmed (seven segments, 6 h in all)
+python3 experiments/S5u_relaxed_leakage.py decide --run results/S5u_each_<stamp>
+python3 experiments/S5u_independent/s5u_independent_check.py --run results/S5u_each_<stamp>   # R12u, seconds
+python3 experiments/S5u_independent/s5u_pool_check.py --run results/S5u_each_<stamp>          # R8u (the S5i check), about 2 min
+python3 experiments/S5p_independent/s5p_independent_check.py --run results/S5u_each_<stamp>   # R7u, about 9 min
+python3 experiments/S5u_relaxed_leakage.py screen-check --run results/S5u_each_<stamp>        # R10u, about 12 min
+python3 experiments/S5a_independent/s5a_independent_check.py --run results/S5u_each_<stamp>/sel/s5a   # R11u, about 8 min
 ```
 
 `select` can be started again on the same folder; it reuses the energies and Monte Carlo records stored there.
@@ -375,6 +384,13 @@ In `results/S5n_20261213_1926` the file `sel/edl.json` (147 MB, above the file-s
 
 ```bash
 python3 -c "import gzip, shutil; shutil.copyfileobj(gzip.open('results/S5n_20261213_1926/sel/edl.json.gz'), open('results/S5n_20261213_1926/sel/edl.json', 'wb'))"
+```
+
+The same holds for `sel/edl.json` of `results/S5u_each_20261218_1321` and `sel_smoke/edl.json` of `results/S5u_each_20261218_1225_smoke`:
+
+```bash
+python3 -c "import gzip, shutil; shutil.copyfileobj(gzip.open('results/S5u_each_20261218_1321/sel/edl.json.gz'), open('results/S5u_each_20261218_1321/sel/edl.json', 'wb'))"
+python3 -c "import gzip, shutil; shutil.copyfileobj(gzip.open('results/S5u_each_20261218_1225_smoke/sel_smoke/edl.json.gz'), open('results/S5u_each_20261218_1225_smoke/sel_smoke/edl.json', 'wb'))"
 ```
 
 The 138 read-point instruments of S5r (1.6 GB; `results/S5r_pools_20261217/instruments` and `results/S5r_20261217_0952/instruments`) are not in the repository history. They are attached to the release `s5r-instruments` (https://github.com/jixiangkid77/PCM_aCAM/releases/tag/s5r-instruments) as six archives; unpacked at the repository root, the archives restore the two folders. `decide` and the independent check of S5r read the instruments, and the job records name each file with its hash; the release text gives the SHA-256 of each archive.

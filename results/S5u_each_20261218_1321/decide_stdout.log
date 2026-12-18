@@ -1,0 +1,127 @@
+{
+ "gate": {
+  "R1i": true,
+  "R2i": true,
+  "R3i": 2.3192614495570751e-10,
+  "status": "confirmed"
+ },
+ "labels": {
+  "Q1i": "MODEL_HOLDS_AT_SELECTED_CELLS_656/656",
+  "Q2i": "SELECTED_CELLS_MEET_BUDGET_IN_POOLS_164/164 after 0 follow-up rounds (6 exclusions)",
+  "Q3i": "BUDGET_FORMULA_NOT_BELOW_LOOP_85/164"
+ },
+ "history": [
+  {
+   "round": 0,
+   "conditions": 164,
+   "exceeding": 0
+  }
+ ]
+}
+{
+ "gate": {
+  "R1f": true,
+  "R2f": true,
+  "R3f": true,
+  "R4f": true,
+  "R5f": true,
+  "selection": "decided"
+ }
+}
+Q3f|C|shared|iris ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|C|shared|wine ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|C|shared|breast_cancer ARRAY_ADVANTAGE_4/24 (provisional; 10-bit table 4/24; S5e 0/24)
+Q3f|C|shared|digits ARRAY_ADVANTAGE_10/24 (provisional; 10-bit table 4/24; S5e 0/24)
+Q3f|C|shared|synthetic ARRAY_ADVANTAGE_4/24 (provisional; 10-bit table 4/24; S5e 0/24)
+Q3f|C|per_feature_column|iris ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|C|per_feature_column|wine ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|C|per_feature_column|breast_cancer ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|C|per_feature_column|digits ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|C|per_feature_column|synthetic ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|G|shared|iris ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|G|shared|wine ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|G|shared|breast_cancer ARRAY_ADVANTAGE_11/24 (provisional; 10-bit table 11/24; S5e 0/24)
+Q3f|G|shared|digits ARRAY_ADVANTAGE_11/24 (provisional; 10-bit table 11/24; S5e 0/24)
+Q3f|G|shared|synthetic ARRAY_ADVANTAGE_11/24 (provisional; 10-bit table 11/24; S5e 0/24)
+Q3f|G|per_feature_column|iris ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|G|per_feature_column|wine ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|G|per_feature_column|breast_cancer ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|G|per_feature_column|digits ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+Q3f|G|per_feature_column|synthetic ARRAY_ADVANTAGE_6/24 (provisional; 10-bit table 6/24; S5e 0/24)
+{
+ "gate": {
+  "R1p": true,
+  "R2p": true,
+  "R3p": true,
+  "R4p": true,
+  "status": "confirmed",
+  "R6p": true,
+  "R2p_new_records": true,
+  "R5p": true,
+  "R9p": true,
+  "pass": true
+ },
+ "labels": {
+  "Q1p|each|C|0.4": "REDUCED: ADVANTAGE_GROUPS_5/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_71/120, pairs 12, median r_cell 0.794 (distinct cell pairs 0.704)",
+  "Q1p|each|C|0.6": "REDUCED: ADVANTAGE_GROUPS_4/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_51/120, pairs 10, median r_cell 0.705 (distinct cell pairs 0.695)",
+  "Q1p|each|G|0.4": "REDUCED: ADVANTAGE_GROUPS_4/12 (undetermined 1), ARRAY_CASES_WITH_CO_DESIGN_70/120, pairs 11, median r_cell 0.725 (distinct cell pairs 0.761)",
+  "Q1p|each|G|0.6": "REDUCED: ADVANTAGE_GROUPS_5/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_58/120, pairs 11, median r_cell 0.643 (distinct cell pairs 0.585)",
+  "Q2p|each|C|0.4": "SMALLEST_BASELINE_10/12; SAME_NODE_10/12",
+  "Q2p|each|C|0.6": "SMALLEST_BASELINE_10/12; SAME_NODE_10/12",
+  "Q2p|each|G|0.4": "SMALLEST_BASELINE_10/12; SAME_NODE_11/12",
+  "Q2p|each|G|0.6": "SMALLEST_BASELINE_9/12; SAME_NODE_10/12"
+ }
+}
+{
+ "gate": {
+  "R1u": true,
+  "R2u": true,
+  "R3u": true,
+  "R4u": true,
+  "status": "confirmed",
+  "R6u": true,
+  "R2u_new_records": true,
+  "R5u": true,
+  "R9u": true,
+  "pass": true
+ },
+ "labels": {
+  "Q1u|C|0.4": "REDUCED: ADVANTAGE_GROUPS_5/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_71/120, pairs 12, median r_cell 0.794 (distinct cell pairs 0.704)",
+  "Q1u|C|0.6": "REDUCED: ADVANTAGE_GROUPS_4/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_51/120, pairs 10, median r_cell 0.705 (distinct cell pairs 0.695)",
+  "Q1u|G|0.4": "REDUCED: ADVANTAGE_GROUPS_4/12 (undetermined 1), ARRAY_CASES_WITH_CO_DESIGN_70/120, pairs 11, median r_cell 0.725 (distinct cell pairs 0.761)",
+  "Q1u|G|0.6": "REDUCED: ADVANTAGE_GROUPS_5/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_58/120, pairs 11, median r_cell 0.643 (distinct cell pairs 0.585)",
+  "Q2u|C|0.4": "SMALLEST_BASELINE_10/12; SAME_NODE_10/12",
+  "Q2u|C|0.6": "SMALLEST_BASELINE_10/12; SAME_NODE_10/12",
+  "Q2u|G|0.4": "SMALLEST_BASELINE_10/12; SAME_NODE_11/12",
+  "Q2u|G|0.6": "SMALLEST_BASELINE_9/12; SAME_NODE_10/12"
+ },
+ "against_s5n": {
+  "C|0.4": [
+   "HOLDS",
+   "REDUCED"
+  ],
+  "C|0.6": [
+   "HOLDS",
+   "REDUCED"
+  ],
+  "G|0.4": [
+   "HOLDS",
+   "REDUCED"
+  ],
+  "G|0.6": [
+   "HOLDS",
+   "REDUCED"
+  ]
+ },
+ "final_conditions": {
+  "conditions": 164,
+  "in_the_final_conditions_of_s5n": 131,
+  "new": 33,
+  "new_by_scenario_and_target": {
+   "C|0.4": 15,
+   "C|0.6": 4,
+   "G|0.4": 13,
+   "G|0.6": 1
+  }
+ }
+}

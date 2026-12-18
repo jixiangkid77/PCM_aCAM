@@ -1,0 +1,59 @@
+{
+ "experiment": "S5u",
+ "form": "each",
+ "smoke": false,
+ "plan": {
+  "title": "S5u: the relaxed-target selections with the leakage and footprint conditions of S5p (0.4 and 0.6 LSB), from the records of the final S5n run",
+  "targets_lsb": [
+   0.4,
+   0.6
+  ],
+  "form": "each",
+  "form_note": "the main rule of S5p; the form life is not run at the relaxed targets",
+  "s5i_run": "results/S5n_20261213_1926",
+  "s5i_run_note": "the final S5n run: the records the run starts from, its exclusions, and the reference of every comparison. The key has the name under which the S5p code and its pool check read the starting run",
+  "pools_from": [
+   "results/S5p_each_20261216_1142",
+   "results/S5p_life_20261216_1441"
+  ],
+  "budgets": {
+   "max_new_mc_cellpoints": 1000,
+   "max_new_energy_rows": 1500,
+   "max_new_delay_cells": 300,
+   "max_new_exact_rows": 1500
+  },
+  "budgets_basis": "totals over the records of the run folder as the code counts them (distinct Monte Carlo cell-points, energy rows, delay cells, exact rows). The copies of the final S5n records start at 273, 474, 88 and 530 (S5p plan). The dev smoke on 1 of the 24 group-target pairs added 0, 10, 2 and 4; the S5p run of all 48 scenario-groups added 7 delay cells. The caps leave room for 727, 1026, 212 and 970 more: far above what the dev runs suggest, and low enough to end a search that runs away. A cap that is reached ends the selection with the status budget_exceeded_<kind>; the run is then not decided and the gate fails",
+  "smoke": {
+   "groups": [
+    "W15|linear|0.4"
+   ],
+   "s5f_budgets": {
+    "max_new_mc_cellpoints": 1000,
+    "max_new_energy_rows": 1500,
+    "max_new_delay_cells": 300,
+    "max_new_exact_rows": 1500
+   }
+  },
+  "keys_note": "everything else is the plan of S5p (experiments/S5p_config.json: leakage limit 1.05, screen 1.09, footprint condition, R2p records, rounds, screen check, segments) and, behind it, the plans of S5n, S5i and S5f, read unchanged by their code",
+  "checks": {
+   "R1u": "the dry round: with both conditions off and the 6 exclusions of the final S5n run, one pass of the selection at 0.4 and 0.6 LSB on the copied records requests no work, decides every group, gives the final S5n selections and leaves the counters unchanged",
+   "R2u": "R2p of S5p: (a) the nominal model against the stored post-layout records, s <= 1.0381, before the rounds; (b) at decide, with the records of this run",
+   "R3u_R4u": "R2i and R3i of S5i on this run",
+   "R5u": "R1f to R5f of S5f on the records of this run; selection decided",
+   "R6u": "the pair statistic of this process on the final S5n records equals part B of S5n as stored in decision_s5n.json (counts and strings equal, numbers within 1e-12 relative)",
+   "R7u": "experiments/S5p_independent/s5p_independent_check.py on the run, unchanged",
+   "R8u": "experiments/S5u_independent/s5u_pool_check.py: the S5i independent check on the run, read with the starting exclusions of the final S5n run",
+   "R9u": "every baseline selection equals that of the final S5n run, unless a condition that exceeded in the pools of this run excluded that cell",
+   "R10u": "the screen check of S5p (screen-check)",
+   "R11u": "the S5a independent check on a chosen pair whose co-design cell was evaluated in this run",
+   "R12u": "experiments/S5u_independent/s5u_independent_check.py, written without reading S5u_relaxed_leakage.py, S5p_leakage.py or S5n_relaxed.py: the dry round, the starting exclusions, R6u, R9u, the labels and the reading against S5n, the final conditions"
+  }
+ },
+ "reference_run": "results/S5n_20261213_1926",
+ "sha256": {
+  "experiments/S5u_config.json": "a30f9dbc75b81273e932b23b889bd43142987c2d18d6cedb94e1c760400d2ba4",
+  "experiments/S5u_relaxed_leakage.py": "f6d3bcca61eec32714701cb467f7334fff27bcaa75e816ab0b5a07fe4ac0c69d",
+  "experiments/S5u_protocol.md": "0f21426d9f7574115cc43af0c8068a2c16d8ba6f08bb47d23e05e4b2c5e9daa7"
+ },
+ "start_jst": "2026-12-18T13:21:31+09:00"
+}

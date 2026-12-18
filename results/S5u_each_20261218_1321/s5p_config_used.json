@@ -1,0 +1,73 @@
+{
+ "title": "S5p: the final selection rule with a leakage condition on the co-design cell (0.2 and 0.3 LSB)",
+ "targets_lsb": [
+  0.2,
+  0.3
+ ],
+ "s5i_run": "results/S5i_20261211_0436",
+ "s5n_run": "results/S5n_20261213_1926",
+ "leak": {
+  "limit": 1.05,
+  "limit_basis": "S5a Q5a: the leakage weight of the co-design cell within 5 % of its baseline",
+  "forms": {
+   "each": "at every condition and drift end of the delay records (the form of S5a Q5a and of the delay condition of the rule); the main rule",
+   "life": "per condition, the larger of the two drift ends of each cell; run after the main rule and reported under its own labels"
+  },
+  "prefilter": 1.09,
+  "prefilter_basis": "model ratio = record ratio x (1 + dev_M) / (1 + dev_U), dev = model / record - 1 of a cell value; with s = (1 + max dev) / (1 + min dev) over the cells, a pair whose record ratio is at most 1.05 has a model ratio of at most 1.05 s. R2p requires s <= prefilter / limit = 1.0381; the 1224 stored values of 204 record keys give s = 1.0012 / 0.9675 = 1.0349",
+  "footprint": "a co-design row must have a smaller footprint (the design-space area by which the rule orders the rows) than its baseline",
+  "rejection_record": "a cell rejected on the post-layout records is stored with reason 'delay' and the list 'failing'; 'leak_weight' in that list means that the leakage condition failed"
+ },
+ "r2p": {
+  "records": [
+   "results/S5e_20261209_1410/delay.json",
+   "results/S5f_20261210_1835/delay.json",
+   "results/S5i_20261211_0436/sel/delay.json",
+   "results/S5n_20261213_1926/sel/delay.json"
+  ],
+  "criterion": "(1 + max dev) / (1 + min dev) <= prefilter / limit, on the stored records before the rounds (stops the run) and on the stored records together with the records made under S5p at decide (gate)"
+ },
+ "budgets": {
+  "max_new_mc_cellpoints": 3000,
+  "max_new_energy_rows": 1200,
+  "max_new_delay_cells": 500,
+  "max_new_exact_rows": 2000
+ },
+ "budgets_basis": "totals over the records of the run folder as the code counts them: distinct Monte Carlo cell-points (hardware, PVT tag), energy rows, delay cells, exact rows. The copies of the final S5i records start at 23, 20, 28 and 66; the final S5n run (0.4 and 0.6 LSB, all groups) ended at 273, 474, 88 and 530; the dev runs on 4 of the 48 scenario-groups added at most 4, 12, 6 and 21. A cap that is reached ends the selection with the status budget_exceeded_<kind>; the run is then not decided and the gate fails",
+ "max_rounds": 6,
+ "smoke": {
+  "groups": [
+   "W15|linear|0.2"
+  ],
+  "s5f_budgets": {
+   "max_new_mc_cellpoints": 260,
+   "max_new_energy_rows": 60,
+   "max_new_delay_cells": 48,
+   "max_new_exact_rows": 150
+  }
+ },
+ "q1p": {
+  "min_groups": 9,
+  "r_cell_max": "0.80 (S5l_config r_max)",
+  "classes": "as S5n Q1n, on the chosen pairs of the array choices: HOLDS: k >= 9 of 12 groups with an advantage and both medians (pairs, distinct cell pairs) <= 0.80; LOST: no chosen pair or both medians >= 1.00; REDUCED otherwise"
+ },
+ "checks": {
+  "R1p": "conditions off: the copied records give the final S5i selections without new work (stops the run)",
+  "R2p": "nominal model against the post-layout records: the spread criterion of r2p (stops the run; at decide a gate)",
+  "R3p_R4p": "R2i and R3i of S5i (gate)",
+  "R5p": "R1f-R5f of S5f, selection decided (gate)",
+  "R6p": "the pair statistic reproduces S5l on the final S5i records (gate)",
+  "R7p": "experiments/S5p_independent/s5p_independent_check.py (the labels stand only if it passes)",
+  "R8p": "experiments/S5i_independent/s5i_independent_check.py (stand)",
+  "R9p": "every baseline selection equals that of the final S5i run, unless an exclusion of this run removed the S5i cell (gate)",
+  "R10p": "S5p_leakage.py screen-check (stand)",
+  "R11p": "experiments/S5a_independent/s5a_independent_check.py on sel/s5a (stand)"
+ },
+ "screen_check": {
+  "cells": 6,
+  "cells_smoke": 2,
+  "ratio_max": 1.12,
+  "rule": "R10p: among the rows of the co-design searches of the final selections (rows that the rule starts from, with a smaller footprint than the baseline) with a model ratio above the prefilter and at most ratio_max, the cells with the smallest ratio, each once; layout and post-layout record in <run>/screen_check; each must have a record ratio above the limit"
+ },
+ "segments": "advance is run in segments of --budget-min 100; a segment ends between jobs and the next one resumes"
+}

@@ -1,0 +1,243 @@
+{
+ "experiment": "S5u",
+ "form": "each",
+ "smoke": true,
+ "reference_run": "results/S5n_20261213_1926",
+ "gate": {
+  "R1u": {
+   "status": "decided",
+   "selections_equal": true,
+   "compared": 2,
+   "mismatch": [],
+   "work_requested": {
+    "e2": 0,
+    "mc": 0,
+    "exact": 0,
+    "edl": 0,
+    "delay": 0
+   },
+   "counters": {
+    "n_e2_rows_new": [
+     474,
+     474
+    ],
+    "n_mc_new": [
+     2268,
+     2268
+    ],
+    "n_delay_new": [
+     88,
+     88
+    ],
+    "n_layouts_new": [
+     89,
+     89
+    ],
+    "n_exact_rows": [
+     530,
+     530
+    ],
+    "n_edl_rows": [
+     1029,
+     1029
+    ]
+   },
+   "exclusions": 6,
+   "seconds": 10.5,
+   "pass": true
+  },
+  "R2u": {
+   "values": 1224,
+   "cells": 204,
+   "min": -0.03254283542228975,
+   "max": 0.0012106678308965169,
+   "spread": 1.0348888865461237,
+   "spread_max": 1.0380952380952382,
+   "pass": true
+  },
+  "R3u": {
+   "pools": 13,
+   "failed": [],
+   "pass": true
+  },
+  "R4u": {
+   "max_dev_lsb": 0.0,
+   "pass": true
+  },
+  "status": "confirmed",
+  "R6u": {
+   "reference": "results/S5n_20261213_1926/decision_s5n.json",
+   "values": 947,
+   "max_rel_dev": 0.0,
+   "at": null,
+   "mismatch": [],
+   "mismatches": 0,
+   "pass": true
+  },
+  "R2u_new_records": {
+   "cells": 2,
+   "values": 12,
+   "min": -0.004766556433590585,
+   "median": -0.0034072505200049563,
+   "max": -0.0027067653163660443,
+   "spread": 1.002069656250541,
+   "worst": [
+    {
+     "cell": "M|dac_remap|0.3|16|INV_Sn4|0.84|1",
+     "condition": "ss27_m40_v162",
+     "end": "a1",
+     "model": 0.5934334996077314,
+     "record": 0.5962756812925902,
+     "dev": -0.004766556433590585
+    },
+    {
+     "cell": "M|dac_remap|0.3|16|INV_Sn4|0.84|1",
+     "condition": "ss27_m40_v162",
+     "end": "a1y",
+     "model": 0.5935603977471446,
+     "record": 0.596396494648317,
+     "dev": -0.004755388280484052
+    },
+    {
+     "cell": "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+     "condition": "ss27_m40_v162",
+     "end": "a1y",
+     "model": 0.5955745217273181,
+     "record": 0.598382960799438,
+     "dev": -0.004693380754638876
+    },
+    {
+     "cell": "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+     "condition": "ss27_m40_v162",
+     "end": "a1",
+     "model": 0.5952564209712965,
+     "record": 0.5980620031930465,
+     "dev": -0.004691122670845149
+    },
+    {
+     "cell": "M|dac_remap|0.3|16|INV_Sn4|0.84|1",
+     "condition": "tt27",
+     "end": "a1y",
+     "model": 0.6391559913794865,
+     "record": 0.6413784553976856,
+     "dev": -0.0034651366903507563
+    },
+    {
+     "cell": "M|dac_remap|0.3|16|INV_Sn4|0.84|1",
+     "condition": "tt27",
+     "end": "a1",
+     "model": 0.6408750934514583,
+     "record": 0.6430916940514603,
+     "dev": -0.003446787791702599
+    },
+    {
+     "cell": "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+     "condition": "ff27_85_v198",
+     "end": "a1",
+     "model": 0.6858928018177896,
+     "record": 0.6882104974276007,
+     "dev": -0.0033677132483073136
+    },
+    {
+     "cell": "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+     "condition": "tt27",
+     "end": "a1y",
+     "model": 0.6413250114333638,
+     "record": 0.6434177510206468,
+     "dev": -0.003252536293820385
+    },
+    {
+     "cell": "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+     "condition": "tt27",
+     "end": "a1",
+     "model": 0.6425504698656193,
+     "record": 0.6446438185597465,
+     "dev": -0.0032472950703291703
+    },
+    {
+     "cell": "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+     "condition": "ff27_85_v198",
+     "end": "a1y",
+     "model": 0.6813629294297728,
+     "record": 0.6835477907558946,
+     "dev": -0.0031963548937896658
+    }
+   ],
+   "cells_of_this_run": 2,
+   "spread_with_stored": 1.0348888865461237,
+   "spread_max": 1.0380952380952382,
+   "pass": true
+  },
+  "R5u": {
+   "R1f": true,
+   "R2f": true,
+   "R3f": true,
+   "R4f": true,
+   "R5f": true,
+   "selection_status": "decided",
+   "pass": true
+  },
+  "R9u": {
+   "baseline_slots": 4,
+   "equal": 4,
+   "changed_by_an_exclusion_of_this_run": [],
+   "unexplained": [],
+   "pass": true
+  },
+  "pass": false
+ },
+ "labels": {},
+ "labels_if_gate_passed": {
+  "Q1u|C|0.4": "LOST: ADVANTAGE_GROUPS_0/1 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_0/10, pairs 0, median r_cell none",
+  "Q1u|G|0.4": "LOST: ADVANTAGE_GROUPS_0/1 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_0/10, pairs 0, median r_cell none",
+  "Q2u|C|0.4": "SMALLEST_BASELINE_1/1; SAME_NODE_1/1",
+  "Q2u|G|0.4": "SMALLEST_BASELINE_1/1; SAME_NODE_1/1"
+ },
+ "against_s5n": {
+  "C|0.4": {
+   "s5n_label": "HOLDS: ADVANTAGE_GROUPS_11/12 (undetermined 0), median r_cell 0.798 (distinct cell pairs 0.704)",
+   "class_s5n": "HOLDS",
+   "class": "LOST",
+   "advantage_groups_s5n": 11,
+   "advantage_groups": 0,
+   "groups": 1,
+   "median_r_cell_s5n": 0.7977682530298552,
+   "median_r_cell": null,
+   "distinct_pairs_s5n": 22,
+   "distinct_pairs": 0,
+   "holds": false
+  },
+  "G|0.4": {
+   "s5n_label": "HOLDS: ADVANTAGE_GROUPS_10/12 (undetermined 1), median r_cell 0.672 (distinct cell pairs 0.672)",
+   "class_s5n": "HOLDS",
+   "class": "LOST",
+   "advantage_groups_s5n": 10,
+   "advantage_groups": 0,
+   "groups": 1,
+   "median_r_cell_s5n": 0.6718347984562607,
+   "median_r_cell": null,
+   "distinct_pairs_s5n": 20,
+   "distinct_pairs": 0,
+   "holds": false
+  }
+ },
+ "final_conditions": {
+  "conditions": 6,
+  "in_the_final_conditions_of_s5n": 4,
+  "new": 2,
+  "new_by_scenario_and_target": {
+   "C|0.4": 1,
+   "G|0.4": 1
+  },
+  "new_conditions": [
+   "C M|dac_remap|0.3|16|INV_Sn4|0.84|1 e15 0.4 ff27_v162>ffm40_v162",
+   "G M|dac_remap|0.3|8|INV_Sx2|0.84|1 e15 0.4 ff85_v162>ffm40_v162"
+  ]
+ },
+ "sha256": {
+  "experiments/S5u_config.json": "a30f9dbc75b81273e932b23b889bd43142987c2d18d6cedb94e1c760400d2ba4",
+  "experiments/S5u_relaxed_leakage.py": "f6d3bcca61eec32714701cb467f7334fff27bcaa75e816ab0b5a07fe4ac0c69d",
+  "experiments/S5u_protocol.md": "0f21426d9f7574115cc43af0c8068a2c16d8ba6f08bb47d23e05e4b2c5e9daa7"
+ },
+ "end_jst": "2026-12-18T13:02:26+09:00"
+}

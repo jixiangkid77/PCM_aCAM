@@ -1,0 +1,145 @@
+{
+ "gate": {
+  "R1i": {
+   "status": "decided",
+   "selections_equal": true,
+   "compared": 2,
+   "mismatch": [],
+   "work_requested": {
+    "e2": 0,
+    "mc": 0,
+    "exact": 0,
+    "edl": 0,
+    "delay": 0
+   },
+   "counters": {
+    "n_e2_rows_new": [
+     474,
+     474
+    ],
+    "n_mc_new": [
+     2268,
+     2268
+    ],
+    "n_delay_new": [
+     88,
+     88
+    ],
+    "n_layouts_new": [
+     89,
+     89
+    ],
+    "n_exact_rows": [
+     530,
+     530
+    ],
+    "n_edl_rows": [
+     1029,
+     1029
+    ]
+   },
+   "exclusions": 6,
+   "seconds": 10.5,
+   "pass": true
+  },
+  "R2i": {
+   "pools": 13,
+   "failed": [],
+   "pass": true
+  },
+  "R3i": {
+   "max_dev_lsb": 0.0,
+   "pass": true
+  },
+  "status": "confirmed"
+ },
+ "labels": {
+  "Q1i": "MODEL_HOLDS_AT_SELECTED_CELLS_28/28",
+  "Q2i": "SELECTED_CELLS_MEET_BUDGET_IN_POOLS_6/6 after 1 follow-up rounds (7 exclusions)",
+  "Q3i": "BUDGET_FORMULA_NOT_BELOW_LOOP_4/7"
+ },
+ "labels_if_gate_passed": {
+  "Q1i": "MODEL_HOLDS_AT_SELECTED_CELLS_28/28",
+  "Q2i": "SELECTED_CELLS_MEET_BUDGET_IN_POOLS_6/6 after 1 follow-up rounds (7 exclusions)",
+  "Q3i": "BUDGET_FORMULA_NOT_BELOW_LOOP_4/7"
+ },
+ "reported": {
+  "model_over_sys_range": [
+   0.9611401601252278,
+   1.0228523791309703
+  ],
+  "loop_over_formula_s5f_range": [
+   0.9762508343531378,
+   1.0313090041408854
+  ],
+  "loop_over_formula_uniform_range": [
+   0.9767228777693278,
+   1.031785710291138
+  ],
+  "budget_sys_over_L_last_round": [
+   0.5533599810954636,
+   0.5693712177656426,
+   0.6709743896601599,
+   0.7303566393898306,
+   0.7749436130056105,
+   0.9097398551815732
+  ],
+  "history": [
+   {
+    "round": 0,
+    "conditions": 6,
+    "exceeding": 1
+   },
+   {
+    "round": 1,
+    "conditions": 6,
+    "exceeding": 0
+   }
+  ],
+  "excluded": [
+   [
+    "C",
+    "U|supply|0.15|48|INV_Sn12|2.9098|1.0392",
+    "e15|v0.6_b+0.5",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.15|224|INV_Sn12|6.286|2.245",
+    "e15|v0.6_b+0",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.15|24|INV_Sn8|2.0576|0.7348",
+    "e14_nl",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.2|40|INV_Sn12|2.6563|0.9487",
+    "e15|v1_b+0",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+    "e15|v1_b+0.5",
+    0.66
+   ],
+   [
+    "G",
+    "U|supply|0.15|256|INV_Sn12|6.72|2.4",
+    "e15|v0.6_b+0",
+    0.44000000000000006
+   ],
+   [
+    "C",
+    "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+    "e15",
+    0.4
+   ]
+  ]
+ },
+ "end_jst": "2026-12-18T13:01:42+09:00"
+}

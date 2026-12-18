@@ -1,0 +1,1979 @@
+{
+ "check": "R4i",
+ "experiment": "S5i",
+ "run": "results/S5u_each_20261218_1225_smoke",
+ "smoke": true,
+ "date_jst": "2026-12-18T13:02:35+09:00",
+ "pass": false,
+ "complete": true,
+ "reported_quantities_agree": false,
+ "counts": {
+  "rounds": 2,
+  "conditions_distinct": 7,
+  "rows": 12,
+  "drift_points": 48,
+  "pool_files": 13,
+  "pool_evaluations": 28,
+  "instances": 100,
+  "compared_R4i": 1325,
+  "mismatched_R4i": 1,
+  "compared_reported": 422,
+  "mismatched_reported": 1
+ },
+ "tolerances": {
+  "e_sys_and_budget_values": 1e-06,
+  "terms": 1e-09,
+  "replica_value": 1e-12
+ },
+ "quantities": {
+  "config_used.json: staleness r": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": 0.0,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "terms_s5f.json equals terms.json of the S5f run": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "terms.json: keys": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "terms.json: entries other than the replica value": {
+   "group": "R4i",
+   "compared": 7,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "terms.json: staleness r": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": 0.0,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "drift factor of a named point": {
+   "group": "R4i",
+   "compared": 3,
+   "mismatched": 0,
+   "tolerance": 1e-12,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "terms.json: number of replica records": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "replica value q' = sqrt(q^2 + r^2/12)": {
+   "group": "R4i",
+   "compared": 53,
+   "mismatched": 0,
+   "tolerance": 1e-12,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "replica value of S5f kept beside q'": {
+   "group": "R4i",
+   "compared": 53,
+   "mismatched": 0,
+   "tolerance": 0.0,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "terms.json: replica record equals S5f except the replica value": {
+   "group": "R4i",
+   "compared": 53,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "terms.json: length of the e_rep table": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "e_rep table: drift factor": {
+   "group": "R4i",
+   "compared": 53,
+   "mismatched": 0,
+   "tolerance": 0.0,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "e_rep'(a) table": {
+   "group": "R4i",
+   "compared": 106,
+   "mismatched": 0,
+   "tolerance": 1e-09,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "range.json: drift factors of the stored points": {
+   "group": "R4i",
+   "compared": 270,
+   "mismatched": 0,
+   "tolerance": 1e-12,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "plan: conditions are distinct": {
+   "group": "R4i",
+   "compared": 2,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "plan: encoding and read of the column": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "plan: column of every slot": {
+   "group": "R4i",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "plan: L of every slot": {
+   "group": "R4i",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 1e-12,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "binding pair: stored values and e_DL for every pair of the scenario": {
+   "group": "R4i",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "binding pair": {
+   "group": "R4i",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "model_lower_over_L": {
+   "group": "R4i",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 1e-09,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "chosen record: lower bound of the budget value within L at every pair": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "confirm: one row per condition of the plan": {
+   "group": "R4i",
+   "compared": 2,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "confirm: no condition twice": {
+   "group": "R4i",
+   "compared": 2,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "row: pair as planned": {
+   "group": "R4i",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "row: slots as planned": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "row: model_lower_over_L as planned": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 0.0,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "guard": {
+   "group": "R4i",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 0.0,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "row: read": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "drift factor of the point": {
+   "group": "R4i",
+   "compared": 48,
+   "mismatched": 0,
+   "tolerance": 1e-12,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "e_rep' at the point": {
+   "group": "R4i",
+   "compared": 48,
+   "mismatched": 0,
+   "tolerance": 1e-09,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "e_DL at the point": {
+   "group": "R4i",
+   "compared": 48,
+   "mismatched": 0,
+   "tolerance": 1e-09,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "e_SL at the point": {
+   "group": "R4i",
+   "compared": 48,
+   "mismatched": 0,
+   "tolerance": 1e-09,
+   "max_dev": 1.7067308604253077e-16,
+   "max_dev_at": "round 0 C U|supply|0.3|24|INV_Sn4|2.0576|0.7348 e15 L=0.44 @1d"
+  },
+  "staleness part of e_rep'": {
+   "group": "reported",
+   "compared": 48,
+   "mismatched": 0,
+   "tolerance": 1e-09,
+   "max_dev": 5.487910985765355e-15,
+   "max_dev_at": "round 0 C M|dac_remap|0.3|8|INV_Sx2|0.84|1 e15 L=0.4 @1d"
+  },
+  "e_sys": {
+   "group": "R4i",
+   "compared": 48,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 2.1644603210399135e-16,
+   "max_dev_at": "round 0 G U|dac_remap|0.3|32|INV_Sn4|2.3759|0.8485 e15 L=0.44 @1"
+  },
+  "rms over the encoded levels per branch type": {
+   "group": "R4i",
+   "compared": 96,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 2.1644603210399135e-16,
+   "max_dev_at": "round 0 G U|dac_remap|0.3|32|INV_Sn4|2.3759|0.8485 e15 L=0.44 @1 UINV"
+  },
+  "budget_sys_over_L at the point": {
+   "group": "R4i",
+   "compared": 48,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 3.783695099307265e-16,
+   "max_dev_at": "round 0 G U|dac_remap|0.3|32|INV_Sn4|2.3759|0.8485 e15 L=0.44 @1"
+  },
+  "e_model at the point": {
+   "group": "R4i",
+   "compared": 48,
+   "mismatched": 0,
+   "tolerance": 1e-09,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "budget_model_over_L at the point": {
+   "group": "reported",
+   "compared": 48,
+   "mismatched": 0,
+   "tolerance": 1e-09,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "model_over_sys": {
+   "group": "reported",
+   "compared": 48,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 2.2754138067626185e-16,
+   "max_dev_at": "round 0 G U|dac_remap|0.3|32|INV_Sn4|2.3759|0.8485 e15 L=0.44 @1d"
+  },
+  "binding_point": {
+   "group": "R4i",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "budget_sys_over_L of the condition": {
+   "group": "R4i",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "forced row: smoke run, round 0, first condition, stored as exceeding": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "row: flag from_earlier_round": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "tails at the binding point": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "loop: q of S1 at the binding point": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 1e-12,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "loop: r": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 0.0,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "loop: cell error": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 1.243560482568876e-16,
+   "max_dev_at": "round 0 C M|dac_remap|0.3|8|INV_Sx2|0.84|1 e15 L=0.4"
+  },
+  "loop: added terms, plan": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 1e-09,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "loop: added terms, uniform drift": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 1e-09,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "loop: formula, plan": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 1.246427713441379e-16,
+   "max_dev_at": "round 0 C U|supply|0.3|24|INV_Sn4|2.0576|0.7348 e15 L=0.44"
+  },
+  "loop: formula, uniform drift": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 1.3869962493327584e-16,
+   "max_dev_at": "round 0 G U|dac_remap|0.3|32|INV_Sn4|2.3759|0.8485 e15 L=0.44"
+  },
+  "loop: total over formula, plan": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 2.1530366168964244e-16,
+   "max_dev_at": "round 1 C M|dac_remap|0.3|16|INV_Sn4|0.84|1 e15 L=0.4"
+  },
+  "loop: total over formula, uniform drift": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 2.217466816321716e-16,
+   "max_dev_at": "round 0 C M|dac_remap|0.3|8|INV_Sx2|0.84|1 e15 L=0.4"
+  },
+  "bootstrap interval present where B_sys is within 5 % of L": {
+   "group": "reported",
+   "compared": 12,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "exceeds": {
+   "group": "R4i",
+   "compared": 11,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "plan: pools of every pair": {
+   "group": "reported",
+   "compared": 2,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "confirm: pools of the plan": {
+   "group": "reported",
+   "compared": 2,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "R2i: pool record has R1q pass (1e-6 V)": {
+   "group": "R4i",
+   "compared": 23,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "R2i: flag of the pool in the confirm record": {
+   "group": "R4i",
+   "compared": 23,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "pool file: sha256 of its record": {
+   "group": "R4i",
+   "compared": 23,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "pool file: nominal switching points of its record": {
+   "group": "R4i",
+   "compared": 23,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "pool file: name, hardware and tag": {
+   "group": "reported",
+   "compared": 23,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "pool file: n instances of the plan": {
+   "group": "reported",
+   "compared": 23,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "row: carried over unchanged (entries that differ)": {
+   "group": "reported",
+   "compared": 5,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "exceeding list of the round": {
+   "group": "R4i",
+   "compared": 2,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "exceeding list of the round: order of the conditions": {
+   "group": "reported",
+   "compared": 2,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "state.json: excluded is the union of the exceeding lists of the rounds followed up": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 1,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "state.json: excluded has no duplicate": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "state.json: order of excluded": {
+   "group": "reported",
+   "compared": 1,
+   "mismatched": 1,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "no excluded condition among the conditions of a later round": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "no entry of state.json 'excluded' among the conditions after its round": {
+   "group": "R4i",
+   "compared": 7,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "status confirmed: no condition of the last round exceeds": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "status confirmed: the last round is the round of the state": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "state.json: history": {
+   "group": "reported",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "conditions of the selected round are the chosen records of selections.json": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "model_within_tolerance": {
+   "group": "R4i",
+   "compared": 48,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "R1i: r1i.json passes with equal selections and counters": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "decision: gate R1i": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "decision: gate R2i": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "decision: gate status": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "decision: number of pools of R2i": {
+   "group": "reported",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "decision: R3i largest deviation is that of the rows": {
+   "group": "reported",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": 0.0,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "decision: R3i passes within 1e-9 LSB": {
+   "group": "reported",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "label": {
+   "group": "R4i",
+   "compared": 3,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "labels are written only if R1i-R3i pass and no record exceeds": {
+   "group": "R4i",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "labels equal labels_if_gate_passed": {
+   "group": "reported",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "decision: range of model / e_sys": {
+   "group": "reported",
+   "compared": 2,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "decision: number of budget values of the last round": {
+   "group": "reported",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "decision: budget values of the last round": {
+   "group": "reported",
+   "compared": 6,
+   "mismatched": 0,
+   "tolerance": 1e-06,
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "decision: excluded": {
+   "group": "reported",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  },
+  "decision: history": {
+   "group": "reported",
+   "compared": 1,
+   "mismatched": 0,
+   "tolerance": "exact",
+   "max_dev": 0.0,
+   "max_dev_at": null
+  }
+ },
+ "mismatches": [
+  {
+   "group": "R4i",
+   "quantity": "state.json: excluded is the union of the exceeding lists of the rounds followed up",
+   "where": "state.json",
+   "stored": [
+    [
+     "C",
+     "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+     "e15",
+     0.4
+    ],
+    [
+     "C",
+     "U|supply|0.15|48|INV_Sn12|2.9098|1.0392",
+     "e15|v0.6_b+0.5",
+     0.44000000000000006
+    ],
+    [
+     "G",
+     "U|supply|0.15|224|INV_Sn12|6.286|2.245",
+     "e15|v0.6_b+0",
+     0.44000000000000006
+    ],
+    [
+     "G",
+     "U|supply|0.15|24|INV_Sn8|2.0576|0.7348",
+     "e14_nl",
+     0.44000000000000006
+    ],
+    [
+     "G",
+     "U|supply|0.15|256|INV_Sn12|6.72|2.4",
+     "e15|v0.6_b+0",
+     0.44000000000000006
+    ],
+    [
+     "G",
+     "U|supply|0.2|40|INV_Sn12|2.6563|0.9487",
+     "e15|v1_b+0",
+     0.44000000000000006
+    ],
+    [
+     "G",
+     "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "e15|v1_b+0.5",
+     0.66
+    ]
+   ],
+   "ours": [
+    [
+     "C",
+     "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+     "e15",
+     0.4
+    ]
+   ]
+  },
+  {
+   "group": "reported",
+   "quantity": "state.json: order of excluded",
+   "where": "state.json",
+   "stored": [
+    [
+     "C",
+     "U|supply|0.15|48|INV_Sn12|2.9098|1.0392",
+     "e15|v0.6_b+0.5",
+     0.44000000000000006
+    ],
+    [
+     "G",
+     "U|supply|0.15|224|INV_Sn12|6.286|2.245",
+     "e15|v0.6_b+0",
+     0.44000000000000006
+    ],
+    [
+     "G",
+     "U|supply|0.15|24|INV_Sn8|2.0576|0.7348",
+     "e14_nl",
+     0.44000000000000006
+    ],
+    [
+     "G",
+     "U|supply|0.2|40|INV_Sn12|2.6563|0.9487",
+     "e15|v1_b+0",
+     0.44000000000000006
+    ],
+    [
+     "G",
+     "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+     "e15|v1_b+0.5",
+     0.66
+    ],
+    [
+     "G",
+     "U|supply|0.15|256|INV_Sn12|6.72|2.4",
+     "e15|v0.6_b+0",
+     0.44000000000000006
+    ],
+    [
+     "C",
+     "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+     "e15",
+     0.4
+    ]
+   ],
+   "ours": [
+    [
+     "C",
+     "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+     "e15",
+     0.4
+    ]
+   ]
+  }
+ ],
+ "state": {
+  "status": "confirmed",
+  "round": 1,
+  "excluded": [
+   [
+    "C",
+    "U|supply|0.15|48|INV_Sn12|2.9098|1.0392",
+    "e15|v0.6_b+0.5",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.15|224|INV_Sn12|6.286|2.245",
+    "e15|v0.6_b+0",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.15|24|INV_Sn8|2.0576|0.7348",
+    "e14_nl",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.2|40|INV_Sn12|2.6563|0.9487",
+    "e15|v1_b+0",
+    0.44000000000000006
+   ],
+   [
+    "G",
+    "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+    "e15|v1_b+0.5",
+    0.66
+   ],
+   [
+    "G",
+    "U|supply|0.15|256|INV_Sn12|6.72|2.4",
+    "e15|v0.6_b+0",
+    0.44000000000000006
+   ],
+   [
+    "C",
+    "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+    "e15",
+    0.4
+   ]
+  ],
+  "exceeding_per_round": {
+   "0": [
+    [
+     "C",
+     "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+     "e15",
+     0.4
+    ]
+   ],
+   "1": []
+  }
+ },
+ "labels": {
+  "Q1i": "MODEL_HOLDS_AT_SELECTED_CELLS_28/28",
+  "Q2i": "SELECTED_CELLS_MEET_BUDGET_IN_POOLS_6/6 after 1 follow-up rounds (7 exclusions)",
+  "Q3i": "BUDGET_FORMULA_NOT_BELOW_LOOP_4/7"
+ },
+ "notes": [
+  {
+   "topic": "model tolerance",
+   "note": "the protocol gives max(15 %, 0.02 LSB) without naming the value the 15 % refer to; this check was specified with 15 % of e_model, the earlier validations (S4n within) take the pool value. Stored flags differ from the reading 'of e_model' at 0 and from 'of e_sys' at 0 of 48 points; the two readings differ at 0 points. Compared under 'of e_model'.",
+   "result_depends_on_reading": false
+  },
+  {
+   "topic": "R2i pool count",
+   "note": "decision.json counts 13 pools; the confirm records name 13 distinct pool files and 23 entries summed over the rounds.",
+   "result_depends_on_reading": false
+  },
+  {
+   "topic": "label counts over several rounds",
+   "note": "Q1i and Q3i: the protocol counts 'all evaluated conditions'. rows of every round: 48/48 and 8/12; distinct conditions: 28/28 and 4/7; last round: 24/24 and 4/6. The stored labels are reproduced by: ['distinct conditions']. A condition carried over from an earlier round is counted once per round in the first way of counting.",
+   "result_depends_on_reading": true
+  },
+  {
+   "topic": "sinh read at the supply node",
+   "note": "no earlier pool evaluation exists for it (S4r had the input remap only). Our reading: verify and clipping as at the input remap (chord conductance at D against g_max), read current a A s(D/a - dR) at V_SL = V_sp,nom(R) + D/a, which is the rho of the S4q law (development test on two supply-node cells of the smoke pools, read (0.6, -0.5), a(1d) and a(1y): the stored S4q model value is 0.98-0.99 of the pool value under this reading). Where it does not reproduce a stored e_sys, the mismatch record also gives the deviation of a second reading (the conductance a A s(D - dR)/(D - dR) applied at D/a - dR). Conditions of this kind in the run: 0; drift points: 0, of which 0 reproduce the stored e_sys.",
+   "result_depends_on_reading": null
+  },
+  {
+   "topic": "sinh read at the input remap",
+   "note": "as S4r_posthoc_sinh (verify at D - dP, clipping on the chord conductance at D, read current a A s(D - dR)). Conditions of this kind in the run: 0.",
+   "result_depends_on_reading": false
+  },
+  {
+   "topic": "range values held by several runs",
+   "note": "the first of S4v, S4w, S5e, S5f, <sel> is used; largest relative difference between two sources of the same pair, any column: 0",
+   "result_depends_on_reading": false
+  },
+  {
+   "topic": "binding pair",
+   "note": "the 'five stored drift factors' are read as the stored maximum at its own drift factor (a grid point) and the four named points; the pair is the one with the largest value, the stored pair is accepted if it ties within 1e-09. Closest second pair: 0.999219 of the binding value",
+   "result_depends_on_reading": false
+  },
+  {
+   "topic": "e_DL",
+   "note": "taken from <sel>/edl.json as stored (read tag, level set, grid index of the drift factor); not recomputed from the device model here (S5f R6f checked the law on a sample).",
+   "result_depends_on_reading": null
+  },
+  {
+   "topic": "exceeding and excluded lists",
+   "note": "a round lists every condition that exceeds; in the smoke run the round with the forced condition lists only that condition. state.json 'excluded' is compared with the union over the rounds before the current one (the rounds that were followed up); a run that stops at max_rounds keeps the exceeding conditions of its last round out of 'excluded'. Union over all rounds on disk: 1 conditions, over the rounds followed up: 1.",
+   "result_depends_on_reading": false
+  },
+  {
+   "topic": "tails at the binding point",
+   "note": "shares of the instance-levels that are neither clipped nor beyond 15 LSB, over the encoded levels; n is their number. A stored record that counts the errors beyond 15 LSB in n and in the shares is accepted too. Errors beyond 15 LSB at the binding points of this run: 0.",
+   "result_depends_on_reading": false
+  },
+  {
+   "topic": "decision",
+   "note": "point estimates, B_sys > L strictly at any of the four points. Points with |B_sys/L - 1| < 1e-6: none",
+   "result_depends_on_reading": false
+  },
+  {
+   "topic": "drift points and binding point",
+   "note": "a = 1 and the named factors a(1d), a(30d), a(1y) of terms.json (checked against the E4 times); the binding point is the drift point with the largest B_sys, which need not be the point where the model binds.",
+   "result_depends_on_reading": false
+  },
+  {
+   "topic": "not covered",
+   "note": "the selections themselves (that the chosen records are those of the S5f rule with the terms of this plan and the exclusions) are not recomputed; of them this check verifies only that the conditions of the selected round are the chosen records of <sel>/selections.json and that every chosen record has its lower bound within L. The loop totals and the bootstrap intervals are taken as stored.",
+   "result_depends_on_reading": null
+  },
+  {
+   "topic": "smoke run",
+   "note": "the forced condition is accepted as stored (exceeds = true whatever its budget value); pools of 100 instances; linear reads and e15 columns only, so the sinh read and the e14 columns are not exercised by this run.",
+   "result_depends_on_reading": null
+  }
+ ],
+ "readings": {
+  "level_set": "terms of an e14 column use the first 15 levels, all other columns 16 (S5f); e_sys uses the levels 0..14 for e14 columns and 0..15 otherwise",
+  "read": "the read follows from the error column: e14 and e15 linear; e14_nl sinh with (v0_ref, beta) = (1.0, 0.0); e15|vX_bY sinh with (X, Y); V0 = v0_ref (G_level / 12.5 uS)^beta, G_level = g_lo + (l/15)(g_hi - g_lo)",
+  "pairs": "C: (27 C tag) > (-40, 27, 85 C tag) of each of the 15 combos; G: all nine ordered pairs of each combo, the pairs with P = R included",
+  "binding_pair": "for each pair, the largest sqrt((e_p/g)^2 + e_rep'(a_p)^2 + e_DL(a_p, R)^2 + e_SL(a_p)^2) over the five stored points p = (max at its drift factor, a = 1, a(1y), a(1d), a(30d)); the pair with the largest of these values. Range values are taken from the first of S4v, S4w, S5e, S5f, <sel> that holds the pair; e_DL from <sel>/edl.json at the grid index of a_p",
+  "verify": "threshold verify on the pool of P: V_target = map of the nominal lower divider of P at factor 1; G_k = I_div,k(V_target) / (D - (V_sp,k - V_sp,nom)), clipped at g_max (row_model.program_targets)",
+  "read_linear": "read on the pool of R with G -> a G: input remap V_SL = V_sp,nom(R) + D and map factor a; supply node V_SL = V_sp,nom(R) + D / a and map factor 1; x_eff from the nominal lower divider of R (row_model.effective_x); error 15 (x_eff - theta)",
+  "read_sinh": "I(V) = A s(V), s(V) = V0 sinh(V / V0): verify gives A s(D - dP) = I_div,k(V_target); the bound is clipped where the chord conductance A s(D) / D exceeds g_max and is then programmed to g_max (S4r); read current a A s(V_R - dR) with V_R = D at the input remap and V_R = D / a at the supply node (dP, dR: switching point of the instance minus the nominal one at P and R)",
+  "statistic": "per branch type, rms over the encoded levels of the per-level rms over the instances that are neither clipped nor beyond 15 LSB; e_sys is the larger type",
+  "budget": "B_sys(a) = sqrt((e_sys(a)/g)^2 + e_rep'(a)^2 + e_DL(a, R)^2 + e_SL(a)^2), g = 1 (input remap) or 0.91 (supply); binding point = the drift point with the largest B_sys; the condition exceeds if B_sys > L at any of the four points",
+  "instances": "the instances 1..n of both pools, n = n_instances of the plan (smoke: smoke.n_instances)"
+ },
+ "anchors": {
+  "compared": 36,
+  "max_rel_dev": 3.7552016788832826e-14,
+  "rows": [
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|1|INV_S|0.84|1",
+    "pair": [
+     "sf27_v198",
+     "sf85_v198"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|1|INV_S|0.84|1",
+    "pair": [
+     "sf27_v198",
+     "sf85_v198"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|2|INV_S|0.42|2",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 1.8889778047084058e-16
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|2|INV_S|0.42|2",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "pair": [
+     "ff27_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "pair": [
+     "ff27_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "pair": [
+     "sf27_v162",
+     "sf85_v162"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "pair": [
+     "sf27_v162",
+     "sf85_v162"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|supply|0.3|12|INV_Sn2|1.4549|0.5196",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|supply|0.3|12|INV_Sn2|1.4549|0.5196",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|supply|0.3|28|INV_Sn4|2.2224|0.7937",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|supply|0.3|28|INV_Sn4|2.2224|0.7937",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|2|INV_S|0.84|1",
+    "pair": [
+     "ff85_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 2.1825866025082315e-16
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|2|INV_S|0.84|1",
+    "pair": [
+     "ff85_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+    "pair": [
+     "sf85_v198",
+     "sfm40_v198"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+    "pair": [
+     "sf85_v198",
+     "sfm40_v198"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 1.8327620506269702e-16
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "pair": [
+     "ff85_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "pair": [
+     "ff85_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348",
+    "pair": [
+     "ff85_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348",
+    "pair": [
+     "ff85_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 1.7849772700760824e-16
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+    "pair": [
+     "ff85_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+    "pair": [
+     "ff85_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|supply|0.3|56|INV_Sn8|3.143|1.1225",
+    "pair": [
+     "ff85_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4q confirm",
+    "ks": "U|supply|0.3|56|INV_Sn8|3.143|1.1225",
+    "pair": [
+     "ff85_v162",
+     "ffm40_v162"
+    ],
+    "read": null,
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "M|dac_remap|0.15|4|INV_Sx2|1.68|2",
+    "pair": [
+     "ff27_v162",
+     "ff85_v162"
+    ],
+    "read": [
+     1.0,
+     0.0
+    ],
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "M|dac_remap|0.2|2|INV_S|0.84|1",
+    "pair": [
+     "sf27_v198",
+     "sf85_v198"
+    ],
+    "read": [
+     1.0,
+     0.0
+    ],
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": [
+     2.0,
+     -0.5
+    ],
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 1.8266494865228633e-16
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": [
+     2.0,
+     0.0
+    ],
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": [
+     2.0,
+     0.5
+    ],
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 1.826597067671857e-16
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": [
+     1.0,
+     -0.5
+    ],
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": [
+     1.0,
+     0.0
+    ],
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 1.0960180928753437e-15
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": [
+     1.0,
+     0.5
+    ],
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 2.2467885344451062e-14
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": [
+     0.6,
+     -0.5
+    ],
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 2.191989420337505e-15
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": [
+     0.6,
+     0.0
+    ],
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "pair": [
+     "sf27_v198",
+     "sfm40_v198"
+    ],
+    "read": [
+     0.6,
+     0.5
+    ],
+    "enc": "W15",
+    "n": 2000,
+    "rel_dev": 0.0
+   },
+   {
+    "source": "S4r sinh",
+    "ks": "U|dac_remap|0.15|32|INV_Sn2|2.3759|0.8485",
+    "pair": [
+     "ff27_v162",
+     "ff85_v162"
+    ],
+    "read": [
+     1.0,
+     0.0
+    ],
+    "enc": "W14",
+    "n": 2000,
+    "rel_dev": 3.7552016788832826e-14
+   }
+  ],
+  "pass": true
+ },
+ "conditions": [
+  {
+   "first_round": 0,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+   "col": "e15",
+   "L": 0.4,
+   "pair": "ff27_v162>ffm40_v162",
+   "pair_lower_over_L": 0.5727267291022484,
+   "binding_point": "1y",
+   "budget_sys_over_L": 0.5724910671055409,
+   "exceeds": false,
+   "forced": true,
+   "points": {
+    "1": {
+     "a": 1.0,
+     "e_sys": 0.10676889865894,
+     "enc": {
+      "L6T": 0.08333487177010403,
+      "UINV": 0.10676889865894
+     },
+     "e_rep": 0.020459430817940997,
+     "e_DL": 0.020181856028937566,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.2764223822229519,
+     "e_model": 0.10883439425896835
+    },
+    "1d": {
+     "a": 0.6635235948439212,
+     "e_sys": 0.16808276118162604,
+     "enc": {
+      "L6T": 0.15446778013439488,
+      "UINV": 0.16808276118162604
+     },
+     "e_rep": 0.03293459043791665,
+     "e_DL": 0.020867371542568566,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.43136374622272416,
+     "e_model": 0.16993070803432622
+    },
+    "30d": {
+     "a": 0.5616712452216459,
+     "e_sys": 0.1991941818538975,
+     "enc": {
+      "L6T": 0.18747827529309644,
+      "UINV": 0.1991941818538975
+     },
+     "e_rep": 0.04054123218074127,
+     "e_DL": 0.021161494497278582,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.5109410584924077,
+     "e_model": 0.20013429820770448
+    },
+    "1y": {
+     "a": 0.49694569483461226,
+     "e_sys": 0.22319441639294482,
+     "enc": {
+      "L6T": 0.21241410415145376,
+      "UINV": 0.22319441639294482
+     },
+     "e_rep": 0.04654426217226409,
+     "e_DL": 0.021383349979712134,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.5724910671055409,
+     "e_model": 0.2232911305873799
+    }
+   }
+  },
+  {
+   "first_round": 0,
+   "scenario": "C",
+   "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+   "col": "e15",
+   "L": 0.44000000000000006,
+   "pair": "sf27_v162>sf85_v162",
+   "pair_lower_over_L": 0.6489849967244173,
+   "binding_point": "1y",
+   "budget_sys_over_L": 0.6709743896601599,
+   "exceeds": false,
+   "forced": false,
+   "points": {
+    "1": {
+     "a": 1.0,
+     "e_sys": 0.10808956314655957,
+     "enc": {
+      "L6T": 0.08977075584294172,
+      "UINV": 0.10808956314655957
+     },
+     "e_rep": 0.020459430817940997,
+     "e_DL": 0.021919549739424636,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.2549348546605627,
+     "e_model": 0.10515134728529647
+    },
+    "1d": {
+     "a": 0.6635235948439212,
+     "e_sys": 0.20906352223034602,
+     "enc": {
+      "L6T": 0.18782732857453174,
+      "UINV": 0.20906352223034602
+     },
+     "e_rep": 0.03293459043791665,
+     "e_DL": 0.02269769725827329,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.48376231397561004,
+     "e_model": 0.20200480024961234
+    },
+    "30d": {
+     "a": 0.5616712452216459,
+     "e_sys": 0.2560322708213323,
+     "enc": {
+      "L6T": 0.23310968034468704,
+      "UINV": 0.2560322708213323
+     },
+     "e_rep": 0.04054123218074127,
+     "e_DL": 0.02299827165568732,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.5914553231793576,
+     "e_model": 0.24737516418876404
+    },
+    "1y": {
+     "a": 0.49694569483461226,
+     "e_sys": 0.2906114609946701,
+     "enc": {
+      "L6T": 0.26631326510976633,
+      "UINV": 0.2906114609946701
+     },
+     "e_rep": 0.04654426217226409,
+     "e_DL": 0.023208064788707405,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.6709743896601599,
+     "e_model": 0.28077706604359876
+    }
+   }
+  },
+  {
+   "first_round": 0,
+   "scenario": "C",
+   "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348",
+   "col": "e15",
+   "L": 0.44000000000000006,
+   "pair": "sf27_v198>sfm40_v198",
+   "pair_lower_over_L": 0.5376720517853739,
+   "binding_point": "1y",
+   "budget_sys_over_L": 0.5533599810954636,
+   "exceeds": false,
+   "forced": false,
+   "points": {
+    "1": {
+     "a": 1.0,
+     "e_sys": 0.18204836960880738,
+     "enc": {
+      "L6T": 0.16077523293037405,
+      "UINV": 0.18204836960880738
+     },
+     "e_rep": 0.020459430817940997,
+     "e_DL": 0.02202398777355524,
+     "e_SL": 0.030636478164812186,
+     "budget_sys_over_L": 0.46501300930982814,
+     "e_model": 0.1787474441407907
+    },
+    "1d": {
+     "a": 0.6635235948439212,
+     "e_sys": 0.20120152244337972,
+     "enc": {
+      "L6T": 0.16270920364661234,
+      "UINV": 0.20120152244337972
+     },
+     "e_rep": 0.03293459043791665,
+     "e_DL": 0.02202398777355524,
+     "e_SL": 0.02032802612527348,
+     "budget_sys_over_L": 0.5125916356510836,
+     "e_model": 0.19509815263921088
+    },
+    "30d": {
+     "a": 0.5616712452216459,
+     "e_sys": 0.20995855058247717,
+     "enc": {
+      "L6T": 0.1660290751170442,
+      "UINV": 0.20995855058247717
+     },
+     "e_rep": 0.04054123218074127,
+     "e_DL": 0.02202398777355524,
+     "e_SL": 0.017207628840035828,
+     "budget_sys_over_L": 0.5361814379058616,
+     "e_model": 0.20357482775531754
+    },
+    "1y": {
+     "a": 0.49694569483461226,
+     "e_sys": 0.21611017584984693,
+     "enc": {
+      "L6T": 0.16875136788657966,
+      "UINV": 0.21611017584984693
+     },
+     "e_rep": 0.04654426217226409,
+     "e_DL": 0.02202398777355524,
+     "e_SL": 0.015224665928898018,
+     "budget_sys_over_L": 0.5533599810954636,
+     "e_model": 0.2096653593026176
+    }
+   }
+  },
+  {
+   "first_round": 0,
+   "scenario": "G",
+   "ks": "M|dac_remap|0.3|8|INV_Sx2|0.84|1",
+   "col": "e15",
+   "L": 0.4,
+   "pair": "ff85_v162>ffm40_v162",
+   "pair_lower_over_L": 0.7369930144390455,
+   "binding_point": "1y",
+   "budget_sys_over_L": 0.7303566393898306,
+   "exceeds": false,
+   "forced": false,
+   "points": {
+    "1": {
+     "a": 1.0,
+     "e_sys": 0.1953147675280703,
+     "enc": {
+      "L6T": 0.14267765990301332,
+      "UINV": 0.1953147675280703
+     },
+     "e_rep": 0.020459430817940997,
+     "e_DL": 0.020181856028937566,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.49354428649255366,
+     "e_model": 0.19777085015045298
+    },
+    "1d": {
+     "a": 0.6635235948439212,
+     "e_sys": 0.24261176699651277,
+     "enc": {
+      "L6T": 0.2044576311181903,
+      "UINV": 0.24261176699651277
+     },
+     "e_rep": 0.03293459043791665,
+     "e_DL": 0.020867371542568566,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.6143116265767476,
+     "e_model": 0.2462679940058081
+    },
+    "30d": {
+     "a": 0.5616712452216459,
+     "e_sys": 0.2677060112078331,
+     "enc": {
+      "L6T": 0.2340316025276631,
+      "UINV": 0.2677060112078331
+     },
+     "e_rep": 0.04054123218074127,
+     "e_DL": 0.021161494497278582,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.6789601828941241,
+     "e_model": 0.2709615512481465
+    },
+    "1y": {
+     "a": 0.49694569483461226,
+     "e_sys": 0.2876173070498607,
+     "enc": {
+      "L6T": 0.25669113869090976,
+      "UINV": 0.2876173070498607
+     },
+     "e_rep": 0.04654426217226409,
+     "e_DL": 0.021383349979712134,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.7303566393898306,
+     "e_model": 0.2903132386502498
+    }
+   }
+  },
+  {
+   "first_round": 0,
+   "scenario": "G",
+   "ks": "U|dac_remap|0.3|32|INV_Sn4|2.3759|0.8485",
+   "col": "e15",
+   "L": 0.44000000000000006,
+   "pair": "ffm40_v162>ff85_v162",
+   "pair_lower_over_L": 0.8842613390201323,
+   "binding_point": "1y",
+   "budget_sys_over_L": 0.9097398551815732,
+   "exceeds": false,
+   "forced": false,
+   "points": {
+    "1": {
+     "a": 1.0,
+     "e_sys": 0.2564664766161549,
+     "enc": {
+      "L6T": 0.2157638301522063,
+      "UINV": 0.2564664766161549
+     },
+     "e_rep": 0.020459430817940997,
+     "e_DL": 0.021906661845390463,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.5868459246773983,
+     "e_model": 0.25346372197348127
+    },
+    "1d": {
+     "a": 0.6635235948439212,
+     "e_sys": 0.33386134802669387,
+     "enc": {
+      "L6T": 0.2903830878746474,
+      "UINV": 0.33386134802669387
+     },
+     "e_rep": 0.03293459043791665,
+     "e_DL": 0.02268020601199531,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.7641991929459768,
+     "e_model": 0.32579617343448514
+    },
+    "30d": {
+     "a": 0.5616712452216459,
+     "e_sys": 0.36984967706687627,
+     "enc": {
+      "L6T": 0.3251234040085414,
+      "UINV": 0.36984967706687627
+     },
+     "e_rep": 0.04054123218074127,
+     "e_DL": 0.022978806733161723,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.8472134705797862,
+     "e_model": 0.3598831253837474
+    },
+    "1y": {
+     "a": 0.49694569483461226,
+     "e_sys": 0.39689391651576944,
+     "enc": {
+      "L6T": 0.3511781233518746,
+      "UINV": 0.39689391651576944
+     },
+     "e_rep": 0.04654426217226409,
+     "e_DL": 0.02318105361052297,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.9097398551815732,
+     "e_model": 0.38558477357008375
+    }
+   }
+  },
+  {
+   "first_round": 0,
+   "scenario": "G",
+   "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+   "col": "e15",
+   "L": 0.44000000000000006,
+   "pair": "ff85_v162>ffm40_v162",
+   "pair_lower_over_L": 0.7455908827981161,
+   "binding_point": "1y",
+   "budget_sys_over_L": 0.7749436130056105,
+   "exceeds": false,
+   "forced": false,
+   "points": {
+    "1": {
+     "a": 1.0,
+     "e_sys": 0.29177468140473656,
+     "enc": {
+      "L6T": 0.24815706512240202,
+      "UINV": 0.29177468140473656
+     },
+     "e_rep": 0.020459430817940997,
+     "e_DL": 0.022019681620370404,
+     "e_SL": 0.030636478164812186,
+     "budget_sys_over_L": 0.735207491776951,
+     "e_model": 0.2844416633209575
+    },
+    "1d": {
+     "a": 0.6635235948439212,
+     "e_sys": 0.30029655117580906,
+     "enc": {
+      "L6T": 0.24753952489030864,
+      "UINV": 0.30029655117580906
+     },
+     "e_rep": 0.03293459043791665,
+     "e_DL": 0.022019681620370404,
+     "e_SL": 0.02032802612527348,
+     "budget_sys_over_L": 0.7567884274163001,
+     "e_model": 0.2897061381948201
+    },
+    "30d": {
+     "a": 0.5616712452216459,
+     "e_sys": 0.30389571523496656,
+     "enc": {
+      "L6T": 0.24917238233364497,
+      "UINV": 0.30389571523496656
+     },
+     "e_rep": 0.04054123218074127,
+     "e_DL": 0.022019681620370404,
+     "e_SL": 0.017207628840035828,
+     "budget_sys_over_L": 0.7671861985573232,
+     "e_model": 0.2924760197705274
+    },
+    "1y": {
+     "a": 0.49694569483461226,
+     "e_sys": 0.30641614106941745,
+     "enc": {
+      "L6T": 0.2506402357725708,
+      "UINV": 0.30641614106941745
+     },
+     "e_rep": 0.04654426217226409,
+     "e_DL": 0.022019681620370404,
+     "e_SL": 0.015224665928898018,
+     "budget_sys_over_L": 0.7749436130056105,
+     "e_model": 0.2945088588924143
+    }
+   }
+  },
+  {
+   "first_round": 1,
+   "scenario": "C",
+   "ks": "M|dac_remap|0.3|16|INV_Sn4|0.84|1",
+   "col": "e15",
+   "L": 0.4,
+   "pair": "ff27_v162>ffm40_v162",
+   "pair_lower_over_L": 0.56821253925951,
+   "binding_point": "1y",
+   "budget_sys_over_L": 0.5693712177656426,
+   "exceeds": false,
+   "forced": false,
+   "points": {
+    "1": {
+     "a": 1.0,
+     "e_sys": 0.1026642574594388,
+     "enc": {
+      "L6T": 0.08339844309778799,
+      "UINV": 0.1026642574594388
+     },
+     "e_rep": 0.020459430817940997,
+     "e_DL": 0.020178768856527782,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.2665253362916135,
+     "e_model": 0.10501037999410144
+    },
+    "1d": {
+     "a": 0.6635235948439212,
+     "e_sys": 0.16594760773383657,
+     "enc": {
+      "L6T": 0.15472815775282742,
+      "UINV": 0.16594760773383657
+     },
+     "e_rep": 0.03293459043791665,
+     "e_DL": 0.02085188135039014,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.42616089036116506,
+     "e_model": 0.1675309932220909
+    },
+    "30d": {
+     "a": 0.5616712452216459,
+     "e_sys": 0.19759139637067077,
+     "enc": {
+      "L6T": 0.18779652620978257,
+      "UINV": 0.19759139637067077
+     },
+     "e_rep": 0.04054123218074127,
+     "e_DL": 0.02115124310275155,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.5070338161259316,
+     "e_model": 0.19808342007621935
+    },
+    "1y": {
+     "a": 0.49694569483461226,
+     "e_sys": 0.2219145237288787,
+     "enc": {
+      "L6T": 0.21277313653052274,
+      "UINV": 0.2219145237288787
+     },
+     "e_rep": 0.04654426217226409,
+     "e_DL": 0.02137637004295667,
+     "e_SL": 0.0,
+     "budget_sys_over_L": 0.5693712177656426,
+     "e_model": 0.22143884218019333
+    }
+   }
+  }
+ ],
+ "S5i_poolsignoff_imported": false,
+ "seconds": 7.4,
+ "seconds_pool_evaluation": 0.2
+}
