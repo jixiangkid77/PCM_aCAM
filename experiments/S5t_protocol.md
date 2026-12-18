@@ -65,3 +65,85 @@ The labels are written only if R1t, R2t, R4t and R6t pass. They stand only if R3
 - The forest accuracy and the leakage of the cells (S5q, S5r). The array advantage is an area statement; S5r gives what the leakage costs in accuracy for the pairs of both forms.
 
 ## Record (after the freeze)
+
+### Run
+- Frozen at commit 0f1e29e (protocol, plan, code and the independent check of R7t); no amendment. R3t uses the S5h independent check unchanged.
+- All runs with the frozen code on 2026-12-18 between 09:03:32 and 09:04:33 JST, the checks R3t and R7t of each run included (arithmetic on stored records).
+- Smoke runs `results/S5t_each_20261218_0903_smoke` and `results/S5t_life_20261218_0903_smoke` (W15|linear|0.2 and W14|nonlinear|0.3, C and G; 40 cases each; 23 and 3 without a co-design cell): R1t (80 comparisons), R2t (40 cases), R4t (17 and 37 cases) and R6t pass in both.
+  - The S5h independent check, which has no smoke mode: on the 40 cases of each smoke its 320 classes agree with the stored ones; it reports the 440 cases that the smoke does not hold and the 20 labels as differences. Its output (`arrays/independent_check.json`, FAIL) is kept as written.
+  - R7t passes on both: 2379 and 2450 values, none differs.
+  - The files of the `each` smoke equal those of the dev smoke in every field but the dates and hashes. Its labels are not read.
+- Reference run `results/S5t_s5i_20261218_0903` (the plan of S5l through this code). R1t (960), R2t (480) and R4t (480) pass. R5t passes: `arrays/decision.json` and `decision.json` equal those of the S5l run `results/S5l_20261211_1619`, no difference. The S5h independent check passes on it (480 cases, 3840 classes, 20 labels), and R7t passes (68454 values, 48101 of them R5t recomputed by the check).
+- Main runs `results/S5t_each_20261218_0904` and `results/S5t_life_20261218_0904`. Their files equal those of the dev runs in every field but the dates and hashes.
+
+### Checks
+- R1t passes in both: 960 comparisons, no mismatch. Of the 480 stored choices with the 8-bit table 149 (`each`) and 3 (`life`) have no co-design cell; with the 10-bit table 150 and 3.
+- R2t passes in both: 480 cases, no violation; no layout conflict.
+- R3t passes in both (`arrays/independent_check.json`): 480 cases, 3840 classes and 20 labels, no mismatch; R1h 960 comparisons; region values within 1.9e-9 um^2 of the stored ones.
+- R4t passes: 331 (`each`) and 477 (`life`) cases with a chosen co-design cell.
+- R5t passes on the reference run (above).
+- R6t passes in both: the S5p run is of the form and confirmed, with its gate, R7p, R8p, R10p and R11p; the S5l run with its gate and R3l.
+- R7t passes in both (`independent_check_s5t.json`): 21848 (`each`) and 22549 (`life`) values, none differs.
+
+### Decisions (counts, no pass mark)
+- Gate: R1t, R2t, R4t and R6t pass in both runs, so the labels are written; R3t and R7t pass and the reference run passes R5t, so they stand.
+- Q1t, of 24 groups per scenario: robust / possible over the full box (in brackets: robust with external supplies, at the low corner, at the high corner; the S5f rule at the 8-bit table), with the S5l run for comparison:
+
+| run | scenario | table | iris | wine | breast_cancer | synthetic | digits |
+|---|---|---|---|---|---|---|---|
+| `each` | C | one shared | 0 / 3 (0, 3, 0; 3) | 0 / 3 (0, 3, 0; 3) | 7 / 14 (7, 10, 9; 10) | 9 / 12 (9, 10, 10; 10) | 10 / 10 (10, 10, 10; 17) |
+| `each` | C | per feature column | 0 / 3 (0, 3, 0; 3) | 0 / 3 (0, 3, 0; 3) | 0 / 3 (0, 3, 0; 3) | 0 / 3 (0, 3, 0; 3) | 0 / 3 (0, 3, 0; 3) |
+| `each` | G | one shared | 0 / 8 (0, 6, 0; 6) | 1 / 11 (4, 8, 1; 7) | 9 / 15 (9, 11, 11; 18) | 11 / 21 (11, 20, 11; 20) | 20 / 20 (20, 20, 20; 20) |
+| `each` | G | per feature column | 0 / 5 (0, 5, 0; 5) | 0 / 5 (0, 5, 0; 5) | 0 / 5 (0, 5, 0; 5) | 0 / 7 (0, 6, 0; 6) | 0 / 7 (0, 6, 0; 6) |
+| `life` | C | one shared | 0 / 3 (0, 3, 0; 3) | 0 / 7 (0, 3, 0; 3) | 7 / 19 (7, 10, 12; 10) | 10 / 16 (10, 14, 14; 15) | 10 / 16 (13, 16, 15; 22) |
+| `life` | C | per feature column | 0 / 3 (0, 3, 0; 3) | 0 / 3 (0, 3, 0; 3) | 0 / 3 (0, 3, 0; 3) | 0 / 3 (0, 3, 0; 3) | 0 / 3 (0, 3, 0; 3) |
+| `life` | G | one shared | 0 / 11 (0, 6, 0; 6) | 1 / 15 (4, 8, 1; 9) | 9 / 18 (9, 16, 14; 23) | 13 / 24 (13, 23, 15; 24) | 23 / 24 (23, 24, 24; 24) |
+| `life` | G | per feature column | 0 / 5 (0, 5, 0; 5) | 0 / 5 (0, 5, 0; 5) | 0 / 5 (0, 5, 0; 5) | 0 / 9 (0, 6, 0; 6) | 0 / 9 (0, 6, 0; 6) |
+| S5l | C | one shared | 0 / 8 (0, 8, 0; 8) | 0 / 12 (0, 8, 0; 8) | 7 / 19 (7, 14, 13; 14) | 10 / 16 (10, 16, 15; 16) | 12 / 16 (15, 16, 15; 15) |
+| S5l | C | per feature column | 0 / 8 (0, 8, 0; 8) | 0 / 8 (0, 8, 0; 8) | 0 / 8 (0, 8, 0; 8) | 0 / 8 (0, 8, 0; 8) | 0 / 8 (0, 8, 0; 8) |
+| S5l | G | one shared | 0 / 11 (0, 6, 0; 6) | 1 / 21 (4, 14, 2; 15) | 19 / 24 (19, 23, 24; 23) | 22 / 24 (22, 24, 24; 24) | 24 / 24 (24, 24, 24; 24) |
+| S5l | G | per feature column | 0 / 5 (0, 5, 0; 5) | 0 / 5 (0, 5, 0; 5) | 0 / 5 (0, 5, 0; 5) | 0 / 16 (0, 12, 0; 12) | 0 / 15 (0, 12, 0; 12) |
+
+- **Form `each`** (the main rule). With one shared table the robust counts over the full box are 0, 0, 7, 9 and 10 of 24 in C (S5l: 0, 0, 7, 10, 12) and 0, 1, 9, 11 and 20 in G (S5l: 0, 1, 19, 22, 24), for iris, wine, breast cancer, synthetic and digits. With one table per feature column no case is robust, as before.
+  - The array advantage that was robust for the final cells of S5i stays so in C apart from 3 cases, and falls in G: breast cancer from 19 to 9 groups, synthetic from 22 to 11, digits from 24 to 20. By the reading fixed above this is the price of the leakage condition at array level.
+  - Possible over the full box falls as well: with one shared table C 3, 3, 14, 12, 10 (S5l 8, 12, 19, 16, 16), G 8, 11, 15, 21, 20 (S5l 11, 21, 24, 24, 24).
+  - Groups robust in the three larger datasets with one shared table: C 7 (as S5l: the seven W15 groups at 0.2 LSB with v0.6, v1 and v2_b+0), G 9 (S5l 19: W14 nonlinear at both targets and seven W15 groups at 0.3 LSB). No group is robust in every dataset, as in S5h and S5l.
+- **Form `life`** (the trade-off reading): C 0, 0, 7, 10, 10 and G 0, 1, 9, 13, 23 with one shared table; groups robust in the three larger datasets C 7, G 9.
+
+### Reported
+- **Class changes against S5l** (full box; S5l class > class here):
+
+| form | scenario, table | robust > robust | robust > possible | robust > not possible | possible > possible | possible > not possible | not possible > possible | not possible > not possible | changed |
+|---|---|---|---|---|---|---|---|---|---|
+| `each` | C, one shared | 26 | 1 | 2 | 15 | 27 | 0 | 49 | 30 |
+| `each` | C, per feature column | 0 | 0 | 0 | 15 | 25 | 0 | 80 | 25 |
+| `each` | G, one shared | 41 | 11 | 14 | 23 | 15 | 0 | 16 | 40 |
+| `each` | G, per feature column | 0 | 0 | 0 | 29 | 17 | 0 | 74 | 17 |
+| `each` | all | 67 | 12 | 16 | 82 | 84 | 0 | 219 | 112 of 480 |
+| `life` | C, one shared | 27 | 2 | 0 | 32 | 10 | 0 | 49 | 12 |
+| `life` | C, per feature column | 0 | 0 | 0 | 15 | 25 | 0 | 80 | 25 |
+| `life` | G, one shared | 46 | 14 | 6 | 32 | 6 | 0 | 16 | 26 |
+| `life` | G, per feature column | 0 | 0 | 0 | 33 | 13 | 0 | 74 | 13 |
+| `life` | all | 73 | 16 | 6 | 112 | 54 | 0 | 219 | 76 of 480 |
+
+  - No case moved up in either form. Under `each` 112 cases changed: 84 from possible to not possible, 16 from robust to not possible and 12 from robust to possible. Under `life` 76: 54, 6 and 16. `decision.json` lists every changed case (`part_a.against_s5h.changed`).
+  - Cases without a co-design cell (8-bit table): 149 of 480 under `each`, 3 under `life` (C W14|nonlinear|0.3, whose searches ended at the rejection limit in S5p). Such a case is not robust and not possible.
+- **Part B, cell-level numbers of the distinct chosen pairs at the 8-bit table:**
+
+| selections | scenario | distinct chosen pairs | r_cell min / q1 / median / q3 / max | pairs with r_cell <= 0.80 | delay ratio min / q1 / median / q3 / max |
+|---|---|---|---|---|---|
+| `each` | both | 52 | 0.204 / 0.639 / 0.672 / 0.778 / 0.797 | 52 | 0.494 / 0.738 / 0.760 / 0.857 / 0.957 |
+| `each` | C | 24 | 0.204 / 0.662 / 0.672 / 0.794 / 0.797 | 24 | 0.494 / 0.760 / 0.762 / 0.957 / 0.957 |
+| `each` | G | 28 | 0.301 / 0.639 / 0.672 / 0.778 / 0.779 | 28 | 0.683 / 0.683 / 0.760 / 0.764 / 0.940 |
+| `life` | both | 70 | 0.185 / 0.524 / 0.672 / 0.778 / 0.892 | 69 | 0.433 / 0.736 / 0.760 / 0.833 / 0.969 |
+| `life` | C | 34 | 0.185 / 0.630 / 0.672 / 0.785 / 0.892 | 33 | 0.433 / 0.760 / 0.775 / 0.874 / 0.969 |
+| `life` | G | 36 | 0.301 / 0.483 / 0.672 / 0.778 / 0.779 | 36 | 0.622 / 0.683 / 0.760 / 0.800 / 0.940 |
+| final S5i | both | 78 | 0.185 / 0.555 / 0.661 / 0.688 / 1.489 | 74 | 0.433 / 0.763 / 0.784 / 0.886 / 0.993 |
+| final S5i | C | 40 | 0.185 / 0.620 / 0.672 / 0.798 / 1.489 | 38 | 0.433 / 0.763 / 0.795 / 0.955 / 0.993 |
+| final S5i | G | 38 | 0.301 / 0.480 / 0.555 / 0.672 / 1.008 | 36 | 0.617 / 0.763 / 0.784 / 0.818 / 0.990 |
+
+  - `each`: 52 pairs, all with r_cell at most 0.80 (largest 0.797); median 0.672 against 0.661 for the final selections of S5i, whose lower quartile and G median were lower (0.555). The delay ratio stays below one (largest 0.957; S5i 0.993).
+  - `life`: 70 pairs, 69 at most 0.80; the other is C W14|linear|0.3, supply > input remap, at 0.892, which also has the largest delay ratio (0.969).
+  - Against the final selections of S5i the choice changed in 400 of the 480 cases under `each` (149 lost the co-design cell, 251 kept their baseline and got another co-design cell) and in 338 under `life` (3 and 335). The Q1f and Q2f labels of the S5p decide phase differ from those of S5i in 40 (`each`) and 18 (`life`) of 40 labels; they are those that S5p reported.
+- **Nearest to the boundary** (full box, largest worst-point margin of the case in um^2): the two nearest cases of `each` are not robust, G W15|v1_b+0|0.3 with breast cancer (+1661 um^2) and C W14|linear|0.2 with breast cancer (+1845 um^2); the next eight share the value -2583 um^2 (C, W15 groups at 0.2 LSB, breast cancer, shared; 16 cases have this value). `life`: +1661 and +1901 um^2 (G W15|v1_b+0|0.3 and G W15|v2_b-0.5|0.3, breast cancer), then the same value -2583 um^2 (14 cases).
+- **Reading.** For the cells chosen with the leakage condition, the array-level advantage of the co-design is robust over the periphery box in fewer cases than for the final cells of S5i, mostly in G: with one shared table, 9, 11 and 20 of 24 groups for breast cancer, synthetic and digits against 19, 22 and 24, and 7, 9 and 10 against 7, 10 and 12 in C. Where the cheapest baseline has no co-design cell at equal leakage (149 of 480 cases) there is no array advantage at all. At cell level the 52 chosen pairs keep r_cell at or below 0.80 (median 0.672) and a delay ratio below one. The array-level statements of the paper are the ones of this step for the form `each`; those of S5l describe the cells before the leakage condition.

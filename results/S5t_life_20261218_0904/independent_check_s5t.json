@@ -1,0 +1,91 @@
+{
+ "check": "R7t (S5t independent check)",
+ "run": "results/S5t_life_20261218_0904",
+ "pass": true,
+ "values_compared": {
+  "decision_s5t": 2,
+  "1_config": 40,
+  "2_array_choices": 3370,
+  "3_against_s5h": 476,
+  "4_part_b": 17332,
+  "4_R4t": 955,
+  "5_part_a_lists": 94,
+  "6_labels": 246,
+  "7_gate": 34
+ },
+ "mismatches_per_part": {
+  "decision_s5t": 0,
+  "1_config": 0,
+  "2_array_choices": 0,
+  "3_against_s5h": 0,
+  "4_part_b": 0,
+  "4_R4t": 0,
+  "5_part_a_lists": 0,
+  "6_labels": 0,
+  "7_gate": 0
+ },
+ "mismatches_total": 0,
+ "mismatches_first_100": [],
+ "info": {
+  "form": "life",
+  "smoke": false,
+  "cases": 480,
+  "cases_without_a_co_design_cell": {
+   "lut8": 3,
+   "lut10": 3
+  },
+  "n_changed_classes": 76,
+  "part_b_final": {
+   "distinct_pairs": 70,
+   "pairs_r_cell_le_0.80": 69,
+   "r_cell_median": 0.671818005603623
+  },
+  "part_b_s5f": {
+   "distinct_pairs": 78,
+   "pairs_r_cell_le_0.80": 74,
+   "r_cell_median": 0.6614944022508473
+  },
+  "changed_pairs_vs_s5f": 338,
+  "R4t": {
+   "compared": 477,
+   "pass": true
+  },
+  "robust_in_bc_syn_dig": {
+   "C|per_feature_column": 0,
+   "C|shared": 7,
+   "G|per_feature_column": 0,
+   "G|shared": 9
+  },
+  "R6t": {
+   "form": "life",
+   "form_of_source": "life",
+   "source_status": "confirmed",
+   "source_checks_passed": {
+    "gate": true,
+    "R7p": true,
+    "R8p": true,
+    "R10p": true,
+    "R11p": true
+   },
+   "s5l_checks_passed": {
+    "gate": true,
+    "R3l": true
+   },
+   "pass": true
+  }
+ },
+ "notes": [
+  "Classes of part A are taken from the stored flags of arrays/decision.json (full.robust, full.possible); the S5h independent check (R3t) recomputes them.",
+  "Numbers are compared within 1e-12 relative; strings, flags and nulls exactly.",
+  "Quartiles: numpy.percentile with the default linear method (found from the stored numbers).",
+  "Transitions: a key absent on one side counts as 0 on that side, so a stored zero count is accepted.",
+  "nearest_to_boundary: my reading of the stored S5l output (the protocols do not define it): per case the largest worst_um2 over the non-empty regions of the full box that have a co-design; the ten cases with the smallest absolute value. Equal values at the cut make the membership of the tenth place depend on an order that the protocol does not fix, so I compare the multiset of the ten values, the value and robust flag of each stored entry, and that every case strictly below the cut is listed."
+ ],
+ "lists_compared_by_position": [
+  "the case identity [scenario, group, dataset, bound] and the (U, M, r_cell) triples of changed_cases_vs_s5f",
+  "the delay record of a choice against the selection record (R4t), including its 'failing' list",
+  "R5t (reference run): every list of arrays/decision.json and decision.json against the S5l run (a reproduction keeps the order)",
+  "config_used.json lists (layout_runs, smoke_groups) against the plan",
+  "every other list (rows, cases, pairs, changed, robust_in_every_dataset, labels) is compared by identity"
+ ]
+}

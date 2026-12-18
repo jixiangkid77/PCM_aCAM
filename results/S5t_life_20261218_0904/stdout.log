@@ -1,0 +1,53 @@
+results/S5t_life_20261218_0904
+{
+ "R1l": {
+  "pass": true,
+  "compared": 960
+ },
+ "R2l": {
+  "pass": true,
+  "compared": 480,
+  "violations": []
+ },
+ "R4l": {
+  "pass": true,
+  "compared": 477,
+  "mismatch": []
+ },
+ "conflicts": [],
+ "changed_vs_s5h": 76
+}
+Q1l|C|shared|iris ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)
+Q1l|C|shared|wine ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_7/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)
+Q1l|C|shared|breast_cancer ARRAY_ADVANTAGE_ROBUST_7/24; POSSIBLE_19/24 (external supplies 7/24; low corner 10/24; high corner 12/24; S5f 10/24)
+Q1l|C|shared|digits ARRAY_ADVANTAGE_ROBUST_10/24; POSSIBLE_16/24 (external supplies 13/24; low corner 16/24; high corner 15/24; S5f 22/24)
+Q1l|C|shared|synthetic ARRAY_ADVANTAGE_ROBUST_10/24; POSSIBLE_16/24 (external supplies 10/24; low corner 14/24; high corner 14/24; S5f 15/24)
+Q1l|C|per_feature_column|iris ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)
+Q1l|C|per_feature_column|wine ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)
+Q1l|C|per_feature_column|breast_cancer ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)
+Q1l|C|per_feature_column|digits ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)
+Q1l|C|per_feature_column|synthetic ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)
+Q1l|G|shared|iris ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_11/24 (external supplies 0/24; low corner 6/24; high corner 0/24; S5f 6/24)
+Q1l|G|shared|wine ARRAY_ADVANTAGE_ROBUST_1/24; POSSIBLE_15/24 (external supplies 4/24; low corner 8/24; high corner 1/24; S5f 9/24)
+Q1l|G|shared|breast_cancer ARRAY_ADVANTAGE_ROBUST_9/24; POSSIBLE_18/24 (external supplies 9/24; low corner 16/24; high corner 14/24; S5f 23/24)
+Q1l|G|shared|digits ARRAY_ADVANTAGE_ROBUST_23/24; POSSIBLE_24/24 (external supplies 23/24; low corner 24/24; high corner 24/24; S5f 24/24)
+Q1l|G|shared|synthetic ARRAY_ADVANTAGE_ROBUST_13/24; POSSIBLE_24/24 (external supplies 13/24; low corner 23/24; high corner 15/24; S5f 24/24)
+Q1l|G|per_feature_column|iris ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_5/24 (external supplies 0/24; low corner 5/24; high corner 0/24; S5f 5/24)
+Q1l|G|per_feature_column|wine ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_5/24 (external supplies 0/24; low corner 5/24; high corner 0/24; S5f 5/24)
+Q1l|G|per_feature_column|breast_cancer ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_5/24 (external supplies 0/24; low corner 5/24; high corner 0/24; S5f 5/24)
+Q1l|G|per_feature_column|digits ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_9/24 (external supplies 0/24; low corner 6/24; high corner 0/24; S5f 6/24)
+Q1l|G|per_feature_column|synthetic ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_9/24 (external supplies 0/24; low corner 6/24; high corner 0/24; S5f 6/24)
+{
+ "gate": {
+  "R1t": true,
+  "R2t": true,
+  "R4t": true,
+  "R6t": true,
+  "pass": true
+ },
+ "cases": 480,
+ "cases_without_a_co_design_cell": {
+  "lut8": 3,
+  "lut10": 3
+ }
+}

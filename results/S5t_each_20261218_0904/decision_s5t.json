@@ -1,0 +1,92 @@
+{
+ "experiment": "S5t",
+ "form": "each",
+ "smoke": false,
+ "source": "results/S5p_each_20261216_1142/sel",
+ "compared_with": {
+  "s5h_run": "results/S5l_20261211_1619/arrays",
+  "s5f_run": "results/S5i_20261211_0436/sel"
+ },
+ "cases": 480,
+ "cases_without_a_co_design_cell": {
+  "lut8": 149,
+  "lut10": 150
+ },
+ "gate": {
+  "R1t": true,
+  "R2t": true,
+  "R4t": true,
+  "R6t": {
+   "form": "each",
+   "form_of_source": "each",
+   "source_status": "confirmed",
+   "source_checks_passed": {
+    "gate": true,
+    "R7p": true,
+    "R8p": true,
+    "R10p": true,
+    "R11p": true
+   },
+   "s5l_checks_passed": {
+    "gate": true,
+    "R3l": true
+   },
+   "pass": true
+  },
+  "pass": true
+ },
+ "labels": {
+  "S5t|each|Q1l|C|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|shared|wine": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_7/24; POSSIBLE_14/24 (external supplies 7/24; low corner 10/24; high corner 9/24; S5f 10/24)",
+  "S5t|each|Q1l|C|shared|digits": "ARRAY_ADVANTAGE_ROBUST_10/24; POSSIBLE_10/24 (external supplies 10/24; low corner 10/24; high corner 10/24; S5f 17/24)",
+  "S5t|each|Q1l|C|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_9/24; POSSIBLE_12/24 (external supplies 9/24; low corner 10/24; high corner 10/24; S5f 10/24)",
+  "S5t|each|Q1l|C|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|G|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_8/24 (external supplies 0/24; low corner 6/24; high corner 0/24; S5f 6/24)",
+  "S5t|each|Q1l|G|shared|wine": "ARRAY_ADVANTAGE_ROBUST_1/24; POSSIBLE_11/24 (external supplies 4/24; low corner 8/24; high corner 1/24; S5f 7/24)",
+  "S5t|each|Q1l|G|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_9/24; POSSIBLE_15/24 (external supplies 9/24; low corner 11/24; high corner 11/24; S5f 18/24)",
+  "S5t|each|Q1l|G|shared|digits": "ARRAY_ADVANTAGE_ROBUST_20/24; POSSIBLE_20/24 (external supplies 20/24; low corner 20/24; high corner 20/24; S5f 20/24)",
+  "S5t|each|Q1l|G|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_11/24; POSSIBLE_21/24 (external supplies 11/24; low corner 20/24; high corner 11/24; S5f 20/24)",
+  "S5t|each|Q1l|G|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_5/24 (external supplies 0/24; low corner 5/24; high corner 0/24; S5f 5/24)",
+  "S5t|each|Q1l|G|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_5/24 (external supplies 0/24; low corner 5/24; high corner 0/24; S5f 5/24)",
+  "S5t|each|Q1l|G|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_5/24 (external supplies 0/24; low corner 5/24; high corner 0/24; S5f 5/24)",
+  "S5t|each|Q1l|G|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_7/24 (external supplies 0/24; low corner 6/24; high corner 0/24; S5f 6/24)",
+  "S5t|each|Q1l|G|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_7/24 (external supplies 0/24; low corner 6/24; high corner 0/24; S5f 6/24)"
+ },
+ "labels_if_gate_passed": {
+  "S5t|each|Q1l|C|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|shared|wine": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_7/24; POSSIBLE_14/24 (external supplies 7/24; low corner 10/24; high corner 9/24; S5f 10/24)",
+  "S5t|each|Q1l|C|shared|digits": "ARRAY_ADVANTAGE_ROBUST_10/24; POSSIBLE_10/24 (external supplies 10/24; low corner 10/24; high corner 10/24; S5f 17/24)",
+  "S5t|each|Q1l|C|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_9/24; POSSIBLE_12/24 (external supplies 9/24; low corner 10/24; high corner 10/24; S5f 10/24)",
+  "S5t|each|Q1l|C|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|C|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_3/24 (external supplies 0/24; low corner 3/24; high corner 0/24; S5f 3/24)",
+  "S5t|each|Q1l|G|shared|iris": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_8/24 (external supplies 0/24; low corner 6/24; high corner 0/24; S5f 6/24)",
+  "S5t|each|Q1l|G|shared|wine": "ARRAY_ADVANTAGE_ROBUST_1/24; POSSIBLE_11/24 (external supplies 4/24; low corner 8/24; high corner 1/24; S5f 7/24)",
+  "S5t|each|Q1l|G|shared|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_9/24; POSSIBLE_15/24 (external supplies 9/24; low corner 11/24; high corner 11/24; S5f 18/24)",
+  "S5t|each|Q1l|G|shared|digits": "ARRAY_ADVANTAGE_ROBUST_20/24; POSSIBLE_20/24 (external supplies 20/24; low corner 20/24; high corner 20/24; S5f 20/24)",
+  "S5t|each|Q1l|G|shared|synthetic": "ARRAY_ADVANTAGE_ROBUST_11/24; POSSIBLE_21/24 (external supplies 11/24; low corner 20/24; high corner 11/24; S5f 20/24)",
+  "S5t|each|Q1l|G|per_feature_column|iris": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_5/24 (external supplies 0/24; low corner 5/24; high corner 0/24; S5f 5/24)",
+  "S5t|each|Q1l|G|per_feature_column|wine": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_5/24 (external supplies 0/24; low corner 5/24; high corner 0/24; S5f 5/24)",
+  "S5t|each|Q1l|G|per_feature_column|breast_cancer": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_5/24 (external supplies 0/24; low corner 5/24; high corner 0/24; S5f 5/24)",
+  "S5t|each|Q1l|G|per_feature_column|digits": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_7/24 (external supplies 0/24; low corner 6/24; high corner 0/24; S5f 6/24)",
+  "S5t|each|Q1l|G|per_feature_column|synthetic": "ARRAY_ADVANTAGE_ROBUST_0/24; POSSIBLE_7/24 (external supplies 0/24; low corner 6/24; high corner 0/24; S5f 6/24)"
+ },
+ "sha256": {
+  "experiments/S5t_config.json": "4afd4a0ee48943e609ff54037c956071654c637e8b4225835bc7ecf18962319e",
+  "experiments/S5t_final_arrays.py": "970d74be87a490c66f018dc1c708fc4a7a3ff85e16cf5e8ba535441114b6cc2f",
+  "experiments/S5t_protocol.md": "b1417f9624a7d13fa3468a2d06ea21c9791029fbe4c2583380e585926c74930f",
+  "experiments/S5l_config.json": "d45b27ea81088a9dcd6378d0b9f1976f8345580dcee8f44319177b23a107d202",
+  "experiments/S5l_final_arrays.py": "022208552ac4aff9ea69b512b4e51d40eea831beb150cc94841ae1f669aa6ffd",
+  "experiments/S5h_robust.py": "0d670527f24e4a111b299770787fac0f376341cb1e546ff638c4576d528fb4a5",
+  "src/pcm_acam/io_utils.py": "d24473db814cd1cc247cff54a8df9f5ed85dc9ed9d4877d0a4a251afdcd1326b"
+ },
+ "end_jst": "2026-12-18T09:04:14+09:00"
+}
