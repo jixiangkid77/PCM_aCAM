@@ -377,7 +377,7 @@ In `results/S5n_20261213_1926` the file `sel/edl.json` (147 MB, above the file-s
 python3 -c "import gzip, shutil; shutil.copyfileobj(gzip.open('results/S5n_20261213_1926/sel/edl.json.gz'), open('results/S5n_20261213_1926/sel/edl.json', 'wb'))"
 ```
 
-The 138 read-point instruments of S5r (1.6 GB; `results/S5r_pools_20261217/instruments` and `results/S5r_20261217_0952/instruments`) are not in the repository. `decide` and the independent check of S5r read them, and the job records name each file with its hash.
+The 138 read-point instruments of S5r (1.6 GB; `results/S5r_pools_20261217/instruments` and `results/S5r_20261217_0952/instruments`) are not in the repository history. They are attached to the release `s5r-instruments` (https://github.com/jixiangkid77/PCM_aCAM/releases/tag/s5r-instruments) as six archives; unpacked at the repository root, the archives restore the two folders. `decide` and the independent check of S5r read the instruments, and the job records name each file with its hash; the release text gives the SHA-256 of each archive.
 
 `S4s_posthoc_checks.py` and `S4s_posthoc_pins_cuts.py` read only the `cells/` folder of a run and write `posthoc_checks/` or `posthoc_pins_cuts/` into it; they stop if that folder exists, hence the copies. S4s runs on Linux (magic and netgen).
 
