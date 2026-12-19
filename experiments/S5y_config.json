@@ -1,0 +1,81 @@
+{
+ "experiment": "S5y",
+ "title": "S5y: read time of the shared look-up table of S5g and what the serial reads add to a search",
+ "s5g_config": "experiments/S5g_config.json",
+ "s5g_run": "results/S5g_20261211_0031",
+ "cells_dir": "third_party/sky130_fd_sc_hd_spice_s5y",
+ "models_dir": "third_party/sky130_fd_pr_subset_hvt",
+ "conditions": {
+  "tt27": {
+   "corner": "tt",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  "ss27_m40_v162": {
+   "corner": "ss",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  "ff27_85_v198": {
+   "corner": "ff",
+   "temp_c": 85,
+   "vdd": 1.98
+  }
+ },
+ "netlists": {
+  "T_lo": "the table without buffers: the address source drives the select pins directly (an ideal source here)",
+  "T_hi": "the table with buffer trees of fan-out 4 on the select nets; the fixed map M0_hi has the same read path"
+ },
+ "source": {
+  "slew_s": 1e-10,
+  "what": "ideal voltage source, linear edge of this length (0 to 100 %)"
+ },
+ "output_load": "one buf_1 input on the output of the last multiplexer",
+ "wire_cap_f": [
+  0.0,
+  1e-14,
+  5e-14
+ ],
+ "wire_cap_note": "a capacitor to ground on every net of the simulated path (buffer outputs, multiplexer outputs); 0 is the netlist alone",
+ "tran": {
+  "step_s": 2e-12,
+  "edge_s": 1e-09,
+  "half_period_s": 2e-08
+ },
+ "threshold": 0.5,
+ "forms": {
+  "each": "results/S5t_each_20261218_0904",
+  "life": "results/S5t_life_20261218_0904"
+ },
+ "s5a_run": "results/S5a_20261209_0021",
+ "record_files": {
+  "each": [
+   "results/S5e_20261209_1410/delay.json",
+   "results/S5f_20261210_1835/delay.json",
+   "results/S5i_20261211_0436/sel/delay.json",
+   "results/S5n_20261213_1926/sel/delay.json",
+   "results/S5p_each_20261216_1142/sel/delay.json"
+  ],
+  "life": [
+   "results/S5e_20261209_1410/delay.json",
+   "results/S5f_20261210_1835/delay.json",
+   "results/S5i_20261211_0436/sel/delay.json",
+   "results/S5n_20261213_1926/sel/delay.json",
+   "results/S5p_life_20261216_1441/sel/delay.json"
+  ]
+ },
+ "e6_overhead": "results/E6_20261024_1032/overhead.csv",
+ "ends": [
+  "a1",
+  "a1y"
+ ],
+ "workers": 2,
+ "checks": {
+  "R0y": "the S5t runs are the confirmed runs of their form; the table whose path is simulated is the table of the S5g run (number of multiplexers, select pins of the two low address bits, fan-out rules; the fixed map has the rule of T_hi)",
+  "R1y": "all 144 transients ran, the output swings rail to rail and returns, both delays are positive, and the read time does not fall when the wire capacitance grows",
+  "R2y": "the third-party cell netlists and model files have the hashes of their manifests",
+  "R3y": "for every case the largest ratio of the search times of the pair over the six points, from the stored records, equals the one stored with the selection record (relative 1e-12), and at every point the search time of both records is their settling time plus their sensing time",
+  "R4y": "independent check (experiments/S5y_independent/s5y_read_check.py): its own decks and its own arithmetic",
+  "R5y": "the hashes of the input files are the same at the end as at the start"
+ }
+}

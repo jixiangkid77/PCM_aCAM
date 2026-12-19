@@ -1,0 +1,7 @@
+* Models for the sky130_fd_sc_hd cells of S5y (typical corner) for ngspice: the subset of
+* third_party/sky130_fd_pr_subset_pvt (sky130_fd_pr__nfet_01v8) plus sky130_fd_pr__pfet_01v8_hvt, unmodified.
+* Source of the files in this folder: https://github.com/google/skywater-pdk-libs-sky130_fd_pr commit
+* f62031a1be9aefe902d6d54cddd6f59b57627436 (Apache-2.0, see LICENSE).
+.include "../sky130_fd_pr_subset_pvt/sky130_subset_tt.lib.spice"
+.include "sky130_fd_pr__pfet_01v8_hvt__mismatch.corner.spice"
+.include "sky130_fd_pr__pfet_01v8_hvt__tt.corner.spice"

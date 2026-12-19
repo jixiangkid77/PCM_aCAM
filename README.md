@@ -14,9 +14,10 @@ results/        one folder per run, never overwritten
 logs/           console logs of the main runs and of two independent-check reruns;
                 freeze records (SHA-256) of E2-E6
 figures/        figures of each step (PDF and PNG), made by experiments/*_figures.py
-third_party/    sky130 device-model subsets for ngspice, the layout view (LEF) of one
-                sky130 standard cell and the sky130A technology file of magic
-                (see THIRD_PARTY_NOTICES.md)
+third_party/    sky130 device-model subsets for ngspice, layout views (LEF) and two
+                transistor netlists of sky130 standard cells, the layout view of a
+                published sky130 8-bit resistor DAC and the sky130A technology file
+                of magic (see THIRD_PARTY_NOTICES.md)
 ```
 
 The scripts find the library, the model files and earlier runs through paths relative to the repository root, so the folders must stay together. Run every command from the repository root.
@@ -228,7 +229,7 @@ PYTHONPATH=src python -m pcm_acam.sky130_models ../skywater-pdk-libs-sky130_fd_p
 PYTHONPATH=src python -m pcm_acam.sky130_models ../skywater-pdk-libs-sky130_fd_pr third_party/sky130_fd_pr_subset_e3b --devices nfet_01v8,nfet_01v8_lvt,pfet_01v8
 ```
 
-This reproduces the three subsets byte for byte; `MANIFEST.json` in each lists the source commit and the SHA-256 of the original and of every written file. The 8 µm divider of E1 lies on a model bin edge (4-8 and 8-20 µm); ngspice-42 uses the 8-20 µm bin, and the other choice moves the nominal bounds by at most 0.11 mV, about 0.002 LSB (`results/E1_independent_check_20261014_0206/bin_probe.json`).
+This reproduces the three subsets byte for byte; `MANIFEST.json` in each lists the source commit and the SHA-256 of the original and of every written file. The files of `third_party/sky130_fd_pr_subset_hvt/` (the pfet_01v8_hvt model, used by S5y) are copied unmodified from `cells/pfet_01v8_hvt/` of the same commit, and those of `third_party/sky130_fd_sc_hd_spice_s5y/` from `cells/mux4/` and `cells/buf/` of https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd at commit ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1; the three library files `hd_<corner>.lib.spice` are written for this repository, and `MANIFEST.json` lists the SHA-256 of every file. The 8 µm divider of E1 lies on a model bin edge (4-8 and 8-20 µm); ngspice-42 uses the 8-20 µm bin, and the other choice moves the nominal bounds by at most 0.11 mV, about 0.002 LSB (`results/E1_independent_check_20261014_0206/bin_probe.json`).
 
 S4s also needs magic 8.3.105 and netgen 1.5.133 on the PATH (Ubuntu 24.04: `apt install magic netgen-lvs`) and the Python package klayout. The magic technology file in `third_party/sky130A_magic_tech_c9b68fa/` is rebuilt from open_pdks, whose `sky130/magic/sky130.tech` is read as text (nothing of open_pdks is run); `MANIFEST.json` lists the SHA-256 of the source and of the result. Then a smoke run (two cells), the main run (about 15 min with 2 processes), the post hoc checks of the first amended run (about 1 min), the test of the 50 rules of `derived.py` (seconds; no magic) and the post hoc check of the pins and contact cuts of the run of record (about 1 min):
 
@@ -423,7 +424,7 @@ The five datasets are loaded at run time: iris, wine, breast cancer (Wisconsin, 
 
 ## License
 
-My code and records are under the MIT License (`LICENSE`). `third_party/` holds modified subsets of the SkyWater sky130 device models, an unmodified layout view of one sky130 standard cell and the sky130A technology file of magic from open_pdks with its conditional blocks resolved, all under the Apache License 2.0, and `src/pcm_acam/pcm_model.py` transcribes formulas and constants of IBM AIHWKit (MIT License); see `THIRD_PARTY_NOTICES.md`.
+My code and records are under the MIT License (`LICENSE`). `third_party/` holds subsets of the SkyWater sky130 device models (modified, except the pfet_01v8_hvt files), unmodified layout views and two unmodified transistor netlists of sky130 standard cells, the unmodified layout view of a published sky130 8-bit resistor DAC and the sky130A technology file of magic from open_pdks with its conditional blocks resolved, all under the Apache License 2.0, and `src/pcm_acam/pcm_model.py` transcribes formulas and constants of IBM AIHWKit (MIT License); see `THIRD_PARTY_NOTICES.md`.
 
 ## References
 
