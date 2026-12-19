@@ -1,0 +1,40 @@
+{
+ "experiment": "S5x",
+ "title": "S5x: the array decisions of S5t with the replica group of the drift compensation counted",
+ "forms": {
+  "each": "results/S5t_each_20261218_0904",
+  "life": "results/S5t_life_20261218_0904"
+ },
+ "s1_config": "experiments/S1_config.json",
+ "replicas": 1024,
+ "places": [
+  512,
+  1024
+ ],
+ "places_note": "S1 budgets 1024 replica conductances. A 6T2M cell holds two PCM devices, so 1024 replica devices fill 512 cell places if both devices of a place are used and 1024 if one is.",
+ "variants": {
+  "none": "no replica group: the cost of S5h, as in S5t",
+  "own_cells": "the group is built of cells of the design itself: N + places cells of every design",
+  "baseline_cells": "the group is built of baseline cells for both designs: every baseline has N + places of its own cells; a co-design cell that replaces baseline U has N of its own cells and places cells of U"
+ },
+ "boxes": [
+  "full",
+  "external_supplies"
+ ],
+ "r_max": 0.8,
+ "margin": {
+  "what": "a block of area R common to every design: the largest R at which a decision that is robust without it stays robust, min over the regions of -worst / (1 - r_max)",
+  "rel_step": 1e-06
+ },
+ "tolerance": {
+  "reproduction_rel": 1e-09
+ },
+ "checks": {
+  "R0x": "the S5t run of the form passed its gate and its two independent checks, is of that form, and its stored plan equals the plan this step hands to the S5h functions; the replica count is that of the S1 reference setting",
+  "R1x": "variant 'none' reproduces the stored S5t array decisions: every row, both boxes, every region (classes, worst and best values), and the grid values",
+  "R2x": "for the variants with a replica group: the witnesses of the linear programs and the grid, as R2h",
+  "R3x": "margin: with a common block of R (1 - step) the decision is robust, with R (1 + step) plus step um2 it is not, by the linear programs",
+  "R4x": "independent check (experiments/S5x_independent/s5x_replica_check.py)",
+  "R5x": "the hashes of the input files are the same at the end as at the start"
+ }
+}
