@@ -157,3 +157,38 @@ Form `life`: largest common block (um2) at which a decision robust without it st
 - The replica read-out circuit, its area, energy and timing; where the replica devices are placed. The two cell-built groups and the common block are assumptions that bracket it, not designs.
 - As S5g and S5h: the periphery box is made of two table netlists, a multiplexer ROM and a published DAC outline; a decision called robust is robust over that box only.
 - A re-selection with the replica group in the cost (the S5p selections are kept).
+
+## Record (after the freeze)
+
+### Run
+- Frozen at commit 4b80aab (2026-12-19 13:20 JST), pushed before the run.
+- Run `results/S5x_20261219_1321` (13:21:02 to 13:21:59 JST). Gate pass for both forms.
+- The run reproduces the development run of 13:11 in every value of the result (`forms`) and of the gate.
+
+### Checks
+- **R0x**: both S5t runs are of their form, not smoke runs, passed their gate and both independent checks, and their stored plan equals the plan handed to the S5h functions; 1024 replicas in the plan and in the S1 reference setting.
+- **R1x**: 480 of 480 stored S5t cases reproduced in each form (both boxes, every region, the grid values).
+- **R2x**: 2400 analysed cases per form (480 cases, five variants), no violation.
+- **R3x**: 137 (`each`) and 152 (`life`) margins, each robust just below and not robust just above.
+- **R5x**: 14 input files per form, none changed. No layout conflict.
+- **R4x** (`independent_check.json`): 179 006 values compared, none differs, no value within 1e-6 K of zero; its own checks hold (R0x; R1x against the stored S5t decisions, 10 464 and 11 688 values; linear programs against vertex enumeration, largest relative deviation 7.7e-16; the grid inside the regions and the grid rule; R3x on 137 and 152 margins; 14 input hashes per form).
+
+### Result
+The tables under Known are the result, reproduced value for value. In words, for form `each` (the form of the condition the results use), one shared table and the full box unless said otherwise:
+1. **Group in own cells** (it scales with the cell): no robust decision is lost in any dataset. One is gained in G breast cancer at 512 and 1024 places, one in C synthetic and one in G iris at 1024.
+2. **Group in baseline cells for both designs**: the robust decisions of breast cancer fall from 7 to 0 (C) and from 9 to 2 (G), at 512 and at 1024 places. No robust decision of synthetic, digits or wine is lost. With external supplies the same holds for breast cancer (C 7 to 1 and 0, G 9 to 5 and 4), and G wine falls from 4 to 2 and 1.
+3. **Common block**: 14 of the 16 robust breast-cancer decisions stay robust up to 12 914 um2 and no further; they are one cell pair (baseline at `dac_remap`, 34.05 um2; 512 such cells are 17 434 um2). The other two tolerate 200 369 and 650 642 um2. G wine tolerates 59 742 um2, synthetic at least 170 403 (C) and 76 972 um2 (G), digits at least 705 286 (C) and 162 010 um2 (G).
+4. **One table per feature column**: no robust decision in any variant (240 cases).
+5. Form `life` shows the same pattern: breast cancer 7 to 0 (C) and 9 to 2 (G) with baseline cells; with own cells nothing is lost and G breast cancer gains two.
+6. The 1024 replica devices are 1.016 times the PCM devices of the iris array, 0.274 of wine, 0.071 of breast cancer, 0.027 of synthetic and 0.010 of digits. Iris and wine hold 0 and 1 robust decisions without a group, so the group has little to take there; it is their absolute cost that grows.
+
+### What this step does not show
+- The area of a real replica group. No replica read-out is designed; the two cell-built groups and the common block are assumptions.
+- A decision is robust over the periphery box of S5g only.
+- The selections are those of S5p; a search with the replica group in the cost could choose other cells.
+
+### Use
+- For the two larger arrays (synthetic, digits) the array advantage does not depend on how the replica group is built, within these constructions.
+- For breast cancer it is conditional: it holds if the group scales with the cell, or is a block below 12 914 um2, and it is lost if the group is built of baseline cells for both designs.
+- The replica group has to be reported as a cost of the compensation in any statement about small arrays.
+- No label of S5t changes.

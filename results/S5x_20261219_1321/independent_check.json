@@ -1,0 +1,151 @@
+{
+ "script": "s5x_replica_check.py",
+ "run": "results/S5x_20261219_1321",
+ "values_compared": 179006,
+ "differences": [],
+ "near_ties": [],
+ "n_differences": 0,
+ "n_near_ties": 0,
+ "not_rebuilt": [
+  "forms.each.inputs (not rebuilt: hashed against the files, see own checks)",
+  "forms.each.rows[*].<variant>.<box>.regions.<node>.worst_point / best_point (not compared: not unique; each one validated for box, region and value)",
+  "forms.life.inputs (not rebuilt: hashed against the files, see own checks)",
+  "forms.life.rows[*].<variant>.<box>.regions.<node>.worst_point / best_point (not compared: not unique; each one validated for box, region and value)",
+  "gate.<form>.R*x.violations/first/changed lists (only counts and pass flags compared)",
+  "gate.<form>.R0x fields (rebuilt as my own check R0x, only gate.<form>.pass compared)"
+ ],
+ "own_checks": {
+  "replicas_equal_S1": {
+   "pass": true,
+   "detail": {
+    "s1": 1024,
+    "plan": 1024
+   }
+  },
+  "each.R0x": {
+   "pass": true,
+   "detail": {
+    "form": true,
+    "smoke": true,
+    "gate": true,
+    "indep": true,
+    "plan": true
+   }
+  },
+  "each.input_hashes": {
+   "pass": true,
+   "detail": {
+    "files": 14,
+    "changed": [],
+    "missing": []
+   }
+  },
+  "each.M_key_node_matches_ks": {
+   "pass": true,
+   "detail": []
+  },
+  "each.R1x_none_equals_S5t": {
+   "pass": true,
+   "detail": {
+    "values": 10464,
+    "differences": [],
+    "near_ties": []
+   }
+  },
+  "each.lp_vs_vertices": {
+   "pass": true,
+   "detail": {
+    "max_rel_dev": 7.671698128535541e-16
+   }
+  },
+  "each.grid_bracket": {
+   "pass": true,
+   "detail": {
+    "violations": 0
+   }
+  },
+  "each.grid_rule_R2h": {
+   "pass": true,
+   "detail": {
+    "violations": 0
+   }
+  },
+  "each.R3x_margin": {
+   "pass": true,
+   "detail": {
+    "margins": 137,
+    "violations": []
+   }
+  },
+  "each.layout_conflicts": {
+   "pass": true,
+   "detail": []
+  },
+  "life.R0x": {
+   "pass": true,
+   "detail": {
+    "form": true,
+    "smoke": true,
+    "gate": true,
+    "indep": true,
+    "plan": true
+   }
+  },
+  "life.input_hashes": {
+   "pass": true,
+   "detail": {
+    "files": 14,
+    "changed": [],
+    "missing": []
+   }
+  },
+  "life.M_key_node_matches_ks": {
+   "pass": true,
+   "detail": []
+  },
+  "life.R1x_none_equals_S5t": {
+   "pass": true,
+   "detail": {
+    "values": 11688,
+    "differences": [],
+    "near_ties": []
+   }
+  },
+  "life.lp_vs_vertices": {
+   "pass": true,
+   "detail": {
+    "max_rel_dev": 7.671698128535541e-16
+   }
+  },
+  "life.grid_bracket": {
+   "pass": true,
+   "detail": {
+    "violations": 0
+   }
+  },
+  "life.grid_rule_R2h": {
+   "pass": true,
+   "detail": {
+    "violations": 0
+   }
+  },
+  "life.R3x_margin": {
+   "pass": true,
+   "detail": {
+    "margins": 152,
+    "violations": []
+   }
+  },
+  "life.layout_conflicts": {
+   "pass": true,
+   "detail": []
+  }
+ },
+ "tolerance": {
+  "rel": 1e-06,
+  "class": 1e-09,
+  "near_tie": 1e-06
+ },
+ "seconds": 24.7,
+ "pass": true
+}
