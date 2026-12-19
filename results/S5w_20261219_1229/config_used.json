@@ -1,0 +1,59 @@
+{
+ "experiment": "S5w",
+ "what": "The chosen co-design cells of S5p under tighter leakage limits, read from the stored records of S5p and S5r. No new selection.",
+ "sources": {
+  "each": "results/S5p_each_20261216_1142",
+  "life": "results/S5p_life_20261216_1441"
+ },
+ "s5r_run": "results/S5r_20261217_0952",
+ "r_max_from": "experiments/S5l_config.json",
+ "s5p_limit": 1.05,
+ "limits": [
+  1.0,
+  1.01,
+  1.02,
+  1.03,
+  1.04,
+  1.05
+ ],
+ "conditions": [
+  "tt27",
+  "ss27_m40_v162",
+  "ff27_85_v198"
+ ],
+ "ends": [
+  "a1",
+  "a1y"
+ ],
+ "s5a_run": "results/S5a_20261209_0021",
+ "record_files": [
+  "results/S5e_20261209_1410/delay.json",
+  "results/S5f_20261210_1835/delay.json",
+  "results/S5i_20261211_0436/sel/delay.json",
+  "results/S5n_20261213_1926/sel/delay.json",
+  "results/S5p_each_20261216_1142/sel/delay.json",
+  "results/S5p_life_20261216_1441/sel/delay.json"
+ ],
+ "tolerance": {
+  "ratio_rel": 1e-12
+ },
+ "expected": {
+  "each": {
+   "chosen_slots": 65,
+   "s5r_pairs": 52,
+   "groups": 48
+  },
+  "life": {
+   "chosen_slots": 85,
+   "s5r_pairs": 70,
+   "groups": 48
+  }
+ },
+ "checks": {
+  "R0w": "the source runs are the confirmed runs of their form (gate pass, status confirmed) and the S5r run passed its gate; the totals are those of 'expected'",
+  "R1w": "at the limit of S5p the two Q2 counts of this step equal the stored slot_summary of each run; every chosen slot is within that limit in the form of its run; for every chosen slot both ratios recomputed from the leak weights of the stored post-layout records (the S5a metrics and 'record_files') equal those of the slot row; a cell with records in more than one of these sources has the same leak weights in all of them",
+  "R2w": "every pair of S5r (per form) is a chosen slot of the run of that form with the same cells, and its 'each' ratio equals the record ratio stored by S5r",
+  "R3w": "independent check (experiments/S5w_independent/s5w_limit_check.py)",
+  "R4w": "the hashes of the input files are the same at the end as at the start"
+ }
+}

@@ -103,3 +103,40 @@ At L = 1.03: kept by slot type dac_remap>dac_remap 24, supply>dac_remap 23, supp
 - A selection at a tighter limit (the rule of S5p run again). Development probe only (Known).
 - The accuracy steps (S5q, S5r) for cells such a selection would choose.
 - The relaxed targets (0.4 and 0.6 LSB, S5u): S5r was not repeated there, so there is nothing to cross-tabulate.
+
+## Record (after the freeze)
+
+### Run
+- Frozen at commit 3082aa9 (2026-12-19 12:28 JST), pushed before the run.
+- Run `results/S5w_20261219_1229` (12:29:40 JST, about a second). Gate pass.
+- The run reproduces the development run of 12:26 in every value under `forms`, in the gate and in the 13 input hashes.
+
+### Checks
+- **R0w**: both S5p runs are the confirmed runs of their form (form entry, gate pass, status `confirmed`); the S5r run passed its gate; the S5a run of the plan is the one `S5e_reselect.py` reads; 65 chosen slots, 52 S5r pairs and 48 groups (`each`), 85, 70 and 48 (`life`).
+- **R1w**: (a) the two counts at 1.05 equal the stored ones in the four cells of scenario and target of both runs; (b) every chosen slot is within 1.05 in the form of its run (largest ratios 1.0492 and 1.0495); (c) 65 and 85 slots, both ratios from the stored records, largest relative deviation 0; (d) 210 cells with usable records, 38 of them in more than one source, none with different leak weights.
+- **R2w**: 52 and 70 pairs, each exactly one chosen slot with the same cells; largest relative deviation of the `each` ratio 0.
+- **R4w**: 13 input files, none changed during the run.
+- **R3w** (`independent_check.json`): 2969 values compared, none differs; no key under `forms` without a rebuilt value; the 13 input files found with their stored hashes; its own checks hold (R0w and R1w (a), (b) for both forms; R1w (c) on the 28 of 65 and 29 of 85 slots whose two cells have delay records in `record_files`; R1w (d) on 178 cells, 38 in more than one file; R2w for both forms).
+
+### Result
+The tables under Known are the result, reproduced value for value. In words, where "failing by the leakage" is the reading of S5r (leakage in the sensing; the co-design cell pays over 0.25 pp more than its baseline at one point at least) and every ratio is named with its form:
+
+Form `each` (the form of the condition the results use):
+1. No chosen co-design cell has an `each` ratio of 1.01 or less. At L = 1.00 and 1.01 no slot is kept, so the lower bound of both counts is 0 of 48 groups.
+2. The 18 pairs failing by the leakage have `each` ratios of 1.021 to 1.041. L = 1.02 is the largest limit of the grid that removes all of them. It keeps 16 of the 65 slots (5 of the 18 co-design cells) and 10 of the 52 evaluated pairs (none failing; all with Q1r equal and Q2r open, largest cost difference +0.29 pp). The count against the smallest baseline is then at least 1, 10, 0, 1 of 12 groups (C 0.2, C 0.3, G 0.2, G 0.3), against 10, 10, 10, 10 at 1.05; at the same node at least 2, 11, 0, 2 against 12, 11, 12, 12.
+3. L = 1.03 keeps 11 of the 18 failing pairs and L = 1.04 keeps 17. Tightening the limit within 1.03 to 1.05 removes few of them.
+4. The `each` ratio does not separate the failing pairs from the others: 24 of the 34 other evaluated pairs have a ratio at or above the smallest failing one, up to 1.049.
+5. All 18 failing pairs have the co-design cell at the bias of its baseline (45 evaluated pairs of that class, slot ratios 1.011 to 1.047). None of the 7 evaluated pairs with the co-design cell 0.15 V above its baseline fails (11 slots of that class, ratios 1.014 to 1.049).
+
+Form `life`:
+6. A `life` ratio of 1.00 or less does not exclude a failing pair: 6 of the 13 evaluated pairs kept at L = 1.00 fail by the leakage (their `each` ratios are 1.198 to 1.219). At 1.05, 36 of the 70 evaluated pairs fail, as S5r reports.
+
+### What this step does not show
+- Every kept count below 1.05 is a lower bound: no selection was run. The probe at 1.00 (Known) found no co-design cell in the two groups it covered; in one of them the search stopped at its rejection limit with candidates left.
+- "Failing by the leakage" is known only for the pairs S5r evaluated (the array choices: 52 of 65 and 70 of 85 chosen slots).
+- The targets are 0.2 and 0.3 LSB. S5r was not repeated at 0.4 and 0.6 LSB.
+
+### Use
+- The condition of S5p (limit 1.05, form `each`) stays the condition of record, and S5r stays the statement of what it leaves: 18 of 52 pairs above 0.25 pp at ff 85 °C, t0, none at one year.
+- This step adds the price of removing those pairs by the limit alone: among the cells S5p chose, a limit of 1.02 leaves the area reading against the smallest baseline in at least 12 of 48 groups, against 40 of 48 at 1.05, and it also removes 24 of the 34 evaluated pairs that do not fail.
+- No label of S5p, S5r or S5u changes.
