@@ -1,0 +1,241 @@
+{
+ "what": "S5y independent check (R4y)",
+ "run": "results/S5y_20261219_1841",
+ "tol_delay_rel": 1e-05,
+ "tol_arith_rel": 1e-09,
+ "ngspice": [
+  "ngspice-42 : Circuit level simulation program"
+ ],
+ "simulations": 144,
+ "from_cache": 0,
+ "values_compared": {
+  "paths": 200,
+  "gate": 35,
+  "delay": 288,
+  "swing": 432,
+  "ok": 144,
+  "ok_rule": 144,
+  "t_read": 18,
+  "t_read_bit": 18,
+  "t_read_from_stored": 36,
+  "read": 2,
+  "form_each": 8157,
+  "form_life": 11537
+ },
+ "values_compared_total": 21011,
+ "differences": [],
+ "n_differences": 0,
+ "largest_rel_dev": {
+  "delay": 4.2459812676212235e-07,
+  "t_read": 3.922326306085156e-07,
+  "t_read_from_stored": 0.0,
+  "form_each": 0.0,
+  "form_life": 0.0
+ },
+ "delay_dev_stats": {
+  "n": 288,
+  "max": 4.2459812676212235e-07,
+  "above_1e-4": 0,
+  "above_1e-3": 0,
+  "above_1e-2": 0
+ },
+ "my_read_times": {
+  "T_lo": {
+   "tt27": {
+    "0": {
+     "t_read_s": 9.911492605512818e-10,
+     "bit": "ra0"
+    },
+    "10": {
+     "t_read_s": 1.3400354747754453e-09,
+     "bit": "ra0"
+    },
+    "50": {
+     "t_read_s": 2.1009186391469054e-09,
+     "bit": "ra0"
+    }
+   },
+   "ss27_m40_v162": {
+    "0": {
+     "t_read_s": 2.6197938983860467e-09,
+     "bit": "ra0"
+    },
+    "10": {
+     "t_read_s": 3.1751119718338843e-09,
+     "bit": "ra0"
+    },
+    "50": {
+     "t_read_s": 4.943018676119788e-09,
+     "bit": "ra0"
+    }
+   },
+   "ff27_85_v198": {
+    "0": {
+     "t_read_s": 5.128278038068778e-10,
+     "bit": "ra0"
+    },
+    "10": {
+     "t_read_s": 7.494199341258412e-10,
+     "bit": "ra0"
+    },
+    "50": {
+     "t_read_s": 1.3099533029010777e-09,
+     "bit": "ra0"
+    }
+   }
+  },
+  "T_hi": {
+   "tt27": {
+    "0": {
+     "t_read_s": 1.3443949236656444e-09,
+     "bit": "ra0"
+    },
+    "10": {
+     "t_read_s": 1.9342467420832804e-09,
+     "bit": "ra0"
+    },
+    "50": {
+     "t_read_s": 4.408285621030806e-09,
+     "bit": "ra0"
+    }
+   },
+   "ss27_m40_v162": {
+    "0": {
+     "t_read_s": 3.300497514174661e-09,
+     "bit": "ra0"
+    },
+    "10": {
+     "t_read_s": 4.2592509605726306e-09,
+     "bit": "ra0"
+    },
+    "50": {
+     "t_read_s": 1.157018758463535e-08,
+     "bit": "ra0"
+    }
+   },
+   "ff27_85_v198": {
+    "0": {
+     "t_read_s": 7.55969138201585e-10,
+     "bit": "ra0"
+    },
+    "10": {
+     "t_read_s": 1.16583954271951e-09,
+     "bit": "ra0"
+    },
+    "50": {
+     "t_read_s": 2.6160258166891617e-09,
+     "bit": "ra0"
+    }
+   }
+  }
+ },
+ "rows_with_my_read_times_largest_rel_dev": {
+  "each": 3.922326307593472e-07,
+  "life": 3.922326307774802e-07
+ },
+ "own_checks": {
+  "R0y_table": {
+   "facts": {
+    "T_lo": {
+     "mux4": 680,
+     "ra0": 512,
+     "ra1": 512,
+     "max_fanout": null,
+     "buf_1": 0
+    },
+    "T_hi": {
+     "mux4": 680,
+     "ra0": 512,
+     "ra1": 512,
+     "max_fanout": 4,
+     "buf_1": 1968
+    },
+    "M0_hi": {
+     "mux4": 680,
+     "ra0": 512,
+     "ra1": 512,
+     "max_fanout": 4,
+     "buf_1": 448
+    }
+   },
+   "s5g_gate": true,
+   "pass": true
+  },
+  "R2y": {
+   "cells": {
+    "files": 3,
+    "differ": [],
+    "not_in_manifest": [],
+    "pass": true
+   },
+   "models": {
+    "files": 11,
+    "differ": [],
+    "not_in_manifest": [],
+    "pass": true
+   },
+   "pass": true
+  },
+  "R1y": {
+   "decks": 144,
+   "bad": [],
+   "delays_positive": true,
+   "not_growing_with_wire_cap": [],
+   "pass": true
+  },
+  "R0y_runs": {
+   "each": {
+    "form_of_run": "each",
+    "smoke_of_run": false,
+    "gate_pass": true,
+    "pass": true
+   },
+   "life": {
+    "form_of_run": "life",
+    "smoke_of_run": false,
+    "gate_pass": true,
+    "pass": true
+   }
+  },
+  "R3y": {
+   "each": {
+    "cases": 171,
+    "missing_records": [],
+    "largest_rel_dev": 0.0,
+    "differ": [],
+    "sum_entries_checked": 2052,
+    "sum_largest_rel_dev": 0.0,
+    "sum_differ": [],
+    "pass": true
+   },
+   "life": {
+    "cases": 237,
+    "missing_records": [],
+    "largest_rel_dev": 0.0,
+    "differ": [],
+    "sum_entries_checked": 2844,
+    "sum_largest_rel_dev": 0.0,
+    "sum_differ": [],
+    "pass": true
+   }
+  },
+  "inputs": {
+   "checked": 68,
+   "differ": [],
+   "missing": [],
+   "not_hashed": [],
+   "pass": true
+  }
+ },
+ "not_rebuilt": [
+  "gate.R5y (hashes at the start and end of the step run)",
+  "gate.R3y.*.largest_rel_dev (my own value is reported, not compared)",
+  "gate.R0y.s5g list orders (checked as values: all 680, all 512, fan-out rules)",
+  "ngspice (version text)",
+  "start_jst",
+  "end_jst",
+  "experiment"
+ ],
+ "seconds": 501.1,
+ "pass": true
+}

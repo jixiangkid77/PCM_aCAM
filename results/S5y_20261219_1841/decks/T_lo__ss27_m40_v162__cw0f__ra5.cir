@@ -1,0 +1,17 @@
+* S5y read path, address bit 5, ideal source
+.include "../../../third_party/sky130_fd_pr_subset_hvt/hd_ss.lib.spice"
+.include "../../../third_party/sky130_fd_sc_hd_spice_s5y/sky130_fd_sc_hd__buf_1.spice"
+.include "../../../third_party/sky130_fd_sc_hd_spice_s5y/sky130_fd_sc_hd__mux4_1.spice"
+.temp -40
+vdd vdd 0 1.62
+vin a 0 pwl(0 0 1e-09 0 1.1e-09 1.62 2.1e-08 1.62 2.11e-08 0)
+xm0 0 0 vdd 0 0 a 0 0 vdd vdd m0 sky130_fd_sc_hd__mux4_1
+xm1 m0 0 0 0 0 0 0 0 vdd vdd m1 sky130_fd_sc_hd__mux4_1
+xload m1 0 0 vdd vdd nc_out sky130_fd_sc_hd__buf_1
+.tran 2e-12 4.1e-08
+.measure tran t_rise trig v(a) val=0.81 rise=1 targ v(m1) val=0.81 rise=1
+.measure tran t_fall trig v(a) val=0.81 fall=1 targ v(m1) val=0.81 fall=1
+.measure tran v_low find v(m1) at=5e-10
+.measure tran v_high find v(m1) at=2.06e-08
+.measure tran v_end find v(m1) at=4.06e-08
+.end

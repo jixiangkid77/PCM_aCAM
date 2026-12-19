@@ -136,3 +136,38 @@ Form `life`, largest worst latency ratio by pair type at 0 / 10 / 50 fF: dac_rem
 - The register that holds a remapped code per column, the control of the read sequence, the write of the table, and the energy of the reads.
 - Whether the reads of the next search can overlap the current search (a pipeline): the reads are added to the search time here.
 - One table per feature column needs no serial read, but then no array advantage is robust (S5h, S5t, S5x).
+
+## Record (after the freeze)
+
+### Run
+- Frozen at commit c674de8 (2026-12-19 18:40 JST), pushed before the run.
+- Run `results/S5y_20261219_1841` (18:41:28 to 18:49:45 JST), with the code and plan of the freeze (hashes in the result file). Gate pass.
+- The run reproduces the development run of 18:07 in every value of the result (`read`, `forms`) and of the gate.
+
+### Checks
+- **R0y**: both S5t runs are of their form, not smoke runs, and passed their gate; 680 multiplexers in the table of this step and in both netlists of the S5g run, 512 select pins on each of the two low address bits, fan-out rule none for `T_lo` and 4 for `T_hi` and `M0_hi`, S5g gate passed.
+- **R1y**: 144 of 144 transients ran with a full swing and a return to low; all 288 delays positive; in none of the six pairs of netlist and condition does the read time fall when the capacitance grows.
+- **R2y**: 3 files of the cell folder and 11 of the model folder have the hashes of their manifests; no file outside a manifest.
+- **R3y**: 171 (`each`) and 237 (`life`) cases, no record missing; largest relative deviation from the stored `delay.worst.t_search_s` 0.0; settling plus sensing equals the search time at every point of both records.
+- **R5y**: 61 input files, none changed.
+- **R4y** (`independent_check.json`): 21 011 values compared, none differs, with all 144 transients run anew (501 s). Its 288 delays are within 4.2e-7 relative of the result file (tolerance 1e-5) and its 18 read times within 3.9e-7; every case and summary value rebuilt from the read times of the result file agrees (largest deviation 0); its own checks hold (the table facts and the S5t runs of R0y, R1y, R2y, R3y with 2052 and 2844 record entries, 68 input hashes, among them the plan and the code of the freeze).
+
+### Result
+The tables under Known are the result, reproduced value for value. In words:
+1. **Read time.** The buffered netlist `T_hi` reads in 1.34 ns at tt 27 °C 1.80 V, 3.30 ns at ss -40 °C 1.62 V and 0.76 ns at ff 85 °C 1.98 V as a netlist alone, and in 4.41, 11.57 and 2.62 ns with 50 fF on every net of the path. `T_lo` with an ideal address source, a lower bound, reads in 0.99, 2.62 and 0.51 ns (2.10, 4.94 and 1.31 ns with 50 fF). Address bit 0, with 512 select pins, sets the read time in all 18 combinations.
+2. **Reads of one search** (`T_hi`, netlist alone): 5.4 ns for iris (4 features) to 86 ns for digits (64) at tt, 13 to 211 ns at ss. The search times of the chosen co-design cells at `dac_remap` are 0.42 to 4.9 µs over the six points.
+3. **Reads over the search time of the co-design cell** (form `each`, `T_hi`, the largest of the six points; median and largest over the cases): iris 0.9 % and 1.1 %, wine 3.3 % and 4.1 %, synthetic 5.5 % and 6.2 %, breast cancer 8.2 % and 9.4 %, digits 17.5 % and 20.0 %. With 50 fF per net: iris 3.0 % and 3.8 %, wine 10.8 % and 13.3 %, synthetic 17.9 % and 20.5 %, breast cancer 26.8 % and 30.7 %, digits 57.3 % and 65.5 %. With `T_lo` the smallest shares are 0.2 % (iris) to 3.4 % (digits) as a netlist alone.
+4. **Latency ratio M/U with the reads, form `each`**: all 171 cases stay at or below 1 at every capacitance and for every periphery choice. The largest worst ratio is 0.940, 0.941 and 0.942 at 0, 10 and 50 fF, against 0.940 without reads. Pairs at the same node pay the same reads, so their ratio moves toward 1 and cannot cross it (dac_remap>dac_remap: 0.930 without reads, 0.933 to 0.939 with them at 0 to 50 fF). The 10 supply>dac_remap pairs stay at 0.552 or below.
+5. **Form `life`**: 16 of the 711 combinations of case and capacitance have a worst ratio above 1 (2, 3 and 11 at 0, 10 and 50 fF; the largest 1.076, 1.140 and 1.408). All are supply>dac_remap pairs, and the worst combination is the table `T_hi` for the co-design cell against a map folded into the DAC for the baseline. The best combination of every case stays below 1 (largest 0.967), and with the netlist `M0_hi` for the map of the baseline every case stays at or below 0.976.
+
+### What this step does not show
+- The read time of a placed and routed table. The wire capacitance is a parameter (0, 10, 50 fF per net), and `T_lo` has an ideal address source.
+- The register for the remapped codes, the control of the read sequence, the write of the table, and the energy of the reads.
+- A pipeline in which the reads of the next search overlap the current search; the reads are added to the search time here.
+- The reads change no selection: the cells are those of S5p, chosen without the reads in the delay comparison.
+
+### Use
+- The shared table, on which the robust array decisions of S5h, S5l, S5t and S5x rest, has a latency cost of one read per feature and search. It has to be stated with any array-level claim: below 5 % of the search time for iris and wine, 4 to 9 % for synthetic and breast cancer, and 14 to 20 % for digits as a netlist alone (`T_hi`), and up to two thirds of the search time for digits at 50 fF per net.
+- In form `each`, the form of the condition the results use, the delay comparison of the chosen pairs keeps its direction with the reads at every capacitance and periphery choice.
+- In form `life` it is conditional for supply>dac_remap pairs: it holds if the baseline's fixed map is counted as the netlist `M0_hi`, and it can turn over if that map is folded into the DAC at no delay.
+- No label of an earlier step changes.

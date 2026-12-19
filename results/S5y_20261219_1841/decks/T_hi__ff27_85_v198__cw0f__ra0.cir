@@ -1,0 +1,36 @@
+* S5y read path, address bit 0, buffered
+.include "../../../third_party/sky130_fd_pr_subset_hvt/hd_ff.lib.spice"
+.include "../../../third_party/sky130_fd_sc_hd_spice_s5y/sky130_fd_sc_hd__buf_1.spice"
+.include "../../../third_party/sky130_fd_sc_hd_spice_s5y/sky130_fd_sc_hd__mux4_1.spice"
+.temp 85
+vdd vdd 0 1.98
+vin a 0 pwl(0 0 1e-09 0 1.1e-09 1.98 2.1e-08 1.98 2.11e-08 0)
+xd0_0 a 0 0 vdd vdd nc_b0_0 sky130_fd_sc_hd__buf_1
+xb0 a 0 0 vdd vdd n1 sky130_fd_sc_hd__buf_1
+xd1_0 n1 0 0 vdd vdd nc_b1_0 sky130_fd_sc_hd__buf_1
+xd1_1 n1 0 0 vdd vdd nc_b1_1 sky130_fd_sc_hd__buf_1
+xd1_2 n1 0 0 vdd vdd nc_b1_2 sky130_fd_sc_hd__buf_1
+xb1 n1 0 0 vdd vdd n2 sky130_fd_sc_hd__buf_1
+xd2_0 n2 0 0 vdd vdd nc_b2_0 sky130_fd_sc_hd__buf_1
+xd2_1 n2 0 0 vdd vdd nc_b2_1 sky130_fd_sc_hd__buf_1
+xd2_2 n2 0 0 vdd vdd nc_b2_2 sky130_fd_sc_hd__buf_1
+xb2 n2 0 0 vdd vdd n3 sky130_fd_sc_hd__buf_1
+xd3_0 n3 0 0 vdd vdd nc_b3_0 sky130_fd_sc_hd__buf_1
+xd3_1 n3 0 0 vdd vdd nc_b3_1 sky130_fd_sc_hd__buf_1
+xd3_2 n3 0 0 vdd vdd nc_b3_2 sky130_fd_sc_hd__buf_1
+xb3 n3 0 0 vdd vdd n4 sky130_fd_sc_hd__buf_1
+xs0 0 0 0 0 n4 0 0 0 vdd vdd nc_s0 sky130_fd_sc_hd__mux4_1
+xs1 0 0 0 0 n4 0 0 0 vdd vdd nc_s1 sky130_fd_sc_hd__mux4_1
+xs2 0 0 0 0 n4 0 0 0 vdd vdd nc_s2 sky130_fd_sc_hd__mux4_1
+xm0 0 vdd 0 0 n4 0 0 0 vdd vdd m0 sky130_fd_sc_hd__mux4_1
+xm1 m0 0 0 0 0 0 0 0 vdd vdd m1 sky130_fd_sc_hd__mux4_1
+xm2 m1 0 0 0 0 0 0 0 vdd vdd m2 sky130_fd_sc_hd__mux4_1
+xm3 m2 0 0 0 0 0 0 0 vdd vdd m3 sky130_fd_sc_hd__mux4_1
+xload m3 0 0 vdd vdd nc_out sky130_fd_sc_hd__buf_1
+.tran 2e-12 4.1e-08
+.measure tran t_rise trig v(a) val=0.99 rise=1 targ v(m3) val=0.99 rise=1
+.measure tran t_fall trig v(a) val=0.99 fall=1 targ v(m3) val=0.99 fall=1
+.measure tran v_low find v(m3) at=5e-10
+.measure tran v_high find v(m3) at=2.06e-08
+.measure tran v_end find v(m3) at=4.06e-08
+.end
