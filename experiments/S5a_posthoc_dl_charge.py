@@ -1,4 +1,5 @@
-"""S5a post hoc: data-line charge of the co-design cell against its baseline, for the 19 S5a pairs and the final pairs.
+"""S5a post hoc: data-line charge of the co-design cell against its baseline, for the 19 S5a pairs, the pairs of the
+chosen slots and the 52 final pairs.
 
 I read only stored records; nothing is simulated. For every cell, condition and drift end, the post-layout runs stored
 the charge the data-line driver delivers in each input step of its settling transients (`dl_charge_c`, positive while
@@ -6,8 +7,11 @@ the line rises). Per cell and condition I take the largest charge over the steps
 record of the cell (reruns with another stop time differ by less than 0.1 %), and per pair and condition the ratio M/U
 of these largest charges.
 - The 19 pairs of results/S5a_20261209_0021 (pairs.json).
-- The final pairs: the distinct (U, M) pairs of the chosen slots of results/S5p_each_20261216_1142
+- The pairs of the chosen slots: the distinct (U, M) pairs of the chosen slots of results/S5p_each_20261216_1142
   (decision_s5p.json, form `each`), with the records of S5a and of the S5a-format runs of S5e, S5f, S5i, S5n and S5p.
+- The 52 final pairs of the same run (decision_s5p.json, part_b), one per group and scenario as chosen there; I count
+  them as they occur and as distinct (U, M) pairs, and a pair as above (below) 1 when its ratio is above (below) 1 at
+  every corner.
 
     python experiments/S5a_posthoc_dl_charge.py
 
@@ -65,22 +69,43 @@ def compare(pairs, q) -> dict:
             "largest_ratio_per_pair": dict(sorted(per_pair.items()))}
 
 
+def final_52(pairs, q) -> dict:
+    """The final pairs as chosen per group: ratio M/U per corner, counted over the pairs as they occur."""
+    rows, distinct = [], {}
+    for p in pairs:
+        r = {c: q[(norm(p["M"]), c)] / q[(norm(p["U"]), c)] for c in CONDS}
+        rows.append({"scenario": p["scenario"], "group": p["group"], "U": p["U"], "M": p["M"], "ratio_M_over_U": r})
+        distinct[(norm(p["U"]), norm(p["M"]))] = r
+    rat = [v for r in distinct.values() for v in r.values()]
+    return {"pairs": len(rows), "distinct_pairs": len(distinct),
+            "distinct_above_1": sum(max(r.values()) > 1.0 for r in distinct.values()),
+            "pairs_above_1_every_corner": sum(min(r["ratio_M_over_U"].values()) > 1.0 for r in rows),
+            "pairs_below_1_every_corner": sum(max(r["ratio_M_over_U"].values()) < 1.0 for r in rows),
+            "ratio_min": min(rat), "ratio_max": max(rat), "rows": rows}
+
+
 def main() -> int:
     s5a_pairs = [(p["pair"], p["U"], p["M"]) for p in json.loads((S5A / "pairs.json").read_text())]
     a = compare(s5a_pairs, largest_charges([S5A / "results.jsonl"]))
     dec = json.loads((S5P / "decision_s5p.json").read_text())
     assert dec["slots"]["form"] == "each"
     final = sorted({(r["U"], r["M"]) for r in dec["slots"]["rows"] if r["status"] == "chosen"})
-    f = compare([(f"f{i:02d}", u, m) for i, (u, m) in enumerate(final)], largest_charges(RECORDS))
+    q = largest_charges(RECORDS)
+    f = compare([(f"f{i:02d}", u, m) for i, (u, m) in enumerate(final)], q)
+    b = final_52(dec["part_b"]["s5p"]["pairs"], q)
     out = {"s5a_pairs": dict(a, run=str(S5A.relative_to(ROOT))),
-           "final_pairs": dict(f, run=str(S5P.relative_to(ROOT)), records=[str(x.relative_to(ROOT)) for x in RECORDS])}
+           "chosen_slot_pairs": dict(f, run=str(S5P.relative_to(ROOT)), records=[str(x.relative_to(ROOT)) for x in RECORDS]),
+           "final_pairs": dict(b, run=str(S5P.relative_to(ROOT)), records=[str(x.relative_to(ROOT)) for x in RECORDS])}
     stamp = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y%m%d_%H%M")
     od = RES / f"S5a_posthoc_dl_charge_{stamp}"
     od.mkdir(parents=True, exist_ok=False)
     (od / "dl_charge.json").write_text(json.dumps(out, indent=1) + "\n")
-    for name, x in (("S5a pairs", a), ("final pairs", f)):
+    for name, x in (("S5a pairs", a), ("chosen-slot pairs", f)):
         print(name, x["pairs"], "ratio", round(x["ratio_min"], 3), round(x["ratio_median"], 3), round(x["ratio_max"], 3),
               "pairs above 1:", x["pairs_with_ratio_above_1"])
+    print("final pairs", b["pairs"], "distinct", b["distinct_pairs"], "distinct above 1:", b["distinct_above_1"],
+          "above 1 at every corner:", b["pairs_above_1_every_corner"], "below 1 at every corner:",
+          b["pairs_below_1_every_corner"], "ratio", round(b["ratio_min"], 3), round(b["ratio_max"], 3))
     print("wrote", od.relative_to(ROOT))
     return 0
 
