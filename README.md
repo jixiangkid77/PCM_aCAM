@@ -7,20 +7,30 @@ An aCAM evaluates a decision tree by storing each split threshold as a conductan
 ## Layout
 
 ```
-src/pcm_acam/   simulation library
-experiments/    frozen plans (E*_config.json), run, analysis and figure scripts,
-                independent checks (E*_independent/, E0_*_independent_recompute.py)
-results/        one folder per run, never overwritten
-logs/           console logs of the main runs and of two independent-check reruns;
-                freeze records (SHA-256) of E2-E6
-figures/        figures of each step (PDF and PNG), made by experiments/*_figures.py
-third_party/    sky130 device-model subsets for ngspice, layout views (LEF) and two
-                transistor netlists of sky130 standard cells, the layout view of a
-                published sky130 8-bit resistor DAC and the sky130A technology file
-                of magic (see THIRD_PARTY_NOTICES.md)
+experiments/<stage>/<step>/   frozen plan, protocol, run, analysis and figure scripts of a step and its
+                              independent check
+results/<stage>/<step>/       one folder per run, never overwritten
+logs/<stage>/<step>/          console logs of the main runs (E0.1-S4l) and of two independent-check reruns;
+                              freeze records (SHA-256) of E2-E6
+figures/<stage>/<step>/       figures of the step (PDF and PNG), made by its *_figures.py
+src/pcm_acam/                 simulation library
+third_party/                  sky130 device-model subsets for ngspice, layout views (LEF) and two
+                              transistor netlists of sky130 standard cells, the layout view of a
+                              published sky130 8-bit resistor DAC and the sky130A technology file
+                              of magic (see THIRD_PARTY_NOTICES.md)
+make_workspace.py             builds workspace/, the folder in which the scripts run
 ```
 
-The scripts find the library, the model files and earlier runs through paths relative to the repository root, so the folders must stay together. Run every command from the repository root.
+The index of each stage lists its steps with the question, the code, the results and the run of record:
+
+| stage | steps | content |
+|---|---|---|
+| [1_mechanism](experiments/1_mechanism/) | E0.1-E6 | Mechanism, first-order laws and the published cell. Which mismatch each compensation node re-exposes, the laws that predict it, and what it costs a forest. |
+| [2_codesign](experiments/2_codesign/) | P0-P0d, S1, S4-S4p | Co-design at one temperature. The laws as the cost model of a cell-level co-design, against uniformly upsized baselines, signed off over process, voltage and temperature with programming and read at the same point. |
+| [3_temperature_and_layout](experiments/3_temperature_and_layout/) | S4q-S4x | Across temperatures and over the drift range; layouts. Programming and read at different temperatures, the whole drift range, the spread of the PCM activation energy, and the cell layouts. |
+| [4_post_layout](experiments/4_post_layout/) | S5a-S5y | After layout: final cells, accuracy and array. Extracted cells, the final selections with delay, energy, leakage and compensation error in the rule, their forest accuracy, and the array around them. |
+
+**Paths.** The scripts, plans, protocols and records name every file without the two grouping folders, for example `results/S5r_20261217_0952` for `results/4_post_layout/S5r_row_leakage/S5r_20261217_0952`, and so does the rest of this README. The records hold the SHA-256 of these files, so the files are kept as they ran. `python make_workspace.py` links them all under the shorter paths into `workspace/` (no second copy on the disk where the file system has hard links); run every command in that folder.
 
 | module (`src/pcm_acam/`) | content |
 |---|---|
@@ -160,6 +170,8 @@ Python with numpy, scipy, scikit-learn and matplotlib (`requirements.txt`). The 
 
 ```
 pip install -r requirements.txt
+python make_workspace.py
+cd workspace
 
 python experiments/E0_1_acam_magnitude.py                    # about 5 min
 python experiments/E0_1_independent_recompute.py
@@ -221,7 +233,7 @@ python experiments/E3c_figures.py results/E3c_20261014_1549
 python experiments/E4_figures.py results/E4_20261017_0618
 ```
 
-The model subsets in `third_party/` can be rebuilt from the SkyWater repository (only `LICENSE`, `models/parameters/lod.spice` and `cells/{nfet_01v8,nfet_01v8_lvt,pfet_01v8}/` are read); from the repository root, with `src/` on the Python path (on Windows, set `PYTHONPATH` to `src` instead of the prefix):
+The model subsets in `third_party/` can be rebuilt from the SkyWater repository (only `LICENSE`, `models/parameters/lod.spice` and `cells/{nfet_01v8,nfet_01v8_lvt,pfet_01v8}/` are read); from the workspace folder, with `src/` on the Python path (on Windows, set `PYTHONPATH` to `src` instead of the prefix):
 
 ```
 git clone https://github.com/google/skywater-pdk-libs-sky130_fd_pr ../skywater-pdk-libs-sky130_fd_pr
@@ -414,7 +426,7 @@ python3 -c "import gzip, shutil; shutil.copyfileobj(gzip.open('results/S5u_each_
 python3 -c "import gzip, shutil; shutil.copyfileobj(gzip.open('results/S5u_each_20261218_1225_smoke/sel_smoke/edl.json.gz'), open('results/S5u_each_20261218_1225_smoke/sel_smoke/edl.json', 'wb'))"
 ```
 
-The 138 read-point instruments of S5r (1.6 GB; `results/S5r_pools_20261217/instruments` and `results/S5r_20261217_0952/instruments`) are not in the repository history. They are attached to the release `s5r-instruments` (https://github.com/jixiangkid77/PCM_aCAM/releases/tag/s5r-instruments) as six archives; unpacked at the repository root, the archives restore the two folders. `decide` and the independent check of S5r read the instruments, and the job records name each file with its hash; the release text gives the SHA-256 of each archive.
+The 138 read-point instruments of S5r (1.6 GB; `results/S5r_pools_20261217/instruments` and `results/S5r_20261217_0952/instruments`) are not in the repository history. They are attached to the release `s5r-instruments` (https://github.com/jixiangkid77/PCM_aCAM/releases/tag/s5r-instruments) as six archives; unpacked in the workspace folder, the archives restore the two folders. `decide` and the independent check of S5r read the instruments, and the job records name each file with its hash; the release text gives the SHA-256 of each archive.
 
 `S4s_posthoc_checks.py` and `S4s_posthoc_pins_cuts.py` read only the `cells/` folder of a run and write `posthoc_checks/` or `posthoc_pins_cuts/` into it; they stop if that folder exists, hence the copies. S4s runs on Linux (magic and netgen).
 

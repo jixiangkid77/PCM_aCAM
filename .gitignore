@@ -9,8 +9,11 @@ __pycache__/
 *.docx
 *.zip
 
+# The folder in which the scripts run (make_workspace.py)
+/workspace/
+
 # Scratch folders of the independent checks (netlists, logs and raw files of single solver jobs)
-logs/*_independent_work/
+logs/**/*_independent_work/
 
 # ngspice binary output (rebuilt by the scripts; parsed values are stored in CSV and JSON files)
 *.raw
@@ -23,6 +26,6 @@ Thumbs.db
 desktop.ini
 
 # Stored compressed as edl.json.gz (above the file-size limit of the repository host); the README gives the command that restores it
-results/S5n_20261213_1926/sel/edl.json
-results/S5u_each_*/sel/edl.json
-results/S5u_each_*/sel_smoke/edl.json
+results/**/S5n_20261213_1926/sel/edl.json
+results/**/S5u_each_*/sel/edl.json
+results/**/S5u_each_*/sel_smoke/edl.json
