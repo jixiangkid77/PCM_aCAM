@@ -1,0 +1,487 @@
+{
+ "check": "R4b",
+ "pass": true,
+ "complete": true,
+ "run": "S6b_20261224_0202_smoke",
+ "smoke": true,
+ "values_compared": 2011,
+ "values_differ": 0,
+ "parts": {
+  "plan": {
+   "compared": 502,
+   "differ": 0,
+   "first_mismatches": [],
+   "largest_deviation": {
+    "guard of the sign-off row": {
+     "deviation": 0.0,
+     "where": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487 ff27_v162>ff85_v162",
+     "tolerance": 0.0,
+     "kind": "absolute"
+    },
+    "drift factor of one year in the sign-off row": {
+     "deviation": 0.0,
+     "where": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487 ff27_v162>ff85_v162",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "budget over the limit of the sign-off row": {
+     "deviation": 2.220446049250313e-16,
+     "where": "M|dac_remap|0.3|2|INV_Sn2|0.84|2 sf27_v198>sf85_v198",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "length of a device (um)": {
+     "deviation": 0.0,
+     "where": "M|dac_remap|0.3|8|INV_Sn2|0.84|2 div_x",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "total width of the extracted device (um)": {
+     "deviation": 0.0,
+     "where": "g000 div_x",
+     "tolerance": 0.0015,
+     "kind": "absolute"
+    },
+    "length of the extracted device (um)": {
+     "deviation": 0.0,
+     "where": "g000 div_x",
+     "tolerance": 0.0015,
+     "kind": "absolute"
+    },
+    "divisor of the draw, sqrt(fingers)": {
+     "deviation": 3.0950797480500114e-12,
+     "where": "g000 inv_n vth0",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "L": {
+     "deviation": 0.0,
+     "where": "case g000_ff27_v162_ffm40_v162 / L",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "a": {
+     "deviation": 0.0,
+     "where": "case g000_ff27_v162_ffm40_v162 / a",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "budget_pool_over_L": {
+     "deviation": 0.0,
+     "where": "case g000_ff27_v162_ffm40_v162 / budget_pool_over_L",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_DL": {
+     "deviation": 0.0,
+     "where": "case g000_ff27_v162_ffm40_v162 / e_DL",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_SL": {
+     "deviation": 0.0,
+     "where": "case g000_ff27_v162_ffm40_v162 / e_SL",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_model": {
+     "deviation": 0.0,
+     "where": "case g000_ff27_v162_ffm40_v162 / e_model",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_rep": {
+     "deviation": 0.0,
+     "where": "case g000_ff27_v162_ffm40_v162 / e_rep",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "guard": {
+     "deviation": 0.0,
+     "where": "case g000_ff27_v162_ffm40_v162 / guard",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "read": {
+     "deviation": 0.0,
+     "where": "case g000_ff27_v162_ffm40_v162 / read [0]",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "L6T": {
+     "deviation": 0.0,
+     "where": "case g000_ff27_v162_ffm40_v162 / stored_enc / L6T",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "UINV": {
+     "deviation": 0.0,
+     "where": "case g000_ff27_v162_ffm40_v162 / stored_enc / UINV",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    }
+   }
+  },
+  "case files": {
+   "compared": 46,
+   "differ": 0,
+   "first_mismatches": [],
+   "largest_deviation": {
+    "L": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162 / case / L",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "a": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162 / case / a",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "budget_pool_over_L": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162 / case / budget_pool_over_L",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_DL": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162 / case / e_DL",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_SL": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162 / case / e_SL",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_model": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162 / case / e_model",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_rep": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162 / case / e_rep",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "guard": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162 / case / guard",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "read": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162 / case / read [0]",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "L6T": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162 / case / stored_enc / L6T",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "UINV": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162 / case / stored_enc / UINV",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    }
+   }
+  },
+  "pools": {
+   "compared": 522,
+   "differ": 0,
+   "first_mismatches": [],
+   "largest_deviation": {
+    "g_max of the pool evaluation (uS)": {
+     "deviation": 0.0,
+     "where": "g000_ff27_v162_ffm40_v162",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "error on all instances of the pools (LSB)": {
+     "deviation": 4.163336342344337e-16,
+     "where": "g001_sf27_v198_sfm40_v198 up",
+     "tolerance": 1e-06,
+     "kind": "absolute"
+    },
+    "sign-off error against ours (LSB)": {
+     "deviation": 4.163336342344337e-16,
+     "where": "g001_sf27_v198_sfm40_v198 up",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "error of an instance in the pools (LSB)": {
+     "deviation": 4.107825191113079e-15,
+     "where": "g000_ff27_v162_ffm40_v162 lo instance 3 level 11",
+     "tolerance": 1e-06,
+     "kind": "absolute"
+    }
+   }
+  },
+  "decision": {
+   "compared": 725,
+   "differ": 0,
+   "first_mismatches": [],
+   "largest_deviation": {
+    "switching_v": {
+     "deviation": 0.0,
+     "where": "gate / R1b / rows / g000_ff27_v162_ffm40_v162 / switching_v",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "max_dev_lsb": {
+     "deviation": 0.0,
+     "where": "gate / R3b / rows / g000_ff27_v162_ffm40_v162 / max_dev_lsb",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "L": {
+     "deviation": 0.0,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / L",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "correlation": {
+     "deviation": 2.220446049250313e-16,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / branches / up / correlation",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "difference_largest_lsb": {
+     "deviation": 0.0,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / branches / lo / difference_largest_lsb",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "difference_mean_lsb": {
+     "deviation": 0.0,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / branches / lo / difference_mean_lsb",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "difference_rms_lsb": {
+     "deviation": 0.0,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / branches / lo / difference_rms_lsb",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_extracted_lsb": {
+     "deviation": 1.3877787807814457e-17,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / branches / up / e_extracted_lsb",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_pool_2000_lsb": {
+     "deviation": 0.0,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / branches / lo / e_pool_2000_lsb",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_pool_same_instances_lsb": {
+     "deviation": 0.0,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / branches / lo / e_pool_same_instances_lsb",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "ratio": {
+     "deviation": 1.1102230246251565e-16,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / branches / up / ratio",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "budget_extracted_over_L": {
+     "deviation": 1.1102230246251565e-16,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / budget_extracted_over_L",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "budget_pool_over_L": {
+     "deviation": 0.0,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / budget_pool_over_L",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_model_lsb": {
+     "deviation": 0.0,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / e_model_lsb",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "e_pool_lsb": {
+     "deviation": 0.0,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / e_pool_lsb",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "guard": {
+     "deviation": 0.0,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / guard",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "read": {
+     "deviation": 0.0,
+     "where": "cases / g000_ff27_v162_ffm40_v162 / read [0]",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "max": {
+     "deviation": 1.1102230246251565e-16,
+     "where": "summary / ratio / max",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "median": {
+     "deviation": 1.1102230246251565e-16,
+     "where": "summary / ratio / median",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    },
+    "min": {
+     "deviation": 1.1102230246251565e-16,
+     "where": "summary / budget_extracted_over_L / min",
+     "tolerance": 1e-09,
+     "kind": "absolute"
+    }
+   }
+  },
+  "simulation": {
+   "compared": 216,
+   "differ": 0,
+   "first_mismatches": [],
+   "largest_deviation": {
+    "switching point (V)": {
+     "deviation": 8.396143937883238e-07,
+     "where": "g000_ff27_v162_ffm40_v162 ffm40_v162 instance 2 vsw_lo",
+     "tolerance": 0.0002,
+     "kind": "absolute"
+    },
+    "characterization of the nominal cell (V)": {
+     "deviation": 7.36716311733332e-07,
+     "where": "g001_sf27_v198_sfm40_v198 sfm40_v198 vsw_up",
+     "tolerance": 0.0002,
+     "kind": "absolute"
+    },
+    "PCM amplitude (relative)": {
+     "deviation": 3.634670277243194e-06,
+     "where": "g001_sf27_v198_sfm40_v198 lo instance 4 level 7",
+     "tolerance": 0.001,
+     "kind": "relative"
+    },
+    "bound error at the read (LSB)": {
+     "deviation": 8.003043485005357e-05,
+     "where": "g001_sf27_v198_sfm40_v198 lo instance 2 level 14",
+     "tolerance": 0.002,
+     "kind": "absolute"
+    },
+    "nominal bound at P without drift (LSB)": {
+     "deviation": 8.249617959477096e-06,
+     "where": "g000_ff27_v162_ffm40_v162 lo level 7",
+     "tolerance": 0.002,
+     "kind": "absolute"
+    }
+   }
+  }
+ },
+ "simulated": [
+  {
+   "case": "g000_ff27_v162_ffm40_v162",
+   "instances": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "levels": [
+    0,
+    7,
+    14
+   ],
+   "bounds": 24,
+   "largest_deviation_lsb": 4.9852937052730084e-05
+  },
+  {
+   "case": "g001_sf27_v198_sfm40_v198",
+   "instances": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "levels": [
+    0,
+    7,
+    14
+   ],
+   "bounds": 24,
+   "largest_deviation_lsb": 8.003043485005357e-05
+  }
+ ],
+ "readings_that_hold": {
+  "width of a device (um)": [
+   "design",
+   "drawn"
+  ],
+  "nominal_at_p_lsb": [
+   "levels 0 to 15",
+   "encoded levels"
+  ],
+  "found_share": [
+   "encoded levels, instances 1 to n",
+   "encoded levels, nominal instance included",
+   "levels 0 to 15, instances 1 to n",
+   "levels 0 to 15, nominal instance included"
+  ],
+  "number of clipped instance-levels": [
+   "encoded levels",
+   "levels 0 to 15"
+  ]
+ },
+ "intervals": {
+  "best_tried": {
+   "convention": "[seed, crc32(name)], multinomial",
+   "cases_reproduced": 2,
+   "cases": 2
+  },
+  "convention": null
+ },
+ "tolerances": {
+  "value": 1e-09,
+  "bound_lsb": 0.002,
+  "amplitude_rel": 0.001,
+  "switching_v": 0.0002,
+  "pool_lsb": 1e-06,
+  "size_um": 0.0015
+ },
+ "notes": [
+  "the smoke leaves out 1 case(s) of its cells: M|dac_remap|0.3|8|INV_Sn2|0.84|2 ff85_v198>ffm40_v198",
+  "intervals: with 4 instances many seeds give the same ends, so the use of the seed cannot be told; the intervals are tested by rank and against the values that a resample can take",
+  "smoke run: its labels are not read, so `labels` is expected to be empty also with a passed gate",
+  "entries of decision.json outside the five sections, not compared: end_jst"
+ ],
+ "settings": {
+  "seed": [
+   20261224,
+   4,
+   2
+  ],
+  "levels": [
+   0,
+   7,
+   14
+  ],
+  "instances_per_case": 3,
+  "resamples_of_the_rank_test": 20000,
+  "rank_sigma": 5.0
+ },
+ "script_sha256": "3bcecb5672de033d99d2fa06576a05afb813f3ed7685c927c0b8b370c2e004b7",
+ "seconds": 20.2
+}

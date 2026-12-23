@@ -1,0 +1,913 @@
+{
+ "check": "R3s",
+ "experiment": "S6a",
+ "run": "S6a_20261224_0128_smoke",
+ "smoke": true,
+ "date_jst": "2026-12-24T02:02:24+09:00",
+ "pass": true,
+ "complete": true,
+ "values_compared": 25536,
+ "values_that_differ": 0,
+ "parts": {
+  "plan": {
+   "pass": true,
+   "values_compared": 1572,
+   "values_that_differ": 0,
+   "quantities": {
+    "config_used.json = experiments/S6a_config.json (labels and flags)": {
+     "compared": 36,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "config_used.json = experiments/S6a_config.json": {
+     "compared": 49,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "constants of the protocol against the plan (labels and flags)": {
+     "compared": 24,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "constants of the protocol against the plan": {
+     "compared": 32,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "S5p run": {
+     "compared": 2,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "S5p slots of the last round": {
+     "compared": 156,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "S5p chosen slot of every pair": {
+     "compared": 104,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "S5p area ratio of every pair": {
+     "compared": 52,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "S5p layout areas of the slots and of the layout records": {
+     "compared": 37,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "units of the S5r plan": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "totals of the S5p records = protocol": {
+     "compared": 4,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs of S5p = pairs of the S5r run": {
+     "compared": 313,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs of plan.json": {
+     "compared": 7,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs of plan.json (labels and flags)": {
+     "compared": 18,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "jobs of plan.json": {
+     "compared": 410,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "jobs of plan.json (labels and flags)": {
+     "compared": 312,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "totals of plan.json": {
+     "compared": 4,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "totals of run_info_init.json": {
+     "compared": 4,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "run_info_init.json": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check jobs of plan.json": {
+     "compared": 4,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "not imported": {
+     "compared": 2,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "inputs": {
+   "pass": true,
+   "values_compared": 133,
+   "values_that_differ": 0,
+   "quantities": {
+    "input files named in plan.json": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "input files: SHA-256 now = at init": {
+     "compared": 4,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "code and configuration files: SHA-256 now = at init": {
+     "compared": 21,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pools and instruments: file = that of S5r": {
+     "compared": 26,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pools and instruments: hash = that of S5r": {
+     "compared": 39,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pools and instruments: SHA-256 of the file": {
+     "compared": 39,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "R0s of plan.json (labels and flags)": {
+     "compared": 3,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "job_files": {
+   "pass": true,
+   "values_compared": 4069,
+   "values_that_differ": 0,
+   "quantities": {
+    "job files of the run folder": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "fields of the job file = plan": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "arms of the job file": {
+     "compared": 36,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "shape of the stored counts": {
+     "compared": 12,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "relations between the stored counts": {
+     "compared": 612,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "rows of one segment = undivided row": {
+     "compared": 2880,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "scaled thresholds of rows of one segment = S5r": {
+     "compared": 384,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "counts_from_pools": {
+   "pass": true,
+   "values_compared": 11664,
+   "values_that_differ": 0,
+   "quantities": {
+    "at most one lower and one upper bound per row and feature": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "n_test": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "c_ref": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct is": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed is": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct row": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed row": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed row": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct row_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed row_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed row_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct m16": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed m16": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed m16": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct m16_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed m16_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed m16_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct m8": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed m8": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed m8": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct m8_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed m8_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed m8_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct m4": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed m4": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed m4": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct m4_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed m4_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed m4_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct m8i": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed m8i": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed m8i": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct m8i_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed m8i_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed m8i_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct m8_lo": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed m8_lo": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed m8_lo": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct m8_hi": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed m8_hi": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed m8_hi": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "statistics": {
+   "pass": true,
+   "values_compared": 4394,
+   "values_that_differ": 0,
+   "quantities": {
+    "read": {
+     "compared": 540,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "amplifiers_per_row": {
+     "compared": 15,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "amplifier_area_um2": {
+     "compared": 12,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs_at_most_r_max": {
+     "compared": 15,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "cells (labels and flags)": {
+     "compared": 584,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "cells": {
+     "compared": 2040,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "labels_if_gate_passed (labels and flags)": {
+     "compared": 7,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "labels_if_gate_passed": {
+     "compared": 4,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs": {
+     "compared": 773,
+     "differ": 0,
+     "largest_deviation": 2.220446049250313e-16
+    },
+    "pairs (labels and flags)": {
+     "compared": 404,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "R1s": {
+   "pass": true,
+   "values_compared": 2928,
+   "values_that_differ": 0,
+   "quantities": {
+    "correct is = S5r is": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed is = S5r is": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct row = S5r xt": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed row = S5r xt": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct row_nu = S5r xt_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed row_nu = S5r xt_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed row = S5r removed": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "removed row_nu = S5r removed_nu": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "r1s record of the job file": {
+     "compared": 24,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "r1s record of the job file (labels and flags)": {
+     "compared": 24,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched = S5r": {
+     "compared": 288,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "n_test = S5r": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "c_ref = S5r": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "R2s": {
+   "pass": true,
+   "values_compared": 0,
+   "values_that_differ": 0,
+   "quantities": {},
+   "note": "not read on a smoke run: its units are a part of those of S5r"
+  },
+  "R4s": {
+   "pass": true,
+   "values_compared": 743,
+   "values_that_differ": 0,
+   "quantities": {
+    "row files of the run folder": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "fields of the row file": {
+     "compared": 2,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check cases: allowed by the plan": {
+     "compared": 56,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check cases: predictions (relative)": {
+     "compared": 112,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check cases: side of the threshold": {
+     "compared": 112,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check cases: crossing within the simulated time": {
+     "compared": 56,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check cases: simulated time": {
+     "compared": 56,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check cases from the pools: row matches": {
+     "compared": 56,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check cases from the pools: full segment": {
+     "compared": 56,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check cases from the pools: sums (relative)": {
+     "compared": 112,
+     "differ": 0,
+     "largest_deviation": 5.830476163484915e-08
+    },
+    "row-check cases from the pools: threshold": {
+     "compared": 56,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check cases from the pools: bounds of the segment": {
+     "compared": 56,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check references": {
+     "compared": 4,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row-check cases: number per size, unit and point": {
+     "compared": 8,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "gate": {
+   "pass": true,
+   "values_compared": 33,
+   "values_that_differ": 0,
+   "quantities": {
+    "gate (labels and flags)": {
+     "compared": 12,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "gate": {
+     "compared": 20,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "sections of decision.json": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  }
+ },
+ "first_differences": [],
+ "recomputed_from_pools": {
+  "jobs": 12,
+  "jobs_of_the_run": 12,
+  "seed": 20261224,
+  "sample": [
+   {
+    "job": "ff27_85_v198__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   },
+   {
+    "job": "tt27__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   },
+   {
+    "job": "tt27__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   },
+   {
+    "job": "tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   },
+   {
+    "job": "tt27__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+    "units": [
+     "iris|0|0",
+     "iris|0|1",
+     "iris|1|0",
+     "iris|1|1",
+     "wine|0|0",
+     "wine|0|1",
+     "wine|1|0",
+     "wine|1|1",
+     "breast_cancer|0|0",
+     "breast_cancer|0|1",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1"
+    ]
+   }
+  ]
+ },
+ "labels_recomputed": {
+  "Q1s|m16|C|0.3": "PAIRS_FAIL_1",
+  "Q1s|m16|C|0.2": "PAIRS_FAIL_1",
+  "Q1s|m8|C|0.3": "PAIRS_FAIL_1",
+  "Q1s|m8|C|0.2": "PAIRS_FAIL_1",
+  "Q1s|m4|C|0.3": "PAIRS_FAIL_1",
+  "Q1s|m4|C|0.2": "PAIRS_FAIL_1",
+  "Q1s|largest_segment_without_a_failing_pair": "NONE",
+  "Q2s|cells_above_1pp": {
+   "row": 2,
+   "m16": 2,
+   "m8": 2,
+   "m4": 2
+  }
+ },
+ "nearest_interval_end_to_a_limit": {
+  "-0.5 pp": 0.012670565302144221,
+  "0.25 pp": 0.00308641975308635,
+  "0.5 pp": 0.003573749187784192,
+  "1 pp": 0.0006497725795970855
+ },
+ "tolerances": {
+  "counts_labels_flags": "exact",
+  "means_intervals_ratios_areas": 1e-09,
+  "segment_sums_relative": 1e-06,
+  "predicted_times_relative": 1e-12
+ },
+ "notes": [
+  "Matched row: the row matches under ideal sensing (no bound violated). Removed pairs of an arm: matched (sample, row) pairs that at least one segment reads as a mismatch. A digital bound (level 15 of W14) and an unconstrained bound weigh w0.",
+  "Reading nu: S_g is the sum of the weights of the analog lower bounds of the segment plus w0 for every other pull-down of the segment.",
+  "Intervals: 'different' if the interval lies strictly outside the margin, 'equal' if inside with the ends included; 'above' if the lower end is strictly above the limit, 'at_most' if the upper end is at or below it (S5r).",
+  "cause of a reading (not defined in the S6a protocol, taken from S5r): above -> leakage; different -> M_better if the mean is negative, ideal_sensing if the two cells are different with a positive mean under ideal sensing, else leakage; none otherwise.",
+  "Q1s counts pairs, not distinct pairs; Q2s, cost and its summaries run over the distinct cells of all pairs.",
+  "The label of the largest segment is compared as a number of cells: 8, '8' and 'm8' are read as the same value.",
+  "Row check: a case is an upper case if the analog upper bounds hold at least 2 % of S. A segment that does not cross within the simulated time is outside for a plain case (and left out of the median) and inside for an upper case if the later prediction lies beyond the simulated time (S5r). The mismatch of SPICE is a crossing at or before that of the reference segment.",
+  "The seeded choice of the row-check jobs is checked by number and class only: the protocol does not give its generator. The same holds for the choice of the cases of a row-check job.",
+  "The crossing times of SPICE (t_sim) are raw data. They are checked through the side of the threshold and the statistics per size; a change that moves none of these is not visible to this check.",
+  "The hashes of the two experiment files that I did not open are not checked."
+ ],
+ "seconds": 17.6
+}

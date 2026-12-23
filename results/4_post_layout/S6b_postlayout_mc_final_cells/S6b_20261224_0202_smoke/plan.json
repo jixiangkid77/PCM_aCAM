@@ -1,0 +1,177 @@
+{
+ "cells": {
+  "M|dac_remap|0.3|8|INV_Sn2|0.84|2": {
+   "name": "g000",
+   "key": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "node": "dac_remap",
+   "d": 0.3,
+   "sizes": {
+    "div_x": {
+     "w": 0.84,
+     "l": 2.0,
+     "fingers": 1
+    },
+    "div_y": {
+     "w": 0.84,
+     "l": 2.0,
+     "fingers": 1
+    },
+    "pd_lo": {
+     "w": 1.19,
+     "l": 0.425,
+     "fingers": 1
+    },
+    "pd_up": {
+     "w": 1.19,
+     "l": 0.425,
+     "fingers": 1
+    },
+    "inv_n": {
+     "w": 2.83,
+     "l": 0.21,
+     "fingers": 2
+    },
+    "inv_p": {
+     "w": 0.42,
+     "l": 4.0,
+     "fingers": 1
+    }
+   },
+   "subname": "cellmm_g000",
+   "subname_plain": "cell_g000",
+   "final_pairs": 18,
+   "layout": "results/S5e_20261209_1410/cells/e002/e002.mag",
+   "sha256": "68ea9cdd95e2a2cdb128e5c47fe012257008121a568efeb1269729b61b295ebe"
+  },
+  "M|supply|0.15|16|INV_Sn8|0.42|2": {
+   "name": "g001",
+   "key": "M|supply|0.15|16|INV_Sn8|0.42|2",
+   "node": "supply",
+   "d": 0.15,
+   "sizes": {
+    "div_x": {
+     "w": 0.42,
+     "l": 2.0,
+     "fingers": 1
+    },
+    "div_y": {
+     "w": 0.42,
+     "l": 2.0,
+     "fingers": 1
+    },
+    "pd_lo": {
+     "w": 1.68,
+     "l": 0.6,
+     "fingers": 1
+    },
+    "pd_up": {
+     "w": 1.68,
+     "l": 0.6,
+     "fingers": 1
+    },
+    "inv_n": {
+     "w": 5.655,
+     "l": 0.425,
+     "fingers": 3
+    },
+    "inv_p": {
+     "w": 0.42,
+     "l": 4.0,
+     "fingers": 1
+    }
+   },
+   "subname": "cellmm_g001",
+   "subname_plain": "cell_g001",
+   "final_pairs": 1,
+   "layout": "results/S5e_20261209_1410/cells/e034/e034.mag",
+   "sha256": "ee511fe612fed60a02cf1b360db8ae3f27e2a1a2366ae42ecfa75fecf0c98d33"
+  }
+ },
+ "cases": [
+  {
+   "name": "g000_ff27_v162_ffm40_v162",
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "pair": [
+    "ff27_v162",
+    "ffm40_v162"
+   ],
+   "scenario": "C",
+   "pools": {
+    "ff27_v162": {
+     "file": "results/S5p_each_20261216_1142/pools/k8_INV_Sn2_0.84x2@ff27_v162.npz",
+     "sha256": "9cebde8b6fe8525b8ffac442d851cf79160215d979c86fdf9594edd0f17946a5"
+    },
+    "ffm40_v162": {
+     "file": "results/S5p_each_20261216_1142/pools/k8_INV_Sn2_0.84x2@ffm40_v162.npz",
+     "sha256": "6fa1ad6386d5060594c632fcc0606d48a84ca9c3d5e834ef75863c3610f3533e"
+    }
+   },
+   "col": "e15|v0.6_b-0.5",
+   "read": [
+    0.6,
+    -0.5
+   ],
+   "top": 15,
+   "a": 0.49694569483461226,
+   "L": 0.2,
+   "guard": 1.0,
+   "stored_enc": {
+    "L6T": 0.12776098282136175,
+    "UINV": 0.1408759887428407
+   },
+   "e_model": 0.13634612987611366,
+   "e_rep": 0.04654426217226409,
+   "e_DL": 0.020080327707603544,
+   "e_SL": 0.0,
+   "budget_pool_over_L": 0.7485925478235503
+  },
+  {
+   "name": "g001_sf27_v198_sfm40_v198",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.42|2",
+   "pair": [
+    "sf27_v198",
+    "sfm40_v198"
+   ],
+   "scenario": "C",
+   "pools": {
+    "sf27_v198": {
+     "file": "results/S5i_20261211_0436/pools/k16_INV_Sn8_0.42x2@sf27_v198.npz",
+     "sha256": "93e525a82e58398dcdb8f7a7851f0cd2653a53ca74bbe683f69ee943bf1d1a1f"
+    },
+    "sfm40_v198": {
+     "file": "results/S5i_20261211_0436/pools/k16_INV_Sn8_0.42x2@sfm40_v198.npz",
+     "sha256": "b8a9f449fd43822fbeb765d9344c8280aae136e6da2246ead90d1cc19f6a2ad7"
+    }
+   },
+   "col": "e15|v1_b+0",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 15,
+   "a": 0.49694569483461226,
+   "L": 0.3,
+   "guard": 0.91,
+   "stored_enc": {
+    "L6T": 0.2437864619207278,
+    "UINV": 0.22669884634876133
+   },
+   "e_model": 0.24641475850453828,
+   "e_rep": 0.04654426217226409,
+   "e_DL": 0.01905400758626869,
+   "e_SL": 0.03044933185779604,
+   "budget_pool_over_L": 0.9142422543399935
+  }
+ ],
+ "totals": {
+  "cells": 2,
+  "cases": 2
+ },
+ "instances": 4,
+ "transient_instances": 1,
+ "inputs": {
+  "results/S5p_each_20261216_1142/confirm_r0.json": "deab09bd753da497203fb1709584722ab83ad8acb9d0ac7dce09113ca4003dba",
+  "results/S5p_each_20261216_1142/decision_s5p.json": "02931b30fd37199c7fc3e5beb115772598e9cb6ca3c99096dd787a03223cb5be",
+  "results/S5r_20261217_0952/plan.json": "64e70fce27ec8d758d288f826b4330c7bd767ecd24127261b2c9e1b28ab463d7"
+ }
+}

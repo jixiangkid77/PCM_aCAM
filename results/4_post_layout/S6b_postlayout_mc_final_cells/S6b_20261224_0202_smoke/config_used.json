@@ -1,0 +1,51 @@
+{
+ "title": "S6b: Monte Carlo of the extracted final cells on the mismatch instances of their device-pool sign-off",
+ "s5p_run": "results/S5p_each_20261216_1142",
+ "s5r_run": "results/S5r_20261217_0952",
+ "source": "each",
+ "layouts": [
+  "results/S4s_20261206_0117",
+  "results/S4x_20261208_1920",
+  "results/S5e_20261209_1410",
+  "results/S5f_20261210_1835",
+  "results/S5i_20261211_0436/sel",
+  "results/S5n_20261213_1926/sel",
+  "results/S5p_each_20261216_1142/sel"
+ ],
+ "layouts_note": "the first run of the list that holds a clean layout of the cell",
+ "point": "1y",
+ "instances": 100,
+ "instances_note": "the instances 1 to 100 of the 2000-instance pools; instance 0 is the nominal cell",
+ "batch": 25,
+ "transient": {
+  "instances": 4,
+  "delta_lsb": [
+   0.02,
+   0.05
+  ]
+ },
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 20261224
+ },
+ "criteria": {
+  "ratio_tol": 0.05,
+  "share_found": 0.99,
+  "nominal_tol_v": 0.001,
+  "nominal_tol_lsb": 0.001,
+  "pool_tol_lsb": 1e-09
+ },
+ "expected_totals": {
+  "cells": 35,
+  "cases": 39
+ },
+ "workers": 2,
+ "smoke": {
+  "cells": [
+   "M|supply|0.15|16|INV_Sn8|0.42|2",
+   "M|dac_remap|0.3|8|INV_Sn2|0.84|2"
+  ],
+  "instances": 4,
+  "transient_instances": 1
+ }
+}

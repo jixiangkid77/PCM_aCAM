@@ -1,0 +1,1181 @@
+{
+ "pairs": [
+  {
+   "scenario": "C",
+   "group": "W14|nonlinear|0.3",
+   "U_node": "supply",
+   "M_node": "supply",
+   "U": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+   "M": "M|supply|0.15|16|INV_Sn8|0.84|1",
+   "col": "e14_nl",
+   "r_cell": 0.7968980510909232,
+   "cells": {
+    "U": "U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+    "M": "M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl"
+   },
+   "area_U": 30.9096,
+   "area_M": 24.6318
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v0.6_b+0.5|0.2",
+   "U_node": "dac_remap",
+   "M_node": "dac_remap",
+   "U": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "M": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "col": "e15|v0.6_b+0.5",
+   "r_cell": 0.671818005603623,
+   "cells": {
+    "U": "U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+    "M": "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5"
+   },
+   "area_U": 34.0494,
+   "area_M": 22.875
+  }
+ ],
+ "jobs": [
+  {
+   "name": "tt27__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "cell": "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "condition": "tt27",
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k8_INV_Sn2_0.84x2@tt27",
+   "instrument": "k8_INV_Sn2_0.84x2@tt27",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/tt27__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "ss27_m40_v162__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "cell": "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "condition": "ss27_m40_v162",
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k8_INV_Sn2_0.84x2@ss27_v162",
+   "instrument": "k8_INV_Sn2_0.84x2@ssm40_v162",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/ss27_m40_v162__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "ff27_85_v198__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "cell": "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "condition": "ff27_85_v198",
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k8_INV_Sn2_0.84x2@ff27_v198",
+   "instrument": "k8_INV_Sn2_0.84x2@ff85_v198",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/ff27_85_v198__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "tt27__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "cell": "M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "condition": "tt27",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.84|1",
+   "key": [
+    "M",
+    "supply",
+    0.15,
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k16_INV_Sn8_0.84x1@tt27",
+   "instrument": "k16_INV_Sn8_0.84x1@tt27",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/tt27__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl.json"
+  },
+  {
+   "name": "ss27_m40_v162__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "cell": "M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "condition": "ss27_m40_v162",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.84|1",
+   "key": [
+    "M",
+    "supply",
+    0.15,
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k16_INV_Sn8_0.84x1@ss27_v162",
+   "instrument": "k16_INV_Sn8_0.84x1@ssm40_v162",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/ss27_m40_v162__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl.json"
+  },
+  {
+   "name": "ff27_85_v198__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "cell": "M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl",
+   "condition": "ff27_85_v198",
+   "ks": "M|supply|0.15|16|INV_Sn8|0.84|1",
+   "key": [
+    "M",
+    "supply",
+    0.15,
+    16.0,
+    "INV_Sn8",
+    0.84,
+    1.0
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k16_INV_Sn8_0.84x1@ff27_v198",
+   "instrument": "k16_INV_Sn8_0.84x1@ff85_v198",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/ff27_85_v198__M_supply_0.15_16_INV_Sn8_0.84_1__e14_nl.json"
+  },
+  {
+   "name": "tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "cell": "U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "condition": "tt27",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "key": [
+    "U",
+    "dac_remap",
+    0.3,
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k48_INV_Sn2_2.9098x1.0392@tt27",
+   "instrument": "k48_INV_Sn2_2.9098x1.0392@tt27",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "ss27_m40_v162__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "cell": "U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "condition": "ss27_m40_v162",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "key": [
+    "U",
+    "dac_remap",
+    0.3,
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k48_INV_Sn2_2.9098x1.0392@ss27_v162",
+   "instrument": "k48_INV_Sn2_2.9098x1.0392@ssm40_v162",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/ss27_m40_v162__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "cell": "U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "condition": "ff27_85_v198",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "key": [
+    "U",
+    "dac_remap",
+    0.3,
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k48_INV_Sn2_2.9098x1.0392@ff27_v198",
+   "instrument": "k48_INV_Sn2_2.9098x1.0392@ff85_v198",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "tt27__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "cell": "U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "condition": "tt27",
+   "ks": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+   "key": [
+    "U",
+    "supply",
+    0.15,
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k28_INV_Sn8_2.2224x0.7937@tt27",
+   "instrument": "k28_INV_Sn8_2.2224x0.7937@tt27",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/tt27__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl.json"
+  },
+  {
+   "name": "ss27_m40_v162__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "cell": "U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "condition": "ss27_m40_v162",
+   "ks": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+   "key": [
+    "U",
+    "supply",
+    0.15,
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ss27_v162",
+    "ssm40_v162"
+   ],
+   "pool_p": "k28_INV_Sn8_2.2224x0.7937@ss27_v162",
+   "instrument": "k28_INV_Sn8_2.2224x0.7937@ssm40_v162",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/ss27_m40_v162__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl.json"
+  },
+  {
+   "name": "ff27_85_v198__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "cell": "U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl",
+   "condition": "ff27_85_v198",
+   "ks": "U|supply|0.15|28|INV_Sn8|2.2224|0.7937",
+   "key": [
+    "U",
+    "supply",
+    0.15,
+    28.0,
+    "INV_Sn8",
+    2.2224,
+    0.7937
+   ],
+   "node": "supply",
+   "col": "e14_nl",
+   "read": [
+    1.0,
+    0.0
+   ],
+   "top": 14,
+   "n": 2000,
+   "pair": [
+    "ff27_v198",
+    "ff85_v198"
+   ],
+   "pool_p": "k28_INV_Sn8_2.2224x0.7937@ff27_v198",
+   "instrument": "k28_INV_Sn8_2.2224x0.7937@ff85_v198",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     0,
+     1
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "iris",
+     1,
+     1
+    ],
+    [
+     "wine",
+     0,
+     0
+    ],
+    [
+     "wine",
+     0,
+     1
+    ],
+    [
+     "wine",
+     1,
+     0
+    ],
+    [
+     "wine",
+     1,
+     1
+    ],
+    [
+     "breast_cancer",
+     0,
+     0
+    ],
+    [
+     "breast_cancer",
+     0,
+     1
+    ],
+    [
+     "breast_cancer",
+     1,
+     0
+    ],
+    [
+     "breast_cancer",
+     1,
+     1
+    ]
+   ],
+   "out": "results/S6a_20261224_0128_smoke/jobs/ff27_85_v198__U_supply_0.15_28_INV_Sn8_2.2224_0.7937__e14_nl.json"
+  }
+ ],
+ "row_check": [
+  {
+   "job": "ff27_85_v198__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "class": [
+    "ff27_85_v198",
+    "M"
+   ],
+   "out": "results/S6a_20261224_0128_smoke/rows/ff27_85_v198__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5.json"
+  }
+ ],
+ "totals": {
+  "pairs": 2,
+  "distinct": 2,
+  "cells": 4,
+  "jobs": 12
+ },
+ "R0s": {
+  "s5r_gate": true,
+  "s5r_independent_check": true,
+  "keys_as_s5r": true
+ },
+ "inputs": {
+  "results/S5r_20261217_0952/plan.json": "64e70fce27ec8d758d288f826b4330c7bd767ecd24127261b2c9e1b28ab463d7",
+  "results/S5r_20261217_0952/decision.json": "4b00cb6b8e0026a47d432c351cded233db33c3f0ac8952cf5ccfb2fc913cc8b0",
+  "results/S5r_20261217_0952/independent_check.json": "964d51124c13f82922cd340bef77f2e927756a9357a475cf703695c84a2a44eb",
+  "results/S5p_each_20261216_1142/decision_s5p.json": "02931b30fd37199c7fc3e5beb115772598e9cb6ca3c99096dd787a03223cb5be"
+ }
+}
