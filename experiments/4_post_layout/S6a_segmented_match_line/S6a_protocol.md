@@ -68,3 +68,57 @@ The labels are written only if R0s, R1s, R2s, R4s and R5s pass, and stand only i
 - What S5r lists under Not modelled (offset and timing error of the amplifier, mismatch of the reference, settling, precharge, line resistance, post-layout parasitics in the forests).
 - The sense amplifiers, the reference segments and the logic that joins the segments: no circuit, no layout; their energy and delay. The static energy of the dividers, over 98 % of a search in S5a, does not depend on the division.
 - A new selection of cells for a segmented row. The relaxed targets (0.4 and 0.6 LSB).
+
+## Record (after the freeze)
+
+### Run
+- Frozen at commit e17bdb9 (2026-12-24 01:28 JST), pushed before the smoke run. Independent check and smoke at commit 306c3f3; no amendment.
+- Smoke `results/S6a_20261224_0128_smoke`: gate pass; R3s 25536 values, none differs. Its labels are not read.
+- Main run `results/S6a_20261224_0129` (01:29 to 05:21 JST): the 6 transient jobs and 255 jobs in three segments with two workers, no failed task, no restart of a job.
+
+### Checks
+- **R0s, R5s** pass.
+- **R1s**: 255 jobs, 1224000 values of the undivided row and of ideal sensing equal to those stored by S5r, none differs.
+- **R2s**: the readings of the undivided row equal the decision of S5r for all 52 pairs, largest deviation 0.
+- **R4s**: 168 cases per size (8 and 4 cells). Plain cases 114 and 111, all within 0.05 in ln, medians +0.007 and +0.006, largest 0.037 and 0.039; the 54 and 57 others all between the two predictions; the circuit and the rule on the same side of the threshold in 166 of 168 cases each.
+- **R3s** (`independent_check.json`): 24 jobs with 10 units each from the pools (19440 counts), and every number of the decision from the stored counts; 2961307 values in all, none differs.
+
+### Decisions
+- **Q1s: `NO_PAIR_FAILS` for segments of 16, 8 and 4 cells in all four scenario and target cells.** The largest segment without a failing pair is 16 cells. With the undivided row 18 of the 52 pairs fail (3, 1, 9, 5 in C 0.2, C 0.3, G 0.2, G 0.3 LSB).
+- **Q2s: cells with a cost shown above 1.0 pp at the worst of the six points: 75 of 85 undivided, 43 at 16 cells, 1 at 8 cells, 0 at 4 cells.**
+
+| | row | 16 cells | 8 cells | 4 cells | 8 interleaved |
+|---|---|---|---|---|---|
+| pairs that fail by the leakage | 18 | 0 | 0 | 0 | 0 |
+| Q2: at most 0.25 pp / open / above | 6 / 28 / 18 | 16 / 36 / 0 | 48 / 4 / 0 | 50 / 2 / 0 | 48 / 4 / 0 |
+| Q1: equal / open / different | 34 / 10 / 8 | 45 / 0 / 7 | 45 / 0 / 7 | 50 / 2 / 0 | 45 / 3 / 4 |
+| largest cost of M - cost of U, median and largest of the pairs (pp) | 0.32, 0.60 | 0.19, 0.29 | 0.09, 0.14 | 0.09, 0.17 | 0.10, 0.18 |
+| the same for the 18 pairs that fail undivided | 0.46, 0.60 | 0.20, 0.29 | 0.11, 0.14 | 0.10, 0.17 | |
+| cost of a cell at t0, over cells, conditions and both readings (pp) | 0.53-4.78 | 0.34-2.67 | 0.18-1.24 | 0.11-0.61 | |
+| median cost at ff 85 °C, t0 / one year, static (pp) | 2.32 / 0.88 | 1.33 / 0.49 | 0.64 / 0.27 | 0.36 / 0.14 | 0.67 / 0.33 |
+
+- The pairs that stay `different` in Q1 at 16 and 8 cells (7) are those in which the co-design cell loses less than its baseline; none of them has the cause leakage.
+- At 16 cells most pairs are open in Q2: no pair is shown above 0.25 pp, and 16 are shown at or below it. At 8 cells 48 of 52 are shown at or below it.
+
+### Reported
+- **By dataset** (median cell, ff 85 °C, t0, static; row, 16, 8, 4 cells, pp): iris (4 cells per row) 0.74 at every size; wine (13) 0.93, 0.93, 0.22, 0.06; breast cancer (30) 0.36, 0.09, -0.08, -0.02; digits (64) 0.76, 0.20, 0.04, 0.04; synthetic (20) 8.42, 4.50, 2.05, 0.95. The mean over the datasets is carried by the synthetic set, and a row that fits into one segment gains nothing.
+- **Which features share a segment** matters little: consecutive and interleaved segments of 8 cells give the same labels.
+- **Threshold**: with the threshold of every segment 5 % lower or higher, the median cost at 8 cells (ff 85 °C, t0) is 0.84 or 0.51 pp instead of 0.64.
+- **Amplifiers per row**: iris 1 at every size; at 16, 8, 4 cells wine 1, 2, 4; breast cancer 2, 4, 8; digits 4, 8, 16; synthetic 2, 3, 5.
+- **Area**: number of the 52 pairs whose full segment stays at or below 0.80 with an amplifier area A per segment in both designs:
+
+| A (um2) | 16 cells | 8 cells | 4 cells |
+|---|---|---|---|
+| 0 | 52 | 52 | 52 |
+| 10 | 51 | 44 | 44 |
+| 25 | 44 | 44 | 34 |
+| 50 | 44 | 34 | 34 |
+| 100 | 34 | 34 | 15 |
+
+  The area at which a pair reaches 0.80 is 7.7 to 4955 um2 at 16 cells (median 349), half of it at 8 and a quarter at 4 cells. The pairs that pass 0.80 first are those with a cell ratio just below it. The last segment of a row can be smaller (breast cancer 6 cells, synthetic 4 at 8 cells per segment) and then carries the same A over fewer cells; counted over whole rows, computed for this Record from the stored areas, the numbers at 8 cells are the same as in the table for wine, breast cancer, digits and synthetic at 25, 50 and 100 um2.
+
+### Reading
+- The cost of the row leakage, for both designs, and the excess of the co-design cells over their baselines are properties of the undivided match line, not of the cells alone: with 16 cells per sense amplifier no pair is shown to pay over 0.25 pp more than its baseline, and with 8 cells the cost is shown above 1.0 pp in 1 of the 85 cells.
+- The price is one sense amplifier, reference and precharge per segment, in both designs. It is not designed here. The area result of S5p holds for the cells; with segments it depends on A as in the table.
+- The statement holds under the sensing premise of S5r and at its three conditions.
+- No label of S5p, S5q, S5r or S5w changes. S5r stays the statement for the undivided row.
