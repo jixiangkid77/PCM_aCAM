@@ -23,7 +23,7 @@ Inputs, read only: the chosen pairs, sign-off conditions and layouts of the sele
 
 ## Checks
 - **R1e.** Shifts for a line 5 mV off equal five times those for 1 mV within 5 %, or 0.02 LSB where the shift is small, without drift and at one year (four cases). The sweeps of the 5 mV runs are ± 2.5 LSB; a bound outside them fails the check.
-- **R2e.** Two mirrored rows of 32 cells solved as one circuit, extracted cells and resistive lines, with the levels and an input of a test sample: every drop within 10 % of the largest drop of its line or 0.05 mV (four cases). The superposition ignores that a drop reduces the current.
+- **R2e.** Two mirrored rows of 32 cells solved as one circuit, extracted cells and resistive lines, with the levels and an input of a test sample: every drop within 10 % of the largest drop of its line or 0.05 mV (four cases). The superposition ignores that a drop reduces the current. Typical metal.
 - **R3e.** Independent check (`experiments/S6e_independent/`), written without reading the code of this step.
 - Two workers, segments of at most 70 min.
 - Corrected on 2026-12-24 at 20:40 JST, before the main run, after the independent check of the smoke run: V0 of the read had followed the drifted conductance, the p-well had stayed at 0 V, the tap columns and the temperature of the metal were left out, and every cell was read at its own sign-off pair only. At 23:50 JST: the high-resistance corner of the metal, and the wider sweep of R1e, which had left out the bounds beyond ± 1 LSB.

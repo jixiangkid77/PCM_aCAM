@@ -2,7 +2,9 @@
 
 The two write transistors (drains X and Y, common ground, one gate line of their own) are a fourth block in the nMOS band
 of the cell generator of S4s. Blocks and pMOS are placed with the rules of that generator, and the smallest cell box over
-all orders and folds is returned; the routing is not repeated.
+all orders and folds is returned; the routing is not repeated. In the generator every nMOS block stands on the ground rail.
+With `above` the write transistors may also stand above other blocks, which a routed cell may not reach: the two
+placements bound the area of a drawn cell.
 """
 from __future__ import annotations
 
@@ -61,7 +63,36 @@ def _pmos_boxes(sizes, band, nd_top):
         yield x1 - x0, h, f"PM={pmf} {pos}{'/flip' if flip else ''}"
 
 
-def placed_area(sizes: Dict[str, int], w_write: Optional[int] = None, l_write: int = 150) -> dict:
+def _bands(blocks: dict, above: bool):
+    """Shapes of the nMOS band for every order of the blocks; with `above` the block W also on top of the others, at every
+    x where it meets an edge or a neighbour of one of them."""
+    for order in itertools.permutations([n for n in blocks if not (above and n == "W")]):
+        band, placed = [], []
+        for n in order:
+            b = C.normalise(blocks[n])
+            if band:
+                b = b.placed(C.min_shift(band, b.shapes, 0), 0)
+            band = band + b.shapes
+            placed.append(b)
+        if not above:
+            yield "".join(order), band
+            continue
+        w = C.normalise(blocks["W"])
+        x0, _, x1, _ = bbox(w.shapes)
+        xs = set()
+        for b in placed + [None]:
+            e = bbox(b.shapes if b else band)
+            xs |= {e[0] - x0, e[2] - x1}
+            if b:
+                xs |= {C.min_shift(b.shapes, w.shapes, 0), -C.min_shift(w.shapes, b.shapes, 0)}
+        for x in sorted(xs):
+            x -= x % 5
+            o = w.placed(x, 0)
+            up = max(0, C.min_shift(band, o.shapes, 1))
+            yield f"{''.join(order)}+W({x},{up})", band + o.placed(0, up + (-up) % 5).shapes
+
+
+def placed_area(sizes: Dict[str, int], w_write: Optional[int] = None, l_write: int = 150, above: bool = False) -> dict:
     """Smallest cell box with write transistors of width w_write (nm), or without them (None)."""
     pm_low = min(f for f in (fold(sizes["wpp"], k) for k in PM_FOLDS) if f is not None)
     todo = []
@@ -72,26 +103,20 @@ def placed_area(sizes: Dict[str, int], w_write: Optional[int] = None, l_write: i
             blocks["W"] = d_block(wk, w_write, l_write)
         if None in blocks.values():
             continue
-        dim = [_diffusion(b) for b in blocks.values()]
+        dim = [_diffusion(b) for n, b in blocks.items() if not (above and n == "W")]
         low = (sum(w for w, _ in dim) + len(dim) * DIFF_SP) * (C.Y_B + max(h for _, h in dim) + NDIFF_NWELL + NWELL_PDIFF + pm_low)
         todo.append((low, f"D={d} N={nf} P={pf} W={wk}", blocks))
     best = None
     for low, name, blocks in sorted(todo, key=lambda t: t[:2]):
         if best is not None and low >= best["area_nm2"]:      # the diffusions alone fill a larger box
             break
-        for order in itertools.permutations(blocks):
-            band = []
-            for n in order:
-                b = C.normalise(blocks[n])
-                if band:
-                    b = b.placed(C.min_shift(band, b.shapes, 0), 0)
-                band = band + b.shapes
+        for order, band in _bands(blocks, above):
             nd_top = max(s.y1 for s in band if s.layer in NDIFF_LAYERS)
             wide = max(s.x1 + C.MARGIN.get(s.layer, 0) for s in band) - min(s.x0 - C.MARGIN.get(s.layer, 0) for s in band)
             if best is not None and wide * (nd_top + NDIFF_NWELL + NWELL_PDIFF + pm_low) >= best["area_nm2"]:
                 continue
             for w, h, key in _pmos_boxes(sizes, band, nd_top):
                 if best is None or w * h < best["area_nm2"]:
-                    best = {"area_nm2": w * h, "w_nm": w, "h_nm": h, "variant": f"{name} order={''.join(order)} {key}"}
+                    best = {"area_nm2": w * h, "w_nm": w, "h_nm": h, "variant": f"{name} order={order} {key}"}
     best["area_um2"] = best["area_nm2"] / 1e6
     return best

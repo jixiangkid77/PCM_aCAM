@@ -30,6 +30,7 @@
       150,
       200,
       300,
+      360,
       400,
       600
     ],
@@ -63,7 +64,18 @@
         5.0
       ]
     },
-    "note": "in a 6T2M cell the divider of a branch is also the transistor through which its PCM is programmed, with the data line at VDD. Current of the divider with the gate at VDD and VDD / 2 across it. Where it is below the programming current, a transistor of the minimum length in parallel, with a gate line of its own, adds the rest, for both PCM devices. The cell is placed again with the two transistors as a block of the nMOS band (rules and generator of S4s). Reference current: RESET pulses of 360 and 400 uA on a 90 nm chip with mushroom cells of doped Ge2Sb2Te5 (Nandakumar et al., arXiv:2001.11773, methods), whose access transistors had 2.75 V at the gate",
-    "reference_current_ua": 400
+    "note": "in a 6T2M cell the divider of a branch is also the transistor through which its PCM is programmed, with the data line at VDD. Current of the divider with the gate at VDD and VDD / 2 across it. Where it is below the programming current, the cell gets the smaller of two areas: a transistor of the minimum length in parallel for both PCM devices, with a gate line of its own, or a wider divider (up to 1.5 times). The cell is placed again (rules and generator of S4s) with the two write transistors as a block of the nMOS band, in one row with the others (row) or also above them (above). Reference currents: RESET pulses of 360 and 400 uA on a 90 nm chip with mushroom cells of doped Ge2Sb2Te5 (Nandakumar et al., arXiv:2001.11773, methods), whose access transistors had 2.75 V at the gate",
+    "reference_currents_ua": [
+      360,
+      400
+    ],
+    "wider_divider_up_to": 1.5,
+    "wider_steps": [
+      1.0,
+      1.02,
+      1.05,
+      1.1,
+      1.15
+    ]
   }
 }
