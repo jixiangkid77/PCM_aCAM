@@ -1,9 +1,8 @@
-"""Build the workspace: the folder layout in which the scripts run and which the records name.
+"""Build the workspace, the folder in which the scripts run.
 
-The repository groups experiments/, results/, logs/ and figures/ by stage and step, for example
-results/4_post_layout/S5r_row_leakage/S5r_20261217_0952. The scripts, the plans and the stored records name the same
-files without the two grouping folders (results/S5r_20261217_0952), and the records hold their SHA-256, so the files
-are kept as they ran. This script links every file under that shorter path into workspace/, without a second copy on
+Every step has its own folders, for example results/4_post_layout/S5r_row_leakage. The steps use the code and the
+results of each other, so the scripts run in one common folder, in which a file is named without its stage and step
+(results/S5r_20261217_0952). This script links all files into workspace/ under these names, without a second copy on
 the disk (it copies where the file system has no hard links). Run the commands of the README in that folder.
 
     python make_workspace.py                 # builds workspace/, or adds what is missing in it

@@ -30,7 +30,7 @@ The index of each stage lists its steps with the question, the code, the results
 | [3_temperature_and_layout](experiments/3_temperature_and_layout/) | S4q-S4x | Across temperatures and over the drift range; layouts. Programming and read at different temperatures, the whole drift range, the spread of the PCM activation energy, and the cell layouts. |
 | [4_post_layout](experiments/4_post_layout/) | S5a-S6a | After layout: final cells, accuracy and array. Extracted cells, the final selections with delay, energy, leakage and compensation error in the rule, their forest accuracy, and the array around them. |
 
-**Paths.** The scripts, plans, protocols and records name every file without the two grouping folders, for example `results/S5r_20261217_0952` for `results/4_post_layout/S5r_row_leakage/S5r_20261217_0952`, and so does the rest of this README. The records hold the SHA-256 of these files, so the files are kept as they ran. `python make_workspace.py` links them all under the shorter paths into `workspace/` (no second copy on the disk where the file system has hard links); run every command in that folder.
+**Running the code.** `python make_workspace.py` links the files of all steps into `workspace/` (no second copy on the disk where the file system has hard links); run every command in that folder. The scripts, plans and records, and the rest of this README, name a file by its path there, for example `results/S5r_20261217_0952` for `results/4_post_layout/S5r_row_leakage/S5r_20261217_0952`.
 
 | module (`src/pcm_acam/`) | content |
 |---|---|
