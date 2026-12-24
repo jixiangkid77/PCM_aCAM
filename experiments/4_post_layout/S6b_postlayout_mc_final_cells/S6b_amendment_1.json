@@ -1,0 +1,10 @@
+{
+  "amendment": 1,
+  "of": "S6b",
+  "scope": "run time only",
+  "batch": 5,
+  "applies_to": "number of instances per netlist in the read, the switching sweeps and the verify of the Monte Carlo (plan: 25 in the read, all 101 in the other two)",
+  "unchanged": "instances, draws, conditions, circuits, sweeps, definitions, criteria, checks",
+  "reason": "ngspice needs more time per instance in a large netlist; the first 16 to 18 cases took about 30 min each",
+  "test": "one finished case read again with 2, 5 and 10 instances per netlist: bounds within 6e-14 LSB of the stored ones; its switching points with 5 and 10 instances within 2.2e-16 V; another finished case repeated as a whole with the amended code: bounds within 5.5e-14 LSB"
+}

@@ -56,3 +56,11 @@ The labels are written only if R1b, R2b, R3b and R5b pass, and stand only if R4b
 - PCM noise and the spread of the activation energy; the compensation terms are those of the budget formula.
 - Independent mismatch of the fingers of a device.
 - Drift points other than one year, read laws of a cell other than the one of its largest budget at a pair, and the cells of the relaxed targets.
+
+## Record (after the freeze)
+
+### Amendment 1 (`S6b_amendment_1.json`, 2026-12-24, run time only)
+- The first cases of the main run took about 30 min each. A benchmark on one finished case showed that ngspice needs less time per instance when a netlist holds fewer of them: the read took 14.3 s per instance with 25 instances per netlist and about 7 s with 2, 5 or 10.
+- From the amendment on, the read, the switching sweeps and the verify take 5 instances per netlist (before: 25 in the read, all 101 in the other two). The instances are independent circuits in a common netlist, so nothing else changes.
+- Test: the case of the cell g006 at fs 85 > -40 °C, 1.98 V, finished before the amendment, repeated with the amended code in a scratch folder: 19850 values, bounds within 5.5e-14 LSB of the stored ones; 671 s instead of 1602 s.
+- When it was made, 16 cases were finished and two were running; their numbers had been checked for the nominal cell, missing bounds and the reproduction of the pools (R1b to R3b) only. These 18 cases stay as they are; every later case file names its number of instances per netlist.

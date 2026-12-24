@@ -43,11 +43,12 @@ from pcm_acam.spice_iv import run_netlist  # noqa: E402
 N, E4, Q, SH, P = I.N, I.E4, I.Q, I.SH, I.P
 CFG = json.loads((ROOT / "experiments" / "S6b_config.json").read_text())
 S5P = ROOT / CFG["s5p_run"]
+BATCH = json.loads((ROOT / "experiments" / "S6b_amendment_1.json").read_text())["batch"]     # instances per netlist
 ACFG, L, LSB = D5.ACFG, D5.L, D5.LSB
 RANGE_LSB = N.LSB                       # 15: a bound error beyond the input range is left out, as in the pools
 ROLE_KEYS = {"div_x": "div_lo", "div_y": "div_hi", "pd_lo": "pd_lo", "pd_up": "pd_hi", "inv_n": "un", "inv_p": "up"}
 BRANCH = {"lo": "L6T", "up": "UINV"}
-FILES = ["experiments/S6b_config.json", "experiments/S6b_postlayout_mc.py", "experiments/S5d_mc.py",
+FILES = ["experiments/S6b_config.json", "experiments/S6b_amendment_1.json", "experiments/S6b_postlayout_mc.py", "experiments/S5d_mc.py",
          "experiments/S5d_config.json", "experiments/S5_pex.py", "experiments/S5a_postlayout_ppa.py",
          "experiments/S5a_config.json", "experiments/S5i_poolsignoff.py", "experiments/S4r_posthoc_sinh.py",
          "experiments/S4n_system_pvt.py", "experiments/E4_forest_system.py"]
@@ -59,6 +60,25 @@ def draws(cfg4: dict, n: int) -> np.ndarray:
     z = E4.pool_draws(cfg4, n)
     d = np.stack([z[ROLE_KEYS[r]] for r in PEX.ROLES], axis=1)
     return np.concatenate([np.zeros((1,) + d.shape[1:]), d])
+
+
+def switching(cell: dict, pt: dict, dr: np.ndarray) -> dict:
+    """Switching points of all instances (S5d), a few instances per netlist."""
+    out: Dict[str, list] = {}
+    for b in range(0, len(dr), BATCH):
+        for k, v in D5.switching(cell, pt, dr[b:b + BATCH]).items():
+            out.setdefault(k, []).extend(v)
+    return out
+
+
+def verify(cell: dict, pt: dict, dr: np.ndarray, sw: dict, ch: dict) -> dict:
+    """Threshold verify of all instances (S5d), a few instances per netlist."""
+    out: Dict[str, list] = {"g_lo": [], "g_up": []}
+    for b in range(0, len(dr), BATCH):
+        r = D5.verify(cell, pt, dr[b:b + BATCH], {k: v[b:b + BATCH] for k, v in sw.items()}, ch)
+        for k in out:
+            out[k].extend(r[k])
+    return out
 
 
 def v0_levels(read) -> np.ndarray:
@@ -202,14 +222,14 @@ def case_fn(a: dict) -> dict:
     dr = draws(Q.load_all()[2], n)
     pp, pr = (D5.parse_tag(t) for t in case["pair"])
     ch_p, ch_r = (A.characterize(ACFG, D5.plain(cell), p["corner"], p["temp"], p["vdd"]) for p in (pp, pr))
-    sw_p, sw_r = D5.switching(cell, pp, dr), D5.switching(cell, pr, dr)
+    sw_p, sw_r = switching(cell, pp, dr), switching(cell, pr, dr)
     read = None if case["read"] is None else tuple(case["read"])
     v0 = v0_levels(read)
-    prog = program(D5.verify(cell, pp, dr, sw_p, ch_p), sw_p, ch_p, cell["d"], read, pool["g_max_us"])
+    prog = program(verify(cell, pp, dr, sw_p, ch_p), sw_p, ch_p, cell["d"], read, pool["g_max_us"])
     stage = {"program": round(time.time() - t0, 1)}
     bounds = {"lo": {}, "up": {}}
-    for b in range(0, n + 1, CFG["batch"]):
-        r = read_bounds(cell, pr, case["a"], dr, sw_r, prog, ch_r, v0, list(range(b, min(b + CFG["batch"], n + 1))))
+    for b in range(0, n + 1, BATCH):
+        r = read_bounds(cell, pr, case["a"], dr, sw_r, prog, ch_r, v0, list(range(b, min(b + BATCH, n + 1))))
         for br in bounds:
             bounds[br].update(r[br])
     nominal_p = read_bounds(cell, pp, 1.0, dr, sw_p, prog, ch_p, v0, [0])
@@ -220,7 +240,7 @@ def case_fn(a: dict) -> dict:
     write_json(out.with_suffix(".tmp"), {
         "case": case, "char_p": {k: ch_p[k] for k in ("vsw", "vy", "vsw_up")},
         "char_r": {k: ch_r[k] for k in ("vsw", "vy", "vsw_up")}, "sw_p": sw_p, "sw_r": sw_r, "prog": prog,
-        "bounds": bounds, "nominal_at_p": nominal_p, "ml": ml, "decisions": dec, "pool": pool, "stage_s": stage,
+        "bounds": bounds, "nominal_at_p": nominal_p, "ml": ml, "decisions": dec, "pool": pool, "stage_s": stage, "instances_per_netlist": BATCH,
         "elapsed_s": round(time.time() - t0, 1)}, indent=None)
     os.replace(out.with_suffix(".tmp"), out)
     return {"name": case["name"], "elapsed_s": round(time.time() - t0, 1)}
@@ -311,7 +331,10 @@ def phase_run(args) -> int:
     plan = json.loads((run / "plan.json").read_text())
     t0, budget = time.time(), args.budget_min * 60.0
     todo = [i for i, c in enumerate(plan["cases"]) if not (run / "cases" / f"{c['name']}.json").exists()]
-    log(f"run: start, {len(todo)} cases to do (budget {args.budget_min} min)")
+    log(f"run: start, {len(todo)} cases to do (budget {args.budget_min} min, {BATCH} instances per netlist)")
+    write_json(run / f"run_info_run_{now_jst().strftime('%H%M%S')}.json",
+               {"start_jst": now_jst().isoformat(timespec="seconds"), "instances_per_netlist": BATCH, "cases_to_do": len(todo),
+                "sha256": {f: sha256_file(ROOT / f) for f in FILES}}, indent=1)
     it = iter(todo)
     with ProcessPoolExecutor(max_workers=args.workers or CFG["workers"],
                              mp_context=multiprocessing.get_context("fork")) as ex:
