@@ -200,7 +200,7 @@ def combo_job(job: dict) -> None:
         rows = json.loads((run / "rows.json").read_text())
         sup, add = rows["old"], rows["new"]
         st = {"todo": [("old", k) for k in sup] + [("new", k) for k in add], "pos": 0, "elapsed": 0.0, "rows": {},
-              "r1": 0.0, "r1_n": 0, "r2": 0.0, "r2_n": 0, "dead": [], "low_nl": {}, "low_child": [math.inf, None],
+              "r1": 0.0, "r1_n": 0, "r2": 0.0, "r2_n": 0, "dead": [], "low_nl": {}, "low_child": [math.inf, None], "last": None,
               "models": {t: S.J.model_at(jcfg, cfg4, e3b, p0cfg, S._nolog, tags[t]) for t in TEMPS}}
     t0, saved = time.time() - st["elapsed"], time.time()
     models, idx = st["models"], {k: i for i, k in enumerate(old["keys"])}
@@ -219,6 +219,8 @@ def combo_job(job: dict) -> None:
     def screen_ratios(ks: str, v_: dict, where: str) -> None:
         """What the screen assumes: nonlinear against linear columns, and a decoupled row against its baseline."""
         base = min(v_["e15"], v_["e14"])
+        if not base >= CFG["screen"]["ratios_from_lsb"]:
+            return
         f, n, d_v, kp, inv, w, l = S.parse_ks(ks)
         if n == "supply":
             low = st["low_nl"].setdefault(f"{d_v:g}", [math.inf, None])
@@ -248,6 +250,13 @@ def combo_job(job: dict) -> None:
         st["pos"] += 1
         if ks in dead:
             continue
+        # curves of dividers that no later row uses: the rows are in the order of pull-down and inverter
+        if st["last"] != (kind, key[0], key[3], key[4]):
+            for m in models.values():
+                m._up.clear()
+                if st["last"] is None or st["last"][:3] != (kind, key[0], key[3]):
+                    m._lo.clear()
+            st["last"] = (kind, key[0], key[3], key[4])
         iso, pairs = {}, {}
         if kind == "old":
             i = idx[ks]
