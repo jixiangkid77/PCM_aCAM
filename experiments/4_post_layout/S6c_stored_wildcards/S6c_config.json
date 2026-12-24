@@ -1,0 +1,32 @@
+{
+  "title": "S6c: forest accuracy when the bounds that a row does not use are held by the PCM of the cell, for five of the chosen pairs of S5p (form each)",
+  "s5r_run": "results/S5r_20261217_0952",
+  "s6a_run": "results/S6a_20261224_0129",
+  "source": "each",
+  "pairs": [
+    {"U": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392", "M": "M|dac_remap|0.3|8|INV_Sn2|0.84|2"},
+    {"U": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697", "M": "M|dac_remap|0.2|8|INV_Sx2|1.68|4"},
+    {"U": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348", "M": "M|dac_remap|0.3|8|INV_Sx2|0.84|1"},
+    {"U": "U|supply|0.15|128|INV_Sn12|4.7518|1.6971", "M": "M|dac_remap|0.3|4|INV_S|0.84|2"},
+    {"U": "U|supply|0.2|48|INV_Sn12|2.9098|1.0392", "M": "M|supply|0.2|8|INV_Sx4|0.84|2"}
+  ],
+  "pairs_note": "the pair chosen in 18 groups (C 0.2, G 0.3 LSB), in 9 groups (G 0.2) and in 7 groups (C 0.3), one pair of a supply-node baseline and a remap co-design cell, and one pair with both cells at the supply node; each with the read law of its first group in the plan of S5r",
+  "g_open_us": [25.0, 27.5, 30.0, 32.5, 35.0, 40.0],
+  "g_open_note": "conductance at D of an unconstrained upper bound right after programming, nominal value; 25 uS is the top of the PCM window, 22.5 uS the conductance of full scale in the input map",
+  "drift": {
+    "window": "programming noise, drift exponent and read noise with the relative statistics of the 25 uS state of the PCM model",
+    "set": "the same programming and read noise, no drift: a fully crystalline device"
+  },
+  "input_clamp_lsb": {"full": null, "clamped": 14.5},
+  "input_clamp_note": "inputs above 14.5 / 15 are driven as 14.5 / 15; no threshold lies between 14 / 15 and 1, so the ideal 4-bit CAM decides the same",
+  "segment": "m16",
+  "lower_open_us": [0.1, 0.5, 1.0],
+  "grid": {"times": ["t0", "1y"], "noise": "1"},
+  "device_seeds": 3,
+  "rng_stream": 6300,
+  "bootstrap": {"replicates": 2000, "base_seed": 20261211},
+  "criteria": {"added_loss_pp": 0.25, "pair_margin_pp": 0.25},
+  "workers": 2,
+  "smoke": {"pairs": 1, "conditions": ["tt27"], "datasets": ["iris", "digits"], "split_seeds": [0, 1], "device_seeds": 1, "bootstrap_replicates": 200},
+  "expected_totals": {"pairs": 5, "cells": 10, "jobs": 30}
+}
