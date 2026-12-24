@@ -8,7 +8,7 @@ upsized dividers (W = 0.42 sqrt(k), L = 0.15 sqrt(k), the k of the baseline) and
 
     python experiments/S6d_space.py init [--smoke]                                   # prints results/S6d_space_<stamp>
     python experiments/S6d_space.py run --run results/S6d_space_<stamp> --budget-min 100     # repeat until complete
-    python experiments/S6d_space.py check --run results/S6d_space_<stamp>            # R1d, R2d
+    python experiments/S6d_space.py check --run results/S6d_space_<stamp>            # R1d, R2d, R7d
 """
 from __future__ import annotations
 
@@ -120,6 +120,50 @@ def read_space(path: Path) -> dict:
         return json.load(f)
 
 
+def screened_rows(jcfg, p0cfg, hcfg, combos: List[str]) -> Dict[str, List[str]]:
+    """Rows worth an evaluation, from the stored values of S5m at all corners and supplies: supply rows that no corner
+    clips, and decoupled rows, both within the limits of `screen` in linear error and footprint. Rows that share their
+    pull-down and inverter stand together."""
+    lim_e, lim_a, cut = CFG["screen"]["linear_lsb"], CFG["screen"]["area_um2"], S.load_all()[0]["prune"]["cutoff"]
+    keys, area, err, ok = None, None, None, None
+    for n in combos:
+        d = read_space(M_RUN / "space" / f"{n}.json.gz")
+        if keys is None:
+            keys = d["keys"]
+            area, err, ok = np.full(len(keys), np.nan), np.zeros(len(keys)), np.ones(len(keys), bool)
+        if d["keys"] != keys:
+            raise SystemExit("the rows of S5m differ between corners")
+        for i, ks in enumerate(keys):
+            r = d["iso"]["27"][i]
+            if r is None or min(r["c14"], r["c15"]) > cut[ks[0]]:
+                ok[i] = False
+                continue
+            area[i] = r["area_um2"]
+            for v in [r] + [d["pairs"][p][i] for p in ("27>-40", "27>85")]:
+                if v is not None:
+                    err[i] = max(err[i], min(v["e15"], v["e14"]))
+            if d["prune"][i] is not None and ks.split("|")[1] == "supply":
+                ok[i] = False
+    idx = {k: i for i, k in enumerate(keys)}
+    old = [ks for i, ks in enumerate(keys) if ks.split("|")[1] == "supply" and ok[i] and err[i] <= lim_e["supply"][ks.split("|")[2]]
+           and area[i] <= lim_a["supply"]]
+    k_of = {tuple(round(float(v), 9) for v in S.p0.pd_size(k)): k
+            for k in sorted({r[3] for r in S.row_space(jcfg, p0cfg, hcfg, None) if r[0] == "U"})}
+    new = []
+    for r in decoupled_rows(jcfg, p0cfg, hcfg):
+        fam, node, d_v, kp, inv, w, l = r
+        k = k_of[(round(w, 9), round(l, 9))]
+        i = idx[S.ks_of((fam, node, d_v, k, inv, w, l))]
+        a = area[i] - 2.0 * (S.p0.footprint(*S.p0.pd_size(k)) - S.p0.footprint(*S.p0.pd_size(kp)))
+        if err[i] <= lim_e[node][f"{d_v:g}"] and not a > lim_a[node]:
+            new.append(S.ks_of(r))
+
+    def order(ks: str):
+        f, n, d_v, k, inv, w, l = S.parse_ks(ks)
+        return f, k, inv, n, d_v, w, l
+    return {"old": sorted(old, key=order), "new": sorted(new, key=order)}
+
+
 def nl_cols(grid) -> List[str]:
     return [f"e15|{S.h.nl_label(*g)}" for g in grid] + ["e14_nl"]
 
@@ -153,14 +197,10 @@ def combo_job(job: dict) -> None:
         st = pickle.loads(ck.read_bytes())
         log(f"{name}: resumed at {st['pos']} ({st['elapsed']:.0f} s done before)")
     else:
-        sup = [ks for ks, why in zip(old["keys"], old["prune"]) if ks.split("|")[1] == "supply" and why is None]
-        add = [S.ks_of(r) for r in decoupled_rows(jcfg, p0cfg, hcfg)]
-        if job["smoke"]:
-            sm = CFG["smoke"]
-            sup = [k for k in sup if k in sm["rows"]]
-            add = [k for k in add if k in sm["rows"]]
+        rows = json.loads((run / "rows.json").read_text())
+        sup, add = rows["old"], rows["new"]
         st = {"todo": [("old", k) for k in sup] + [("new", k) for k in add], "pos": 0, "elapsed": 0.0, "rows": {},
-              "r1": 0.0, "r1_n": 0, "r2": 0.0, "r2_n": 0, "dead": [],
+              "r1": 0.0, "r1_n": 0, "r2": 0.0, "r2_n": 0, "dead": [], "low_nl": {}, "low_child": [math.inf, None],
               "models": {t: S.J.model_at(jcfg, cfg4, e3b, p0cfg, S._nolog, tags[t]) for t in TEMPS}}
     t0, saved = time.time() - st["elapsed"], time.time()
     models, idx = st["models"], {k: i for i, k in enumerate(old["keys"])}
@@ -172,6 +212,24 @@ def combo_job(job: dict) -> None:
         tmp = ck.with_suffix(".tmp")
         tmp.write_bytes(pickle.dumps(st, protocol=pickle.HIGHEST_PROTOCOL))
         os.replace(tmp, ck)
+
+    k_of = {tuple(round(float(v), 9) for v in S.p0.pd_size(r[3])): r[3]
+            for r in S.row_space(jcfg, p0cfg, hcfg, None) if r[0] == "U"}
+
+    def screen_ratios(ks: str, v_: dict, where: str) -> None:
+        """What the screen assumes: nonlinear against linear columns, and a decoupled row against its baseline."""
+        base = min(v_["e15"], v_["e14"])
+        f, n, d_v, kp, inv, w, l = S.parse_ks(ks)
+        if n == "supply":
+            low = st["low_nl"].setdefault(f"{d_v:g}", [math.inf, None])
+            x = min(v_[c] for c in ecol) / base
+            if x < low[0]:
+                st["low_nl"][f"{d_v:g}"] = [x, f"{ks} {where} {base:.3f}"]
+        if kind == "new":
+            i_ = idx[S.ks_of((f, n, d_v, k_of[(round(w, 9), round(l, 9))], inv, w, l))]
+            p_ = old["iso"]["27"][i_] if where == "27" else old["pairs"][where][i_]
+            if p_ is not None and base / min(p_["e15"], p_["e14"]) < st["low_child"][0]:
+                st["low_child"] = [base / min(p_["e15"], p_["e14"]), f"{ks} {where} {base:.3f}"]
 
     def alive(recs: List[dict]) -> bool:
         """One error column within the loosest limit in all records (27 C and the reads after programming at 27 C)."""
@@ -213,6 +271,7 @@ def combo_job(job: dict) -> None:
             iso[t].update({c: v_[c] for c in (ncol if key[1] == "supply" else [])})
 
         put(27, same)
+        screen_ratios(ks, same, "27")
         if not alive([iso[27]]):
             st["dead"].append(ks)
             continue
@@ -231,6 +290,8 @@ def combo_job(job: dict) -> None:
         for tp, tr in sorted(((p, q) for p in TEMPS for q in TEMPS if p != q), key=lambda pq: pq[0] != 27):
             pr = f"{tp}>{tr}"
             pairs[pr] = S.pair_values(models[tp], models[tr], key, a, grid)[0]
+            if tp == 27:
+                screen_ratios(ks, pairs[pr], pr)
             if kind == "old":
                 for c in ("e15", "e14", "e15_L6T", "e15_UINV", "e14_L6T", "e14_UINV"):
                     st["r1"], st["r1_n"] = max(st["r1"], rel(pairs[pr][c], old["pairs"][pr][i][c])), st["r1_n"] + 1
@@ -242,7 +303,7 @@ def combo_job(job: dict) -> None:
     summary = {"combo": name, "corner": corner, "vdd": int(v) / 100.0, "tags": {str(t): tags[t] for t in TEMPS},
                "rows": len(st["todo"]), "kept": len(st["rows"]), "dead_here": len(st["dead"]),
                "R1d_max_rel": st["r1"], "R1d_values": st["r1_n"], "R2d_max_rel": st["r2"], "R2d_values": st["r2_n"],
-               "elapsed_s": round(time.time() - t0, 1)}
+               "R7d_nonlinear": st["low_nl"], "R7d_decoupled": st["low_child"], "elapsed_s": round(time.time() - t0, 1)}
     tmp = out.with_suffix(".tmp")
     with gzip.open(tmp, "wt", encoding="utf-8") as f:
         json.dump(S.s4.clean({"summary": summary, "rows": st["rows"]}), f)
@@ -264,6 +325,13 @@ def phase_init(args) -> int:
         raise SystemExit("the order does not hold the combos of S5m")
     write_json(run / "plan.json", {"combos": order, "inputs": {f"{CFG['s5m_run']}/space/{n}.json.gz": sha256_file(
         M_RUN / "space" / f"{n}.json.gz") for n in order}}, indent=1)
+    _, jcfg, _, _, p0cfg, _, hcfg = S.load_all()
+    if smoke:
+        added = {S.ks_of(r) for r in decoupled_rows(jcfg, p0cfg, hcfg)}
+        rows = {"old": [k for k in CFG["smoke"]["rows"] if k not in added], "new": [k for k in CFG["smoke"]["rows"] if k in added]}
+    else:
+        rows = screened_rows(jcfg, p0cfg, hcfg, plan["combos"])
+    write_json(run / "rows.json", rows, indent=None)
     write_json(run / "config_used.json", CFG, indent=1)
     write_json(run / "run_info_init.json", {"experiment": "S6d_space", "smoke": smoke,
                                             "start_jst": now_jst().isoformat(timespec="seconds"),
@@ -309,15 +377,22 @@ def phase_check(args) -> int:
     for n in plan["combos"]:
         s = read_space(run / "space" / f"{n}.json.gz")["summary"]
         rows[n] = {k: s[k] for k in ("rows", "kept", "dead_here", "R1d_max_rel", "R1d_values", "R2d_max_rel", "R2d_values",
-                                     "elapsed_s")}
+                                     "R7d_nonlinear", "R7d_decoupled", "elapsed_s")}
+    low_nl = {d: min(r["R7d_nonlinear"].get(d, [math.inf])[0] for r in rows.values()) for d in ("0.15", "0.2", "0.3")}
+    low_child, lim = min(r["R7d_decoupled"][0] for r in rows.values()), CFG["screen"]["linear_lsb"]
+    margin = {"supply": {d: lim["supply"][d] * low_nl[d] * min(low_child, 1.0) for d in low_nl},
+              "dac_remap": lim["dac_remap"]["0.3"] * min(low_child, 1.0)}
     out = {"combos": rows,
            "R1d": {"max_rel": max(r["R1d_max_rel"] for r in rows.values()), "values": sum(r["R1d_values"] for r in rows.values())},
            "R2d": {"max_rel": max(r["R2d_max_rel"] for r in rows.values()), "values": sum(r["R2d_values"] for r in rows.values())},
+           "R7d": {"lowest_nonlinear_to_linear": low_nl, "lowest_decoupled_to_baseline": low_child,
+                   "smallest_error_left_out_lsb": margin,
+                   "pass": bool(min(list(margin["supply"].values()) + [margin["dac_remap"]]) >= CFG["prune_lsb"])},
            "inputs_changed": [f for f, h in plan["inputs"].items() if sha256_file(ROOT / f) != h]}
     out["pass"] = bool(out["R1d"]["max_rel"] <= tol and out["R2d"]["max_rel"] <= tol and out["R1d"]["values"] > 0
                        and out["R2d"]["values"] > 0 and not out["inputs_changed"])
     write_json(run / "check.json", out, indent=1)
-    print(json.dumps({k: out[k] for k in ("R1d", "R2d", "inputs_changed", "pass")}))
+    print(json.dumps({k: out[k] for k in ("R1d", "R2d", "R7d", "inputs_changed", "pass")}))
     return 0
 
 
