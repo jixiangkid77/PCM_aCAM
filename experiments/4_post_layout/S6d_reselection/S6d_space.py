@@ -161,7 +161,7 @@ def combo_job(job: dict) -> None:
             add = [k for k in add if k in sm["rows"]]
         st = {"todo": [("old", k) for k in sup] + [("new", k) for k in add], "pos": 0, "elapsed": 0.0, "rows": {},
               "r1": 0.0, "r1_n": 0, "r2": 0.0, "r2_n": 0, "dead": [],
-              "models": {t: S.J.model_at(jcfg, cfg4, e3b, p0cfg, lambda *a, **k: None, tags[t]) for t in TEMPS}}
+              "models": {t: S.J.model_at(jcfg, cfg4, e3b, p0cfg, S._nolog, tags[t]) for t in TEMPS}}
     t0, saved = time.time() - st["elapsed"], time.time()
     models, idx = st["models"], {k: i for i, k in enumerate(old["keys"])}
     a = models[27].a["1y"]
