@@ -1,0 +1,14 @@
+{
+  "title": "S6d: plan of the selections (targets, conditions and criteria in S6d_config.json, S5p_config.json and the protocol)",
+  "records_from": "results/S5p_life_20261216_1441",
+  "records_note": "the records of S5p hold those of the earlier runs; the run of the form life started from those of the form each",
+  "pools_from": ["results/S5p_each_20261216_1142", "results/S5p_life_20261216_1441"],
+  "budgets": {"max_new_mc_cellpoints": 6000, "max_new_energy_rows": 8000, "max_new_delay_cells": 600, "max_new_exact_rows": 6000},
+  "budgets_note": "caps on the records of a run folder as the code counts them; a cap that is reached ends a selection undecided",
+  "max_rounds": 10,
+  "ratio_counts": [0.7, 0.75, 0.8, 0.85, 0.9, 1.0],
+  "smoke": {
+    "groups": ["W15|v1_b+0|0.3"],
+    "s5f_budgets": {"max_new_mc_cellpoints": 400, "max_new_energy_rows": 300, "max_new_delay_cells": 60, "max_new_exact_rows": 400}
+  }
+}

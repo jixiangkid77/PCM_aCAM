@@ -1,0 +1,89 @@
+{
+  "title": "S6e: what the supply and ground lines of a row and an error of the temperature tracking cost the bounds of the final cells",
+  "layouts": [
+    "results/S4s_20261206_0117",
+    "results/S4x_20261208_1920",
+    "results/S5e_20261209_1410",
+    "results/S5f_20261210_1835",
+    "results/S5i_20261211_0436/sel",
+    "results/S5n_20261213_1926/sel",
+    "results/S5p_each_20261216_1142/sel",
+    "results/S5p_life_20261216_1441/sel"
+  ],
+  "steps": {
+    "line_v": 0.001,
+    "tracking_k": 1.0
+  },
+  "sweep_lsb": 1.0,
+  "sweep_points": 1001,
+  "drift": [
+    "t0",
+    "1y"
+  ],
+  "lines": {
+    "sl": {
+      "metal": "met3",
+      "ohm_per_sq": 0.047,
+      "width_um": 0.3,
+      "note": "SL_lo and SL_hi, one of each per row"
+    },
+    "gnd": {
+      "metal": "met1",
+      "ohm_per_sq": 0.125,
+      "width_um": 0.3,
+      "note": "rail shared by two mirrored rows"
+    },
+    "vdd": {
+      "metal": "met1",
+      "ohm_per_sq": 0.125,
+      "width_um": 0.3,
+      "note": "rail shared by two mirrored rows"
+    }
+  },
+  "open_us": {
+    "lower": 0.1,
+    "upper": 40.0
+  },
+  "input_grid": 31,
+  "straps_cells": [
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "tap_rule_um": {
+    "pitch": 30.0,
+    "column": 0.7
+  },
+  "row_sample": {
+    "datasets": [
+      "iris",
+      "wine",
+      "breast_cancer",
+      "digits",
+      "synthetic"
+    ],
+    "splits": [
+      0,
+      1,
+      2
+    ],
+    "rows": 40,
+    "inputs": 40,
+    "seed": 20261225
+  },
+  "criteria": {
+    "line_rms_lsb": 0.05
+  },
+  "checks": {
+    "cases": 4,
+    "large_drop_v": 0.005,
+    "section_cells": 32,
+    "dataset": "digits",
+    "drop_rel": 0.1,
+    "drop_abs_mv": 0.05,
+    "linear_rel": 0.05,
+    "linear_abs_lsb": 0.02
+  }
+}

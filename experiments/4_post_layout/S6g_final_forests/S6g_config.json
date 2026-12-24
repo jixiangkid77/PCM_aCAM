@@ -1,0 +1,75 @@
+{
+  "title": "S6g: forest accuracy of the final cells of S6d: ideal sensing, match-line leakage with and without segments, and stored unconstrained bounds",
+  "s5r_run": "results/S5r_20261217_0952",
+  "s6a_run": "results/S6a_20261224_0129",
+  "segments": [
+    "row",
+    "m16",
+    "m8"
+  ],
+  "g_open_us": [
+    35.0,
+    40.0
+  ],
+  "g_open_note": "conductance at D of an unconstrained upper bound right after programming, with the drift statistics of the 25 uS state. S6c: at 40 uS the added loss is at most 0.25 percentage points in every data set, at 35 uS in 298 of 300 cases (largest mean 0.19)",
+  "g_lower_us": 0.1,
+  "g_lower_note": "target conductance of an unconstrained lower bound, with the programming noise of the PCM model",
+  "rng_stream_lower": 6301,
+  "grid": {
+    "times": [
+      "t0",
+      "1y"
+    ],
+    "noise": "1"
+  },
+  "conditions_note": "the three conditions of S5r with all arms; signoff: the temperature pair of the largest budget of the cell in its sign-off, ideal sensing only",
+  "main_arm": "m8|40",
+  "bootstrap": {
+    "replicates": 2000,
+    "base_seed": 20261211
+  },
+  "criteria": {
+    "q1_margin_pp": 0.5,
+    "q2_tol_pp": 0.25,
+    "q3_loss_pp": [
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+  "pool_sources": [
+    "results/S5r_pools_20261217",
+    "results/S5r_20261217_0952",
+    "results/S5i_20261211_0436",
+    "results/S5n_20261213_1926",
+    "results/S5p_each_20261216_1142",
+    "results/S5p_life_20261216_1441"
+  ],
+  "instrument_sources": [
+    "results/S5r_pools_20261217",
+    "results/S5r_20261217_0952"
+  ],
+  "row_check": {
+    "new_cells_per_family": 3,
+    "seed": 20261226,
+    "conditions": [
+      "ss27_m40_v162",
+      "ff27_85_v198"
+    ]
+  },
+  "workers": 2,
+  "smoke": {
+    "pairs": 2,
+    "datasets": [
+      "iris",
+      "breast_cancer"
+    ],
+    "split_seeds": [
+      0,
+      1
+    ],
+    "device_seeds": 1,
+    "bootstrap_replicates": 200,
+    "row_checks": 1
+  }
+}
