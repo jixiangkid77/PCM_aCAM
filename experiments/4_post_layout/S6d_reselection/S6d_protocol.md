@@ -1,0 +1,48 @@
+# S6d protocol: the final selection with a replica supply rule, one guard, and a baseline with a pull-down of its own
+
+Plan: `experiments/S6d_config.json`; code: `experiments/S6d_space.py` (spaces) and `experiments/S6d_selection.py` (selections; it runs the code of S5p, with S5n, S5i and S5f behind it).
+
+Inputs, read only: the spaces of `results/S5m_20261211_2201`, and the records, pools and selections of `results/S5p_each_20261216_1142`.
+
+## Why
+Three choices of the earlier selections favour or burden one side of the comparison without being part of the question.
+1. **Supply rule.** At the supply node every selection since S4h read a nonlinear PCM with the linear rule V_PCM = D / a. E3a had already shown that a sinh read then over-compensates and that a replica loop, V* with a s(V*) = s(D), removes most of it; S4j listed the replica rule as still needed. 40 of the 48 groups have a nonlinear read. In them the supply-node cells of both designs, mostly baselines, carry an error that the compensation can avoid.
+2. **Guard.** The limit of a supply-node cell is multiplied by 0.91, a bias of the isothermal model measured on six tt designs in S4, and the pool sign-off divides the measured pool error by it as well. In the stored sign-offs of S5i, S5n, S5p and S5u the two-point model over the pools lies between 0.964 and 1.035 at the supply node (2188 values, median 1.00) and between 0.966 and 1.042 at the input remap (4528 values, median 1.00). A guard for one node only has no ground there, and none belongs on a measured error.
+3. **Pull-down of the baseline.** Uniform upsizing ties the pull-down to the dividers. The pull-downs are 30 to 44 % of the baseline's transistor footprint in the final pairs. How much of the area difference comes from this tie and how much from the shape of the dividers has not been measured.
+
+## What is done
+- **Spaces** (`S6d_space.py`). The rows of S5m with three changes:
+  - supply rows: the nonlinear columns with the replica rule, V_PCM = V*(D, a, V0,ref), for a replica at 12.5 uS, in the same two-point law (at P = R and at all pairs); all other values are kept;
+  - added baseline rows (`decoupled`): dividers of the baseline at its 29 values of k, pull-down at a smaller k of 1, 2, 4, 8, 16, 32 or 64, with the inverters, D and nodes of the baseline;
+  - a row is dropped when all its error columns exceed 1.10 x 0.3 LSB at 27 °C or in a read after programming at 27 °C, or its clipping exceeds the cutoff of its family at 27 °C, at any corner and supply: it can then enter no group of C or G.
+- **Selections** (`S6d_selection.py`). The rule of S5p at 0.2 and 0.3 LSB, with its clipping sign-off, energy cap, drift range, compensation budget, post-layout conditions on delay, energy, leakage and footprint, and pool sign-off with follow-up selections. Two changes: the replica rule everywhere (range evaluation, budget, pools), and a guard of 1.0 at both nodes.
+  - `uniform`: baselines as in S5p.
+  - `decoupled`: baselines from the uniform and the decoupled rows.
+  - Both in the form `each` of the leakage condition, then in the form `life`.
+  - Starting records: those of S5p. Values that depend on a changed rule (range, budget and pool values of supply rows) are not taken over. Exclusions of S5p for input-remap cells are kept (same pools, same rule); those for supply-node cells are dropped.
+- The cells of the new selections go through the forests, the row leakage and the Monte Carlo of the extracted cells in the steps after this one.
+
+## Criteria (fixed before the run)
+Per scenario and target (12 groups each), as in S5p, on layout areas:
+- **Q1d.** The class HOLDS, REDUCED or LOST of Q1p for the pairs of the array choice, for `uniform` and for `decoupled`.
+- **Q2d.** The number of groups with a chosen co-design cell at A(M) / A(U) <= 0.80 against the smallest baseline of the group and against a baseline at the same node, for `uniform` and for `decoupled`. Reported with it: the counts at 0.70, 0.75, 0.85 and 0.90, the distribution of the ratios, and the number of distinct cell pairs.
+- **Q3d.** For every group and node with a baseline in both selections: A(U decoupled) / A(U uniform). Its median is the part of the area of the baseline that the tie costs.
+- What the outcomes mean:
+  - `uniform` replaces S5p as the statement on the uniformly upsized baseline. Where a count falls, the difference is the effect of the linear rule and the guard, and the earlier number is no longer used.
+  - `decoupled` says what remains against a baseline that differs from the co-design in the shape of the dividers only. If most groups stay at or below 0.80, the long, narrow divider alone carries the area result. If not, the result of `uniform` stands for uniform upsizing, and the share of the pull-down is stated next to it.
+
+## Checks
+- **R1d.** The linear columns of the supply rows recomputed with the space equal those of S5m (relative 1e-12), at every combo, pair and temperature.
+- **R2d.** For the added rows the two-point law at P = R equals the isothermal model in the linear columns (relative 1e-12).
+- **R3d.** Independent check of the spaces and selections (`experiments/S6d_independent/`), written without reading the code of this step: the replica rule and the two-point values of seeded rows from own device sweeps; the order of the rule, the conditions and the labels from the stored records.
+- **R4d.** Every baseline search at the input remap in `uniform` gives the cell of S5p (its rule and records are unchanged).
+- **R5d.** The gates of S5p that do not refer to its own spaces: nominal points of the pools, model against pools, records of new cells, screen of the leakage model (R2p to R5p, R10p, R11p).
+- **R6d.** The pool evaluation with the replica rule equals the stored one for the linear read and for every input-remap cell.
+
+## Known before the freeze
+- A smoke of the space code at ff, 1.98 V with 7 rows (14:39 JST; folder not kept): R1d and R2d within 6e-16. The supply baseline D 0.3 V, k 28, INV_Sn4 has 0.187 LSB with the level-14 nonlinear read at this corner, against 0.198 LSB with the linear read. A baseline with the dividers of k 48 and a pull-down of k 8 (D 0.3 V, input remap, INV_Sn2) has 0.202 LSB at this corner and 18.7 um2 of footprint.
+- From the stored pools of S5p, at one pair per cell: with the replica rule the supply-node baselines of the linear groups stay within their limits for the three reads with beta = 0.
+- With the pull-down of its co-design partner, and without looking at its error, the baseline would have 0.72 of its footprint at the median of the 52 pairs, and the footprint ratio of the pairs would go from 0.54 to 0.75.
+
+## Not modelled
+- What S5p lists. The replica loop is ideal: replica of nominal curvature at 12.5 uS, no offset of the loop beyond the replica and converter terms of the budget.
