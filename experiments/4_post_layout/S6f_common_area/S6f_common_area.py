@@ -77,6 +77,19 @@ def cell_ratios(rows: List[dict]) -> dict:
     return out
 
 
+def held_to(cells: dict) -> Dict[str, str]:
+    """Q1f: per scenario and target the largest write area up to which at least 9 of 12 groups stay at the limit."""
+    out = {}
+    for k in cells["0"]:
+        ok = []
+        for w in CFG["write_area_um2"]:
+            if cells[f"{w:g}"][k]["smallest_all_counts"][f"{R_MAX:g}"] < CFG["groups_needed"]:
+                break
+            ok.append(w)
+        out[k] = f"HELD_TO_{ok[-1]:g}" if ok else "NOT_AT_0"
+    return out
+
+
 def pair_table(pairs: List[dict], area: Dict[str, float]) -> dict:
     """The pairs of the array choice: distinct cells and pairs, distribution of the ratio per write area, and the write
     area at which a pair comes to the limit."""
@@ -161,6 +174,7 @@ def main() -> int:
         pairs = dec["part_b"]["s5p"]["pairs"]
         e = {"form": form, "cells": cell_ratios(dec["slots"]["rows"]), "pairs": pair_table(pairs, area), "arrays": arr}
         # R2f: the stored cell ratio of every pair from the areas used here
+        e["Q1f"] = held_to(e["cells"])
         e["R2f"] = {"pairs": len(pairs), "largest_rel": max(abs(area[p["M"]] / area[p["U"]] / p["r_cell"] - 1.0) for p in pairs)}
         e["R2f"]["pass"] = e["R2f"]["largest_rel"] <= CFG["reproduction_rel"]
         if rel in ("results/S5p_each_20261216_1142", "results/S5p_life_20261216_1441"):
@@ -174,7 +188,7 @@ def main() -> int:
     write_json(run / "decision_s6f.json", out, indent=1)
     print(run.relative_to(ROOT), "gate", out["gate"])
     for rel, e in out["selections"].items():
-        print(rel, {k: e[k]["pass"] for k in ("R1f", "R2f") if k in e}, "distinct pairs", e["pairs"]["distinct_pairs"])
+        print(rel, {k: e[k]["pass"] for k in ("R1f", "R2f") if k in e}, "distinct pairs", e["pairs"]["distinct_pairs"], e["Q1f"])
         for w, q in e["pairs"]["ratio"].items():
             n = {k: sum(t[k + "_counts"][f"{R_MAX:g}"] for t in e["cells"][w].values()) for k in ("smallest", "smallest_all", "same_node")}
             print(f"  write area {w}: median {q['median']:.3f}, {q['at_or_below']}/{q['n']} pairs; groups {n}")

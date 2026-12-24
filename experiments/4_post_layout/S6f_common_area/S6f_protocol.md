@@ -11,7 +11,7 @@ Plan: `experiments/S6f_config.json`; code: `experiments/S6f_common_area.py` (it 
 - **Arrays.** The decision of S5h (co-design at or below 0.80 of the cheapest baseline over the whole range of the periphery) for every data set with the write area in every cell, and the largest common block, per cell of the array, at which a robust decision stays robust.
 
 ## Criteria (fixed before the run)
-- **Q1f.** The largest write area of the list at which every scenario and target that is HOLDS in S6d (at least 9 of 12 groups at or below 0.80, S5p) is still HOLDS.
+- **Q1f.** `HELD_TO_<w>` per scenario and target with at least 9 of 12 groups at or below 0.80 against the smallest baseline (both of them where they tie, as Q2d of S6d) and without a write area: the largest write area of the list up to which at least 9 of 12 stay at or below 0.80. `NOT_AT_0` where fewer than 9 meet it without a write area.
 - Everything else is reported.
 
 ## Checks
