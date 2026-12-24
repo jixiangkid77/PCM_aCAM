@@ -632,7 +632,9 @@ class SpaceCheck:
                 for k, w, at in lst:
                     val = {f"27>{t}": L.row_values(pts[27], pts[t], k, a1, *g, rule=a.rule) for t in (27, -40, 85)}
                     vd = self.verdict27(val, L.top_clipping(pts[27], k, *g), k[0])
-                    ok = not vd["free"]
+                    none = {t: x for t in (-40, 27, 85) for x in [L.no_operating_point(pts[t], k, a1)] if x}
+                    vd["no operating point"] = none
+                    ok = not vd["free"] or (what == "dropped rows" and bool(none))
                     it = T.item(f"{what}: no error column is left for a group, own values", "rule")
                     it["compared"] += 1
                     rec = {"row": k, "at": n, **vd}
@@ -656,7 +658,8 @@ class SpaceCheck:
                        f"the same read; {n2} are out only by error in some columns and clipping in the others")
         self.info["own sweeps"] = {"seconds in the simulator": own_time,
                                    "rows": {n: {q: len(v) for q, v in j.items()} for n, j in jobs.items()}}
-        # dropped supply rows of S5m: a linear column within 0.33 LSB in every read and no clipping would contradict
+        # dropped supply rows of S5m: a linear column within 0.33 LSB in every read and no clipping would contradict,
+        # unless S5m found no operating point at one of the temperatures
         lim = float(self.cfg["prune_lsb"])
         it = T.item("dropped supply rows: S5m holds nothing that contradicts the drop", "rule")
         for n in self.combos:
@@ -667,6 +670,10 @@ class SpaceCheck:
                 it["compared"] += 1
                 cols = {c: max(self.old.col(n, k2, t, c)[i] for _, k2, t in READ27) for c in ("e15", "e14")}
                 cl = {c: self.old.col(n, "iso", "27", c)[i] for c in ("c15", "c14")}
+                none = [t for t in ("-40", "27", "85") if not math.isfinite(self.old.col(n, "iso", t, "e15")[i])]
+                if none:
+                    self.info.setdefault("dropped: no operating point in S5m", []).append([n, k, none])
+                    continue
                 if any(cols[c] <= lim and cl["c" + c[1:]] <= CUT[k[0]] for c in cols):
                     it["differ"] += 1
                     T.fail(f"dropped row {k} at {n}: linear columns {cols}, clipping {cl}: one is within the limits")

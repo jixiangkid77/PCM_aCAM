@@ -335,6 +335,21 @@ def row_values(pp: Point, pr: Point, ks: str, a: float, g_lo: float, g_hi: float
     return out
 
 
+def no_operating_point(pt: Point, ks: str, a: float, margin: float = 0.05) -> list:
+    """Why a row has no operating point at pt: the data-line voltage at 30 uS, and at the supply node the branch supply
+    V_sp + D / a, must stay `margin` below VDD (the limits of S4j)."""
+    _, node, d, k, inv, w, l = parse(ks)
+    why, top = [], pt.vdd - margin
+    for side in ("lo", "up"):
+        b = pt.branch(side, k, inv, w, l)
+        v = float(b["c"][0].volt(30e-6 * d))
+        if not v <= top:
+            why.append(f"{side}: 30 uS at {v:.3f} V")
+        if node == "supply" and not b["v"] + d / a <= top:
+            why.append(f"{side}: supply {b['v'] + d / a:.3f} V")
+    return why
+
+
 def top_clipping(pt: Point, ks: str, g_lo: float, g_hi: float) -> dict:
     """c15 and c14: share of cells whose verified conductance exceeds 25 uS at the top level (15 or 14), the larger
     branch; the upper branch is verified on the shared data line."""
