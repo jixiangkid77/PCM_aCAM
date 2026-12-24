@@ -18,23 +18,24 @@
   "prune_note": "1.10 x 0.3 LSB: a row whose error columns all exceed it at 27 C, or in a read after programming at 27 C, meets no limit of C or G",
   "screen": {
     "linear_lsb": {
-      "dac_remap": {
-        "0.15": 0.36,
-        "0.2": 0.36,
-        "0.3": 0.36
+      "27": {
+        "0.15": 0.38,
+        "0.2": 0.4,
+        "0.3": 0.46
       },
-      "supply": {
-        "0.15": 0.37,
-        "0.2": 0.39,
-        "0.3": 0.5
-      }
+      "other": {
+        "0.15": 0.46,
+        "0.2": 0.46,
+        "0.3": 0.56
+      },
+      "dac_remap": 0.36
     },
     "area_um2": {
       "dac_remap": 45.0,
       "supply": 90.0
     },
-    "note": "rows left out before the run: those whose smallest linear error column in S5m (for a decoupled row: that of the baseline with the same dividers) exceeds the limit in a read after programming at 27 C at some corner and supply, and those whose footprint exceeds the limit. In samples the nonlinear columns with the replica rule are at least 0.93, 0.89 and 0.77 of the linear one at D = 0.15, 0.2 and 0.3 V, and a smaller pull-down gives at least 0.977 of the error; then no error column of such a row comes to 0.33 LSB. R7d measures both ratios on the rows of the run whose linear error is 0.25 LSB or more. The largest baselines of S5p have 42.7 um2 (input remap) and 85.0 um2 (supply); every search takes the smallest feasible cell, so a larger row can matter only if a chosen cell reaches the limit or a search ends without a cell, and S6d_selection.py reports both.",
-    "ratios_from_lsb": 0.25
+    "ratios_from": 0.8,
+    "note": "rows left out before the run, from the linear values of S5m (for a decoupled row those of the baseline with the same dividers) at all corners and supplies: supply rows whose smallest linear error column exceeds the limit '27' when read at 27 C, or the limit 'other' when read at -40 or 85 C after programming at 27 C, per D; input-remap rows that exceed 'dac_remap' in one of these reads; and rows whose footprint exceeds its limit. The limits leave room for the nonlinear columns, which the replica rule can put below the linear one, and for the decoupled row, which can lie a few per cent below its baseline. R7d measures both: over the rows of the run whose linear error lies between 0.8 of a limit and the limit, the smallest ratio times the limit must not fall below 0.33 LSB. The largest baselines of S5p have 42.7 um2 (input remap) and 85.0 um2 (supply); every search takes the smallest feasible cell, so a larger row can matter only if a chosen cell reaches the limit or a search ends without a cell, and S6d_selection.py reports both."
   },
   "combo_order": [
     "ff_v198",
