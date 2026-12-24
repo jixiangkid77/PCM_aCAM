@@ -22,7 +22,7 @@ The laws tell me which device each compensation node re-exposes: the input remap
 - For each target: B2 point = smallest-area B2 design meeting r*; M point = smallest-area M design meeting r* with energy <= that of the B2 point.
 - GO1: M saves >= 30 % primary area at all three targets (a target that B2 cannot meet counts for M only if M meets it).
 - GO2: the three M points (distinct designs) pass a 300-instance Monte Carlo check with the frozen E2 procedure (seed 20261125, stream 1): prediction for the chosen node within max(15 %, 0.02 LSB); all E2 checks C1-C7 pass. The B2 point at 0.2 LSB is simulated as a secondary check.
-- GO = GO1 and GO2. NO-GO: the co-design is not claimed as a contribution; the paper keeps the analysis framing.
+- GO = GO1 and GO2. NO-GO: the co-design is not claimed as a contribution; the study keeps the analysis framing.
 
 ## Limitations stated in advance
 - Area and energy are proxies, not layouts; the pull-down capacitance on node X (settling) and the PCM voltage are reported but not constrained.

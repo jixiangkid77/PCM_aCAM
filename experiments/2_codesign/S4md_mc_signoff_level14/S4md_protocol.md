@@ -9,7 +9,7 @@ S4mc confirmed the S4m level-14 selections under the frozen model rules, but its
 3. The rejected-cell rule tested the largest smaller baseline, not the ones closest to the limit; one of them (12.31 um2) measured 4.30 % (model 5.22 %), another (12.26 um2, model up to 6.30 %) was not simulated.
 
 ## What is done
-- Groups: linear and nonlinear read, 0.2 and 0.3 LSB (the groups where the paper claims the advantage).
+- Groups: linear and nonlinear read, 0.2 and 0.3 LSB (the groups in which the co-design has the advantage).
 - Clipping sign-off of a row: Monte Carlo of threshold-verify programming (S4mc procedure, both branches) at every point where the model is close to the limit - for U where the model c14 exceeds 5 % (the model is conservative for U), for M where it exceeds 4 % - and the model elsewhere. 2000 instances per branch; a branch whose Wilson 95 % interval contains 5 % is extended by 6000 instances; the point passes if the larger branch share is at most 5 %. Rows with model c14 above 8 % (U) or 6 % (M) at any point fail without simulation.
 - Selections as in S4m (W14): U = smallest area meeting the error limit (1.10 r*) and the clipping sign-off at all 25 points (ties: lowest worst-case E'); M = the same with the limit r* and the energy cap E'(M) <= E'(U), searched up to the area of U.
 - Pools: U rows with error at tt within the limit, c14 at tt at most 8 % and area not above the S4m selection; M rows with error at tt within the limit and c14 at tt at most 6 %.

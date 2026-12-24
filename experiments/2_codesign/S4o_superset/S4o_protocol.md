@@ -12,7 +12,7 @@ The co-design (M) of the 25-point comparison comes from an equal-divider grid:
 - pull-down 1-16 times the minimum area;
 - the baseline inverters plus a minimum inverter.
 
-The baseline (U) devices are not in this grid: they use a uniformly upsized divider and pull-down, k up to 256, with L values between the grid steps. The paper attributes the baseline's win at 0.1 LSB with a linear read to this gap (25-point ratios 1.49 with level 15 not programmed and 1.24 with it; clipping model).
+The baseline (U) devices are not in this grid: they use a uniformly upsized divider and pull-down, k up to 256, with L values between the grid steps. I had attributed the baseline's win at 0.1 LSB with a linear read to this gap (25-point ratios 1.49 with level 15 not programmed and 1.24 with it; clipping model).
 
 If the co-design designer may take every baseline device, its selection can only shrink. This experiment asks two questions:
 1. Does it then match the baseline at 0.1 LSB?
@@ -127,4 +127,4 @@ The answers separate the effect of the grid from that of the rules: the baseline
 - At 0.1 LSB with a linear read the baseline wins. With all 16 levels programmed this comes from the grid alone: the superset co-design adopts the baseline's own cell (ratio 1.00). With level 15 not programmed the grid explains about half of the gap (1.49 to 1.23) and the baseline's 10 % wider error limit the rest (its cell is at 1.095 of the co-design limit).
 - With the nonlinear reads at 0.1 LSB the co-design wins with or without the superset (0.56 and 0.77).
 - Not tested: mixed devices (a baseline pull-down with a grid divider or the reverse), 0.05 LSB.
-- For the paper: "With every baseline cell added to the co-design space (frozen), no selection at 0.2 or 0.3 LSB changes, and at 0.1 LSB with a linear read the co-design selects the baseline's own cell (1.00) when level 15 is programmed and still loses (1.23) when it is not, because the baseline's cell meets only its 10 % wider error limit."
+- Summary: "With every baseline cell added to the co-design space (frozen), no selection at 0.2 or 0.3 LSB changes, and at 0.1 LSB with a linear read the co-design selects the baseline's own cell (1.00) when level 15 is programmed and still loses (1.23) when it is not, because the baseline's cell meets only its 10 % wider error limit."

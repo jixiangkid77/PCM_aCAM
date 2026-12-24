@@ -9,7 +9,7 @@ Inputs, read only:
 - for the comparisons: the S5h run `results/S5h_20261211_0037` and the S5f run `results/S5f_20261210_1835`.
 
 ## Why
-- S5i changed 30 of the 254 slots of S5f, and one slot has no co-design any more. The S5h classes and every number of the paper that comes from S5f or S5h describe cells that are no longer the final ones.
+- S5i changed 30 of the 254 slots of S5f, and one slot has no co-design any more. The S5h classes and every number that comes from S5f or S5h describe cells that are no longer the final ones.
 - The S5i decide phase recomputed the S5f labels on the final selections (Q1f and Q2f unchanged, eight Q3f labels of G lower). The S5h classes over the periphery box were not recomputed.
 
 ## What is done

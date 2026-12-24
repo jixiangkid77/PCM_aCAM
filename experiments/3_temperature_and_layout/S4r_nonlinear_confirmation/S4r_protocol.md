@@ -152,7 +152,7 @@ Review A (code and physics):
 Review B (blind recomputation, then interpretation):
 - Step 1 hashed at 19:26:34, before any frozen output was opened. Step 2: no difference (labels, checks, the 77 rows of decision.json and confirm_result.json, the follow-up, the 48 ratios, the new energy row).
 - Claims on the post hoc analyses confirmed, with the counting note (Correction 2), the Monte Carlo stand-ins of the variants (Correction 3), the share of the divider term (76-100 % of the total two-point mean square; of the excess over the isothermal value all of it in the lower branch and 53-97 % in the upper) and the limits of the finer grid.
-- Statements for the paper and report: 4 supported, 7 reworded, none wrong; rounding: 1.0055 is 1.005, the 0.1 LSB range is 0.39-0.52. The paper uses the rewordings.
+- Statements drawn from the results: 4 supported, 7 reworded, none wrong; rounding: 1.0055 is 1.005, the 0.1 LSB range is 0.39-0.52. The rewordings are the ones used.
 - Under E'(M) <= E'(U), a baseline that fails in the system can improve the ratio: the G follow-up baseline is 5.8 % larger with 0.7 % more energy, which raised the co-design's cap (0.500 -> 0.440).
 
 ### Reading

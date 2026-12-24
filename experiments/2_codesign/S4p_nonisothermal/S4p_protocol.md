@@ -7,7 +7,7 @@ All sign-offs so far are isothermal: the cell is programmed and read at the same
 
 A cell programmed at room temperature and read hot or cold sees its switching points and divider characteristics move after programming. With references that follow the nominal devices, the nominal cell stays exact. Each instance's absorbed mismatch, however, is re-exposed by the temperature change, the same way drift compensation re-exposes it.
 
-The paper names this only as a limitation (about 44 mV of V_sw shift from 27 to 85 C). Transistor aging after programming is a change of the same kind; its size is device- and stress-specific.
+So far this is named only as a limitation (about 44 mV of V_sw shift from 27 to 85 C). Transistor aging after programming is a change of the same kind; its size is device- and stress-specific.
 
 ## What is done
 **Cells.** The 8 S4n cell-nodes: every U and M selection of S4md (W14) and S4me (W15), with their limits.
@@ -60,7 +60,7 @@ The output is e_sys: the maximum over the two branch types of the rms over the e
 
 ## Known before the freeze
 - **S4n.** The S4n plan and smoke run, and the S4n instruments of the main run. When this plan was written, no system result of the main run had been seen.
-- **Prior estimate.** The paper's estimate of the V_sw shift. No non-isothermal result for this cell family existed.
+- **Prior estimate.** My earlier estimate of the V_sw shift. No non-isothermal result for this cell family existed.
 - **Smoke run.** One W14 cell, the tt and sf corners and 20 instances, reusing the S4n smoke pools. Its folder keeps the suffix _smoke.
 
 ## Limitations stated in advance
@@ -135,4 +135,4 @@ Review B (independent recomputation from the stored files; its code imports no e
 - The cell with the largest isothermal margin (k2 0.42/2, D 0.2 V) passes everywhere.
 - References kept at 27 C fail by 4.7-40 times the limits, almost all of it offset, and keeping either one alone at 27 C fails too (3.3-54 times): both must follow the nominal devices.
 - A divider shift after programming (aging) of a fraction of a mV uses up the remaining budget of the cells near their limits; read cold the divider sensitivity is about 1.17 times larger.
-- The paper may state: the isothermal sign-off does not cover the programming-to-read temperature change; with ideal tracking references 17 of 36 cases exceed (up to 1.51); programmed at the read temperature all meet their limits; the sign-off must cover the temperature pair (or program at the read temperature); both references must track; aging sensitivities at 27 C as above; the mismatch model is not validated over temperature. It may not state: tracking references suffice; S4p overturns the area comparison (no non-isothermal re-selection was made); aging is negligible; re-verifying at the read temperature solves it in practice; the co-design cells are more robust to temperature than the baselines; the untracked error measures the switching-point shift.
+- What can be stated: the isothermal sign-off does not cover the programming-to-read temperature change; with ideal tracking references 17 of 36 cases exceed (up to 1.51); programmed at the read temperature all meet their limits; the sign-off must cover the temperature pair (or program at the read temperature); both references must track; aging sensitivities at 27 C as above; the mismatch model is not validated over temperature. It may not state: tracking references suffice; S4p overturns the area comparison (no non-isothermal re-selection was made); aging is negligible; re-verifying at the read temperature solves it in practice; the co-design cells are more robust to temperature than the baselines; the untracked error measures the switching-point shift.
