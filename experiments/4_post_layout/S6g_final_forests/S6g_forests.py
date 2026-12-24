@@ -119,7 +119,8 @@ def evaluate_unit(ctx: dict, cm_p, cm_r, job: dict, unit: tuple, out: Dict[str, 
         else:
             ni, ri = np.nonzero(m_v)
         # unconstrained lower bounds: programming noise, uniform drift; their weight at the smallest input
-        g_l, th_l, zero = a_hat * g_low, np.zeros(l_row.size), np.zeros(l_row.size, int)
+        a_u = 1.0 if t_inf == 0 else E4.a_uniform(t_inf, p.t0)
+        g_l, th_l, zero = a_u * g_low, np.zeros(l_row.size), np.zeros(l_row.size, int)
         x_l = J.read_x(cm_r, g_l, th_l, zero, zl["idx"], job["node"], a_hat, read)
         t_l = np.full((n_rows, n_feat), -np.inf)
         t_l[l_row, l_feat] = np.where(np.isfinite(x_l), x_l, -np.inf)
@@ -322,7 +323,9 @@ def phase_init(args) -> int:
               "instruments_to_build": sum(v["file"] is None for v in insts.values()), "row_checks": len(rows)}
     write_json(run / "plan.json", {"selections": list(args.selection), "sources": sources, "cells": cells, "jobs": jobs, "pools": pools,
                                    "instruments": insts, "rows": rows, "totals": totals,
-                                   "inputs": {f"{rel}/decision_s5p.json": sha256_file(ROOT / rel / "decision_s5p.json") for rel in args.selection}},
+                                   "inputs": {str(f.relative_to(ROOT)): sha256_file(f) for rel in args.selection for f in
+                                              [ROOT / rel / "decision_s5p.json", ROOT / rel / "state.json", *sorted((ROOT / rel).glob("confirm_r*.json"))]}
+                                   | {f"{CFG['s6a_run']}/plan.json": sha256_file(S6A / "plan.json")}},
                indent=1)
     write_json(run / "config_used.json", CFG, indent=1)
     write_json(run / "run_info_init.json", {"experiment": "S6g", "smoke": smoke, "totals": totals,
