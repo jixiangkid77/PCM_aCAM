@@ -1,0 +1,50 @@
+.subckt cellmm_g005 DL ML VGND VPWR VPB VNB X Y Z SLLO SLHI params: m_div_x_vth0=0 m_div_x_toxe=0 m_div_x_voff=0 m_div_x_nfactor=0 m_div_y_vth0=0 m_div_y_toxe=0 m_div_y_voff=0 m_div_y_nfactor=0 m_pd_lo_vth0=0 m_pd_lo_toxe=0 m_pd_lo_voff=0 m_pd_lo_nfactor=0 m_pd_up_vth0=0 m_pd_up_toxe=0 m_pd_up_voff=0 m_pd_up_nfactor=0 m_inv_n_vth0=0 m_inv_n_toxe=0 m_inv_n_voff=0 m_inv_n_nfactor=0 m_inv_p_vth0=0 m_inv_p_toxe=0 m_inv_p_voff=0 m_inv_p_nfactor=0
+x0 Z Y VGND VNB sky130_fd_pr__nfet_01v8 w=1 l=0.15 ad=0.14 as=0.225821 pd=1.28 ps=2.18657 mm_vth0={m_inv_n_vth0/1.41421356237} mm_toxe={m_inv_n_toxe/1.41421356237} mm_voff={m_inv_n_voff/1.41421356237} mm_nfactor={m_inv_n_nfactor/1.41421356237}
+x1 VGND Y Z VNB sky130_fd_pr__nfet_01v8 w=1 l=0.15 ad=0.225821 as=0.14 pd=2.18657 ps=1.28 mm_vth0={m_inv_n_vth0/1.41421356237} mm_toxe={m_inv_n_toxe/1.41421356237} mm_voff={m_inv_n_voff/1.41421356237} mm_nfactor={m_inv_n_nfactor/1.41421356237}
+x2 Y DL VGND VNB sky130_fd_pr__nfet_01v8 w=0.84 l=1 ad=0.2226 as=0.18969 pd=2.21 ps=1.83672 mm_vth0={m_div_y_vth0/1} mm_toxe={m_div_y_toxe/1} mm_voff={m_div_y_voff/1} mm_nfactor={m_div_y_nfactor/1}
+x3 ML X VGND VNB sky130_fd_pr__nfet_01v8_lvt w=0.84 l=0.3 ad=0.1176 as=0.18969 pd=1.12 ps=1.83672 mm_vth0={m_pd_lo_vth0/1} mm_toxe={m_pd_lo_toxe/1} mm_voff={m_pd_lo_voff/1} mm_nfactor={m_pd_lo_nfactor/1}
+x4 Z Y VPWR VPB sky130_fd_pr__pfet_01v8 w=0.42 l=4 ad=0.1113 as=0.1113 pd=1.37 ps=1.37 mm_vth0={m_inv_p_vth0/1} mm_toxe={m_inv_p_toxe/1} mm_voff={m_inv_p_voff/1} mm_nfactor={m_inv_p_nfactor/1}
+x5 VGND Z ML VNB sky130_fd_pr__nfet_01v8_lvt w=0.84 l=0.3 ad=0.18969 as=0.1176 pd=1.83672 ps=1.12 mm_vth0={m_pd_up_vth0/1} mm_toxe={m_pd_up_toxe/1} mm_voff={m_pd_up_voff/1} mm_nfactor={m_pd_up_nfactor/1}
+x6 VGND DL X VNB sky130_fd_pr__nfet_01v8 w=0.84 l=1 ad=0.18969 as=0.2226 pd=1.83672 ps=2.21 mm_vth0={m_div_x_vth0/1} mm_toxe={m_div_x_toxe/1} mm_voff={m_div_x_voff/1} mm_nfactor={m_div_x_nfactor/1}
+c0 Y DL 1.8e-16
+c1 Y Z 1.9e-16
+c2 SLLO ML 1e-17
+c3 SLLO DL 1.6e-16
+c4 SLLO Z 4e-17
+c5 Y X 2.2e-16
+c6 SLLO X 2.3e-16
+c7 VGND ML 1.01e-15
+c8 VGND DL 2.2e-16
+c9 VGND Z 4.5e-16
+c10 VPWR VPB 1e-17
+c11 VPWR ML 1.4e-16
+c12 VPWR DL 3e-17
+c13 VPWR Z 1.2e-16
+c14 VGND X 4.7e-16
+c15 SLLO Y 4e-17
+c16 VPWR X 1.4e-16
+c17 DL SLHI 1.1e-16
+c18 Z SLHI 1.6e-16
+c19 X SLHI 3e-17
+c20 VGND Y 2.5e-16
+c21 Z VPB 0
+c22 DL ML 1.4e-16
+c23 ML Z 1.9e-16
+c24 DL Z 1e-17
+c25 SLLO VGND 9e-17
+c26 VPWR Y 1.6e-16
+c27 X ML 1.11e-15
+c28 DL X 2.7e-16
+c29 X Z 2.5e-16
+c30 Y SLHI 1.5e-16
+c31 SLLO SLHI 1.29e-15
+c32 VPWR VGND 1.1e-16
+c33 Y ML 1e-16
+c34 SLHI VNB 4e-17
+c35 VGND VNB 1e-16
+c36 X VNB 2e-17
+c37 VPWR VNB 1.1e-16
+c38 Y VNB 2.3e-16
+c39 VPB VNB 7e-17
+c40 Z VNB 2.7e-16
+.ends

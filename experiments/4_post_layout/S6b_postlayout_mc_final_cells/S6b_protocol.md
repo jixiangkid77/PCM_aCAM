@@ -59,8 +59,51 @@ The labels are written only if R1b, R2b, R3b and R5b pass, and stand only if R4b
 
 ## Record (after the freeze)
 
+### Run
+- Frozen at commit 385425a, pushed before the smoke run. Independent check and smoke at commit 306c3f3, amendment 1 at commit 0aeb4e3.
+- Smoke `results/S6b_20261224_0202_smoke`: gate pass; R4b 2011 values, none differs. Its labels are not read.
+- Main run `results/S6b_20261224_0521` (05:22 to 12:10 JST): 39 cases in five segments with two workers, no failed case, no restart of a case. 18 cases ran before amendment 1 and 21 with it.
+
 ### Amendment 1 (`S6b_amendment_1.json`, 2026-12-24, run time only)
 - The first cases of the main run took about 30 min each. A benchmark on one finished case showed that ngspice needs less time per instance when a netlist holds fewer of them: the read took 14.3 s per instance with 25 instances per netlist and about 7 s with 2, 5 or 10.
 - From the amendment on, the read, the switching sweeps and the verify take 5 instances per netlist (before: 25 in the read, all 101 in the other two). The instances are independent circuits in a common netlist, so nothing else changes.
 - Test: the case of the cell g006 at fs 85 > -40 °C, 1.98 V, finished before the amendment, repeated with the amended code in a scratch folder: 19850 values, bounds within 5.5e-14 LSB of the stored ones; 671 s instead of 1602 s.
 - When it was made, 16 cases were finished and two were running; their numbers had been checked for the nominal cell, missing bounds and the reproduction of the pools (R1b to R3b) only. These 18 cases stay as they are; every later case file names its number of instances per netlist.
+
+### Checks
+- **R1b**: 39 cases; switching points of the sweeps equal to the S5a characterization within 1e-15 V, nominal bounds at P within 0.0007 LSB of the levels.
+- **R2b**: the bound lies inside the sweep for every instance-level that is not clipped, in all 78 case-branches.
+- **R3b**: the pool evaluation reproduces the stored sign-off error of both branches with deviation 0, in every case.
+- **R5b**: sign-off records, layouts and pools unchanged.
+- **R4b** (`independent_check.json`): 405313 values of the plan, the case files, the pools, the decision and the simulation, none differs. Six cases with three instances and the nominal cell each, three levels and both branches, simulated again with its own netlists: largest deviation of a bound 7.5e-5 LSB (limit 0.002).
+
+### Decisions
+- **Q1b: `EXTRACTED_AGREES_39/39`.** The error of the extracted cell over that of its pools lies between 0.990 and 1.022, median 1.000. The 95 % intervals lie within 0.984 and 1.033.
+- **Q2b: `BUDGET_HELD_34/35_CELLS`.** One cell is above its limit: M dac_remap 0.3 k2 INV_Sn4 0.84/2 at 0.2 LSB in G (V0,ref 2 V, beta -0.5; sf 85 > -40 °C, 1.98 V): 0.997 of the limit on the pools, 1.017 (1.013 to 1.021) with the extracted error, which is 0.2034 LSB instead of 0.2.
+- **Q3b: `DECISION_AGREES_9931/9984` at 0.02 LSB and `DECISION_AGREES_9984/9984` at 0.05 LSB.** The 53 others are all at the upper bound, 0.02 LSB outside it, in four co-design cells (36, 13, 3 and 1): there the match line has not discharged at the sense time of the nominal cell, so the dynamic bound lies between 0.02 and 0.05 LSB above the static one.
+
+| cells | cells / cases | ratio, lower branch | ratio, upper branch | ratio of the case: min, median, max | largest difference of an instance and level (LSB) | largest budget over limit: pools, extracted |
+|---|---|---|---|---|---|---|
+| U, input remap | 6 / 7 | 0.999-1.000 | 0.999-1.001 | 0.999, 1.000, 1.001 | 0.004 | 0.990, 0.990 |
+| U, supply node | 12 / 12 | 0.999-1.001 | 0.992-1.002 | 0.992, 0.995, 1.002 | 0.020 | 0.995, 0.993 |
+| M, input remap | 10 / 13 | 1.000-1.001 | 0.996-1.022 | 0.996, 1.000, 1.022 | 0.099 | 0.997, 1.017 |
+| M, supply node | 7 / 7 | 0.998-1.000 | 0.990-1.010 | 0.990, 1.004, 1.010 | 0.034 | 0.985, 0.990 |
+
+### Reported
+- **Where the difference comes from.** The upper branch holds the inverter. In the 9 cells (12 cases) whose inverter nMOS has one finger, the ratio of the case lies within 0.1 % of one and no instance and level differs by more than 0.002 LSB. In the 26 cells with two or three fingers it lies between 0.990 and 1.022. The fingers are narrower than the merged device of the pool and can fall into another bin of the device model. The lower branch, with single-finger devices, stays within 0.2 % everywhere.
+- **Instance by instance** the two evaluations correlate with at least 0.9955 (upper branch) and 0.99999 (lower). The largest single difference, 0.099 LSB, is one instance of M dac_remap 0.3 k8 INV_Sn2 0.84/2 at level 15; the ratio of that case is 1.016 and its budget 0.75 of the limit.
+- **Budgets**: 24 cases go down and 15 up; 26 stay above 0.95 of their limit (25 on the pools).
+- **Clipping**: 79 instance-levels clipped in the extracted cells and 78 in the pools, of 122600; three cases differ by one.
+- **The cell above its limit** is in one of the 52 pairs, against the supply-node baseline of its group (cell ratio 0.336). It is not in the pair with the smallest baseline of the group nor in a pair at the same node: that pair (cell ratio 0.778) uses M dac_remap 0.2 k8 INV_Sx2 1.68/4, whose ratio is 1.000 and whose budget is 0.81 of its limit. So the group keeps its advantage without the cell, and no label of S5p of the form `each` changes. In S5t (`each`) no robust array case rests on it; five `possible` cases of G do (iris, wine and breast cancer with one shared table, synthetic and digits with one table per feature column). In S5r its pair is one in which the co-design cell loses less than its baseline.
+
+### Scope
+- The pairs of the form `life` are not part of this step. The cell above its limit is in four of them (G, 0.2 LSB; 0.997 of the limit on the pools with each of its reads), in one against the smallest baseline of the group (W15, linear read).
+- The 39 cases follow the conditions of each cell's own final pairs. U supply 0.2 k48 with INV_Sn12 and with INV_Sn8 each have one more sign-off row (C, ff 27 > -40 °C, 1.62 V; 0.996 and 0.997 of the limit) that belongs to no final pair and is not simulated.
+- The limit of a baseline is 1.1 times the target (0.22 and 0.33 LSB), as in the selection.
+- The ratio of a case is that of its largest branch errors; the budget scales each branch by its own ratio. The larger branch is the same in both evaluations in every case.
+- In five of the final cells the inverter nMOS is drawn 5 nm wider than the merged device of the pool (grid of the layout).
+
+### Reading
+- The device pools on which the final cells were signed off predict the error of the extracted cells, input remap and supply node, with the nonlinear reads, within 2.2 %, on the same mismatch. S5d had compared two extracted cells with the error model (ratio 0.98 to 1.06).
+- 34 of the 35 cells meet their error target after layout. One cell exceeds it by 1.7 %; it stays in the tables with this mark.
+- No label of the form `each` of S5p, S5q, S5r, S5t or S5w changes.
