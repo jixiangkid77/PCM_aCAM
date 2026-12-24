@@ -37,27 +37,45 @@
   "lines": {
     "sl": {
       "metal": "met3",
-      "ohm_per_sq": 0.047,
-      "width_um": 0.3,
-      "note": "SL_lo and SL_hi, one of each per row",
-      "tc_per_k": 0.003424
+      "typical": {
+        "ohm_per_sq": 0.047,
+        "width_um": 0.3
+      },
+      "high": {
+        "ohm_per_sq": 0.0533,
+        "width_um": 0.2545
+      },
+      "tc_per_k": 0.003424,
+      "note": "SL_lo and SL_hi, one of each per row"
     },
     "gnd": {
       "metal": "met1",
-      "ohm_per_sq": 0.125,
-      "width_um": 0.3,
-      "note": "rail shared by two mirrored rows",
-      "tc_per_k": 0.003179
+      "typical": {
+        "ohm_per_sq": 0.125,
+        "width_um": 0.3
+      },
+      "high": {
+        "ohm_per_sq": 0.139,
+        "width_um": 0.2825
+      },
+      "tc_per_k": 0.003179,
+      "note": "rail shared by two mirrored rows"
     },
     "vdd": {
       "metal": "met1",
-      "ohm_per_sq": 0.125,
-      "width_um": 0.3,
-      "note": "rail shared by two mirrored rows",
-      "tc_per_k": 0.003179
+      "typical": {
+        "ohm_per_sq": 0.125,
+        "width_um": 0.3
+      },
+      "high": {
+        "ohm_per_sq": 0.139,
+        "width_um": 0.2825
+      },
+      "tc_per_k": 0.003179,
+      "note": "rail shared by two mirrored rows"
     }
   },
-  "lines_note": "sheet resistances of the extraction rules of the technology file; temperature coefficients (tref 30 C) of the generic metal resistors in the resistor models of the design kit; widths as drawn",
+  "lines_note": "typical: sheet resistances of the extraction rules of the technology file, widths as drawn; high: sheet resistances of the high-resistance corner of the design kit (res_high) and the drawn width less its width tolerance (17.5 nm met1, 45.5 nm met3); temperature coefficients (tref 30 C) of the generic metal resistors in the resistor models of the design kit",
   "open_us": {
     "lower": 0.1,
     "upper": 40.0
@@ -102,7 +120,8 @@
     "drop_rel": 0.1,
     "drop_abs_mv": 0.05,
     "linear_rel": 0.05,
-    "linear_abs_lsb": 0.02
+    "linear_abs_lsb": 0.02,
+    "large_drop_sweep_lsb": 2.5
   },
   "tref_c": 30.0,
   "smoke": {
@@ -114,5 +133,9 @@
       "signoff",
       "ss27_m40_v162"
     ]
-  }
+  },
+  "metals": [
+    "typical",
+    "high"
+  ]
 }

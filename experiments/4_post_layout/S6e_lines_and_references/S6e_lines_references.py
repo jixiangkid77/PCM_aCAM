@@ -198,19 +198,23 @@ def cell_currents(cur: dict, lv: np.ndarray, x: np.ndarray) -> np.ndarray:
     return i
 
 
-def r_cell(w_um: float, temp: float) -> Dict[str, float]:
-    """Resistance (ohm) of every line per cell: cell width and its share of the tap columns, at the temperature."""
+def pitch_um(w_um: float) -> float:
+    """Line length per cell: the cell width and its share of the tap columns."""
     tap = CFG["tap_rule_um"]
-    pitch = w_um + tap["column"] / math.floor((tap["pitch"] - tap["column"]) / w_um)
-    return {k: v["ohm_per_sq"] * (1.0 + v["tc_per_k"] * (temp - CFG["tref_c"])) * pitch / v["width_um"]
+    return w_um + tap["column"] / math.floor((tap["pitch"] - tap["column"]) / w_um)
+
+
+def r_cell(w_um: float, temp: float, metal: str = "typical") -> Dict[str, float]:
+    """Resistance (ohm) of every line per cell at the temperature and the corner of the metal."""
+    return {k: v[metal]["ohm_per_sq"] * (1.0 + v["tc_per_k"] * (temp - CFG["tref_c"])) * pitch_um(w_um) / v[metal]["width_um"]
             for k, v in CFG["lines"].items()}
 
 
-def row_errors(res: Dict[str, dict], w_um: float, temp: float, top: int, draws: List[dict]) -> Dict[str, dict]:
+def row_errors(res: Dict[str, dict], w_um: float, temp: float, top: int, draws: List[dict], metal: str) -> Dict[str, dict]:
     """Per drift time: rms and largest shift of the constrained bounds of the sampled rows for every strap distance, the
     part that depends on the input (the spread over the inputs at a fixed row and cell), and the rms change of a shift
     over the year. Bounds above the top level of the encoding are digital and left out."""
-    r, out = r_cell(w_um, temp), {}
+    r, out = r_cell(w_um, temp, metal), {}
     s = {q: {ln: {br: np.array([np.nan if v is None else v for v in res[q]["sens"]["shift_lsb"][ln][br]]) / CFG["steps"]["line_v"]
                   for br in ("lo", "up")} for ln in LINES} for q in res}
     for d in draws:
@@ -274,8 +278,9 @@ def case_fn(a: dict) -> dict:
         af = 1.0 if t == "t0" else case["a_1y"]
         res[t] = {"a": af, "sens": sensitivities(cell, pr, ch_r, ch_t, af, read, g_lo, g_hi),
                   "currents": currents(cell, pr, ch_r, af, read, g_lo, g_hi)}
-    for t, rows in row_errors(res, cell["w_um"], pr["temp"], case["top"], draws).items():
-        res[t]["rows"] = rows
+    rows = {m: row_errors(res, cell["w_um"], pr["temp"], case["top"], draws, m) for m in CFG["metals"]}
+    for t in res:
+        res[t]["rows"] = {m: rows[m][t] for m in rows}
     write_json(out.with_suffix(".tmp"), {"case": case, "g_lo_us": g_lo.tolist(), "g_hi_us": g_hi.tolist(), "drift": res,
                                          "elapsed_s": round(time.time() - t0, 1)}, indent=None)
     os.replace(out.with_suffix(".tmp"), out)
@@ -296,19 +301,21 @@ def check_fn(a: dict) -> dict:
     ch_t = A.characterize(ACFG, cell, pr["corner"], pr["temp"] + CFG["steps"]["tracking_k"], pr["vdd"])
     g_lo, g_hi = np.array(d["g_lo_us"]), np.array(d["g_hi_us"])
     big, step = CFG["checks"]["large_drop_v"], CFG["steps"]["line_v"]
-    dev, over = 0.0, 0.0
-    CFG["steps"]["line_v"] = big
+    dev, over, lost, sweep = 0.0, 0.0, 0, CFG["sweep_lsb"]
+    CFG["steps"]["line_v"], CFG["sweep_lsb"] = big, CFG["checks"]["large_drop_sweep_lsb"]
     for q in d["drift"].values():
         s1 = sensitivities(cell, pr, ch, ch_t, q["a"], read, g_lo, g_hi)["shift_lsb"]
         for ln in LINES:
             for br in ("lo", "up"):
                 x = np.array([np.nan if v is None else v for v in q["sens"]["shift_lsb"][ln][br]]) * big / step
                 y = np.array([np.nan if v is None else v for v in s1[ln][br]])
+                lost += int(np.sum(np.isnan(y) & ~np.isnan(x)))
                 dev = max(dev, float(np.nanmax(np.abs(x - y))))
                 over = max(over, float(np.nanmax(np.abs(x - y) / np.maximum(CFG["checks"]["linear_rel"] * np.abs(y), CFG["checks"]["linear_abs_lsb"]))))
-    CFG["steps"]["line_v"] = step
+    CFG["steps"]["line_v"], CFG["sweep_lsb"] = step, sweep
     r2 = section(cell, pr, ch, read, g_lo, g_hi, d["drift"]["t0"]["currents"])
-    return {"name": case["name"], "R1e_largest_dev_lsb": dev, "R1e_pass": bool(over <= 1.0), "R2e": r2}
+    return {"name": case["name"], "R1e_largest_dev_lsb": dev, "R1e_outside_sweep": lost,
+            "R1e_pass": bool(over <= 1.0 and not lost), "R2e": r2}
 
 
 def section(cell: dict, pt: dict, ch: dict, read, g_lo, g_hi, cur: dict) -> dict:
@@ -436,17 +443,19 @@ def phase_run(args) -> int:
 def summary_of(d: dict) -> dict:
     """Per case: worst values over the drift times and data sets for every strap distance, the largest distance within the
     criterion, and the rms shift over the levels per kelvin of tracking error."""
-    crit, out = CFG["criteria"]["line_rms_lsb"], {"spans": {}, "sets": {}}
+    crit, out = CFG["criteria"]["line_rms_lsb"], {"metal": {m: {"spans": {}, "sets": {}} for m in CFG["metals"]}}
     for r in d["drift"].values():
-        for ds, e in r["rows"].items():
-            for k, q in e["spans"].items():
-                s = out["spans"].setdefault(k, {"rms_lsb": 0.0, "rms_input_lsb": 0.0, "rms_year_lsb": 0.0, "largest": 0.0, "gnd_mv": 0.0})
-                for c in s:
-                    s[c] = max(s[c], q[c])
-                s2 = out["sets"].setdefault(ds, {})
-                s2[k] = max(s2.get(k, 0.0), q["rms_lsb"])
-    held = [int(k) for k, q in out["spans"].items() if q["rms_lsb"] <= crit]
-    out["largest_span"] = max([k for k in held if all(j in held for j in map(int, out["spans"]) if j <= k)], default=0)
+        for m, o in out["metal"].items():
+            for ds, e in r["rows"][m].items():
+                for k, q in e["spans"].items():
+                    s = o["spans"].setdefault(k, {"rms_lsb": 0.0, "rms_input_lsb": 0.0, "rms_year_lsb": 0.0, "largest": 0.0, "gnd_mv": 0.0})
+                    for c in s:
+                        s[c] = max(s[c], q[c])
+                    s2 = o["sets"].setdefault(ds, {})
+                    s2[k] = max(s2.get(k, 0.0), q["rms_lsb"])
+    for o in out["metal"].values():
+        held = [int(k) for k, q in o["spans"].items() if q["rms_lsb"] <= crit]
+        o["largest_span"] = max([k for k in held if all(j in held for j in map(int, o["spans"]) if j <= k)], default=0)
     top = d["case"]["top"] + 1
     tr = [np.array([np.nan if v is None else v for v in d["drift"][t]["sens"]["shift_lsb"]["tracking"][br]])[:top]
           for t in d["drift"] for br in ("lo", "up")]
@@ -460,29 +469,35 @@ def phase_decide(args) -> int:
     run = ROOT / args.run
     plan = json.loads((run / "plan.json").read_text())
     cases = {c["name"]: dict(summary_of(json.loads((run / "cases" / f"{c['name']}.json").read_text())), ks=c["ks"], pair=c["pair"],
-                             w_um=plan["cells"][c["ks"]]["w_um"]) for c in plan["cases"]}
+                             pitch_um=pitch_um(plan["cells"][c["ks"]]["w_um"])) for c in plan["cases"]}
     checks, out = json.loads((run / "checks.json").read_text()), {"cases": cases, "selections": {}}
     dist = lambda v: {"n": len(v), "min": float(np.min(v)), "median": float(np.median(v)), "max": float(np.max(v))} if v else None
     for rel, pairs in plan["sources"].items():
         e = out["selections"][rel] = {"pairs": sum(p["uses"] for p in pairs), "distinct_pairs": len(pairs), "conditions": {}}
-        spans = {"U": [], "M": []}
+        spans = {m: {"U": [], "M": []} for m in CFG["metals"]}
         for cond in ["signoff"] + list(CFG["conditions"]):
             ps = [p["cases"] for p in pairs if all(p["cases"][f][cond] in cases for f in ("U", "M"))]
             c = lambda q, f: cases[q[f][cond]]
             if not ps:
                 continue
-            for f in spans:
-                spans[f] += [c(q, f)["largest_span"] for q in ps]
-            e["conditions"][cond] = {
-                "rms_U_over_M": {k: dist([c(q, "U")["spans"][k]["rms_lsb"] / c(q, "M")["spans"][k]["rms_lsb"] for q in ps]) for k in map(str, CFG["straps_cells"])},
-                "rms_lsb": {f: {k: dist([c(q, f)["spans"][k]["rms_lsb"] for q in ps]) for k in map(str, CFG["straps_cells"])} for f in ("U", "M")},
-                "largest_span": {f: dist([c(q, f)["largest_span"] for q in ps]) for f in ("U", "M")},
-                "largest_span_um": {f: dist([c(q, f)["largest_span"] * c(q, f)["w_um"] for q in ps]) for f in ("U", "M")},
+            keys = list(map(str, CFG["straps_cells"]))
+            for m, v in spans.items():
+                for f in v:
+                    v[f] += [c(q, f)["metal"][m]["largest_span"] for q in ps]
+            e["conditions"][cond] = {"metal": {m: {
+                "rms_U_over_M": {k: dist([c(q, "U")["metal"][m]["spans"][k]["rms_lsb"] / c(q, "M")["metal"][m]["spans"][k]["rms_lsb"] for q in ps]) for k in keys},
+                "rms_lsb": {f: {k: dist([c(q, f)["metal"][m]["spans"][k]["rms_lsb"] for q in ps]) for k in keys} for f in ("U", "M")},
+                "largest_span": {f: dist([c(q, f)["metal"][m]["largest_span"] for q in ps]) for f in ("U", "M")},
+                "largest_span_um": {f: dist([c(q, f)["metal"][m]["largest_span"] * c(q, f)["pitch_um"] for q in ps]) for f in ("U", "M")}}
+                for m in CFG["metals"]},
                 "tolerated_k": {f: dist([c(q, f)["tracking_k_at_criterion"] for q in ps]) for f in ("U", "M")},
                 "tracking_U_over_M": dist([c(q, "U")["tracking_rms_lsb_per_k"] / c(q, "M")["tracking_rms_lsb_per_k"] for q in ps])}
-        e["Q1e"] = {f: f"LINES_HELD_{min(v)}" if v and min(v) else "LINES_NOT_HELD_4" for f, v in spans.items()}
+        label = lambda v: f"LINES_HELD_{min(v)}" if v and min(v) else "LINES_NOT_HELD_4"
+        e["Q1e"] = {f: label(sum((v[f] for v in spans.values()), [])) for f in ("U", "M")}
+        e["Q1e_per_metal"] = {m: {f: label(v[f]) for f in v} for m, v in spans.items()}
         e["Q2e"] = {f: min([x["tolerated_k"][f]["min"] for x in e["conditions"].values()], default=None) for f in ("U", "M")}
     out["checks"] = {"R1e_largest_dev_lsb": max(c["R1e_largest_dev_lsb"] for c in checks), "R1e_pass": all(c["R1e_pass"] for c in checks),
+                     "R1e_outside_sweep": sum(c["R1e_outside_sweep"] for c in checks),
                      "R2e_pass": all(c["R2e"]["pass"] for c in checks), "cases": len(checks)}
     out["checks"]["pass"] = bool(out["checks"]["R1e_pass"] and out["checks"]["R2e_pass"])
     write_json(run / "decision_s6e.json", out, indent=1)
