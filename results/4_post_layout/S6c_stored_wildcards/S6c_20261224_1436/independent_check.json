@@ -1,0 +1,852 @@
+{
+ "check": "R3c",
+ "experiment": "S6c",
+ "run": "S6c_20261224_1436",
+ "smoke": false,
+ "date_jst": "2026-12-24T17:03:10+09:00",
+ "pass": true,
+ "complete": true,
+ "job_files": "30 of 30",
+ "decision": true,
+ "parts_checked": [
+  "plan",
+  "inputs",
+  "job_files",
+  "counts",
+  "lower",
+  "spice",
+  "decision"
+ ],
+ "values_compared": 198567,
+ "values_that_differ": 0,
+ "parts": {
+  "plan": {
+   "pass": true,
+   "values_compared": 14775,
+   "values_that_differ": 0,
+   "quantities": {
+    "config_used.json = experiments/S6c_config.json (labels and flags)": {
+     "compared": 27,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "config_used.json = experiments/S6c_config.json": {
+     "compared": 25,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "constants of the protocol against the config": {
+     "compared": 19,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "constants of the protocol against the config (labels and flags)": {
+     "compared": 8,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs of the form each in the S5r plan": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs of the config in the S5r plan": {
+     "compared": 5,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "choice of the pairs": {
+     "compared": 3,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "totals of the config = protocol": {
+     "compared": 3,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "units": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "jobs against those of S5r": {
+     "compared": 360,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs of plan.json (labels and flags)": {
+     "compared": 82,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs of plan.json": {
+     "compared": 5,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "jobs of plan.json": {
+     "compared": 9302,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "jobs of plan.json (labels and flags)": {
+     "compared": 4920,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "totals": {
+     "compared": 6,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "run_info_init.json": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "R0c of plan.json (labels and flags)": {
+     "compared": 4,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "not imported": {
+     "compared": 3,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "inputs": {
+   "pass": true,
+   "values_compared": 238,
+   "values_that_differ": 0,
+   "quantities": {
+    "input files named in plan.json": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "input files: SHA-256 now = at init": {
+     "compared": 5,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "code and configuration files: SHA-256 now = at init": {
+     "compared": 22,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pools and instruments: file and hash = those of S6a": {
+     "compared": 150,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pools and instruments: SHA-256 of the file": {
+     "compared": 60,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "job_files": {
+   "pass": true,
+   "values_compared": 73711,
+   "values_that_differ": 0,
+   "quantities": {
+    "job files of the run folder": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "fields of the job file = plan": {
+     "compared": 360,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "arms of the job file": {
+     "compared": 90,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "shape and type of the counts": {
+     "compared": 4710,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "R1c: correct of the bypass = S6a": {
+     "compared": 18000,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "R1c: changed of the bypass = S6a": {
+     "compared": 18000,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched of the bypass = S6a": {
+     "compared": 18000,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "n_test = S6a": {
+     "compared": 4500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "c_ref = S6a": {
+     "compared": 4500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "record R1c of the job file": {
+     "compared": 60,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "record R1c of the job file (labels and flags)": {
+     "compared": 60,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "R2c: a larger G_open keeps the matched rows": {
+     "compared": 30,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "record R2c of the job file": {
+     "compared": 30,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "record R2c of the job file (labels and flags)": {
+     "compared": 30,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "relations between the stored counts": {
+     "compared": 5340,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "counts": {
+   "pass": true,
+   "values_compared": 18900,
+   "values_that_differ": 0,
+   "quantities": {
+    "n_test": {
+     "compared": 60,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "c_ref": {
+     "compared": 60,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "the ideal 4-bit CAM decides the same with clamped inputs": {
+     "compared": 60,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, ideal, bypass": {
+     "compared": 240,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, ideal, bypass": {
+     "compared": 240,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, ideal, bypass": {
+     "compared": 240,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, ideal, stored bounds": {
+     "compared": 2880,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, ideal, stored bounds": {
+     "compared": 2880,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, ideal, stored bounds": {
+     "compared": 2880,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m16, bypass": {
+     "compared": 240,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m16, bypass": {
+     "compared": 240,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m16, bypass": {
+     "compared": 240,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m16, stored bounds": {
+     "compared": 2880,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m16, stored bounds": {
+     "compared": 2880,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m16, stored bounds": {
+     "compared": 2880,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "lower": {
+   "pass": true,
+   "values_compared": 570,
+   "values_that_differ": 0,
+   "quantities": {
+    "structure": {
+     "compared": 30,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "largest weight (relative)": {
+     "compared": 180,
+     "differ": 0,
+     "largest_deviation": 3.122600876544981e-09
+    },
+    "weight at gate 0 (relative)": {
+     "compared": 180,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "share of violated lower bounds": {
+     "compared": 180,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "spice": {
+   "pass": true,
+   "values_compared": 342,
+   "values_that_differ": 0,
+   "quantities": {
+    "nominal switching voltages (V)": {
+     "compared": 12,
+     "differ": 0,
+     "largest_deviation": 4.01504740210612e-06
+    },
+    "bound of a stored device (LSB)": {
+     "compared": 146,
+     "differ": 0,
+     "largest_deviation": 0.0003553693643638667
+    },
+    "bound more than 3 LSB above full scale in both": {
+     "compared": 184,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "decision": {
+   "pass": true,
+   "values_compared": 90031,
+   "values_that_differ": 0,
+   "quantities": {
+    "sections of decision.json": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "cells (labels and flags)": {
+     "compared": 17300,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "cells": {
+     "compared": 66480,
+     "differ": 0,
+     "largest_deviation": 1.1102230246251565e-16
+    },
+    "lower_open": {
+     "compared": 4,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "lower_open (relative)": {
+     "compared": 9,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs": {
+     "compared": 4321,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs (labels and flags)": {
+     "compared": 1502,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "read (labels and flags)": {
+     "compared": 192,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "read": {
+     "compared": 192,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "labels_if_gate_passed (labels and flags)": {
+     "compared": 12,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "gate (labels and flags)": {
+     "compared": 5,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "gate": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "labels (labels and flags)": {
+     "compared": 12,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  }
+ },
+ "first_differences": [],
+ "recomputed_from_pools": {
+  "seed": 20261224,
+  "sample": [
+   {
+    "job": "tt27__M_dac_remap_0.3_8_INV_Sx2_0.84_1__e15_v0.6_b+0.5",
+    "units": [
+     "iris|6|2",
+     "wine|8|1",
+     "breast_cancer|7|0",
+     "digits|0|2",
+     "digits|6|1",
+     "synthetic|8|1"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+    "units": [
+     "iris|2|0",
+     "wine|7|1",
+     "breast_cancer|5|2",
+     "digits|1|1",
+     "digits|4|2",
+     "synthetic|1|1"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__U_supply_0.15_128_INV_Sn12_4.7518_1.6971__e14_nl",
+    "units": [
+     "iris|1|0",
+     "wine|0|0",
+     "breast_cancer|5|2",
+     "digits|7|0",
+     "digits|8|2",
+     "synthetic|0|0"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__M_dac_remap_0.2_8_INV_Sx2_1.68_4__e15_v0.6_b+0.5",
+    "units": [
+     "iris|6|2",
+     "wine|5|2",
+     "breast_cancer|2|0",
+     "digits|8|1",
+     "digits|9|1",
+     "synthetic|3|0"
+    ]
+   },
+   {
+    "job": "tt27__M_supply_0.2_8_INV_Sx4_0.84_2__e15_v2_b-0.5",
+    "units": [
+     "iris|7|2",
+     "wine|7|2",
+     "breast_cancer|0|0",
+     "digits|2|1",
+     "digits|3|2",
+     "synthetic|4|2"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.2_48_INV_Sn12_2.9098_1.0392__e15_v2_b-0.5",
+    "units": [
+     "iris|1|0",
+     "wine|1|1",
+     "breast_cancer|3|1",
+     "digits|1|0",
+     "digits|6|2",
+     "synthetic|2|1"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__M_dac_remap_0.3_4_INV_S_0.84_2__e14_nl",
+    "units": [
+     "iris|2|0",
+     "wine|3|2",
+     "breast_cancer|7|2",
+     "digits|1|1",
+     "digits|7|2",
+     "synthetic|7|2"
+    ]
+   },
+   {
+    "job": "tt27__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+    "units": [
+     "iris|0|1",
+     "wine|1|2",
+     "breast_cancer|4|2",
+     "digits|0|1",
+     "digits|4|1",
+     "synthetic|1|1"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__U_dac_remap_0.3_24_INV_Sn4_2.0576_0.7348__e15_v0.6_b+0.5",
+    "units": [
+     "iris|8|0",
+     "wine|9|2",
+     "breast_cancer|0|2",
+     "digits|1|2",
+     "digits|8|0",
+     "synthetic|0|0"
+    ]
+   },
+   {
+    "job": "tt27__U_dac_remap_0.2_96_INV_Sn4_4.1151_1.4697__e15_v0.6_b+0.5",
+    "units": [
+     "iris|8|0",
+     "wine|9|1",
+     "breast_cancer|7|2",
+     "digits|6|2",
+     "digits|8|1",
+     "synthetic|9|0"
+    ]
+   }
+  ]
+ },
+ "far_stored_bounds_with_the_pull_down_of_their_instance": {
+  "arms": 2880,
+  "arms_with_another_count": 108,
+  "largest_change_of_accuracy_pp": 0.18518518518518517
+ },
+ "spice": {
+  "jobs": [
+   {
+    "job": "tt27__U_supply_0.15_128_INV_Sn12_4.7518_1.6971__e14_nl",
+    "unit": "synthetic|8|1",
+    "compared": 27,
+    "largest_deviation_lsb": 0.0003553693643620903
+   },
+   {
+    "job": "ss27_m40_v162__M_supply_0.2_8_INV_Sx4_0.84_2__e15_v2_b-0.5",
+    "unit": "breast_cancer|5|0",
+    "compared": 22,
+    "largest_deviation_lsb": 0.0002455708377446797
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.2_48_INV_Sn12_2.9098_1.0392__e15_v2_b-0.5",
+    "unit": "synthetic|4|1",
+    "compared": 25,
+    "largest_deviation_lsb": 0.00026558264894283035
+   },
+   {
+    "job": "tt27__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+    "unit": "iris|3|2",
+    "compared": 22,
+    "largest_deviation_lsb": 7.450234863037863e-05
+   },
+   {
+    "job": "ss27_m40_v162__U_dac_remap_0.2_96_INV_Sn4_4.1151_1.4697__e15_v0.6_b+0.5",
+    "unit": "wine|8|2",
+    "compared": 23,
+    "largest_deviation_lsb": 0.00016631491096652518
+   },
+   {
+    "job": "ff27_85_v198__M_dac_remap_0.2_8_INV_Sx2_1.68_4__e15_v0.6_b+0.5",
+    "unit": "synthetic|0|2",
+    "compared": 27,
+    "largest_deviation_lsb": 5.278421774002062e-05
+   }
+  ],
+  "bounds": 330,
+  "compared_up_to_3_lsb_above_full_scale": 146,
+  "largest_deviation_lsb": 0.0003553693643620903
+ },
+ "labels_recomputed": {
+  "Q1c|ideal|full|window": "ENOUGH_FROM_40",
+  "Q1c|ideal|clamped|window": "ENOUGH_FROM_40",
+  "Q1c|ideal|full|set": "ENOUGH_FROM_30",
+  "Q1c|ideal|clamped|set": "ENOUGH_FROM_27.5",
+  "Q1c|m16|full|window": "ENOUGH_FROM_40",
+  "Q1c|m16|clamped|window": "ENOUGH_FROM_40",
+  "Q1c|m16|full|set": "ENOUGH_FROM_30",
+  "Q1c|m16|clamped|set": "ENOUGH_FROM_27.5",
+  "Q2c|full|window": "PAIRS_EQUAL_30/30",
+  "Q2c|clamped|window": "PAIRS_EQUAL_30/30",
+  "Q2c|full|set": "PAIRS_EQUAL_30/30",
+  "Q2c|clamped|set": "PAIRS_EQUAL_30/30"
+ },
+ "nearest_interval_end_to_a_limit_pp": {
+  "added loss": 0.00025386614684907993,
+  "pairs": 0.004599220272904825
+ },
+ "second_reading_joint_stream": {
+  "interval_ends_of_single_datasets": 28800,
+  "interval_ends_that_differ": 2343,
+  "largest_difference_pp": 0.13580246913580263,
+  "readings_of_single_datasets": 14400,
+  "readings_that_differ": [
+   {
+    "where": "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5/tt27|1y/ideal|clamped|window|25/wine",
+    "ci95": [
+     -0.43209876543209874,
+     0.30864197530864035
+    ],
+    "ci95_joint": [
+     -0.43209876543209924,
+     0.24691358024691215
+    ],
+    "reading": "open",
+    "reading_joint": "at_most"
+   },
+   {
+    "where": "U_dac_remap_0.2_96_INV_Sn4_4.1151_1.4697__e15_v0.6_b+0.5/tt27|1y/ideal|full|window|25/synthetic",
+    "ci95": [
+     0.2532777777777776,
+     0.5422777777777784
+    ],
+    "ci95_joint": [
+     0.24000000000000105,
+     0.5533333333333337
+    ],
+    "reading": "above",
+    "reading_joint": "open"
+   },
+   {
+    "where": "U_dac_remap_0.2_96_INV_Sn4_4.1151_1.4697__e15_v0.6_b+0.5/tt27|1y/ideal|clamped|window|25/synthetic",
+    "ci95": [
+     0.2555555555555576,
+     0.5555555555555552
+    ],
+    "ci95_joint": [
+     0.2444444444444433,
+     0.5644444444444442
+    ],
+    "reading": "above",
+    "reading_joint": "open"
+   },
+   {
+    "where": "U_dac_remap_0.2_96_INV_Sn4_4.1151_1.4697__e15_v0.6_b+0.5/tt27|1y/m16|full|window|27.5/wine",
+    "ci95": [
+     -0.12345679012345792,
+     0.3086419753086413
+    ],
+    "ci95_joint": [
+     -0.12345679012345792,
+     0.2469135802469144
+    ],
+    "reading": "open",
+    "reading_joint": "at_most"
+   },
+   {
+    "where": "U_dac_remap_0.2_96_INV_Sn4_4.1151_1.4697__e15_v0.6_b+0.5/ff27_85_v198|t0/m16|full|window|25/wine",
+    "ci95": [
+     -0.12345679012345745,
+     0.3086419753086436
+    ],
+    "ci95_joint": [
+     -0.1250000000000006,
+     0.2469135802469149
+    ],
+    "reading": "open",
+    "reading_joint": "at_most"
+   },
+   {
+    "where": "U_dac_remap_0.2_96_INV_Sn4_4.1151_1.4697__e15_v0.6_b+0.5/ff27_85_v198|t0/m16|full|set|25/wine",
+    "ci95": [
+     -0.12345679012345745,
+     0.3086419753086436
+    ],
+    "ci95_joint": [
+     -0.1250000000000006,
+     0.2469135802469149
+    ],
+    "reading": "open",
+    "reading_joint": "at_most"
+   },
+   {
+    "where": "M_dac_remap_0.2_8_INV_Sx2_1.68_4__e15_v0.6_b+0.5/tt27|1y/m16|full|window|32.5/digits",
+    "ci95": [
+     -4.719141744047306e-16,
+     0.24691358024691396
+    ],
+    "ci95_joint": [
+     4.759387328689967e-16,
+     0.2592592592592586
+    ],
+    "reading": "at_most",
+    "reading_joint": "open"
+   },
+   {
+    "where": "M_dac_remap_0.2_8_INV_Sx2_1.68_4__e15_v0.6_b+0.5/ff27_85_v198|1y/ideal|full|window|25/wine",
+    "ci95": [
+     -0.43209876543209963,
+     0.37037037037037096
+    ],
+    "ci95_joint": [
+     -0.43209876543209963,
+     0.24691358024691396
+    ],
+    "reading": "open",
+    "reading_joint": "at_most"
+   },
+   {
+    "where": "M_dac_remap_0.2_8_INV_Sx2_1.68_4__e15_v0.6_b+0.5/ff27_85_v198|1y/m16|clamped|window|27.5/wine",
+    "ci95": [
+     -0.12345679012345748,
+     0.3086419753086436
+    ],
+    "ci95_joint": [
+     -0.12345679012345745,
+     0.2469135802469149
+    ],
+    "reading": "open",
+    "reading_joint": "at_most"
+   },
+   {
+    "where": "M_dac_remap_0.3_8_INV_Sx2_0.84_1__e15_v0.6_b+0.5/ss27_m40_v162|1y/ideal|clamped|window|25/wine",
+    "ci95": [
+     -0.3086419753086436,
+     0.3086419753086413
+    ],
+    "ci95_joint": [
+     -0.3703703703703704,
+     0.2469135802469135
+    ],
+    "reading": "open",
+    "reading_joint": "at_most"
+   },
+   {
+    "where": "M_dac_remap_0.3_4_INV_S_0.84_2__e14_nl/tt27|1y/ideal|full|window|25/wine",
+    "ci95": [
+     -0.3086419753086432,
+     0.3086419753086413
+    ],
+    "ci95_joint": [
+     -0.3703703703703704,
+     0.2469135802469135
+    ],
+    "reading": "open",
+    "reading_joint": "at_most"
+   },
+   {
+    "where": "M_supply_0.2_8_INV_Sx4_0.84_2__e15_v2_b-0.5/tt27|1y/m16|clamped|window|25/wine",
+    "ci95": [
+     -0.30864197530864357,
+     0.30864197530864174
+    ],
+    "ci95_joint": [
+     -0.37037037037037046,
+     0.2469135802469135
+    ],
+    "reading": "open",
+    "reading_joint": "at_most"
+   }
+  ],
+  "numbers_not_at_most": 48,
+  "numbers_not_at_most_that_differ": [
+   [
+    "ideal|full|window|25",
+    152,
+    150
+   ],
+   [
+    "ideal|clamped|window|25",
+    130,
+    128
+   ],
+   [
+    "m16|full|window|25",
+    169,
+    168
+   ],
+   [
+    "m16|full|window|27.5",
+    37,
+    36
+   ],
+   [
+    "m16|full|window|32.5",
+    28,
+    29
+   ],
+   [
+    "m16|clamped|window|25",
+    149,
+    148
+   ],
+   [
+    "m16|clamped|window|27.5",
+    39,
+    38
+   ],
+   [
+    "m16|full|set|25",
+    32,
+    31
+   ]
+  ],
+  "all_at_most_that_differ": [],
+  "labels": 12,
+  "labels_that_differ": [],
+  "other_values_that_differ": 0
+ },
+ "tolerances": {
+  "counts_labels_flags": "exact",
+  "means_intervals_shares": 1e-09,
+  "weights_relative": 1e-06,
+  "bounds_in_spice_lsb": 0.05,
+  "switching_voltages_v": 0.0002
+ },
+ "notes": [
+  "Draws of the stored upper bounds (the protocol only says 'a stream of its own'; the first convention that I tried gives every count): generator seeded with [base seed of the forests, dataset index, split, device seed, 6300]; the free upper bounds in the order row, then feature; instance numbers 1 to 2000, then one normal draw per bound for the programming noise, one for the drift exponent and one per bound and time of the five E4 times for the read noise, of which the time in question is used.",
+  "Conductance of a stored upper bound: G_open times the state of a 25 uS device relative to 25 uS; the read noise is that of the drawn 25 uS device (its programmed value), not of its nominal value. At t0 there is programming noise only, so the cases window and set are the same.",
+  "Read law of a stored upper bound: V0 at G_open itself (above 25 uS as well). With V0 at 25 uS single counts differ.",
+  "A constraint x <= 1 (level 15) of the tree keeps its place: it is not a free bound, also where the encoding makes it digital.",
+  "A stored upper bound more than 3 LSB inside weighs w0, the nominal pull-down at the gate voltage 0. The rule of S5r for analog bounds takes the pull-down of the instance there; with it single counts of the segments of 16 cells differ from the stored ones (far_stored_bounds_with_the_pull_down_of_their_instance gives how many, and by how much).",
+  "Matched pairs of an arm: the rows that are read as a match under the sensing of the arm.",
+  "Stored lower bounds: nominal conductance without PCM draws, over the instances 1 to 2000 at the input 0; at one year it has the uniform drift of the exponent 0.049 and the compensation follows it exactly. A lower bound is violated if the input 0 does not lie above it.",
+  "added loss per unit: 100 (correct with the bypass - correct with the stored bounds) / n_test; pairs: M - U; rows_lost_share: 1 - matched pairs over those of the bypass, summed over the units of a dataset; clamp_gain_pp: accuracy of the bypass with this input range minus that with the full range.",
+  "Resampling: the interval of the mean over the datasets uses the draws of S6a (one stream over the datasets in turn). For the interval of a single dataset the stream starts anew and draws for this dataset only. The protocol does not state this, and S6a has no such intervals. My first version took the draws of the dataset from the joint stream; the smoke run cannot tell the two apart (two splits), the complete main run did: 2343 interval ends of single datasets and the 12 readings and 8 numbers of readings that follow from them differed. I then took over the convention of the step. The joint stream is kept as a second reading (second_reading_joint_stream), which is reported and not compared with the decision.",
+  "The place of the largest added loss is accepted if the stored place holds the largest value.",
+  "Where no G_open is enough the protocol does not say what Q2c reads; any text that counts no pairs is accepted there.",
+  "The hashes of the experiment files that I did not open are not checked."
+ ]
+}

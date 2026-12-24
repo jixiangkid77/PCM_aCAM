@@ -1,0 +1,164 @@
+{
+ "pairs": [
+  {
+   "scenario": "C",
+   "group": "W15|v0.6_b+0.5|0.2",
+   "U_node": "dac_remap",
+   "M_node": "dac_remap",
+   "U": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "M": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "col": "e15|v0.6_b+0.5",
+   "r_cell": 0.671818005603623,
+   "cells": {
+    "U": "U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+    "M": "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5"
+   },
+   "groups": [
+    "C|W15|v0.6_b+0.5|0.2",
+    "C|W15|v0.6_b+0|0.2",
+    "C|W15|v0.6_b-0.5|0.2",
+    "C|W15|v1_b+0.5|0.2",
+    "C|W15|v1_b+0|0.2",
+    "C|W15|v1_b-0.5|0.2",
+    "C|W15|v2_b+0.5|0.2",
+    "C|W15|v2_b+0|0.2",
+    "C|W15|v2_b-0.5|0.2",
+    "G|W15|v0.6_b+0.5|0.3",
+    "G|W15|v0.6_b+0|0.3",
+    "G|W15|v0.6_b-0.5|0.3",
+    "G|W15|v1_b+0.5|0.3",
+    "G|W15|v1_b+0|0.3",
+    "G|W15|v1_b-0.5|0.3",
+    "G|W15|v2_b+0.5|0.3",
+    "G|W15|v2_b+0|0.3",
+    "G|W15|v2_b-0.5|0.3"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "name": "tt27__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "cell": "M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5",
+   "condition": "tt27",
+   "ks": "M|dac_remap|0.3|8|INV_Sn2|0.84|2",
+   "key": [
+    "M",
+    "dac_remap",
+    0.3,
+    8.0,
+    "INV_Sn2",
+    0.84,
+    2.0
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k8_INV_Sn2_0.84x2@tt27",
+   "instrument": "k8_INV_Sn2_0.84x2@tt27",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "digits",
+     0,
+     0
+    ],
+    [
+     "digits",
+     1,
+     0
+    ]
+   ],
+   "out": "results/S6c_20261224_1435_smoke/jobs/tt27__M_dac_remap_0.3_8_INV_Sn2_0.84_2__e15_v0.6_b+0.5.json"
+  },
+  {
+   "name": "tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "cell": "U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5",
+   "condition": "tt27",
+   "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+   "key": [
+    "U",
+    "dac_remap",
+    0.3,
+    48.0,
+    "INV_Sn2",
+    2.9098,
+    1.0392
+   ],
+   "node": "dac_remap",
+   "col": "e15|v0.6_b+0.5",
+   "read": [
+    0.6,
+    0.5
+   ],
+   "top": 15,
+   "n": 2000,
+   "pair": [
+    "tt27",
+    "tt27"
+   ],
+   "pool_p": "k48_INV_Sn2_2.9098x1.0392@tt27",
+   "instrument": "k48_INV_Sn2_2.9098x1.0392@tt27",
+   "replicas": 1024,
+   "units": [
+    [
+     "iris",
+     0,
+     0
+    ],
+    [
+     "iris",
+     1,
+     0
+    ],
+    [
+     "digits",
+     0,
+     0
+    ],
+    [
+     "digits",
+     1,
+     0
+    ]
+   ],
+   "out": "results/S6c_20261224_1435_smoke/jobs/tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b+0.5.json"
+  }
+ ],
+ "totals": {
+  "pairs": 1,
+  "cells": 2,
+  "jobs": 2
+ },
+ "R0c": {
+  "s5r_independent_check": true,
+  "s6a_gate": true,
+  "s6a_independent_check": true,
+  "bootstrap_as_s6a": true
+ },
+ "inputs": {
+  "results/S5r_20261217_0952/plan.json": "64e70fce27ec8d758d288f826b4330c7bd767ecd24127261b2c9e1b28ab463d7",
+  "results/S5r_20261217_0952/independent_check.json": "964d51124c13f82922cd340bef77f2e927756a9357a475cf703695c84a2a44eb",
+  "results/S6a_20261224_0129/plan.json": "288338b30bb80218a96aa83692524d339f87dd8667a0ed598d75afc5ad48e475",
+  "results/S6a_20261224_0129/decision.json": "167cc29ce0b7f8e5f503233033b8de980bd1a0ac2f983be23d1f896406e08492",
+  "results/S6a_20261224_0129/independent_check.json": "9ef8568cab75977468648e66c7a4d23498f3ef5a2b59a684dd0e8d415e62d2ea"
+ }
+}

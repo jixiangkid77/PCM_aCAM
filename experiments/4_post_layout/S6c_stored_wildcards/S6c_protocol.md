@@ -50,3 +50,47 @@ The labels are written only if R0c, R1c, R2c and R5c pass, and stand only if R3c
 - PCM statistics above 25 uS (relative statistics of the 25 uS state); failed or stuck devices.
 - The current of the stored upper bounds and the energy it costs.
 - What S5r and S6a list under Not modelled.
+
+## Record (after the freeze)
+
+### Run
+- Frozen at commit bd211da, pushed before the main run. Smoke with the frozen code `results/S6c_20261224_1435_smoke`: gate pass; its labels are not read.
+- Main run `results/S6c_20261224_1436` (14:36 to 16:53 JST): 30 jobs in two segments with two workers, no failed job.
+
+### Checks
+- **R0c, R5c** pass. **R1c**: every job gives the counts of S6a with the bypass. **R2c**: no matched row is lost at a higher G_open.
+- **R3c** (`independent_check.json`): 198567 values, none differs: the plan and the inputs, every job file, 18900 counts of ten seeded jobs with six units each evaluated anew from the pools and instruments, the lower bounds of all jobs, 342 values from own netlists (330 stored upper bounds; largest deviation 0.0004 LSB for bounds up to 3 LSB above full scale), and every number, interval and label of the decision. Its first run took the resampling of a single data set from the joint stream and differed in 2363 values, all of them intervals and readings of single data sets; the second run follows the convention below. Between the two conventions 12 of 14400 readings and no label change.
+
+### Decisions
+- **Q1c**, with 300 cell, condition, time and data set combinations per value:
+
+| sensing | drift | inputs | label | largest added loss (pp) at 25 / 27.5 / 30 / 32.5 / 35 / 40 uS |
+|---|---|---|---|---|
+| ideal | window | full | `ENOUGH_FROM_40` | 56.0 / 13.2 / 2.30 / 0.62 / 0.19 / 0.02 |
+| ideal | window | clamped | `ENOUGH_FROM_40` | 46.1 / 9.12 / 1.60 / 0.63 / 0.18 / 0.02 |
+| ideal | set | full | `ENOUGH_FROM_30` | 6.99 / 0.11 / 0 / 0 / 0 / 0 |
+| ideal | set | clamped | `ENOUGH_FROM_27.5` | 2.66 / 0.03 / 0 / 0 / 0 / 0 |
+| m16 | window | full | `ENOUGH_FROM_40` | 56.8 / 13.4 / 2.50 / 0.75 / 0.26 / 0.04 |
+| m16 | window | clamped | `ENOUGH_FROM_40` | 46.5 / 9.00 / 1.54 / 0.65 / 0.21 / 0.01 |
+| m16 | set | full | `ENOUGH_FROM_30` | 7.36 / 0.20 / 0.01 / 0 / 0 / 0 |
+| m16 | set | clamped | `ENOUGH_FROM_27.5` | 2.54 / 0.06 / 0 / 0 / 0 / 0 |
+
+- **Q2c: `PAIRS_EQUAL_30/30`** in all four cases, at the G_open of Q1c.
+
+### Reported
+- **Digits decides.** It has 61 of 64 upper bounds of a row without a constraint, and inputs at full scale. The largest added loss of the other data sets is 0.66 pp, at 25 uS (synthetic, segments, one year); from 30 uS on none exceeds 0.06 pp.
+- **At the top of the window** (25 uS, `window`, one year) digits loses 52 pp with the co-design cells and 56 pp with the baselines (ff, 27 > 85 °C), and 92 % of its matching rows. Right after programming the largest loss is 7.0 pp. The loss is that of the PCM: the conductance needed for full scale is 22.5 uS, and the programming noise and, over the year, the spread of the drift exponent bring part of the 25 uS states below it.
+- **The two designs differ** at 25 uS: by -1.8 to +1.3 pp in the mean of the data sets, with 19 of 30 pair points outside ±0.25 pp. From 30 uS on all 30 are inside. So the requirement on the PCM is the same for both, and no cell size meets it.
+- **35 uS** is enough in the mean (at most 0.19 pp with ideal sensing, 0.26 pp in segments), but the interval of 2 and 5 of the 300 combinations reaches above 0.25 pp.
+- **Clamped inputs** change little: one step of G_open less for a crystalline device, none for the window. The clamp itself changes the accuracy with the bypass by -0.14 to -0.03 pp (mean of the data sets).
+- **Stored lower bounds** at 0.1, 0.5 and 1 uS: largest leakage weight over the instances 0.0004, 0.003 and 0.12 at the input 0, none violated. These weights are for the nominal conductance. With the programming noise of the PCM model (0.27 uS at 0.1 uS, 0.34 uS at 1 uS) the check program finds up to 0.05 at 0.1 uS and up to 2.2 at 1 uS. 0.1 uS is usable, 1 uS is not.
+
+### Conventions not stated above
+- A stored upper bound more than 3 LSB above the input weighs the off current of the nominal pull-down, and not that of its own instance as a constrained bound does (S5r). With the own instance the counts of the segmented arms change by at most 0.19 pp in single units (sample of the check).
+- V0 of the nonlinear read is taken at the stored conductance, also above 25 uS.
+- For a single data set the resampling starts its random stream anew; the mean uses the joint stream.
+
+### Reading
+- Unused bounds cannot be parked at the top of the 2.5 to 25 uS window. They need about 1.8 times the full-scale conductance (40 of 22.5 uS) if they drift like the 25 uS state, and 1.3 times (30 uS) if they are fully crystalline and do not drift; or a switch that disconnects them. The alternative is a map whose full scale is lower by the same factor.
+- The forest results of S5j to S6a assume the bypass. They hold for stored bounds if this condition on the PCM is met.
+- S6g repeats the forests on the final cells with stored bounds at 35 and 40 uS, and with the own off current of every stored bound.
