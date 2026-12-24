@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 from typing import Dict, Optional, Tuple
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from pcm_acam.sky130_layout import cell as C  # noqa: E402
@@ -63,33 +65,85 @@ def _pmos_boxes(sizes, band, nd_top):
         yield x1 - x0, h, f"PM={pmf} {pos}{'/flip' if flip else ''}"
 
 
-def _bands(blocks: dict, above: bool):
-    """Shapes of the nMOS band for every order of the blocks; with `above` the block W also on top of the others, at every
-    x where it meets an edge or a neighbour of one of them."""
-    for order in itertools.permutations([n for n in blocks if not (above and n == "W")]):
-        band, placed = [], []
+def _needs(a_shapes, b_shapes, axis: int):
+    """The pairs of rectangles that a spacing rule ties when b moves along the axis: (a0, a1, b0, b1, need), a0..a1 the
+    extent of a across the axis widened by the rule, need the shift along the axis."""
+    out = set()
+    for la, lb, d in C.PAIR_RULES:
+        for a in (s for s in a_shapes if s.layer in la):
+            for b in (s for s in b_shapes if s.layer in lb):
+                out.add((a.x0 - d, a.x1 + d, b.x0, b.x1, a.y1 + d - b.y0) if axis == 1 else (a.y0 - d, a.y1 + d, b.y0, b.y1, a.x1 + d - b.x0))
+    return out
+
+
+def _lift(pairs, dx: np.ndarray, base: np.ndarray, up=0) -> np.ndarray:
+    """Largest of `base` and the shifts along y that the pairs need when b stands at the x offsets dx."""
+    for a0, a1, b0, b1, need in pairs:
+        hit = (a0 < b1 + dx) & (b0 + dx < a1)
+        base = np.where(hit, np.maximum(base, need + up), base)
+    return base
+
+
+def _box_above(sizes, blocks: dict, best: Optional[int]) -> Optional[dict]:
+    """Smallest cell box with the write transistors at any x of the 5 nm grid, on the rail or above the other blocks."""
+    ext = lambda sh: (min(s.x0 - C.MARGIN.get(s.layer, 0) for s in sh), max(s.x1 + C.MARGIN.get(s.layer, 0) for s in sh),
+                      max(s.y1 + C.MARGIN.get(s.layer, 0) for s in sh))
+    pdiff = lambda sh: max(s.y1 for s in sh if s.layer in PDIFF_LAYERS)
+    ndiff = lambda sh: max(s.y1 for s in sh if s.layer in NDIFF_LAYERS)
+    wr, found = C.normalise(blocks["W"]), None
+    we, wb = ext(wr.shapes), bbox(wr.shapes)
+    pmos = []
+    for pmf, flip in itertools.product(PM_FOLDS, PM_FLIP):
+        o = pmos_block(pmf, sizes["wpp"], sizes["lpp"])
+        if o is None:
+            continue
+        options = [o]
+        if pmf == 1:
+            gate = next(s for s in o.shapes if s.layer == "pfet")
+            lo, hi = gate.x0 + 165, gate.x1 - 165
+            tabs = sorted({lo + (hi - lo) * k // 10 - (lo + (hi - lo) * k // 10) % 5 for k in range(11)})
+            options = [pmos_block(1, sizes["wpp"], sizes["lpp"], tab_x=x) for x in tabs]
+        pmos += [(f"PM={pmf}{'/flip' if flip else ''}", (v.mirrored() if flip else v).shapes) for v in options]
+    for order in itertools.permutations([n for n in blocks if n != "W"]):
+        band = []
         for n in order:
             b = C.normalise(blocks[n])
             if band:
                 b = b.placed(C.min_shift(band, b.shapes, 0), 0)
             band = band + b.shapes
-            placed.append(b)
-        if not above:
-            yield "".join(order), band
-            continue
-        w = C.normalise(blocks["W"])
-        x0, _, x1, _ = bbox(w.shapes)
-        xs = set()
-        for b in placed + [None]:
-            e = bbox(b.shapes if b else band)
-            xs |= {e[0] - x0, e[2] - x1}
-            if b:
-                xs |= {C.min_shift(b.shapes, w.shapes, 0), -C.min_shift(w.shapes, b.shapes, 0)}
-        for x in sorted(xs):
-            x -= x % 5
-            o = w.placed(x, 0)
-            up = max(0, C.min_shift(band, o.shapes, 1))
-            yield f"{''.join(order)}+W({x},{up})", band + o.placed(0, up + (-up) % 5).shapes
+        be, bb = ext(band), bbox(band)
+        dx = np.arange(bb[0] - wb[2] - 1000, bb[2] - wb[0] + 1001, 5)      # with room beside the band
+        up = _lift(_needs(band, wr.shapes, 1), dx, np.zeros(dx.size, int))
+        up = up + (-up) % 5
+        well = np.maximum(ndiff(band), ndiff(wr.shapes) + up) + NDIFF_NWELL + NWELL_PDIFF
+        # the pMOS is aligned to the three other blocks or to all four
+        aligned = [(np.full(dx.size, bb[0]), np.full(dx.size, bb[2])), (np.minimum(bb[0], wb[0] + dx), np.maximum(bb[2], wb[2] + dx))]
+        w0, w1 = np.minimum(be[0], we[0] + dx), np.maximum(be[1], we[1] + dx)
+        limit = found["area_nm2"] if found else best
+        for name, pm in pmos:
+            pb, pe, pd = bbox(pm), ext(pm), pdiff(pm)
+            low = (w1 - w0) * (well + pd)                # the pMOS diffusion on the well rule, in the width of the band
+            if limit is not None and low.min() >= limit:
+                continue
+            k = np.nonzero(low < limit)[0] if limit is not None else np.arange(dx.size)
+            on_band, on_write = _needs(band, pm, 1), _needs(wr.shapes, pm, 1)
+            for pos, (x0, x1) in itertools.product(PM_POS, aligned):
+                px = {"left": x0 - pb[0], "right": x1 - pb[2]}.get(pos)
+                if px is None:
+                    px = (x0 + x1) // 2 - (pb[0] + pb[2]) // 2
+                    px = px - px % 5
+                px = px[k]
+                dy = _lift(on_write, px - dx[k], _lift(on_band, px, well[k]), up[k])
+                a0, a1 = np.minimum(w0[k], pe[0] + px), np.maximum(w1[k], pe[1] + px)
+                h = np.maximum(np.maximum(np.maximum(be[2], we[2] + up[k]), pe[2] + dy), pd + dy)
+                a0, a1, h = a0 - a0 % 10, a1 + (-a1) % 10, h + (-h) % 20
+                area = (a1 - a0) * h
+                j = int(np.argmin(area))
+                if limit is None or area[j] < limit:
+                    limit = int(area[j])
+                    found = {"area_nm2": limit, "w_nm": int(a1[j] - a0[j]), "h_nm": int(h[j]),
+                             "variant": f"order={''.join(order)}+W({int(dx[k][j])},{int(up[k][j])}) {name.split('/')[0]} {pos}{'/flip' if '/' in name else ''}"}
+    return found
 
 
 def placed_area(sizes: Dict[str, int], w_write: Optional[int] = None, l_write: int = 150, above: bool = False) -> dict:
@@ -110,13 +164,23 @@ def placed_area(sizes: Dict[str, int], w_write: Optional[int] = None, l_write: i
     for low, name, blocks in sorted(todo, key=lambda t: t[:2]):
         if best is not None and low >= best["area_nm2"]:      # the diffusions alone fill a larger box
             break
-        for order, band in _bands(blocks, above):
+        if above:
+            r = _box_above(sizes, blocks, best["area_nm2"] if best else None)
+            best = dict(r, variant=f"{name} {r['variant']}") if r else best
+            continue
+        for order in itertools.permutations(blocks):
+            band = []
+            for n in order:
+                b = C.normalise(blocks[n])
+                if band:
+                    b = b.placed(C.min_shift(band, b.shapes, 0), 0)
+                band = band + b.shapes
             nd_top = max(s.y1 for s in band if s.layer in NDIFF_LAYERS)
             wide = max(s.x1 + C.MARGIN.get(s.layer, 0) for s in band) - min(s.x0 - C.MARGIN.get(s.layer, 0) for s in band)
             if best is not None and wide * (nd_top + NDIFF_NWELL + NWELL_PDIFF + pm_low) >= best["area_nm2"]:
                 continue
             for w, h, key in _pmos_boxes(sizes, band, nd_top):
                 if best is None or w * h < best["area_nm2"]:
-                    best = {"area_nm2": w * h, "w_nm": w, "h_nm": h, "variant": f"{name} order={order} {key}"}
+                    best = {"area_nm2": w * h, "w_nm": w, "h_nm": h, "variant": f"{name} order={''.join(order)} {key}"}
     best["area_um2"] = best["area_nm2"] / 1e6
     return best
