@@ -16,6 +16,7 @@ import csv
 import json
 import statistics
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -27,6 +28,7 @@ sys.path.insert(0, str(ROOT / "experiments"))
 _ARGV = sys.argv
 sys.argv = sys.argv[:1]
 import S4q_noniso as S  # noqa: E402
+import S6f_write_cells as W  # noqa: E402
 import S5x_replica_area as X  # noqa: E402
 sys.argv = _ARGV
 
@@ -36,7 +38,7 @@ from pcm_acam.spice_iv import iv_sweep  # noqa: E402
 H, L, T = X.H, X.L, X.T
 CFG = json.loads((ROOT / "experiments" / "S6f_config.json").read_text())
 R_MAX = float(CFG["ratio_max"])
-FILES = ["experiments/S6f_config.json", "experiments/S6f_common_area.py", "experiments/S5x_replica_area.py",
+FILES = ["experiments/S6f_config.json", "experiments/S6f_common_area.py", "experiments/S6f_write_cells.py", "experiments/S5x_replica_area.py",
          "experiments/S5t_final_arrays.py", "experiments/S5h_robust.py"]
 
 
@@ -73,24 +75,60 @@ def drive_currents(sizes: List[tuple]) -> Dict[str, Dict[tuple, float]]:
     return out
 
 
-def write_areas(cells: List[str]) -> dict:
-    """Per point: the divider current of every cell and the area that brings its two write paths to a programming current."""
+PLACED: Dict[tuple, dict] = {}                     # (cell, width of the write transistors) -> placement
+
+
+def _place(job) -> dict:
+    ks, sizes, w = job
+    return {"cell": ks, **W.placed_area(sizes, w, round(CFG["write_path"]["write_device"]["l_um"] * 1000)),
+            "w_write_nm": w}
+
+
+def drawn_sizes(cells: List[str], layout_runs: List[str]) -> Dict[str, dict]:
+    """Sizes (nm), drawn area and smallest placement of the layout search of every cell, from the layout run that holds it."""
+    out: Dict[str, dict] = {}
+    for rel in layout_runs:
+        for c in json.loads((ROOT / rel / "cells.json").read_text())["cells"]:
+            if c.get("clean") and c["cell"] in cells:
+                out.setdefault(c["cell"], {"sizes_nm": c["sizes_nm"], "area_um2": c["area_um2"],
+                                           "placement_um2": min(v["lower_bound_um2"] for v in c["tried"])})
+    return out
+
+
+def write_areas(cells: List[str], layout_runs: List[str], nproc: int) -> dict:
+    """Per point: the divider current of every cell and the area of the write transistors that bring both branches to a
+    programming current. The width is the smallest of the list that delivers the rest; the area is that of the cell
+    placed again with the two transistors, minus that of the same placement without them (R4f)."""
     wp = CFG["write_path"]
     geo = {ks: tuple(float(v) for v in ks.split("|")[5:7]) for ks in cells}
     dev = [(float(w), wp["write_device"]["l_um"]) for w in wp["write_device"]["w_um"]]
-    i_of, out = drive_currents(sorted(set(geo.values()) | set(dev))), {}
-    for name, tab in i_of.items():
-        w_dev, i_dev = [w for w, _ in dev], [tab[d] for d in dev]
+    i_of, out, sized = drive_currents(sorted(set(geo.values()) | set(dev))), {"points": {}}, drawn_sizes(cells, layout_runs)
 
-        def area(need: float) -> float:
-            if need <= 0.0:
-                return 0.0
-            if need > i_dev[-1]:
-                raise SystemExit("the list of write devices ends below the current asked for")
-            w = max(w_dev[0], float(np.interp(need, i_dev, w_dev)))
-            return 2.0 * wp["drawn_over_footprint"] * (wp["write_device"]["l_um"] + 0.58) * (w + 0.26)
-        out[name] = {"divider_ua": {ks: tab[g] for ks, g in geo.items()}, "write_device_ua": dict(zip(map(str, w_dev), i_dev)),
-                     "added_um2": {f"{i:g}": {ks: area(i - tab[g]) for ks, g in geo.items()} for i in wp["currents_ua"]}}
+    def width(tab: dict, ks: str, need: float) -> Optional[int]:
+        if tab[geo[ks]] >= need:
+            return None
+        ok = [w for w, l in dev if tab[geo[ks]] + tab[(w, l)] >= need]
+        if not ok:
+            raise SystemExit("the list of write transistors ends below the current asked for")
+        return round(min(ok) * 1000)
+    w_of = {(name, f"{i:g}", ks): width(tab, ks, i) for name, tab in i_of.items() for i in wp["currents_ua"] for ks in cells}
+    jobs = sorted({(ks, w) for (_, _, ks), w in w_of.items() if w} | {(ks, 0) for ks in cells})
+    with ProcessPoolExecutor(nproc) as ex:
+        todo = [(ks, sized[ks]["sizes_nm"], w or None) for ks, w in jobs if (ks, w or None) not in PLACED]
+        PLACED.update({(r["cell"], r["w_write_nm"]): r for r in ex.map(_place, todo)})
+    done = {(ks, w or None): PLACED[(ks, w or None)] for ks, w in jobs}
+    base = {ks: done[(ks, None)]["area_um2"] for ks in cells}
+    above = [sized[ks]["area_um2"] / base[ks] - 1.0 for ks in cells]
+    out["R4f"] = {"cells": len(cells), "largest_um2": max(abs(base[ks] - sized[ks]["placement_um2"]) for ks in cells),
+                  "drawn_above_placement": {"cells": sum(x > 1e-9 for x in above), "largest_rel": max(above)}}
+    out["R4f"]["pass"] = out["R4f"]["largest_um2"] <= 1e-9
+    out["placed"] = [done[k] for k in sorted(done, key=lambda k: (k[0], k[1] or 0))]
+    for name, tab in i_of.items():
+        out["points"][name] = {
+            "divider_ua": {ks: tab[g] for ks, g in geo.items()}, "write_device_ua": {f"{w:g}": tab[(w, l)] for w, l in dev},
+            "width_nm": {f"{i:g}": {ks: w_of[(name, f"{i:g}", ks)] for ks in cells} for i in wp["currents_ua"]},
+            "added_um2": {f"{i:g}": {ks: (done[(ks, w_of[(name, f"{i:g}", ks)])]["area_um2"] - base[ks]
+                                          if w_of[(name, f"{i:g}", ks)] else 0.0) for ks in cells} for i in wp["currents_ua"]}}
     return out
 
 
@@ -147,13 +185,19 @@ def pair_table(pairs: List[dict], area: Dict[str, float]) -> dict:
 
 
 # ----------------------------------------------------------------------------------------------- arrays
-def arrays(rel: str, form: str) -> dict:
-    """The array decisions of S5t for the selections of the run, with the write area in every cell, and the largest
-    block common to every design at which a robust decision stays robust (S5x)."""
+def layout_plan(rel: str, form: str, also: List[str]) -> dict:
+    """The plan of S5t for the selections of the run, with every layout run that can hold one of its cells."""
     T.PLAN["forms"] = {form: rel}
     plan = T.plan_of(form)
     more = ["results/S5n_20261213_1926/sel", "results/S5p_each_20261216_1142/sel", "results/S5p_life_20261216_1441/sel"]
+    more += [f"{r}/sel" for r in also if (ROOT / r / "sel" / "cells.json").exists()]
     plan["layout_runs"] = list(dict.fromkeys(plan["layout_runs"][:-1] + more + plan["layout_runs"][-1:]))
+    return plan
+
+
+def arrays(plan: dict, added: Dict[str, Dict[str, float]]) -> dict:
+    """The array decisions of S5t with an area added to every cell (tables of `added`, by name: cell -> um2), and the
+    largest block common to every design at which a robust decision stays robust (S5x)."""
     L.CFG.clear()
     L.CFG.update(plan)
     area, conflicts = H.layout_areas()
@@ -170,22 +214,21 @@ def arrays(rel: str, form: str) -> dict:
     for x in sel:
         for d in ds:
             row = {"scenario": x["scenario"], "group": x["group"], "dataset": d["dataset"], "cells": d["cells"]}
-            for w in CFG["write_area_um2"]:
-                a_w = {k: v + w for k, v in area.items()}
+            for w, add in added.items():
+                a_w = {k: area[k] + v for k, v in add.items()}
                 an = {b: X.build(x, d, 1, a_w, "none", 0).analyse(boxes[b]) for b in CFG["boxes"]}
-                row[f"{w:g}"] = {b: {"robust": v["robust"], "possible": v["possible"], "common_block_um2": X.margin_of(v)}
-                                 for b, v in an.items()}
+                row[w] = {b: {"robust": v["robust"], "possible": v["possible"], "common_block_um2": X.margin_of(v)}
+                          for b, v in an.items()}
             rows.append(row)
     for scn in sorted({r["scenario"] for r in rows}):
         for d in ds:
             rs = [r for r in rows if (r["scenario"], r["dataset"]) == (scn, d["dataset"])]
             e = out.setdefault(f"{scn}|{d['dataset']}", {"cases": len(rs), "cells": d["cells"]})
-            for w in CFG["write_area_um2"]:
-                e[f"{w:g}"] = {b: {"robust": sum(r[f"{w:g}"][b]["robust"] for r in rs),
-                                   "possible": sum(r[f"{w:g}"][b]["possible"] for r in rs),
-                                   "common_block_per_cell_um2": dist([r[f"{w:g}"][b]["common_block_um2"] / d["cells"] for r in rs
-                                                                      if r[f"{w:g}"][b]["common_block_um2"] is not None])}
-                               for b in CFG["boxes"]}
+            for w in added:
+                e[w] = {b: {"robust": sum(r[w][b]["robust"] for r in rs), "possible": sum(r[w][b]["possible"] for r in rs),
+                            "common_block_per_cell_um2": dist([r[w][b]["common_block_um2"] / d["cells"] for r in rs
+                                                               if r[w][b]["common_block_um2"] is not None])}
+                        for b in CFG["boxes"]}
     return {"summary": out, "rows": rows, "area": area}
 
 
@@ -202,21 +245,29 @@ def reproduces(mine: dict, form: str) -> Optional[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--selection", action="append", required=True)
+    ap.add_argument("--nproc", type=int, default=2)
     args = ap.parse_args()
     run = make_run_dir(ROOT / "results", "S6f", False)
     out = {"experiment": "S6f", "selections": {}, "inputs": {}}
     for rel in args.selection:
         dec = json.loads((ROOT / rel / "decision_s5p.json").read_text())
         form = dec["form"]
-        arr = arrays(rel, form)
-        area = arr.pop("area")
         pairs = dec["part_b"]["s5p"]["pairs"]
         rows = dec["slots"]["rows"]
+        used = sorted({r[f] for r in rows for f in ("U", "M") if r.get(f)})
+        plan = layout_plan(rel, form, args.selection)
+        wp = write_areas(used, plan["layout_runs"], args.nproc)
+        tables = {f"{w:g}": {ks: w for ks in used} for w in CFG["write_area_um2"]}
+        for name, q in wp["points"].items():
+            tables.update({f"{name}_{i}ua": add for i, add in q["added_um2"].items()})
+        arr = arrays(plan, tables)
+        area = arr.pop("area")
         e = {"form": form, "cells": {f"{w:g}": ratio_counts(rows, lambda ks: w) for w in CFG["write_area_um2"]},
              "pairs": pair_table(pairs, area), "arrays": arr}
-        used = sorted({r[f] for r in rows for f in ("U", "M") if r.get(f)})
-        e["write_path"] = wp = write_areas(used)
-        for q in wp.values():
+        e["R4f"] = wp["R4f"]
+        e["placed"] = wp["placed"]
+        e["write_path"] = wp["points"]
+        for q in wp["points"].values():
             q["cells"] = {i: ratio_counts(rows, add.__getitem__) for i, add in q["added_um2"].items()}
             q["pairs"] = {i: dist([(area[p["M"]] + add[p["M"]]) / (area[p["U"]] + add[p["U"]]) for p in pairs])
                           for i, add in q["added_um2"].items()}
@@ -230,7 +281,7 @@ def main() -> int:
         out["selections"][rel] = e
         for f in ("decision_s5p.json", "sel/selections.json"):
             out["inputs"][f"{rel}/{f}"] = sha256_file(ROOT / rel / f)
-    out["gate"] = all(e[k]["pass"] for e in out["selections"].values() for k in ("R1f", "R2f") if k in e)
+    out["gate"] = all(e[k]["pass"] for e in out["selections"].values() for k in ("R1f", "R2f", "R4f") if k in e)
     out["sha256"], out["end_jst"] = {f: sha256_file(ROOT / f) for f in FILES}, now_jst().isoformat(timespec="seconds")
     write_json(run / "config_used.json", CFG, indent=1)
     write_json(run / "decision_s6f.json", out, indent=1)
@@ -242,12 +293,13 @@ def main() -> int:
             for i, tab in q["cells"].items():
                 n = {k: sum(x[k + "_counts"][f"{R_MAX:g}"] for x in tab.values()) for k in ("smallest", "smallest_all", "same_node")}
                 print(f"    {i} uA: median ratio {q['pairs'][i]['median']:.3f}, groups {n}")
-        print(rel, {k: e[k]["pass"] for k in ("R1f", "R2f") if k in e}, "distinct pairs", e["pairs"]["distinct_pairs"], e["Q1f"])
+        print(rel, {k: e[k]["pass"] for k in ("R1f", "R2f", "R4f") if k in e}, "distinct pairs", e["pairs"]["distinct_pairs"], e["Q1f"])
         for w, q in e["pairs"]["ratio"].items():
             n = {k: sum(t[k + "_counts"][f"{R_MAX:g}"] for t in e["cells"][w].values()) for k in ("smallest", "smallest_all", "same_node")}
             print(f"  write area {w}: median {q['median']:.3f}, {q['at_or_below']}/{q['n']} pairs; groups {n}")
         for k, s in e["arrays"]["summary"].items():
-            print("  ", k, {w: (s[w]["full"]["robust"], s[w]["external_supplies"]["robust"]) for w in ("0", "2", "6")}, "of", s["cases"],
+            print("  ", k, {w: (s[w]["full"]["robust"], s[w]["external_supplies"]["robust"])
+                           for w in ("0", "2", "6", "tt27_200ua", "tt27_400ua", "ss85_v162_400ua")}, "of", s["cases"],
                   "common block per cell", {b: round(s["0"][b]["common_block_per_cell_um2"]["median"], 2) for b in CFG["boxes"]
                                             if s["0"][b]["common_block_per_cell_um2"]})
     return 0

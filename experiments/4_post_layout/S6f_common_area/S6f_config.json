@@ -51,15 +51,19 @@
         0.42,
         0.5,
         0.6,
+        0.7,
         0.84,
         1.0,
+        1.26,
         1.68,
         2.0,
+        2.5,
         3.0,
+        4.0,
         5.0
       ]
     },
-    "drawn_over_footprint": 1.5,
-    "note": "in a 6T2M cell the divider of a branch is also the transistor through which its PCM is programmed, with the data line at VDD. Current of the divider with the gate at VDD and VDD / 2 across it. Where it is below the programming current, a transistor of the minimum length in parallel adds the rest; its area is the footprint (L + 0.58)(W + 0.26) um2 times the ratio of drawn area to footprint of the co-design cells (median 1 / 0.66), for both PCM devices"
+    "note": "in a 6T2M cell the divider of a branch is also the transistor through which its PCM is programmed, with the data line at VDD. Current of the divider with the gate at VDD and VDD / 2 across it. Where it is below the programming current, a transistor of the minimum length in parallel, with a gate line of its own, adds the rest, for both PCM devices. The cell is placed again with the two transistors as a block of the nMOS band (rules and generator of S4s). Reference current: RESET pulses of 360 and 400 uA on a 90 nm chip with mushroom cells of doped Ge2Sb2Te5 (Nandakumar et al., arXiv:2001.11773, methods), whose access transistors had 2.75 V at the gate",
+    "reference_current_ua": 400
   }
 }
