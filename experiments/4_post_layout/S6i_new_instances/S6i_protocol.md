@@ -6,14 +6,14 @@ Plan: `experiments/S6i_config.json`; code: `experiments/S6i_new_instances.py` (p
 - From S5i on, a cell whose error in its device pool exceeds the budget is rejected, and the search takes the next one. All pools use the same 2000 draws. The pool that ends a search is then no longer an independent sample of the chosen cell, and its error is biased to the low side.
 
 ## What is done
-- Every final cell gets pools of 2000 new instances (another base seed) at the temperature pair of its largest budget, for every column and target that a pair of the array choice uses. Error, compensation terms, drift factor and limit are those of the sign-off.
+- Every final cell gets pools of 2000 new instances (another base seed) at the temperature pair of its largest budget, for every column and target that a pair of the array choice uses. Error, compensation terms, drift factor and limit are those of the sign-off. Resamples: `default_rng([seed, 0])` for the new and `[seed, 1]` for the old instances, the same for every case.
 
 ## Criteria (fixed before the run)
 - **Q1i.** `HELD_<n>/<N>_CELLS`: cells whose budget on the new instances stays at or below its limit in all their uses. Reported with it: the cells whose 95 % interval (2000 resamples of the instances) lies above the limit, the cells above one within the interval, the largest budget, and the median ratio of new to old error for each design. A cell above its limit stays in the results and is named with the amount.
-- How to read it: with 2000 instances the relative standard error of an error is 1.3 to 1.7 %, so a budget of up to about 1.03 is compatible with a cell at its limit; only an interval above one says more. All cells share the same new instances, so the cells are not independent trials. The bias in question is below one per cent; a median ratio near one neither shows nor excludes it, but it bounds what the choice of the pools can hide.
+- How to read it: with 2000 instances the relative standard error of an error is 1.3 to 1.7 %, so a budget of up to about 1.03 is compatible with a cell at its limit; only an interval above one says more. All cells share the same new instances, so the cells are not independent trials. The bias in question is estimated at below one per cent (a simple simulation with a standard error of 1.5 % and evenly spread budgets). The median ratio is uncertain by about 3.5 %, so it can show a large bias only.
 
 ## Checks
-- **R1i.** The evaluation on the old pools gives the stored sign-off errors (1e-9 LSB). **R1q** of S4q for every new pool. **R3i.** Sign-off records and old pools unchanged. All final cells bind at one year; the plan stops otherwise.
+- **R1i.** The evaluation on the old pools gives the stored sign-off errors (1e-9 LSB). **R1q** of S4q for every new pool. **R3i.** Sign-off records and old pools unchanged. All final cells bind at one year; the plan stops otherwise. The label stands only if these pass.
 - **R2i.** Independent check (`experiments/S6i_independent/`), written without reading the code of this step.
 
 ## Record (after the freeze)
