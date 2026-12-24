@@ -8,7 +8,7 @@
     4.5,
     6
   ],
-  "write_area_note": "footprint per cell of the transistors that carry the programming currents of its two PCM devices, the same in both designs. The divider cannot carry them: it conducts microamperes. In the footprint rule of the cells, (L + 0.58)(W + 0.26) um2, two 1.8 V devices of L = 0.15 um need 1.3 um2 at W = 0.6 um each, 3.3 um2 at 2 um, 6.2 um2 at 4 um.",
+  "write_area_note": "area per cell of the transistors that would carry the programming currents of its two PCM devices, the same in both designs",
   "ratio_max": 0.8,
   "groups_needed": 9,
   "counts_at": [
@@ -22,5 +22,44 @@
     "full",
     "external_supplies"
   ],
-  "reproduction_rel": 1e-09
+  "reproduction_rel": 1e-09,
+  "write_path": {
+    "currents_ua": [
+      50,
+      100,
+      150,
+      200,
+      300,
+      400,
+      600
+    ],
+    "points": {
+      "tt27": [
+        "tt27",
+        1.8
+      ],
+      "ss85_v162": [
+        "ss85_v162",
+        1.62
+      ]
+    },
+    "gate_over_vdd": 1.0,
+    "drain_over_vdd": 0.5,
+    "write_device": {
+      "l_um": 0.15,
+      "w_um": [
+        0.42,
+        0.5,
+        0.6,
+        0.84,
+        1.0,
+        1.68,
+        2.0,
+        3.0,
+        5.0
+      ]
+    },
+    "drawn_over_footprint": 1.5,
+    "note": "in a 6T2M cell the divider of a branch is also the transistor through which its PCM is programmed, with the data line at VDD. Current of the divider with the gate at VDD and VDD / 2 across it. Where it is below the programming current, a transistor of the minimum length in parallel adds the rest; its area is the footprint (L + 0.58)(W + 0.26) um2 times the ratio of drawn area to footprint of the co-design cells (median 1 / 0.66), for both PCM devices"
+  }
 }

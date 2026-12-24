@@ -20,26 +20,44 @@
     "t0",
     "1y"
   ],
+  "conditions": {
+    "tt27": [
+      "tt27",
+      "tt27"
+    ],
+    "ss27_m40_v162": [
+      "ss27_v162",
+      "ssm40_v162"
+    ],
+    "ff27_85_v198": [
+      "ff27_v198",
+      "ff85_v198"
+    ]
+  },
   "lines": {
     "sl": {
       "metal": "met3",
       "ohm_per_sq": 0.047,
       "width_um": 0.3,
-      "note": "SL_lo and SL_hi, one of each per row"
+      "note": "SL_lo and SL_hi, one of each per row",
+      "tc_per_k": 0.003424
     },
     "gnd": {
       "metal": "met1",
       "ohm_per_sq": 0.125,
       "width_um": 0.3,
-      "note": "rail shared by two mirrored rows"
+      "note": "rail shared by two mirrored rows",
+      "tc_per_k": 0.003179
     },
     "vdd": {
       "metal": "met1",
       "ohm_per_sq": 0.125,
       "width_um": 0.3,
-      "note": "rail shared by two mirrored rows"
+      "note": "rail shared by two mirrored rows",
+      "tc_per_k": 0.003179
     }
   },
+  "lines_note": "sheet resistances of the extraction rules of the technology file; temperature coefficients (tref 30 C) of the generic metal resistors in the resistor models of the design kit; widths as drawn",
   "open_us": {
     "lower": 0.1,
     "upper": 40.0
@@ -85,5 +103,16 @@
     "drop_abs_mv": 0.05,
     "linear_rel": 0.05,
     "linear_abs_lsb": 0.02
+  },
+  "tref_c": 30.0,
+  "smoke": {
+    "pairs": [
+      0,
+      -1
+    ],
+    "conditions": [
+      "signoff",
+      "ss27_m40_v162"
+    ]
   }
 }

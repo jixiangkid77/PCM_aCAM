@@ -102,8 +102,7 @@ def phase_init(args) -> int:
         "totals": {"cells": len(cells), "cases": len(cases), "stored": len(stored)},
         "instances": sm["instances"] if smoke else B.CFG["instances"],
         "transient_instances": sm["transient_instances"] if smoke else B.CFG["transient"]["instances"],
-        "inputs": {f"{rel}/decision_s5p.json": sha256_file(ROOT / rel / "decision_s5p.json") for rel in args.selection}
-        | {f"{CFG['s6b_run']}/decision.json": sha256_file(S6B / "decision.json")}}, indent=1)
+        "inputs": FC.input_hashes(args.selection) | {f"{CFG['s6b_run']}/decision.json": sha256_file(S6B / "decision.json")}}, indent=1)
     write_json(run / "config_used.json", {"S6h": CFG, "S6b": B.CFG}, indent=1)
     write_json(run / "run_info_init.json", {"experiment": "S6h", "smoke": smoke, "start_jst": now_jst().isoformat(timespec="seconds"),
                                             "sha256": {f: sha256_file(ROOT / f) for f in FILES}}, indent=1)
@@ -118,18 +117,28 @@ def phase_decide(args) -> int:
     plan, mine = json.loads((run / "plan.json").read_text()), json.loads((run / "decision.json").read_text())
     old = {c["name"]: c for c in json.loads((S6B / "decision.json").read_text())["cases"]}
     rows = mine["cases"] + [dict(old[s["case"]], taken_from=CFG["s6b_run"]) for s in plan["stored"]]
-    out = {}
+    out, labels, ok = {}, {}, bool(mine["gate"]["pass"]) and not run.name.endswith("_smoke")
+    folder = lambda x: S6B if x.get("taken_from") else run
     for rel, s in plan["sources"].items():
         v = [x for x in rows if x["ks"] in s["cells"]]
-        held = {k: all(x["budget"] == "held" for x in v if x["ks"] == k) for k in s["cells"]}
-        out[rel] = {"cells": len(held), "cases": len(v), "Q1h": f"EXTRACTED_AGREES_{sum(x['within'] for x in v)}/{len(v)}",
-                    "Q2h": f"BUDGET_HELD_{sum(held.values())}/{len(held)}_CELLS", "exceeded": sorted(k for k, h in held.items() if not h),
+        held = {k: bool([x for x in v if x["ks"] == k]) and all(x["budget"] == "held" for x in v if x["ks"] == k) for k in s["cells"]}
+        agree: Dict[str, list] = {}
+        for x in v:                                              # match-line decisions of the cases of this selection
+            for d in json.loads((folder(x) / "cases" / f"{x['name']}.json").read_text())["decisions"]:
+                for q in d["rows"]:
+                    e = agree.setdefault(f"{q[2]:g}", [0, 0])
+                    e[0], e[1] = e[0] + bool(q[5]), e[1] + 1
+        labels[rel] = {"Q1h": f"EXTRACTED_AGREES_{sum(x['within'] for x in v)}/{len(v)}",
+                       "Q2h": f"BUDGET_HELD_{sum(held.values())}/{len(held)}_CELLS",
+                       **{f"Q3h|{d}": f"DECISION_AGREES_{a}/{n}" for d, (a, n) in agree.items()}}
+        ok = ok and {x["ks"] for x in v} == set(s["cells"])
+        out[rel] = {"cells": len(held), "cases": len(v), "exceeded": sorted(k for k, h in held.items() if not h),
                     "ratio": [min(x["ratio"] for x in v), max(x["ratio"] for x in v)],
                     "budget_extracted_over_L_max": max(x["budget_extracted_over_L"] for x in v),
                     "all_cells_covered": {x["ks"] for x in v} == set(s["cells"])}
     write_json(run / "decision_s6h.json", {"gate": {k: v["pass"] if isinstance(v, dict) else v for k, v in mine["gate"].items()},
-                                           "selections": out, "end_jst": now_jst().isoformat(timespec="seconds")}, indent=1)
-    print(json.dumps(out, indent=1))
+                                           "labels": labels if ok else {}, "labels_if_gate_passed": labels, "selections": out, "end_jst": now_jst().isoformat(timespec="seconds")}, indent=1)
+    print(json.dumps({"labels": labels, "selections": out}, indent=1))
     return rc
 
 

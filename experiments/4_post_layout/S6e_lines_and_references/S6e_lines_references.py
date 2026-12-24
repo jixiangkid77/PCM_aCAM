@@ -56,12 +56,13 @@ class Refs:
         return self.m.v_dl(x)
 
 
-def pcm(name: str, a: str, b: str, g_us: float, d: float, read) -> str:
-    """PCM with conductance g at the voltage d: a resistor, or amp V0 sinh(V / V0) with V0 = V0,ref (g / 12.5)^beta (g
-    taken inside the window for V0)."""
+def pcm(name: str, a: str, b: str, g_us: float, d: float, read, g_prog: float) -> str:
+    """PCM with conductance g at the voltage d: a resistor, or amp V0 sinh(V / V0) with V0 = V0,ref (g_prog / 12.5)^beta
+    for the programmed conductance of the level (drift does not change V0; below the window that of its lowest level, as in
+    S5j, S6b and S6c)."""
     if read is None:
         return f"r{name} {a} {b} {1e6 / g_us:.9g}"
-    v0 = read[0] * (min(max(g_us, 2.5), 25.0) / 12.5) ** read[1]
+    v0 = read[0] * (max(g_prog, 2.5) / 12.5) ** read[1]
     return f"b{name} {a} {b} I = {g_us * 1e-6 * d / math.sinh(d / v0):.9g} * sinh(v({a},{b}) / {v0:.9g})"
 
 
@@ -94,9 +95,9 @@ def sensitivities(cell: dict, pt: dict, ch: dict, ch_t: dict, a: float, read, g_
         lines += [f"vsl{k} sl{k} 0 {rf.m.v_sl_lo + dl_:.12g}", f"vsh{k} sh{k} 0 {rf.m.v_sl_hi + dh_:.12g}",
                   f"vg{k} g{k} 0 {dg_:.12g}", f"vp{k} p{k} 0 {pt['vdd'] + dp_:.12g}"]
         for j in range(L):
-            lines += [f"bdl{n} dl{n} 0 v={{{c_j[j]:.12g} + {s_j[j]:.12g} * v(u)}}", pcm(f"lo{n}", f"sl{k}", f"x{n}", a * g_lo[j], cell["d"], read),
-                      pcm(f"hi{n}", f"sh{k}", f"y{n}", a * g_hi[j], cell["d"], read),
-                      f"xc{n} dl{n} ml g{k} p{k} p{k} 0 x{n} y{n} z{n} sl{k} sh{k} {cell['subname_plain']}"]
+            lines += [f"bdl{n} dl{n} 0 v={{{c_j[j]:.12g} + {s_j[j]:.12g} * v(u)}}", pcm(f"lo{n}", f"sl{k}", f"x{n}", a * g_lo[j], cell["d"], read, g_lo[j]),
+                      pcm(f"hi{n}", f"sh{k}", f"y{n}", a * g_hi[j], cell["d"], read, g_lo[j]),
+                      f"xc{n} dl{n} ml g{k} p{k} p{k} g{k} x{n} y{n} z{n} sl{k} sh{k} {cell['subname_plain']}"]
             meta.append((k, j))
             n += 1
     lines += [ACFG["settle"]["spice_options"], f".dc vu -1 1 {2.0 / (CFG['sweep_points'] - 1):.9g}", ".end"]
@@ -129,12 +130,14 @@ def currents(cell: dict, pt: dict, ch: dict, a: float, read, g_lo, g_hi) -> dict
     lines += ["vml ml 0 0"]
     n, save = 0, []
     for lo, hi in combos:
-        gl, gh = op["lower"] if lo is None else a * g_lo[lo], a * op["upper"] if hi is None else a * g_hi[hi]
+        # programmed conductance of the level (sets V0) and present conductance
+        pl, ph = op["lower"] if lo is None else g_lo[lo], op["upper"] if hi is None else g_lo[hi]
+        gl, gh = pl if lo is None else a * pl, a * (ph if hi is None else g_hi[hi])
         for vi in v:
             lines += [f"vd{n} dl{n} 0 {vi:.12g}", f"va{n} sl{n} 0 {ref.m.v_sl_lo:.12g}", f"vb{n} sh{n} 0 {ref.m.v_sl_hi:.12g}",
-                      f"vg{n} g{n} 0 0", f"vp{n} p{n} 0 {pt['vdd']:.9g}", pcm(f"lo{n}", f"sl{n}", f"x{n}", gl, cell["d"], read),
-                      pcm(f"hi{n}", f"sh{n}", f"y{n}", gh, cell["d"], read),
-                      f"xc{n} dl{n} ml g{n} p{n} p{n} 0 x{n} y{n} z{n} sl{n} sh{n} {cell['subname_plain']}"]
+                      f"vg{n} g{n} 0 0", f"vp{n} p{n} 0 {pt['vdd']:.9g}", pcm(f"lo{n}", f"sl{n}", f"x{n}", gl, cell["d"], read, pl),
+                      pcm(f"hi{n}", f"sh{n}", f"y{n}", gh, cell["d"], read, ph),
+                      f"xc{n} dl{n} ml g{n} p{n} p{n} g{n} x{n} y{n} z{n} sl{n} sh{n} {cell['subname_plain']}"]
             save += [f"i({s}{n})" for s in ("va", "vb", "vg", "vp")]
             n += 1
     lines += [ACFG["settle"]["spice_options"], ".save " + " ".join(save), "vdum dum 0 0", ".dc vdum 0 0 1", ".end"]
@@ -195,43 +198,59 @@ def cell_currents(cur: dict, lv: np.ndarray, x: np.ndarray) -> np.ndarray:
     return i
 
 
-def row_errors(sens: dict, cur: dict, w_um: float, draws: List[dict]) -> dict:
-    """Rms and largest shift of the constrained bounds of the sampled rows for every strap distance, and the part that
-    depends on the input (the spread over the inputs at a fixed row and cell)."""
-    r = {k: v["ohm_per_sq"] * w_um / v["width_um"] for k, v in CFG["lines"].items()}
-    s = {ln: {br: np.array([np.nan if q is None else q for q in sens["shift_lsb"][ln][br]]) / (CFG["steps"]["line_v"])
-              for br in ("lo", "up")} for ln in LINES}
+def r_cell(w_um: float, temp: float) -> Dict[str, float]:
+    """Resistance (ohm) of every line per cell: cell width and its share of the tap columns, at the temperature."""
+    tap = CFG["tap_rule_um"]
+    pitch = w_um + tap["column"] / math.floor((tap["pitch"] - tap["column"]) / w_um)
+    return {k: v["ohm_per_sq"] * (1.0 + v["tc_per_k"] * (temp - CFG["tref_c"])) * pitch / v["width_um"]
+            for k, v in CFG["lines"].items()}
 
-    out: Dict[str, dict] = {}
+
+def row_errors(res: Dict[str, dict], w_um: float, temp: float, top: int, draws: List[dict]) -> Dict[str, dict]:
+    """Per drift time: rms and largest shift of the constrained bounds of the sampled rows for every strap distance, the
+    part that depends on the input (the spread over the inputs at a fixed row and cell), and the rms change of a shift
+    over the year. Bounds above the top level of the encoding are digital and left out."""
+    r, out = r_cell(w_um, temp), {}
+    s = {q: {ln: {br: np.array([np.nan if v is None else v for v in res[q]["sens"]["shift_lsb"][ln][br]]) / CFG["steps"]["line_v"]
+                  for br in ("lo", "up")} for ln in LINES} for q in res}
     for d in draws:
         n = d["x"].shape[1]
-        i_own, i_mir = cell_currents(cur, d["row"], d["x"]), cell_currents(cur, d["mirror"], d["x"])
-        e = out.setdefault(d["dataset"], {"cells": n, "row_current_ua": [], "spans": {}})
-        e["row_current_ua"].append(float(i_own[..., 2].sum(axis=-1).mean() * 1e6))
+        i_own = {q: cell_currents(res[q]["currents"], d["row"], d["x"]) for q in res}
+        i_mir = {q: cell_currents(res[q]["currents"], d["mirror"], d["x"]) for q in res}
+        for q in res:
+            e = out.setdefault(q, {}).setdefault(d["dataset"], {"cells": n, "row_current_ua": [], "spans": {}})
+            e["row_current_ua"].append(float(i_own[q][..., 2].sum(axis=-1).mean() * 1e6))
         for k in CFG["straps_cells"]:
             if k > CFG["straps_cells"][0] and k // 2 >= n:
                 continue
-            drop = {"sl_lo": ladder(i_own[..., 0], r["sl"], k), "sl_hi": ladder(i_own[..., 1], r["sl"], k),
-                    "gnd": ladder(i_own[..., 2] + i_mir[..., 2], r["gnd"], k), "vdd": ladder(i_own[..., 3] + i_mir[..., 3], r["vdd"], k)}
-            es, var = [], []
-            for kd, br in enumerate(("lo", "up")):
-                rr, ff = np.nonzero(d["row"][:, kd] >= 0)
-                lv = d["row"][rr, kd, ff]
-                sh = sum(s[ln][br][lv][:, None] * drop[ln][rr, :, ff] for ln in LINES)
-                ok = np.isfinite(sh).all(axis=1)
-                es.append(sh[ok].ravel())
-                var.append((sh[ok] - sh[ok].mean(axis=1, keepdims=True)).ravel())
-            es, var = np.concatenate(es), np.concatenate(var)
-            q = e["spans"].setdefault(str(k), {"n": 0, "sq": 0.0, "sq_input": 0.0, "largest": 0.0, "gnd_mv": 0.0})
-            q["n"] += int(es.size)
-            q["sq"] += float(np.sum(es ** 2))
-            q["sq_input"] += float(np.sum(var ** 2))
-            q["largest"] = max(q["largest"], float(np.abs(es).max()))
-            q["gnd_mv"] = max(q["gnd_mv"], float(drop["gnd"].max() * 1e3))
-    for e in out.values():
-        e["row_current_ua"] = float(np.mean(e["row_current_ua"]))
-        for q in e["spans"].values():
-            q["rms_lsb"], q["rms_input_lsb"] = math.sqrt(q.pop("sq") / q["n"]), math.sqrt(q.pop("sq_input") / q["n"])
+            sh = {}
+            for q in res:
+                a, b = i_own[q], i_mir[q]
+                drop = {"sl_lo": ladder(a[..., 0], r["sl"], k), "sl_hi": ladder(a[..., 1], r["sl"], k),
+                        "gnd": ladder(a[..., 2] + b[..., 2], r["gnd"], k), "vdd": ladder(a[..., 3] + b[..., 3], r["vdd"], k)}
+                parts = []
+                for kd, br in enumerate(("lo", "up")):
+                    rr, ff = np.nonzero((d["row"][:, kd] >= 0) & (d["row"][:, kd] <= top))
+                    lv = d["row"][rr, kd, ff]
+                    parts.append(sum(s[q][ln][br][lv][:, None] * drop[ln][rr, :, ff] for ln in LINES))
+                sh[q] = np.concatenate(parts)                  # bounds x inputs
+                g = out[q][d["dataset"]]["spans"].setdefault(str(k), {"n": 0, "sq": 0.0, "sq_input": 0.0, "sq_year": 0.0,
+                                                                       "largest": 0.0, "gnd_mv": 0.0})
+                g["gnd_mv"] = max(g["gnd_mv"], float(drop["gnd"].max() * 1e3))
+            ok = np.all([np.isfinite(v).all(axis=1) for v in sh.values()], axis=0)
+            for q, v in sh.items():
+                g, v = out[q][d["dataset"]]["spans"][str(k)], v[ok]
+                g["n"] += int(v.size)
+                g["sq"] += float(np.sum(v ** 2))
+                g["sq_input"] += float(np.sum((v - v.mean(axis=1, keepdims=True)) ** 2))
+                g["sq_year"] += float(np.sum((v - sh["t0"][ok]) ** 2))
+                g["largest"] = max(g["largest"], float(np.abs(v).max(initial=0.0)))
+    for per in out.values():
+        for e in per.values():
+            e["row_current_ua"] = float(np.mean(e["row_current_ua"]))
+            for g in e["spans"].values():
+                for c in ("sq", "sq_input", "sq_year"):
+                    g[{"sq": "rms_lsb", "sq_input": "rms_input_lsb", "sq_year": "rms_year_lsb"}[c]] = math.sqrt(g.pop(c) / max(g["n"], 1))
     return out
 
 
@@ -253,9 +272,10 @@ def case_fn(a: dict) -> dict:
     draws, res = row_draws(), {}
     for t in CFG["drift"]:
         af = 1.0 if t == "t0" else case["a_1y"]
-        s = sensitivities(cell, pr, ch_r, ch_t, af, read, g_lo, g_hi)
-        cur = currents(cell, pr, ch_r, af, read, g_lo, g_hi)
-        res[t] = {"a": af, "sens": s, "currents": cur, "rows": row_errors(s, cur, cell["w_um"], draws)}
+        res[t] = {"a": af, "sens": sensitivities(cell, pr, ch_r, ch_t, af, read, g_lo, g_hi),
+                  "currents": currents(cell, pr, ch_r, af, read, g_lo, g_hi)}
+    for t, rows in row_errors(res, cell["w_um"], pr["temp"], case["top"], draws).items():
+        res[t]["rows"] = rows
     write_json(out.with_suffix(".tmp"), {"case": case, "g_lo_us": g_lo.tolist(), "g_hi_us": g_hi.tolist(), "drift": res,
                                          "elapsed_s": round(time.time() - t0, 1)}, indent=None)
     os.replace(out.with_suffix(".tmp"), out)
@@ -276,17 +296,17 @@ def check_fn(a: dict) -> dict:
     ch_t = A.characterize(ACFG, cell, pr["corner"], pr["temp"] + CFG["steps"]["tracking_k"], pr["vdd"])
     g_lo, g_hi = np.array(d["g_lo_us"]), np.array(d["g_hi_us"])
     big, step = CFG["checks"]["large_drop_v"], CFG["steps"]["line_v"]
-    s0 = d["drift"]["t0"]["sens"]["shift_lsb"]
-    CFG["steps"]["line_v"] = big
-    s1 = sensitivities(cell, pr, ch, ch_t, 1.0, read, g_lo, g_hi)["shift_lsb"]
-    CFG["steps"]["line_v"] = step
     dev, over = 0.0, 0.0
-    for ln in LINES:
-        for br in ("lo", "up"):
-            x = np.array([np.nan if v is None else v for v in s0[ln][br]]) * big / step
-            y = np.array([np.nan if v is None else v for v in s1[ln][br]])
-            dev = max(dev, float(np.nanmax(np.abs(x - y))))
-            over = max(over, float(np.nanmax(np.abs(x - y) / np.maximum(CFG["checks"]["linear_rel"] * np.abs(y), CFG["checks"]["linear_abs_lsb"]))))
+    CFG["steps"]["line_v"] = big
+    for q in d["drift"].values():
+        s1 = sensitivities(cell, pr, ch, ch_t, q["a"], read, g_lo, g_hi)["shift_lsb"]
+        for ln in LINES:
+            for br in ("lo", "up"):
+                x = np.array([np.nan if v is None else v for v in q["sens"]["shift_lsb"][ln][br]]) * big / step
+                y = np.array([np.nan if v is None else v for v in s1[ln][br]])
+                dev = max(dev, float(np.nanmax(np.abs(x - y))))
+                over = max(over, float(np.nanmax(np.abs(x - y) / np.maximum(CFG["checks"]["linear_rel"] * np.abs(y), CFG["checks"]["linear_abs_lsb"]))))
+    CFG["steps"]["line_v"] = step
     r2 = section(cell, pr, ch, read, g_lo, g_hi, d["drift"]["t0"]["currents"])
     return {"name": case["name"], "R1e_largest_dev_lsb": dev, "R1e_pass": bool(over <= 1.0), "R2e": r2}
 
@@ -297,7 +317,7 @@ def section(cell: dict, pt: dict, ch: dict, read, g_lo, g_hi, cur: dict) -> dict
     rows, x = [dr["row"][0][:, :k], dr["mirror"][0][:, :k]], dr["x"][0][:k]
     ref = Refs(ch, cell["node"], cell["d"], 1.0, read)
     v = ref.v_dl(x)
-    r = {n: q["ohm_per_sq"] * cell["w_um"] / q["width_um"] for n, q in CFG["lines"].items()}
+    r = r_cell(cell["w_um"], pt["temp"])
     lines = D5.header(pt, Path(cell["sub_plain"]), f"S6e section {cell['name']} {pt['tag']}")
     sup = {"a0": ref.m.v_sl_lo, "b0": ref.m.v_sl_hi, "a1": ref.m.v_sl_lo, "b1": ref.m.v_sl_hi, "g": 0.0, "p": pt["vdd"]}
     lines += ["vml ml 0 0"] + [f"v{s} {s}_s 0 {q:.12g}" for s, q in sup.items()]
@@ -310,9 +330,10 @@ def section(cell: dict, pt: dict, ch: dict, read, g_lo, g_hi, cur: dict) -> dict
         for m in (0, 1):
             lo, hi = rows[m][0, i], rows[m][1, i]
             n = f"{m}_{i}"
-            lines += [pcm(f"lo{n}", f"a{m}_{i}", f"x{n}", op["lower"] if lo < 0 else g_lo[lo], cell["d"], read),
-                      pcm(f"hi{n}", f"b{m}_{i}", f"y{n}", op["upper"] if hi < 0 else g_hi[hi], cell["d"], read),
-                      f"xc{n} dl{i} ml g_{i} p_{i} p_{i} 0 x{n} y{n} z{n} a{m}_{i} b{m}_{i} {cell['subname_plain']}"]
+            gl, gh = op["lower"] if lo < 0 else g_lo[lo], op["upper"] if hi < 0 else g_hi[hi]
+            lines += [pcm(f"lo{n}", f"a{m}_{i}", f"x{n}", gl, cell["d"], read, gl),
+                      pcm(f"hi{n}", f"b{m}_{i}", f"y{n}", gh, cell["d"], read, gh if hi < 0 else g_lo[hi]),
+                      f"xc{n} dl{i} ml g_{i} p_{i} p_{i} g_{i} x{n} y{n} z{n} a{m}_{i} b{m}_{i} {cell['subname_plain']}"]
     lines += [ACFG["settle"]["spice_options"], ".save " + " ".join(f"v({s}_{i})" for s in sup for i in range(k)),
               "vdum dum 0 0", ".dc vdum 0 0 1", ".end"]
     q = run_netlist("\n".join(lines) + "\n", timeout=1800)
@@ -342,28 +363,33 @@ def phase_init(args) -> int:
         pairs = FC.final_pairs(sel)
         rows = {(r["scenario"], r["ks"], r["col"]): r for r in sorted(FC.conditions(sel, pairs), key=lambda r: r["budget_sys_over_L"])}
         sources[rel] = []
-        for p in pairs:
-            q = dict(p)
+        # a pair of cells with the read law and encoding of its use with the largest budget
+        budget = lambda p: max(rows[p["scenario"], p[f], p["col"]]["budget_sys_over_L"] for f in ("U", "M"))
+        for cells_of in dict.fromkeys((p["U"], p["M"]) for p in pairs):
+            uses = [p for p in pairs if (p["U"], p["M"]) == cells_of]
+            p = max(uses, key=budget)
+            q = dict(p, uses=len(uses), cases={"U": {}, "M": {}})
             for f in ("U", "M"):
                 r = rows[p["scenario"], p[f], p["col"]]
-                key = (r["ks"], r["pair"], tuple(r["read"]) if r["read"] else None)
-                if key not in cases:
-                    if r["ks"] not in cells:
-                        cells[r["ks"]] = {"name": f"e{len(cells):03d}"}
-                    tp, tr = FC.split_pair(r["pair"])
-                    cases[key] = {"name": f"{cells[r['ks']]['name']}_{tp}_{tr}_{FC.read_tag(r['read'])}", "ks": r["ks"],
-                                  "pair": [tp, tr], "read": r["read"], "a_1y": r["points"]["1y"]["a"]}
-                q[f"case_{f}"] = cases[key]["name"]
+                top = 14 if p["col"].startswith("e14") else 15
+                if r["ks"] not in cells:
+                    cells[r["ks"]] = {"name": f"e{len(cells):03d}"}
+                for cond, pair in dict({"signoff": list(FC.split_pair(r["pair"]))}, **CFG["conditions"]).items():
+                    key = (r["ks"], tuple(pair), tuple(r["read"]) if r["read"] else None, top)
+                    if key not in cases:
+                        cases[key] = {"name": f"{cells[r['ks']]['name']}_{pair[0]}_{pair[1]}_{FC.read_tag(r['read'])}_L{top}",
+                                      "ks": r["ks"], "pair": list(pair), "read": r["read"], "top": top, "a_1y": r["points"]["1y"]["a"]}
+                    q["cases"][f][cond] = cases[key]["name"]
             sources[rel].append(q)
     todo = list(cases.values())
     if smoke:
-        first = sources[args.selection[0]][0]
-        todo = [c for c in todo if c["name"] in (first["case_U"], first["case_M"])]
+        use = [sources[args.selection[0]][i] for i in CFG["smoke"]["pairs"]]
+        names = {q["cases"][f][c] for q in use for f in ("U", "M") for c in CFG["smoke"]["conditions"]}
+        todo = [c for c in todo if c["name"] in names]
     for ks in dict.fromkeys(c["ks"] for c in todo):
         cells[ks] = FC.extract(ks, lay[ks], cells[ks]["name"], run / "pex")
     write_json(run / "plan.json", {"cells": {c["ks"]: cells[c["ks"]] for c in todo}, "cases": todo, "sources": sources,
-                                   "inputs": {f"{rel}/decision_s5p.json": sha256_file(ROOT / rel / "decision_s5p.json")
-                                              for rel in args.selection}}, indent=1)
+                                   "inputs": FC.input_hashes(args.selection)}, indent=1)
     write_json(run / "config_used.json", CFG, indent=1)
     write_json(run / "run_info_init.json", {"experiment": "S6e", "smoke": smoke, "cases": len(todo),
                                             "start_jst": now_jst().isoformat(timespec="seconds"),
@@ -408,20 +434,22 @@ def phase_run(args) -> int:
 
 
 def summary_of(d: dict) -> dict:
-    """Per case: worst rms over the drift times for every strap distance and data set, the largest distance within the
+    """Per case: worst values over the drift times and data sets for every strap distance, the largest distance within the
     criterion, and the rms shift over the levels per kelvin of tracking error."""
     crit, out = CFG["criteria"]["line_rms_lsb"], {"spans": {}, "sets": {}}
-    for t, r in d["drift"].items():
+    for r in d["drift"].values():
         for ds, e in r["rows"].items():
             for k, q in e["spans"].items():
-                s = out["spans"].setdefault(k, {"rms_lsb": 0.0, "rms_input_lsb": 0.0, "largest": 0.0, "gnd_mv": 0.0})
+                s = out["spans"].setdefault(k, {"rms_lsb": 0.0, "rms_input_lsb": 0.0, "rms_year_lsb": 0.0, "largest": 0.0, "gnd_mv": 0.0})
                 for c in s:
                     s[c] = max(s[c], q[c])
                 s2 = out["sets"].setdefault(ds, {})
                 s2[k] = max(s2.get(k, 0.0), q["rms_lsb"])
     held = [int(k) for k, q in out["spans"].items() if q["rms_lsb"] <= crit]
     out["largest_span"] = max([k for k in held if all(j in held for j in map(int, out["spans"]) if j <= k)], default=0)
-    tr = [np.array([np.nan if v is None else v for v in d["drift"][t]["sens"]["shift_lsb"]["tracking"][br]]) for t in d["drift"] for br in ("lo", "up")]
+    top = d["case"]["top"] + 1
+    tr = [np.array([np.nan if v is None else v for v in d["drift"][t]["sens"]["shift_lsb"]["tracking"][br]])[:top]
+          for t in d["drift"] for br in ("lo", "up")]
     out["tracking_rms_lsb_per_k"] = max(float(np.sqrt(np.nanmean(x ** 2))) for x in tr)
     out["tracking_largest_lsb_per_k"] = max(float(np.nanmax(np.abs(x))) for x in tr)
     out["tracking_k_at_criterion"] = crit / out["tracking_rms_lsb_per_k"]
@@ -431,24 +459,31 @@ def summary_of(d: dict) -> dict:
 def phase_decide(args) -> int:
     run = ROOT / args.run
     plan = json.loads((run / "plan.json").read_text())
-    cases = {c["name"]: dict(summary_of(json.loads((run / "cases" / f"{c['name']}.json").read_text())), ks=c["ks"],
+    cases = {c["name"]: dict(summary_of(json.loads((run / "cases" / f"{c['name']}.json").read_text())), ks=c["ks"], pair=c["pair"],
                              w_um=plan["cells"][c["ks"]]["w_um"]) for c in plan["cases"]}
     checks, out = json.loads((run / "checks.json").read_text()), {"cases": cases, "selections": {}}
+    dist = lambda v: {"n": len(v), "min": float(np.min(v)), "median": float(np.median(v)), "max": float(np.max(v))} if v else None
     for rel, pairs in plan["sources"].items():
-        ps = [p for p in pairs if p["case_U"] in cases and p["case_M"] in cases]
-        k_all = {f: min([cases[p[f"case_{f}"]]["largest_span"] for p in ps], default=0) for f in ("U", "M")}
-        ratio = {k: [cases[p["case_U"]]["spans"][k]["rms_lsb"] / cases[p["case_M"]]["spans"][k]["rms_lsb"] for p in ps]
-                 for k in map(str, CFG["straps_cells"])}
-        um = [cases[p["case_U"]]["largest_span"] * cases[p["case_U"]]["w_um"] / max(cases[p["case_M"]]["largest_span"] * cases[p["case_M"]]["w_um"], 1e-9)
-              for p in ps]
-        tr = [cases[p["case_U"]]["tracking_rms_lsb_per_k"] / cases[p["case_M"]]["tracking_rms_lsb_per_k"] for p in ps]
-        q = lambda v: {"min": float(np.min(v)), "median": float(np.median(v)), "max": float(np.max(v))} if v else None
-        out["selections"][rel] = {"pairs": len(ps), "Q1e": {f: f"LINES_HELD_{k}" for f, k in k_all.items()},
-                                  "rms_U_over_M": {k: q(v) for k, v in ratio.items()}, "span_um_U_over_M": q(um),
-                                  "Q2e": {f: {"tolerated_k": q([cases[p[f"case_{f}"]]["tracking_k_at_criterion"] for p in ps])} for f in ("U", "M")},
-                                  "tracking_U_over_M": q(tr)}
-    out["checks"] = {"R1e_largest_dev_lsb": max(c["R1e_largest_dev_lsb"] for c in checks), "R1e_pass": all(c["R1e_pass"] for c in checks), "R2e_pass": all(c["R2e"]["pass"] for c in checks),
-                     "cases": len(checks)}
+        e = out["selections"][rel] = {"pairs": sum(p["uses"] for p in pairs), "distinct_pairs": len(pairs), "conditions": {}}
+        spans = {"U": [], "M": []}
+        for cond in ["signoff"] + list(CFG["conditions"]):
+            ps = [p["cases"] for p in pairs if all(p["cases"][f][cond] in cases for f in ("U", "M"))]
+            c = lambda q, f: cases[q[f][cond]]
+            if not ps:
+                continue
+            for f in spans:
+                spans[f] += [c(q, f)["largest_span"] for q in ps]
+            e["conditions"][cond] = {
+                "rms_U_over_M": {k: dist([c(q, "U")["spans"][k]["rms_lsb"] / c(q, "M")["spans"][k]["rms_lsb"] for q in ps]) for k in map(str, CFG["straps_cells"])},
+                "rms_lsb": {f: {k: dist([c(q, f)["spans"][k]["rms_lsb"] for q in ps]) for k in map(str, CFG["straps_cells"])} for f in ("U", "M")},
+                "largest_span": {f: dist([c(q, f)["largest_span"] for q in ps]) for f in ("U", "M")},
+                "largest_span_um": {f: dist([c(q, f)["largest_span"] * c(q, f)["w_um"] for q in ps]) for f in ("U", "M")},
+                "tolerated_k": {f: dist([c(q, f)["tracking_k_at_criterion"] for q in ps]) for f in ("U", "M")},
+                "tracking_U_over_M": dist([c(q, "U")["tracking_rms_lsb_per_k"] / c(q, "M")["tracking_rms_lsb_per_k"] for q in ps])}
+        e["Q1e"] = {f: f"LINES_HELD_{min(v)}" if v and min(v) else "LINES_NOT_HELD_4" for f, v in spans.items()}
+        e["Q2e"] = {f: min([x["tolerated_k"][f]["min"] for x in e["conditions"].values()], default=None) for f in ("U", "M")}
+    out["checks"] = {"R1e_largest_dev_lsb": max(c["R1e_largest_dev_lsb"] for c in checks), "R1e_pass": all(c["R1e_pass"] for c in checks),
+                     "R2e_pass": all(c["R2e"]["pass"] for c in checks), "cases": len(checks)}
     out["checks"]["pass"] = bool(out["checks"]["R1e_pass"] and out["checks"]["R2e_pass"])
     write_json(run / "decision_s6e.json", out, indent=1)
     print(json.dumps({"checks": out["checks"], "selections": out["selections"]}, indent=1))

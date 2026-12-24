@@ -84,7 +84,10 @@ def phase_init(args) -> int:
         pairs = FC.final_pairs(sel)
         for f in sorted(sel.glob("confirm_r*.json")):
             files.update(json.loads(f.read_text()).get("pools", {}))
-        for r in FC.conditions(sel, pairs):
+        cond = FC.conditions(sel, pairs)
+        if any(r["binding_point"] != CFG["point"] for r in cond):
+            raise SystemExit("a final cell that binds at another time than one year")
+        for r in cond:
             k = (r["ks"], r["col"], r["L"])
             if k not in best or r["budget_sys_over_L"] > best[k]["budget_sys_over_L"]:
                 best[k] = r
@@ -106,7 +109,8 @@ def phase_init(args) -> int:
     run = make_run_dir(ROOT / "results", "S6i", bool(args.smoke))
     (run / "pools").mkdir()
     write_json(run / "plan.json", {"cases": cases, "pools": pools, "sources": sources, "totals": {"cases": len(cases), "pools": len(pools)},
-                                   "inputs": {f"{rel}/decision_s5p.json": sha256_file(ROOT / rel / "decision_s5p.json") for rel in args.selection}},
+                                   "inputs": FC.input_hashes(args.selection)
+                                   | {f: sha256_file(ROOT / f) for f in sorted({v for c in cases for v in c["pools_signoff"].values()})}},
                indent=1)
     write_json(run / "config_used.json", CFG, indent=1)
     write_json(run / "run_info_init.json", {"experiment": "S6i", "start_jst": now_jst().isoformat(timespec="seconds"),
@@ -133,17 +137,19 @@ def phase_decide(args) -> int:
     run = ROOT / args.run
     plan, rows, r1 = json.loads((run / "plan.json").read_text()), [], 0.0
     n = _load_all()[2]["pools"]["n_instances"]
-    w = np.concatenate([np.ones((1, n)), np.random.default_rng(CFG["bootstrap"]["seed"]).multinomial(
+    draw = lambda k: np.concatenate([np.ones((1, n)), np.random.default_rng([CFG["bootstrap"]["seed"], k]).multinomial(
         n, np.full(n, 1.0 / n), size=CFG["bootstrap"]["replicates"]).astype(float)])
+    w, w2 = draw(0), draw(1)                                     # resamples of the new and of the old instances
     for c in plan["cases"]:
         old, new = errors(c, c["pools_signoff"]), errors(c, {t: str((run / "pools" / f"{N.hw_name(Q.parse_ks(c['ks'])[3:])}@{t}.npz").relative_to(ROOT))
                                                              for t in dict.fromkeys(c["pair"])})
         r1 = max(r1, max(abs(I.enc_rms(old, c["top"])[t] - c["enc_signoff"][t]) for t in old))      # R1i: the stored sign-off
-        e_old, e_new = enc_of(old, c["top"], w[:1])[0], enc_of(new, c["top"], w)
+        e_old, e_new = enc_of(old, c["top"], w2), enc_of(new, c["top"], w)
         add2 = c["e_rep"] ** 2 + c["e_DL"] ** 2 + c["e_SL"] ** 2
         b = np.sqrt((e_new / c["guard"]) ** 2 + add2) / c["L"]
         rows.append({k: c[k] for k in ("ks", "col", "scenario", "pair", "L", "budget_signoff", "e_model")}
-                    | {"e_signoff": float(e_old), "e_new": float(e_new[0]), "ratio": float(e_new[0] / e_old),
+                    | {"e_signoff": float(e_old[0]), "e_new": float(e_new[0]), "ratio": float(e_new[0] / e_old[0]),
+                       "ratio_ci95": [float(np.percentile(e_new[1:] / e_old[1:], q)) for q in (2.5, 97.5)],
                        "budget_new": float(b[0]), "budget_new_ci95": [float(np.percentile(b[1:], q)) for q in (2.5, 97.5)]})
     out = {}
     for rel, s in plan["sources"].items():
@@ -151,10 +157,14 @@ def phase_decide(args) -> int:
         worst = {k: max((r for r in v if r["ks"] == k), key=lambda r: r["budget_new"]) for k in s["cells"] if any(r["ks"] == k for r in v)}
         out[rel] = {"cells": len(worst), "held": sum(r["budget_new"] <= 1.0 for r in worst.values()),
                     "above_by_ci": sum(r["budget_new_ci95"][0] > 1.0 for r in worst.values()),
+                    "within_sampling_error": sum(r["budget_new"] > 1.0 >= r["budget_new_ci95"][0] for r in worst.values()),
                     "budget_max": max((r["budget_new"] for r in worst.values()), default=None),
                     "ratio": {f: float(np.median([r["ratio"] for r in v if r["ks"][0] == f])) for f in "UM" if any(r["ks"][0] == f for r in v)}}
         out[rel]["Q1i"] = f"HELD_{out[rel]['held']}/{out[rel]['cells']}_CELLS"
-    gate = {"R1i": {"largest_dev_lsb": r1, "pass": r1 <= 1e-9}}
+    r1q = [json.loads((run / "pools" / f"{k}.json").read_text())["R1q"]["pass"] for k in plan["pools"]]
+    gate = {"R1i": {"largest_dev_lsb": r1, "pass": r1 <= 1e-9}, "R1q": {"pools": len(r1q), "pass": all(r1q)},
+            "R3i": {"changed": [f for f, h in plan["inputs"].items() if sha256_file(ROOT / f) != h]}}
+    gate["R3i"]["pass"] = not gate["R3i"]["changed"]
     write_json(run / "decision_s6i.json", {"gate": gate, "selections": out, "cases": rows, "end_jst": now_jst().isoformat(timespec="seconds")}, indent=1)
     print(json.dumps({"gate": gate, "selections": out}, indent=1))
     return 0

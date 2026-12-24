@@ -1,8 +1,11 @@
 """S6f: the area ratios of the final pairs with the area that both designs share (protocol: experiments/S6f_protocol.md).
 
-The selections compare the footprint of the six transistors. A cell also needs transistors that carry the programming
-currents of its two PCM devices, and an array needs converters and amplifiers that do not depend on the cell. Here both
-are added to both designs: a write area per cell, and a block of any size per array.
+The selections compare the six transistors of a cell for the search. Three further areas enter here:
+  - the write path: in a 6T2M cell the divider also carries the programming current of its PCM. The long dividers of the
+    co-design cells deliver less than the wide ones of the baselines, so a cell gets transistors in parallel up to a
+    programming current;
+  - a write area per cell that is the same in both designs (write transistors apart from the divider in both);
+  - a block of any size per array that does not depend on the cell (converters, amplifiers).
 
     python experiments/S6f_common_area.py --selection results/S6d_<baseline>_<form>_<stamp> [--selection ...]
 """
@@ -16,15 +19,19 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Optional
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "experiments"))
 _ARGV = sys.argv
 sys.argv = sys.argv[:1]
+import S4q_noniso as S  # noqa: E402
 import S5x_replica_area as X  # noqa: E402
 sys.argv = _ARGV
 
 from pcm_acam.io_utils import make_run_dir, now_jst, sha256_file, write_json  # noqa: E402
+from pcm_acam.spice_iv import iv_sweep  # noqa: E402
 
 H, L, T = X.H, X.L, X.T
 CFG = json.loads((ROOT / "experiments" / "S6f_config.json").read_text())
@@ -53,40 +60,72 @@ def groups_of(rows: List[dict]) -> Dict[tuple, dict]:
     return out
 
 
-def cell_ratios(rows: List[dict]) -> dict:
-    """Ratio of every group against its smallest baseline (`smallest_all`: against both, where the two nodes have
-    smallest baselines of equal area; the convention of S6d) and against a baseline at the node of the co-design cell, for
-    every write area, with the counts per scenario and target."""
-    gs, out = groups_of(rows), {}
-    for w in CFG["write_area_um2"]:
-        tab: Dict[str, dict] = {}
-        for (scn, grp), g in gs.items():
-            e = tab.setdefault(f"{scn}|{grp.split('|')[2]}", {"smallest": {}, "smallest_all": {}, "same_node": {}})
-            lo = min((a for a, _ in g["U"].values()), default=None)
-            r = lambda m: (m["area_M"] + w) / (m["area_U"] + w)
-            e["smallest"][grp] = min((r(m) for m in g["M"] if m["area_U"] <= lo + 1e-9), default=None)
-            tied = [n for n, (a, _) in g["U"].items() if a <= lo + 1e-9] if lo is not None else []
-            best = [min((r(m) for m in g["M"] if m["U_node"] == n), default=None) for n in tied]
-            e["smallest_all"][grp] = max(best) if best and None not in best else None
-            e["same_node"][grp] = min((r(m) for m in g["M"] if m["U_node"] == m["M_node"]), default=None)
-        for e in tab.values():
-            for k in ("smallest", "smallest_all", "same_node"):
-                v = [x for x in e[k].values() if x is not None]
-                e[k + "_counts"] = {f"{t:g}": sum(x <= t for x in v) for t in CFG["counts_at"]} | {"groups": len(e[k])}
-        out[f"{w:g}"] = tab
+def drive_currents(sizes: List[tuple]) -> Dict[str, Dict[tuple, float]]:
+    """Current (uA) of nMOS devices (W, L) with the gate at VDD and half of VDD across them, per point."""
+    jcfg, wp, out = S.load_all()[1], CFG["write_path"], {}
+    for name, (tag, vdd) in wp["points"].items():
+        corner, temp, _ = S.J.parse_tag(tag)
+        lib, v = S.J.lib_of(jcfg, corner), wp["gate_over_vdd"] * vdd
+        out[name] = {}
+        for w, l in sizes:
+            _, i = iv_sweep(lib, "nfet_01v8", w, l, [wp["drain_over_vdd"] * vdd], [None], v, v + 0.01, 0.01, temp=temp)
+            out[name][(w, l)] = float(i[0][0]) * 1e6
     return out
 
 
-def held_to(cells: dict) -> Dict[str, str]:
-    """Q1f: per scenario and target the largest write area up to which at least 9 of 12 groups stay at the limit."""
+def write_areas(cells: List[str]) -> dict:
+    """Per point: the divider current of every cell and the area that brings its two write paths to a programming current."""
+    wp = CFG["write_path"]
+    geo = {ks: tuple(float(v) for v in ks.split("|")[5:7]) for ks in cells}
+    dev = [(float(w), wp["write_device"]["l_um"]) for w in wp["write_device"]["w_um"]]
+    i_of, out = drive_currents(sorted(set(geo.values()) | set(dev))), {}
+    for name, tab in i_of.items():
+        w_dev, i_dev = [w for w, _ in dev], [tab[d] for d in dev]
+
+        def area(need: float) -> float:
+            if need <= 0.0:
+                return 0.0
+            if need > i_dev[-1]:
+                raise SystemExit("the list of write devices ends below the current asked for")
+            w = max(w_dev[0], float(np.interp(need, i_dev, w_dev)))
+            return 2.0 * wp["drawn_over_footprint"] * (wp["write_device"]["l_um"] + 0.58) * (w + 0.26)
+        out[name] = {"divider_ua": {ks: tab[g] for ks, g in geo.items()}, "write_device_ua": dict(zip(map(str, w_dev), i_dev)),
+                     "added_um2": {f"{i:g}": {ks: area(i - tab[g]) for ks, g in geo.items()} for i in wp["currents_ua"]}}
+    return out
+
+
+def ratio_counts(rows: List[dict], add) -> dict:
+    """Ratio of every group with the area add(cell) in every cell: against its smallest baseline (`smallest_all`: against
+    both, where the two nodes have smallest baselines of equal area; the convention of S6d) and against a baseline at the
+    node of the co-design cell; with the counts per scenario and target."""
+    tab: Dict[str, dict] = {}
+    for (scn, grp), g in groups_of(rows).items():
+        e = tab.setdefault(f"{scn}|{grp.split('|')[2]}", {"smallest": {}, "smallest_all": {}, "same_node": {}})
+        base = {n: a + add(ks) for n, (a, ks) in g["U"].items()}
+        r = lambda m: (m["area_M"] + add(m["M"])) / base[m["U_node"]]
+        tied = [n for n, a in base.items() if a <= min(base.values()) + 1e-9]
+        best = [min((r(m) for m in g["M"] if m["U_node"] == n), default=None) for n in tied]
+        e["smallest"][grp] = min((x for x in best if x is not None), default=None)
+        e["smallest_all"][grp] = max(best) if best and None not in best else None
+        e["same_node"][grp] = min((r(m) for m in g["M"] if m["U_node"] == m["M_node"]), default=None)
+    for e in tab.values():
+        for k in ("smallest", "smallest_all", "same_node"):
+            v = [x for x in e[k].values() if x is not None]
+            e[k + "_counts"] = {f"{t:g}": sum(x <= t for x in v) for t in CFG["counts_at"]} | {"groups": len(e[k])}
+    return tab
+
+
+def held_to(tables: Dict[str, dict]) -> Dict[str, str]:
+    """Q1f, Q2f: per scenario and target the largest value of the list up to which at least 9 of 12 groups stay at the
+    limit."""
     out = {}
-    for k in cells["0"]:
+    for k in next(iter(tables.values())):
         ok = []
-        for w in CFG["write_area_um2"]:
-            if cells[f"{w:g}"][k]["smallest_all_counts"][f"{R_MAX:g}"] < CFG["groups_needed"]:
+        for x, tab in tables.items():
+            if tab[k]["smallest_all_counts"][f"{R_MAX:g}"] < CFG["groups_needed"]:
                 break
-            ok.append(w)
-        out[k] = f"HELD_TO_{ok[-1]:g}" if ok else "NOT_AT_0"
+            ok.append(x)
+        out[k] = f"HELD_TO_{ok[-1]}" if ok else "NOT_HELD"
     return out
 
 
@@ -172,7 +211,16 @@ def main() -> int:
         arr = arrays(rel, form)
         area = arr.pop("area")
         pairs = dec["part_b"]["s5p"]["pairs"]
-        e = {"form": form, "cells": cell_ratios(dec["slots"]["rows"]), "pairs": pair_table(pairs, area), "arrays": arr}
+        rows = dec["slots"]["rows"]
+        e = {"form": form, "cells": {f"{w:g}": ratio_counts(rows, lambda ks: w) for w in CFG["write_area_um2"]},
+             "pairs": pair_table(pairs, area), "arrays": arr}
+        used = sorted({r[f] for r in rows for f in ("U", "M") if r.get(f)})
+        e["write_path"] = wp = write_areas(used)
+        for q in wp.values():
+            q["cells"] = {i: ratio_counts(rows, add.__getitem__) for i, add in q["added_um2"].items()}
+            q["pairs"] = {i: dist([(area[p["M"]] + add[p["M"]]) / (area[p["U"]] + add[p["U"]]) for p in pairs])
+                          for i, add in q["added_um2"].items()}
+            q["Q2f"] = held_to(q["cells"])
         # R2f: the stored cell ratio of every pair from the areas used here
         e["Q1f"] = held_to(e["cells"])
         e["R2f"] = {"pairs": len(pairs), "largest_rel": max(abs(area[p["M"]] / area[p["U"]] / p["r_cell"] - 1.0) for p in pairs)}
@@ -188,6 +236,12 @@ def main() -> int:
     write_json(run / "decision_s6f.json", out, indent=1)
     print(run.relative_to(ROOT), "gate", out["gate"])
     for rel, e in out["selections"].items():
+        for name, q in e["write_path"].items():
+            du, dm = ([v for k, v in q["divider_ua"].items() if k[0] == f] for f in ("U", "M"))
+            print(f"  write path {name}: dividers U {min(du):.0f} to {max(du):.0f}, M {min(dm):.0f} to {max(dm):.0f} uA", q["Q2f"])
+            for i, tab in q["cells"].items():
+                n = {k: sum(x[k + "_counts"][f"{R_MAX:g}"] for x in tab.values()) for k in ("smallest", "smallest_all", "same_node")}
+                print(f"    {i} uA: median ratio {q['pairs'][i]['median']:.3f}, groups {n}")
         print(rel, {k: e[k]["pass"] for k in ("R1f", "R2f") if k in e}, "distinct pairs", e["pairs"]["distinct_pairs"], e["Q1f"])
         for w, q in e["pairs"]["ratio"].items():
             n = {k: sum(t[k + "_counts"][f"{R_MAX:g}"] for t in e["cells"][w].values()) for k in ("smallest", "smallest_all", "same_node")}

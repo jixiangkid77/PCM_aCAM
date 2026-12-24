@@ -84,6 +84,12 @@ def with_paths(cell: dict, pex: Path) -> dict:
                 sub_path=str(pex / cell["name"] / f"{cell['name']}_sub.spice"), sub=f"cell_{cell['name']}")
 
 
+def input_hashes(selections: List[str]) -> Dict[str, str]:
+    """Hashes of the records that a step after the selection reads: decision, state and sign-off rounds."""
+    return {str(f.relative_to(ROOT)): sha256_file(f) for rel in selections for f in
+            [ROOT / rel / "decision_s5p.json", ROOT / rel / "state.json", *sorted((ROOT / rel).glob("confirm_r*.json"))]}
+
+
 def split_pair(pair: str) -> Tuple[str, str]:
     tp, tr = pair.split(">")
     return tp, tr
