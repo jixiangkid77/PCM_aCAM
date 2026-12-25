@@ -238,7 +238,7 @@ class SpaceCheck:
         self.smoke = run.name.endswith("_smoke")
         self.partial = [x for x in (getattr(args, "combos", None) or "").split(",") if x]
         self.complete = True
-        self.info = {}
+        self.combos, self.info = [], {}
 
     def missing(self, what: str) -> None:
         self.complete = False

@@ -15,9 +15,15 @@ read experiments/S6j_space.py. The class is SpaceCheck of space_part.py with the
   R1j      supply node: the linear columns at P = R equal those of an S5m row with the same pull-down, inverter and D (they
            do not depend on the divider); input remap: own sweeps of the seeded rows.
   R2j      ratio of the error of a stored row to that of its best neighbour, over the rows whose best neighbour lies
-           between ratios_from times the limit and the limit; the limit times the smallest ratio against 0.33 LSB.
+           between 0.33 LSB and the limit; the limit times the smallest ratio against 0.33 LSB.
   own law  seeded rows of six classes per corner (node; new in W, in L or in both), dropped rows (seeded ones and those
-           with the best neighbours, apart for rows beside one without an operating point) and rows left out by the screen, by the reason that alone puts them out.
+           with the best neighbours, apart for rows beside one without an operating point) and rows left out by the
+           screen, by the reason that alone puts them out.
+
+Amendment 1: a run can follow another one ('after' in plan.json). It holds the rows that the wide screen (screen_wide)
+keeps and that no run before it evaluated. R2j then covers the rows of all these runs, for best neighbours between
+0.33 LSB and the limit of the screen of the run. The first run fails R2j; its record counts as right if it says so
+itself and a later run follows it.
 """
 
 from __future__ import annotations
@@ -43,11 +49,36 @@ def is_fine(run: Path) -> bool:
     return run.name.startswith("S6j_space") or (run / "neighbours.json").exists()
 
 
-class Fine:
-    """The rows of the finer grid, their neighbours, and the screen."""
+def chain(root: Path, run: Path) -> list:
+    """The run and every run before it along 'after' in plan.json, the last one first."""
+    out = [run]
+    while jload(out[-1] / "plan.json").get("after"):
+        p = Path(jload(out[-1] / "plan.json")["after"])
+        p = p if p.is_absolute() else root / p
+        if p in out or not all((p / f).exists() for f in ("plan.json", "rows.json")):
+            raise FileNotFoundError(f"{out[-1].name} follows {p.name}, which is not there or follows it in turn")
+        out.append(p)
+    return out
 
-    def __init__(self, root: Path, fcfg: dict, cfg: dict, old: Old, inverters: dict, screen: bool = True):
-        self.fcfg, self.old = fcfg, old
+
+def screen_of(fcfg: dict, run: Path) -> dict:
+    """The limits of the screen of a run: the wide ones if it follows another run."""
+    return fcfg["screen_wide" if jload(run / "plan.json").get("after") else "screen"]
+
+
+def plan_of(fcfg: dict, run: Path) -> dict:
+    """The plan that config_used.json of a run must hold. The first run was made before amendment 1, which added the wide
+    screen and replaced the lower end of R2j (ratios_from times the limit) by 0.33 LSB."""
+    if jload(run / "plan.json").get("after") or "screen_wide" in jload(run / "config_used.json"):
+        return fcfg
+    return dict({k: v for k, v in fcfg.items() if k != "screen_wide"}, screen=dict(fcfg["screen"], ratios_from=0.8))
+
+
+class Fine:
+    """The rows of the finer grid, their neighbours, and the screen (limits; rows evaluated before)."""
+
+    def __init__(self, root: Path, fcfg: dict, cfg: dict, old: Old, inverters: dict, limits: dict = None, before=()):
+        self.fcfg, self.old, self.limits, self.before = fcfg, old, limits, set(before)
         m = [p for p in old.part if p[0] == "M"]
         ws, ls = [float(x) for x in fcfg["w_div_um"]], [float(x) for x in fcfg["l_div_um"]]
         self.w_old = [x for x in ws if x in {p[5] for p in m}]
@@ -72,7 +103,7 @@ class Fine:
         self.index = {r: i for i, r in enumerate(self.rows)}
         self.foot = np.array([L.cell_area(p[5], p[6], p[3], inverters[p[4]]) for p in map(L.parse, self.rows)])
         self.at = np.array([[old.index[x] for x in self.nb[r]] + [-1] * (4 - len(self.nb[r])) for r in self.rows])
-        if screen:
+        if limits:
             self.stored_values(root / fcfg["s6d_space"], cfg)
             self.run_screen()
 
@@ -113,17 +144,18 @@ class Fine:
 
     # ---------------------------------------------------------------- the rule
     def run_screen(self) -> None:
-        s = self.fcfg["screen"]
-        lim = float(s["error_lsb"])
-        big = self.foot > float(s["area_um2"])
+        lim = float(self.limits["error_lsb"])
+        big = self.foot > float(self.limits["area_um2"])
+        new = np.array([r not in self.before for r in self.rows])
         B = np.column_stack([self.best(n) for n in self.combos])
         out = (B > lim).any(axis=1)
         self.B = B
-        self.kept = [r for r, a, b in zip(self.rows, big, out) if not a and not b]
-        self.by_area = [r for r, a in zip(self.rows, big) if a]
-        self.by_error = [r for r, a, b in zip(self.rows, big, out) if not a and b]
+        self.kept = [r for r, a, b, c in zip(self.rows, big, out, new) if c and not a and not b]
+        self.by_area = [r for r, a, c in zip(self.rows, big, new) if c and a]
+        self.by_error = [r for r, a, b, c in zip(self.rows, big, out, new) if c and not a and b]
+        self.lost_before = [r for r, a, b, c in zip(self.rows, big, out, new) if not c and (a or b)]
         only = (np.column_stack([self.best(n, self.err_s6d) for n in self.combos]) > lim).any(axis=1)
-        self.kept_s6d_only = int((~big & ~only).sum())
+        self.kept_s6d_only = int((~big & ~only & new).sum())
         # the reason of a row left out by its neighbours, over all corners and supplies, and how close it is
         self.why = {}
         for r in self.by_error:
@@ -165,7 +197,18 @@ class FineCheck(SpaceCheck):
         if not all((run / f).exists() for f in ("rows.json", "plan.json", "neighbours.json", "config_used.json")):
             return False
         self.fcfg = jload(self.root / CONFIG)
-        T.same("config_used.json is the plan of S6j", self.fcfg, jload(run / "config_used.json"), "config_used.json")
+        T.same("config_used.json is the plan of S6j", plan_of(self.fcfg, run), jload(run / "config_used.json"),
+               "config_used.json")
+        try:
+            self.earlier = chain(self.root, run)[1:]
+        except FileNotFoundError as e:
+            self.missing(str(e))
+            return False
+        self.limits = screen_of(self.fcfg, run)
+        later = [p.parent for p in run.parent.glob("S6j_space_*/plan.json") if Path(str(jload(p).get("after"))).name == run.name]
+        self.later = later[0].name if later else None
+        self.info["runs"] = {"before": [p.name for p in self.earlier], "after": self.later, "limits": {
+            k: self.limits[k] for k in ("error_lsb", "area_um2")}}
         self.rows, self.plan = jload(run / "rows.json"), jload(run / "plan.json")
         T.same("plan: corners and supplies", list(cfg["combo_order"]), list(self.plan["combos"]), "plan.json")
         s6d = self.fcfg["s6d_space"]
@@ -181,7 +224,8 @@ class FineCheck(SpaceCheck):
     # ---------------------------------------------------------------- which rows
     def check_rows(self) -> None:
         T = self.T
-        F = self.F = Fine(self.root, self.fcfg, self.cfg, self.old, self.c["inverters"])
+        before = [k for p in self.earlier for k in jload(p / "rows.json")["new"]]
+        F = self.F = Fine(self.root, self.fcfg, self.cfg, self.old, self.c["inverters"], self.limits, before)
         ro, rn = self.rows["old"], self.rows["new"]
         T.same("rows.json: no row twice, no row of the old grid", [len(set(rn)), 0, []],
                [len(rn), sum(k in self.old.index for k in rn), list(ro)], "rows.json")
@@ -194,10 +238,18 @@ class FineCheck(SpaceCheck):
                 it["differ"] += len(x)
                 T.fail(f"screen: {len(x)} rows {what}, e.g. {x[:3]}")
         mine = {"all": len(F.rows), "area": len(F.by_area), "error": len(F.by_error), "kept": len(F.kept)}
+        if self.earlier:
+            mine["evaluated_before"] = len(F.before)
+            T.same("screen: the rows evaluated before pass the wide screen, none is evaluated twice", [[], []],
+                   [F.lost_before[:3], sorted(F.before & s)[:3]], "rows.json")
         T.same("screen: counts of the plan", mine, self.plan.get("screened"), "plan.json")
-        x = re.search(r"(\d+) rows, (\d+) out for the footprint, (\d+) for the error, (\d+) to evaluate",
-                      (self.root / PROTOCOL).read_text(encoding="utf-8"))
-        T.same("screen: counts of the protocol", list(mine.values()), [int(v) for v in x.groups()] if x else None, PROTOCOL)
+        text = (self.root / PROTOCOL).read_text(encoding="utf-8")
+        if self.earlier:
+            x, want = re.search(r"(\d+) rows\. The selections hold the rows of both runs", text), [len(F.kept)]
+        else:
+            x = re.search(r"(\d+) rows, (\d+) out for the footprint, (\d+) for the error, (\d+) to evaluate", text)
+            want = [mine[q] for q in ("all", "area", "error", "kept")]
+        T.same("screen: counts of the protocol", want, [int(v) for v in x.groups()] if x else None, PROTOCOL)
         nb = jload(self.run / "neighbours.json")
         T.same("neighbours.json holds the rows of rows.json", [], sorted(set(nb) ^ s)[:5], "neighbours.json")
         it = T.item("neighbours of every row", "exact")
@@ -210,7 +262,7 @@ class FineCheck(SpaceCheck):
         for k, _, _ in F.why.values():
             why[k] = why.get(k, 0) + 1
         i05 = [i for i, p in enumerate(self.old.part) if p[0] == "M" and p[6] == min(F.l_old)]
-        lim = float(self.fcfg["screen"]["error_lsb"])
+        lim = float(self.limits["error_lsb"])
         ok05 = int(np.logical_and.reduce([F.usable[n][i05] & (F.err[n][i05] <= lim) for n in F.combos]).sum())
         self.info["screen"] = {"counts": mine, "left out by the neighbours, by reason": why,
                                "kept if a supply neighbour without a value in the S6d space did not count":
@@ -219,9 +271,8 @@ class FineCheck(SpaceCheck):
                f"are out (also or only) at corners where no neighbour counts (clipped or without an operating point); R2j says "
                f"nothing about them, seeded ones are recomputed below ({why})")
         if F.kept_s6d_only != len(F.kept):
-            T.note(f"screen: the plan does not say which values a supply neighbour has that the S6d space does not hold. "
-                   f"rows.json equals the rule with the values of S5m (linear rule); without them {F.kept_s6d_only} rows "
-                   f"would be kept")
+            T.note(f"screen: with the values of S5m for supply neighbours that the S6d space does not hold (amendment 1); "
+                   f"without them {F.kept_s6d_only} rows would be kept")
         below = [x for x in sorted({p[6] for p in self.old.part if p[0] == 'M'}) if x < min(F.l_old)]
         if below and ok05:
             T.note(f"grid: no half step between L = {max(below):g} and {min(F.l_old):g} um, although {ok05} rows with L = "
@@ -254,13 +305,22 @@ class FineCheck(SpaceCheck):
     # ---------------------------------------------------------------- R2j
     def check_ratios(self) -> None:
         T, F = self.T, self.F
-        sc, prune = self.fcfg["screen"], float(self.cfg["prune_lsb"])
-        lim, lo = float(sc["error_lsb"]), float(sc["ratios_from"]) * float(sc["error_lsb"])
+        prune = float(self.cfg["prune_lsb"])
+        lim, lo = float(self.limits["error_lsb"]), prune
         self.r2j, every, self.low = {}, [], {}
         for n in self.combos:
-            keys = [k for k in self.d[n]["rows"] if k in F.index]
-            v = np.stack([self.arr(n, keys, k2, t, L.COLS_ERR) for _, k2, t in READ27])
+            rows = {k: r for k, r in self.d[n]["rows"].items() if k in F.index}
+            for p in self.earlier:                # the rows of the runs before this one belong to R2j as well
+                q = p / "space" / f"{n}.json.gz"
+                if not q.exists():
+                    self.missing(f"{p.name}: space/{n}.json.gz is not there")
+                    continue
+                rows.update(gload(q)["rows"])
+            keys = list(rows)
+            v = np.array([[[num((r["iso"] if k2 == "iso" else r["pairs"])[t].get(c)) for c in L.COLS_ERR]
+                           for r in rows.values()] for _, k2, t in READ27])
             e = np.min(np.max(v, axis=0), axis=1)
+            del rows
             b = F.B[[F.index[k] for k in keys], F.combos.index(n)]
             # smallest ratio outside the band as well, per node and per node and divider: an error with a minimum between two
             # old lengths can lie far below both neighbours
@@ -283,9 +343,15 @@ class FineCheck(SpaceCheck):
             self.missing("R2j: no row of the run lies in the band")
         else:
             it["compared"] += 1
-            if min(x)[0] * lim < prune:
-                it["differ"] += 1
-                T.fail(f"R2j: {min(x)[2]} at {min(x)[1]}: ratio {min(x)[0]:.4f}, times {lim:g} LSB below {prune:g}")
+            self.r2j_ok = min(x)[0] * lim >= prune
+            if not self.r2j_ok:
+                says = f"R2j: {min(x)[2]} at {min(x)[1]}: ratio {min(x)[0]:.4f}, times {lim:g} LSB below {prune:g}"
+                c = jload(self.run / "check.json") if (self.run / "check.json").exists() else {}
+                if self.later and (c.get("R2j") or {}).get("pass") is False:
+                    T.note(f"{says}. The run says so itself, and {self.later} follows it with a wider screen")
+                else:
+                    it["differ"] += 1
+                    T.fail(says)
         reach = [k for k, (why, w, _) in F.why.items() if why == "error" and w * self.expected(k) <= prune]
         worst = min((self.low[q] for q in ("dac_remap", "supply") if q in self.low), default=None)
         if worst and worst[0] * lim < prune:
@@ -354,13 +420,30 @@ class FineCheck(SpaceCheck):
         if not p.exists():
             return
         c = jload(p)
-        T.same("check.json: pass", True, c.get("pass"), "check.json")
         if self.partial:
             return
+        parts = [(c.get("R1j") or {}).get("max_rel", math.inf) <= float(self.fcfg["check_tol"]),
+                 (c.get("R2j") or {}).get("pass") is True, c.get("inputs_changed") == []]
+        T.same("check.json: pass follows from its parts", all(parts), c.get("pass"), "check.json")
+        T.same("check.json: R2j has my verdict", getattr(self, "r2j_ok", None), parts[1], "check.json")
+        if not all(parts) and not (self.later and parts[0] and parts[2]):
+            T.fail(f"check.json: R1j, R2j, inputs unchanged: {parts}; only R2j may fail, and only if a later run follows")
+        if "after" in c or self.earlier:
+            T.same("check.json: the run before", self.plan.get("after"), c.get("after"), "check.json")
+        if "kept_everywhere" in c or self.earlier:
+            v = c.get("kept_everywhere")
+            T.same("check.json: rows kept at every corner", len(self.kept), len(v) if isinstance(v, (list, dict)) else v,
+                   "check.json")
+        lost = (c.get("R2j") or {}).get("smallest_error_left_out_lsb")
+        if isinstance(lost, (int, float)) and self.r2j:
+            r = min(v["smallest ratio"] for v in self.r2j.values() if v["smallest ratio"] is not None)
+            T.num("check.json: the smallest error that the screen can leave out", r * float(self.limits["error_lsb"]), lost,
+                  1e-9, "check.json")
         T.same("check.json: covers every corner and supply", sorted(self.combos), sorted(c.get("combos", {})), "check.json")
         for n, v in c.get("combos", {}).items():
-            if n in self.r2j:
-                self.own_values(f"check.json {n}", v, [n], ratio=False)
+            if n in self.d:
+                T.same("check.json: rows per corner", [len(self.d[n]["rows"]), len(self.dead[n])],
+                       [v.get("kept"), v.get("dead_here")], f"check.json {n}")
         self.own_values("check.json", {k: v for k, v in c.items() if k != "combos"}, self.combos)
 
     def own_values(self, where: str, rec: dict, combos: list, ratio: bool = True) -> None:

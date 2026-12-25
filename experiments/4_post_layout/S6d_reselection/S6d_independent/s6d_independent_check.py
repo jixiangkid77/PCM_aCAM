@@ -29,7 +29,8 @@ Part A (--space), module space_part.py, own sweeps and own law in own_law.py:
      may stay within 0.33 LSB in all three reads with a clipping within the cutoff (then the row could enter a group).
 For a space of S6j (module fine_part.py) A2 compares the rows, their neighbours and the screen with the rule of S6j, A3
 is R1j, A4 is R2j; the stored rows must not meet the rule for dropping; the seeded rows of A5 are chosen by what is new in
-them (W, L or both), the dropped ones also by the best neighbours, and those of the screen by the reason that puts them out.
+them (W, L or both), the dropped ones also by the best neighbours, and those of the screen by the reason that puts them
+out. A run that follows another one (amendment 1 of S6j) has the wide screen, and R2j covers the rows of both.
 Part B (--selection), module selection_part.py:
   B1 files and plans of the run, the guard and the supply rule;
   B2 every search in the order of the rule from the stored records: the rows ahead fail for a proved reason, the chosen
@@ -39,7 +40,8 @@ Part B (--selection), module selection_part.py:
   B3 range values of seeded supply rows with a nonlinear read recomputed with own sweeps and the replica rule;
   B4 the pool sign-off: terms, pool error of seeded conditions from the stored pools, budget values, decisions;
   B5 labels and counts of Q1d, Q2d (and Q1p, Q2p for an S5p run), R4d, Q3d from the records and layout areas.
-  With the finer rows of S6j ('fine' in s6d.json) all of this covers the old and the new co-design rows; added are
+  With the finer rows of S6j ('fine' in s6d.json names the last run, the runs before it follow from 'after' in their
+  plans) all of this covers the old and the new co-design rows, and a search may give up 24 cells instead of 8; added are
   R3j (baselines against the first selection of S6d), Q1j (areas on the finer grid over those on the old one), own sweeps
   for range values of finer rows, and what the footprint limit of the finer screen can hide.
 """

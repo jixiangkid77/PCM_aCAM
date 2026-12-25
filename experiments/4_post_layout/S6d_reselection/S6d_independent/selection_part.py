@@ -27,7 +27,7 @@ from types import SimpleNamespace
 import numpy as np
 
 import own_law as L
-from fine_part import Fine
+from fine_part import Fine, chain, plan_of, screen_of
 from space_part import CUT, PAIRS, SEED, Old, Tally, gload, jload, num, screen_sets, sha
 
 TOL_REC = 1e-9            # numbers that follow from stored numbers
@@ -56,14 +56,17 @@ class Merged:
     """The candidate rows of an S6d selection, in the form of the S4q class Spaces: input-remap rows of S5m unchanged;
     supply rows with the values of the S6d space; decoupled rows for the selection 'decoupled'. A supply row that the
     screen left out keeps its S5m values in all columns that the supply rule does not change and has none in the
-    nonlinear ones, so it can enter the linear groups only. With a space of S6j its co-design rows are added. A row
-    dropped at some corner and supply has no value."""
+    nonlinear ones, so it can enter the linear groups only. With spaces of S6j (`fine`, the last run first) their
+    co-design rows are added. A row dropped at some corner and supply has no value."""
 
-    def __init__(self, old: Old, space: Path, decoupled: bool, lib, fine: Path = None):
+    def __init__(self, old: Old, space: Path, decoupled: bool, lib, fine: list = ()):
         rows = jload(space / "rows.json")
         new = list(rows["new"]) if decoupled else []
-        more = list(jload(fine / "rows.json")["new"]) if fine else []
-        for d in [space] + ([fine] if fine else []):
+        extra = {d: list(jload(d / "rows.json")["new"]) for d in fine}
+        more = [k for v in extra.values() for k in v]
+        if len(set(more)) != len(more):
+            raise ValueError("a finer row stands in two spaces of S6j")
+        for d in [space, *fine]:
             for n in old.combos:
                 if not (d / "space" / f"{n}.json.gz").exists():
                     raise FileNotFoundError(f"space/{n}.json.gz of {d.name} is not there")
@@ -79,7 +82,10 @@ class Merged:
         self.iso, self.pair, self.combo_of_tag = {}, {}, {}
         n0 = len(old.keys)
         n1 = n0 + len(new)
-        sources = [(space, run_ + list(range(n0, n1)))] + ([(fine, list(range(n1, self.n)))] if fine else [])
+        sources = [(space, run_ + list(range(n0, n1)))]
+        for d, v in extra.items():
+            sources.append((d, list(range(n1, n1 + len(v)))))
+            n1 += len(v)
         here, arrays = {}, {}                     # rows stored at every corner and supply; every array of values
         for n in old.combos:
             corner, v = n.split("_v")
@@ -117,7 +123,7 @@ class Merged:
         self.gone, self.before = {i: j for j, i in enumerate(gone)}, {q: a[gone].copy() for q, a in arrays.items()}
         for a in arrays.values():                 # the columns in iso and pair are views of these arrays
             a[gone] = np.nan
-        self.n_kept, self.n_fine_kept = len(here[space]), len(here[fine]) if fine else 0
+        self.n_kept, self.n_fine_kept = len(here[space]), {d.name: len(here[d]) for d in fine}
         self.area = np.full(self.n, np.nan)
         for d in self.iso.values():
             self.area = np.where(np.isfinite(d["area_um2"]), d["area_um2"], self.area)
@@ -139,7 +145,8 @@ class Earlier:
         self.keep7 = {n: getattr(self.r7, n) for n in ("Checker7", "form_of")}
         self.spaces = self.lib.Spaces
 
-    def run(self, run: Path, out: Path, guard: dict, replica: bool, merged, form: str, own_screen: bool) -> dict:
+    def run(self, run: Path, out: Path, guard: dict, replica: bool, merged, form: str, own_screen: bool,
+            gives_up: int = None) -> dict:
         r7, r8, lib = self.r7, self.r8, self.lib
         got = {}
         Base, BaseB, BaseT, Base7 = self.keep["Records"], self.keep["BudgetEval"], self.keep["Terms"], self.keep7["Checker7"]
@@ -153,6 +160,8 @@ class Earlier:
                 finally:
                     lib.Spaces = Earlier_spaces
                 self.guard = dict(guard)
+                if gives_up is not None:          # the walk of the S5n check reads the limit here
+                    self.cfg5f["rule"]["delay_budget_per_search"] = gives_up
                 self.sel = lib.Selector(self.cfg, self.plan, self.sp, self.store, self.tags25, self.guard, False)
                 self.replica = replica
                 self.rng_s6d = {}
@@ -312,7 +321,7 @@ class SelectionCheck:
         self.T = Tally()
         self.complete, self.info = True, {}
         self.s6d = run.name.startswith(("S6d_", "S6j_")) or (run / "s6d.json").exists()
-        self.fine, self.fcfg = None, None
+        self.fine, self.fines, self.fcfg = None, [], None
         self.smoke = run.name.endswith("_smoke")
 
     def missing(self, what: str) -> None:
@@ -393,7 +402,8 @@ class SelectionCheck:
         return True
 
     def find_fine(self) -> bool:
-        """The space of S6j named under 'fine' (or by --sel-fine); None for a selection on the old grid."""
+        """The space of S6j named under 'fine' (or by --sel-fine) and those before it along 'after'; none for a selection
+        on the old grid."""
         T = self.T
 
         def walk(o):
@@ -416,25 +426,53 @@ class SelectionCheck:
             return False
         self.info["fine space"] = self.rel(self.fine)
         self.fcfg = jload(self.root / "experiments" / "S6j_config.json")
-        T.same("the finer space belongs to the plan of S6j", self.fcfg, jload(self.fine / "config_used.json"),
-               self.fine.name)
+        try:
+            self.fines = chain(self.root, self.fine)
+        except FileNotFoundError as e:
+            self.missing(str(e))
+            return False
+        self.info["finer spaces"] = [p.name for p in self.fines]
         T.same("the finer space was made on the space of the selection", self.fcfg["s6d_space"], self.rel(self.space),
                self.fine.name)
-        c = self.fine / "check.json"
-        T.same("the finer space passed its own checks", True, jload(c).get("pass") if c.exists() else None, self.fine.name)
+        for p in self.fines:
+            T.same("the finer spaces belong to the plan of S6j", plan_of(self.fcfg, p), jload(p / "config_used.json"), p.name)
+            c = jload(p / "check.json") if (p / "check.json").exists() else {}
+            ok = c.get("pass")
+            if p is not self.fine and ok is False and (c.get("R1j") or {}).get("max_rel", 1.0) <= self.fcfg["check_tol"] \
+                    and c.get("inputs_changed") == [] and (c.get("R2j") or {}).get("pass") is False:
+                T.note(f"{p.name} fails R2j alone; {self.fine.name} follows it with a wider screen")
+                ok = True
+            T.same("the finer spaces passed their own checks", True, ok, p.name)
         # hashes of the space files that the run took, where it stores them under the names of the files
         for q, v in self.meta.items():
             if q.startswith("sha256_") and isinstance(v, dict):
-                d = self.fine if "fine" in q or "s6j" in q.lower() else self.space
+                fine, seen = "fine" in q or "s6j" in q.lower(), set()
                 for f, h in v.items():
-                    f = d / "space" / Path(f).name
+                    d = next((x for x in self.fines if x.name in Path(f).parts), self.fine) if fine else self.space
+                    seen.add(d)
+                    f = d / "space" / Path(f).name if Path(f).name.endswith(".gz") else d / Path(f).name
                     T.same("the space files are those that the run took", sha(f) if f.exists() else None, h,
                            f"{q} {d.name} {f.name}")
-        n = (self.R_plan("s5f_config_used.json").get("rule") or {}).get("delay_budget_per_search")
-        if n not in (None, 8):
-            T.note(f"the co-design searches of this run stop after {n} rejections, those of S5p and of the first selection "
-                   f"of S6d after 8")
+                if fine:
+                    T.same("hashes for every finer space", sorted(x.name for x in self.fines), sorted(x.name for x in seen), q)
         return True
+
+    def cells_given_up(self):
+        """How many cells a co-design search of this run may give up for their post-layout records (plan of S6d)."""
+        if not self.s6d:
+            return None
+        q = "delay_budget_per_search"
+        key = "fine" if self.fine else "old"
+        n, told = int(self.plan[q][key]), {}
+        told["s5f_config_used.json"] = (self.R_plan("s5f_config_used.json").get("rule") or {}).get(q)
+        if (self.run / "s6d_config_used.json").exists():
+            d = jload(self.run / "s6d_config_used.json")
+            v = next((x[q] for x in [d, *d.values()] if isinstance(x, dict) and q in x), None)
+            told["s6d_config_used.json"] = v.get(key) if isinstance(v, dict) else v
+        self.info["cells that a search may give up"] = {"plan": n, "files of the run": told}
+        if any(v not in (None, n) for v in told.values()):
+            self.T.note(f"cells that a search may give up: plan {n}, files of the run {told}; I check with {n}")
+        return n
 
     def R_plan(self, name: str) -> dict:
         d = jload(self.run / name)
@@ -466,19 +504,27 @@ class SelectionCheck:
             if "old" not in self.shared:
                 self.shared["old"] = Old(self.root / self.cfg["s5m_run"])
             try:
-                merged = Merged(self.shared["old"], self.space, self.which == "decoupled", self.E.lib, self.fine)
-            except FileNotFoundError as e:
+                merged = Merged(self.shared["old"], self.space, self.which == "decoupled", self.E.lib, self.fines)
+            except (FileNotFoundError, ValueError) as e:
                 self.missing(str(e))
                 return False
             self.info["candidate rows"] = {"of S5m": merged.n - merged.n_new - merged.n_fine, "decoupled": merged.n_new,
                                            "in the S6d space at every corner": merged.n_kept}
             if self.fine:
                 self.info["candidate rows"].update({"fine co-design rows": merged.n_fine,
-                                                    "of them in the S6j space at every corner": merged.n_fine_kept})
+                                                    "of them kept at every corner": merged.n_fine_kept})
+                st = self.meta.get("fine_rows")
+                if isinstance(st, dict):
+                    st = {Path(k).name: v for k, v in st.items()}
+                    asked = {p.name: len(jload(p / "rows.json")["new"]) for p in self.fines}
+                    T.same("s6d.json: finer rows per run", merged.n_fine_kept if st != asked else asked, st, "fine_rows")
+                elif st is not None:
+                    T.same("s6d.json: finer rows", sum(merged.n_fine_kept.values()), st, "fine_rows")
             self.candidates(merged)
         out = Path(self.args.out)
         out = out.with_name(f"{out.stem}_searches_{self.run.name}.json")
-        got = self.E.run(self.run, out, self.guard, self.rule == "replica", merged, self.form, not self.args.no_screen)
+        got = self.E.run(self.run, out, self.guard, self.rule == "replica", merged, self.form, not self.args.no_screen,
+                         self.cells_given_up())
         self.got = got
         j = got["json"]
         self.R, self.BE, self.Tm, self.C = got["R"], got["BE"], got["T"], got["C"]
@@ -547,11 +593,11 @@ class SelectionCheck:
         the baseline, and how many of them have a neighbour in the old grid that meets the error and the clipping of the
         search: these were neither evaluated nor are they out by the logic of the screen. The count is a note, since the
         plan leaves these rows out on purpose."""
-        T, lim = self.T, float(self.fcfg["screen"]["area_um2"])
-        if "above" not in self.shared:
-            F = Fine(self.root, self.fcfg, self.cfg, self.shared["old"], self.c["inverters"], screen=False)
-            self.shared["above"] = [(r, L.parse(r), float(a), F.nb[r]) for r, a in zip(F.rows, F.foot) if a > lim]
-        rows, sp, sel = self.shared["above"], self.R.sp, self.R.sel
+        T, lim = self.T, float(screen_of(self.fcfg, self.fine)["area_um2"])
+        if ("above", lim) not in self.shared:
+            F = Fine(self.root, self.fcfg, self.cfg, self.shared["old"], self.c["inverters"])
+            self.shared[("above", lim)] = [(r, L.parse(r), float(a), F.nb[r]) for r, a in zip(F.rows, F.foot) if a > lim]
+        rows, sp, sel = self.shared[("above", lim)], self.R.sp, self.R.sel
         near, open_, ends = [], [], {}
         name = "chosen co-design footprints within the limit of the finer screen"
         for s in self.sels:
@@ -794,7 +840,7 @@ class SelectionCheck:
             jobs += [c[i] for i in sorted(rng.choice(len(c), min(m, len(c)), replace=False))]
         if self.fine and n:
             # finer rows at both nodes, the chosen ones first: their range values are new at the input remap as well
-            asked, by = {self.E.r8.nkey(k) for k in jload(self.fine / "rows.json")["new"]}, {}
+            asked, by = {self.E.r8.nkey(k) for p in self.fines for k in jload(p / "rows.json")["new"]}, {}
             for src in (self.R.rng_own, self.R.rng_s6d):
                 for k, pairs in src.items():
                     if k in asked:
@@ -1148,6 +1194,8 @@ class SelectionCheck:
             # S6d: with two smallest baselines of the same area a group counts only if both are met (protocol, Q2d)
             q2 = {"SMALLEST_BASELINE": [sum(x <= R_MAX for x in G["small_every" if self.s6d else "small"]), G["groups"]],
                   "SAME_NODE": [sum(x <= R_MAX for x in G["same"]), G["groups"]]}
+            if self.s6d:                          # the count of S5p, printed next to it
+                q2["one of two equal ones"] = [sum(x <= R_MAX for x in G["small"]), G["groups"]]
             more = {}
             for nm, v, c in (("against_smallest_baseline", G["small"], G["cells_small"]),
                              ("same_node", G["same"], G["cells_same"])):
@@ -1314,7 +1362,7 @@ class SelectionCheck:
             T.same(name, mine["class"], re.split(r"[:\s]", v)[0], keys[0])
         for f, m in mine.items():
             if isinstance(m, list):
-                x = re.search(rf"{f}_(\d+)/(\d+)", v)
+                x = re.search(rf"{f}(?:_|: )(\d+)/(\d+)", v)
                 T.same(name, m, [int(x.group(1)), int(x.group(2))] if x else None, f"{keys[0]} {f}")
         if q == "Q1":
             for f, rx in (("undetermined", r"undetermined (\d+)"), ("pairs", r"pairs (\d+)")):

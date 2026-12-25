@@ -178,6 +178,7 @@ def meta_of(run: Path) -> dict:
 
 def phase_init(args) -> int:
     smoke, space = bool(args.smoke), ROOT / args.space
+    delay_budget(args.fine)
     if not json.loads((space / "check.json").read_text())["pass"]:
         raise SystemExit("the checks of the spaces did not pass")
     fine = ROOT / args.fine if args.fine else None
@@ -230,14 +231,14 @@ def phase_init(args) -> int:
     return 0
 
 
-def delay_budget(run: Path) -> None:
+def delay_budget(fine: Optional[str]) -> None:
     """The number of cells that a search may give up for their post-layout records grows with the finer dividers."""
-    F.CFG["delay_budget_per_search"] = int(SEL["delay_budget_per_search"]["fine" if meta_of(run).get("fine") else "old"])
+    F.CFG["rule"]["delay_budget_per_search"] = int(SEL["delay_budget_per_search"]["fine" if fine else "old"])
 
 
 def phase_advance(args) -> int:
     run = ROOT / args.run
-    delay_budget(run)
+    delay_budget(meta_of(run).get("fine"))
     R.use_space_run(run)
     st = I.state(run)
     if st["phase"] == "r1p":
@@ -340,7 +341,7 @@ def screen_report(run: Path) -> dict:
 def phase_decide(args) -> int:
     run = ROOT / args.run
     meta = meta_of(run)
-    delay_budget(run)
+    delay_budget(meta.get("fine"))
     P.phase_decide(args)
     d = json.loads((run / "decision_s5p.json").read_text())
     g = d["gate"]
