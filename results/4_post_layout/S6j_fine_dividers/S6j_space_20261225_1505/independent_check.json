@@ -1,0 +1,5317 @@
+{
+ "check": "S6d R3d (independent check)",
+ "parts": [
+  {
+   "part": "A (spaces of S6j)",
+   "partial": false,
+   "run": "results/S6j_space_20261225_1505",
+   "smoke": false,
+   "complete": true,
+   "pass": true,
+   "compared": 1115920,
+   "differ": 0,
+   "items": {
+    "config_used.json has the values of the plan of S6j": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "plan: corners and supplies": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "the S6d space passed its own checks": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "inputs are the files of S5m and S6d": {
+     "compared": 31,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "rows.json: no row twice, no row of the old grid": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "screen: fine rows": {
+     "compared": 1612,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "screen: the rows evaluated before pass the wide screen, none is evaluated twice": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "screen: counts of the plan": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "screen: counts of the protocol": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "neighbours.json holds the rows of rows.json": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "neighbours of every row": {
+     "compared": 1612,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "space: only rows of rows.json": {
+     "compared": 15,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "space: a dropped row is not stored": {
+     "compared": 15,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "space: dropped rows are rows of rows.json": {
+     "compared": 15,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "space: every row stored or dropped": {
+     "compared": 24180,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "space: summary counts": {
+     "compared": 15,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "stored rows do not meet the rule for dropping": {
+     "compared": 12011,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "rule"
+    },
+    "linear columns are the larger branch": {
+     "compared": 216198,
+     "differ": 0,
+     "max_dev": 4.680866515602696e-16,
+     "tolerance": 1e-12,
+     "max_dev_at": "fs_v162 85 M|dac_remap|0.2|4|INV_Sx12|1.68|1.4 e15"
+    },
+    "input remap: the nonlinear columns are the linear ones": {
+     "compared": 590760,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-12
+    },
+    "fine rows: footprint, static energy and switching points in closed form": {
+     "compared": 144132,
+     "differ": 0,
+     "max_dev": 4.427947344253726e-16,
+     "tolerance": 1e-11,
+     "max_dev_at": "ss_v162 27 M|dac_remap|0.3|4|INV_Sx12|0.84|2.8 energy_fJ"
+    },
+    "R1j at the supply node: linear columns at P = R equal those of an S5m row with the same pull-down, inverter and D": {
+     "compared": 98046,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-11
+    },
+    "R2j: limit times the smallest ratio at least 0.33 LSB": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 0.33
+    },
+    "own law, linear columns, fine, P = R": {
+     "compared": 3240,
+     "differ": 0,
+     "max_dev": 7.25777292475807e-08,
+     "tolerance": 1e-06,
+     "max_dev_at": "ff_v162 27>27 M|supply|0.15|16|INV_Sx12|1.2|1.4 e15_UINV"
+    },
+    "own law, nonlinear columns, fine at dac_remap, P = R": {
+     "compared": 2700,
+     "differ": 0,
+     "max_dev": 1.6235843471297086e-08,
+     "tolerance": 1e-06,
+     "max_dev_at": "sf_v162 85>85 M|dac_remap|0.3|2|INV_Sx4|1.2|5.6 e15|v2_b-0.5"
+    },
+    "own top-level clipping (absolute 1e-7)": {
+     "compared": 1080,
+     "differ": 0,
+     "max_dev": 1.041864850989671e-08,
+     "tolerance": 1e-07
+    },
+    "own law, linear columns, fine, P and R": {
+     "compared": 6480,
+     "differ": 0,
+     "max_dev": 3.304938948333834e-07,
+     "tolerance": 1e-06,
+     "max_dev_at": "sf_v180 27>-40 M|dac_remap|0.15|16|INV_Sn2|1.68|5.6 e15"
+    },
+    "own law, nonlinear columns, fine at dac_remap, P and R": {
+     "compared": 5400,
+     "differ": 0,
+     "max_dev": 3.304938948333834e-07,
+     "tolerance": 1e-06,
+     "max_dev_at": "sf_v180 27>-40 M|dac_remap|0.15|16|INV_Sn2|1.68|5.6 e15|v2_b-0.5"
+    },
+    "own law, nonlinear columns, fine at supply, P = R": {
+     "compared": 2700,
+     "differ": 0,
+     "max_dev": 8.72338687326244e-09,
+     "tolerance": 1e-06,
+     "max_dev_at": "tt_v162 27>27 M|supply|0.2|16|INV_Sx2|1.68|5.6 e15|v0.6_b+0"
+    },
+    "own law, nonlinear columns, fine at supply, P and R": {
+     "compared": 5400,
+     "differ": 0,
+     "max_dev": 3.0325428322256404e-08,
+     "tolerance": 1e-06,
+     "max_dev_at": "ss_v180 27>-40 M|supply|0.3|16|INV_Sx12|0.84|2.8 e15|v2_b-0.5"
+    },
+    "dropped rows: no error column is left for a group, own values": {
+     "compared": 78,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "rule"
+    },
+    "rows left out by the screen: no error column is left for a group, own values": {
+     "compared": 33,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "rule"
+    },
+    "left-out rows that the measured ratios leave possible: each fails at some corner (own values)": {
+     "compared": 120,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "rule"
+    },
+    "R1j as the run states it: within the tolerance, on all rows": {
+     "compared": 16,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-12
+    },
+    "check.json: pass follows from its parts": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "check.json: R2j has my verdict": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "check.json: the run before": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "check.json: rows kept at every corner": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "check.json: the smallest error that the screen can leave out": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-09
+    },
+    "check.json: covers every corner and supply": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "check.json: rows per corner": {
+     "compared": 15,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "R2j as the run states it: not above the smallest ratio of the stored rows": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-12
+    }
+   },
+   "failures": [],
+   "n_failures": 0,
+   "notes": [
+    "config_used.json: the text of a note differs from that of the plan, every value is the same",
+    "screen: 2999 of 3037 rows left out 'for the error' are out (also or only) at corners where no neighbour counts (clipped or without an operating point); R2j says nothing about them, seeded ones are recomputed below ({'clipped': 2266, 'several': 313, 'no operating point': 338, 'mixed': 82, 'error': 38})",
+    "screen: with the values of S5m for supply neighbours that the S6d space does not hold (amendment 1); without them 1109 rows would be kept",
+    "grid: no half step between L = 0.15 and 0.5 um, although 203 rows with L = 0.5 um are within 0.55 LSB at every corner and supply",
+    "dropped rows: 18 of 78 recomputed rows exceed 0.33 LSB in every column, but not all columns in the same read; 0 are out only by error in some columns and clipping in the others",
+    "rows left out by the screen: 1 of 33 recomputed rows exceed 0.33 LSB in every column, but not all columns in the same read; 0 are out only by error in some columns and clipping in the others"
+   ],
+   "info": {
+    "runs": {
+     "before": [
+      "S6j_space_20261225_0944"
+     ],
+     "after": null,
+     "limits": {
+      "error_lsb": 0.55,
+      "area_um2": 45.0
+     }
+    },
+    "screen": {
+     "counts": {
+      "all": 9000,
+      "area": 318,
+      "error": 3037,
+      "kept": 1612,
+      "evaluated_before": 4033
+     },
+     "left out by the neighbours, by reason": {
+      "clipped": 2266,
+      "several": 313,
+      "no operating point": 338,
+      "mixed": 82,
+      "error": 38
+     },
+     "kept if a supply neighbour without a value in the S6d space did not count": 1109,
+     "old rows with L = 0.5 um within the limit everywhere": 203
+    },
+    "rows": {
+     "rows.json": 1612,
+     "dropped at some corner": 832,
+     "kept at every corner": 780,
+     "rows with an infeasible temperature": 0,
+     "dropped per corner": {
+      "ff_v198": 762,
+      "ff_v162": 720,
+      "ss_v162": 55,
+      "sf_v198": 29,
+      "fs_v162": 0,
+      "ff_v180": 0,
+      "sf_v162": 1,
+      "fs_v198": 2,
+      "ss_v198": 2,
+      "sf_v180": 0,
+      "fs_v180": 0,
+      "ss_v180": 0,
+      "tt_v198": 0,
+      "tt_v162": 0,
+      "tt_v180": 0
+     }
+    },
+    "R1d row-reads without an S5m value": 0,
+    "R2j": {
+     "smallest": [
+      0.7721125451282329,
+      "sf_v198",
+      "M|supply|0.3|1|INV_M|0.84|1.4"
+     ],
+     "limit times ratio (LSB)": 0.42466189982052815,
+     "ratios in the band": {
+      "n": 42,
+      "1 %": 0.7808580858332818,
+      "median": 0.8182608874894022,
+      "max": 0.8301233486249215
+     },
+     "smallest ratio at any best neighbour": {
+      "supply": [
+       0.7721125451282329,
+       "sf_v198",
+       "M|supply|0.3|1|INV_M|0.84|1.4"
+      ],
+      "dac_remap": [
+       0.6092934064632088,
+       "sf_v180",
+       "M|dac_remap|0.2|4|INV_Sn8|0.42|2.8"
+      ]
+     },
+     "rows left out for the error alone within reach of the measured ratios": 0,
+     "per corner and supply": {
+      "ff_v198": {
+       "rows in the band": 9,
+       "smallest ratio": 0.8254693668158776,
+       "row": "M|supply|0.3|1|INV_S|0.42|1.4",
+       "its error": 0.3285984370976876,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         9,
+         0.8254693668158776
+        ]
+       }
+      },
+      "ff_v162": {
+       "rows in the band": 9,
+       "smallest ratio": 0.8176657799545939,
+       "row": "M|supply|0.3|1|INV_S|0.42|1.4",
+       "its error": 0.3247294182192275,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         9,
+         0.8176657799545939
+        ]
+       }
+      },
+      "ss_v162": {
+       "rows in the band": 9,
+       "smallest ratio": 0.8125086768880643,
+       "row": "M|supply|0.3|1|INV_Sn12|0.42|1.4",
+       "its error": 0.31550914832465526,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         9,
+         0.8125086768880643
+        ]
+       }
+      },
+      "sf_v198": {
+       "rows in the band": 4,
+       "smallest ratio": 0.7721125451282329,
+       "row": "M|supply|0.3|1|INV_M|0.84|1.4",
+       "its error": 0.32575203788814766,
+       "per node": {
+        "dac_remap": [
+         3,
+         0.7934431322137179
+        ],
+        "supply": [
+         1,
+         0.7721125451282329
+        ]
+       }
+      },
+      "fs_v162": {
+       "rows in the band": 9,
+       "smallest ratio": 0.8116218247229313,
+       "row": "M|supply|0.3|1|INV_Sn12|0.42|1.4",
+       "its error": 0.3145649354466869,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         9,
+         0.8116218247229313
+        ]
+       }
+      },
+      "ff_v180": {
+       "rows in the band": 1,
+       "smallest ratio": 0.8221541848822924,
+       "row": "M|supply|0.3|1|INV_M|0.84|1.4",
+       "its error": 0.3158180400847732,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         1,
+         0.8221541848822924
+        ]
+       }
+      },
+      "sf_v162": {
+       "rows in the band": 0,
+       "smallest ratio": null,
+       "row": null,
+       "its error": null,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         0,
+         null
+        ]
+       }
+      },
+      "fs_v198": {
+       "rows in the band": 1,
+       "smallest ratio": 0.8301233486249215,
+       "row": "M|supply|0.3|1|INV_M|0.84|1.4",
+       "its error": 0.3178382867521871,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         1,
+         0.8301233486249215
+        ]
+       }
+      },
+      "ss_v198": {
+       "rows in the band": 0,
+       "smallest ratio": null,
+       "row": null,
+       "its error": null,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         0,
+         null
+        ]
+       }
+      },
+      "sf_v180": {
+       "rows in the band": 0,
+       "smallest ratio": null,
+       "row": null,
+       "its error": null,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         0,
+         null
+        ]
+       }
+      },
+      "fs_v180": {
+       "rows in the band": 0,
+       "smallest ratio": null,
+       "row": null,
+       "its error": null,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         0,
+         null
+        ]
+       }
+      },
+      "ss_v180": {
+       "rows in the band": 0,
+       "smallest ratio": null,
+       "row": null,
+       "its error": null,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         0,
+         null
+        ]
+       }
+      },
+      "tt_v198": {
+       "rows in the band": 0,
+       "smallest ratio": null,
+       "row": null,
+       "its error": null,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         0,
+         null
+        ]
+       }
+      },
+      "tt_v162": {
+       "rows in the band": 0,
+       "smallest ratio": null,
+       "row": null,
+       "its error": null,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         0,
+         null
+        ]
+       }
+      },
+      "tt_v180": {
+       "rows in the band": 0,
+       "smallest ratio": null,
+       "row": null,
+       "its error": null,
+       "per node": {
+        "dac_remap": [
+         0,
+         null
+        ],
+        "supply": [
+         0,
+         null
+        ]
+       }
+      }
+     }
+    },
+    "dropped rows": [
+     {
+      "row": "M|dac_remap|0.3|2|INV_Sx12|0.6|5.6",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.29634001118619885,
+       "27>-40": 0.35511820387682713,
+       "27>85": 0.06555898729003766
+      },
+      "best column over the reads": [
+       "e14",
+       0.35511820387682713
+      ],
+      "clipping": {
+       "c14": 0.011047462570377168,
+       "c15": 0.07307119423015075
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.953 V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|2|INV_Sx8|0.6|5.6",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.32268851087253614,
+       "27>-40": 0.38552391952706017,
+       "27>85": 0.07762868425091408
+      },
+      "best column over the reads": [
+       "e14",
+       0.38552391952706017
+      ],
+      "clipping": {
+       "c14": 0.011047462570377168,
+       "c15": 0.07307119423015075
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.953 V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|8|INV_Sx2|1.2|8",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.2921134101624881,
+       "27>-40": 0.3360661836628462,
+       "27>85": 0.10200280877493159
+      },
+      "best column over the reads": [
+       "e14",
+       0.3360661836628462
+      ],
+      "clipping": {
+       "c14": 0.00011918534095521112,
+       "c15": 0.08600818954275823
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_Sn2|0.6|5.6",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.8698821663209588,
+       "27>-40": 1.1193827997379102,
+       "27>85": 0.18491612593755008
+      },
+      "best column over the reads": [
+       "e14",
+       1.1193827997379102
+      ],
+      "clipping": {
+       "c14": 0.39828152320821886,
+       "c15": 0.9811185946739107
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": true,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at nan V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_Sn8|0.6|5.6",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.7720742216999034,
+       "27>-40": 0.9967607919338025,
+       "27>85": 0.1404570216985354
+      },
+      "best column over the reads": [
+       "e14",
+       0.9967607919338025
+      ],
+      "clipping": {
+       "c14": 0.06619681089194597,
+       "c15": 0.9963977066905244
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": true,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at nan V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_Sx8|0.6|5.6",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.7247596968978207,
+       "27>-40": 0.9387327156730941,
+       "27>85": 0.1191399052591663
+      },
+      "best column over the reads": [
+       "e14",
+       0.9387327156730941
+      ],
+      "clipping": {
+       "c14": 0.06619681089194597,
+       "c15": 0.980372078896139
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": true,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at nan V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|8|INV_S|1.2|8",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.2889163691808929,
+       "27>-40": 0.3328081093505427,
+       "27>85": 0.09911621366404669
+      },
+      "best column over the reads": [
+       "e14",
+       0.3328081093505427
+      ],
+      "clipping": {
+       "c14": 0.004554265401764985,
+       "c15": 0.16257782903999515
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|8|INV_Sn2|1.2|8",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.2950933283535082,
+       "27>-40": 0.3394213483527426,
+       "27>85": 0.10352249304181473
+      },
+      "best column over the reads": [
+       "e14",
+       0.3394213483527426
+      ],
+      "clipping": {
+       "c14": 0.0001194349082436633,
+       "c15": 0.08909006109566177
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|16|INV_Sx4|1.2|8",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.37228574303467477,
+       "27>-40": 0.4311394922210636,
+       "27>85": 0.11483356296474447
+      },
+      "best column over the reads": [
+       "e14",
+       0.4311394922210636
+      ],
+      "clipping": {
+       "c14": 3.360102869128431e-06,
+       "c15": 0.11267098959462273
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.15|4|INV_Sn8|0.42|0.7",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.501847914431626,
+       "27>-40": 0.3912279955308728,
+       "27>85": 0.5670968671228804
+      },
+      "best column over the reads": [
+       "e14",
+       0.5670968671228804
+      ],
+      "clipping": {
+       "c14": 0.08665904752527964,
+       "c15": 0.18902554223921866
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": true,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.2|8|INV_Sx12|1.2|0.7",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.2332289024324434,
+       "27>-40": 0.2173768550110499,
+       "27>85": 0.348364753974358
+      },
+      "best column over the reads": [
+       "e14",
+       0.348364753974358
+      ],
+      "clipping": {
+       "c14": 0.010831758940461005,
+       "c15": 0.06909246843830039
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.2|8|INV_Sx2|0.42|0.7",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.48361404751471665,
+       "27>-40": 0.3809657476419704,
+       "27>85": 0.5618347412712231
+      },
+      "best column over the reads": [
+       "e14",
+       0.5618347412712231
+      ],
+      "clipping": {
+       "c14": 0.04567474273800888,
+       "c15": 0.15951681255255368
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|16|INV_Sx12|0.6|2.8",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.07674260178650463,
+       "27>-40": 0.15016271300425446,
+       "27>85": 0.2689913253098986
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.38912876256266066
+      ],
+      "clipping": {
+       "c14": 1.3624750077550933e-11,
+       "c15": 1.3892409379607321e-05
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|16|INV_Sn12|1.2|5.6",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.07674260178650463,
+       "27>-40": 0.15076208947695788,
+       "27>85": 0.31888099308510365
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.39747590539736904
+      ],
+      "clipping": {
+       "c14": 4.013201604054524e-18,
+       "c15": 2.9802789863522754e-06
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|8|INV_Sn12|1.2|5.6",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.1091809812574773,
+       "27>-40": 0.1339879131645385,
+       "27>85": 0.23785018971969873
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.3470650450391735
+      ],
+      "clipping": {
+       "c14": 1.077914838131157e-07,
+       "c15": 0.0004591251061942829
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|16|INV_Sx8|0.6|5.6",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.131410295900431,
+       "27>-40": 0.2801595593781043,
+       "27>85": 0.44025316953760824
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.5722228989388977
+      ],
+      "clipping": {
+       "c14": 1.1927360182240856e-06,
+       "c15": 0.02277841237186954
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|2|INV_Sn4|0.6|5.6",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3766996420030052,
+       "27>-40": 0.41890264640624264,
+       "27>85": 0.39835407781928817
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.44454370833567475
+      ],
+      "clipping": {
+       "c14": 0.03834973626955765,
+       "c15": 0.1281258284340265
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|8|INV_Sn4|1.2|8",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.1091809812574773,
+       "27>-40": 0.29516577054050247,
+       "27>85": 0.5053623863797934
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.5919895061623439
+      ],
+      "clipping": {
+       "c14": 9.103670247428186e-07,
+       "c15": 0.02154033977419804
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|16|INV_Sx4|1.2|5.6",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.07775026641716849,
+       "27>-40": 0.17511561728874345,
+       "27>85": 0.33645005214692175
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.4126600062315823
+      ],
+      "clipping": {
+       "c14": 1.437852423296152e-11,
+       "c15": 0.00035786889242334704
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|16|INV_Sn12|1.2|8",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.131410295900431,
+       "27>-40": 0.14489182818682006,
+       "27>85": 0.28385982233116175
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.3933828606976895
+      ],
+      "clipping": {
+       "c14": 2.1769949182673198e-07,
+       "c15": 0.0005857407281724514
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|16|INV_Sn8|1.2|8",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.131410295900431,
+       "27>-40": 0.15614115590999447,
+       "27>85": 0.28385982233116175
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.39951757501831403
+      ],
+      "clipping": {
+       "c14": 2.1769949182673198e-07,
+       "c15": 0.0005857407281724514
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|2|INV_Sn12|1.2|5.6",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.37669964200300593,
+       "27>-40": 0.3814046751891909,
+       "27>85": 0.34790143022401737
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.3814046751891909
+      ],
+      "clipping": {
+       "c14": 0.02962657002913625,
+       "c15": 0.11010886637250446
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|2|INV_Sn2|0.42|0.7",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3766996420030086,
+       "27>-40": 0.4441012249259074,
+       "27>85": 0.3949317145434472
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.4441012249259074
+      ],
+      "clipping": {
+       "c14": 0.07281742941840204,
+       "c15": 0.17309340353736358
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": true,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|16|INV_S|1.2|8",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.15766289781598075,
+       "27>-40": 0.44041176526958264,
+       "27>85": 0.5105702757743826
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.7450024229162451
+      ],
+      "clipping": {
+       "c14": 0.013634197286860134,
+       "c15": 0.30369602851425204
+      },
+      "by column": true,
+      "by read": [
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|8|INV_Sn12|1.2|8",
+      "at": "ff_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b-0.5",
+       "e15|v0.6_b+0",
+       "e15|v0.6_b+0.5"
+      ],
+      "smallest column per read": {
+       "27>27": 0.12310076551604444,
+       "27>-40": 0.14944391540460447,
+       "27>85": 0.021992332773375447
+      },
+      "best column over the reads": [
+       "e14",
+       0.14944391540460447
+      ],
+      "clipping": {
+       "c14": 8.030480662215645e-07,
+       "c15": 0.0011658449087428818
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.572 V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|8|INV_Sn8|1.2|8",
+      "at": "ff_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b-0.5",
+       "e15|v0.6_b+0",
+       "e15|v0.6_b+0.5"
+      ],
+      "smallest column per read": {
+       "27>27": 0.1339247793495928,
+       "27>-40": 0.1615811192841387,
+       "27>85": 0.023655133048002132
+      },
+      "best column over the reads": [
+       "e14",
+       0.1615811192841387
+      ],
+      "clipping": {
+       "c14": 8.030480662215645e-07,
+       "c15": 0.0011658449087428818
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.572 V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|2|INV_Sx8|0.6|5.6",
+      "at": "ff_v162",
+      "free": [
+       "e14",
+       "e14_nl"
+      ],
+      "smallest column per read": {
+       "27>27": 0.09330079637411998,
+       "27>-40": 0.11307633852569209,
+       "27>85": 0.12164033538832646
+      },
+      "best column over the reads": [
+       "e14",
+       0.12164033538832646
+      ],
+      "clipping": {
+       "c14": 0.010421861305113545,
+       "c15": 0.0711168246833397
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "up: 30 uS at 1.573 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_Sn4|0.6|4",
+      "at": "ff_v162",
+      "free": [
+       "e14",
+       "e14_nl"
+      ],
+      "smallest column per read": {
+       "27>27": 0.22724725726914966,
+       "27>-40": 0.28799114918230284,
+       "27>85": 0.054921412381634685
+      },
+      "best column over the reads": [
+       "e14",
+       0.28799114918230284
+      ],
+      "clipping": {
+       "c14": 0.04656021853531424,
+       "c15": 0.14343447789713556
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.594 V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_Sn8|0.6|5.6",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.34528933814460183,
+       "27>-40": 0.4472771540960158,
+       "27>85": 0.04295174636433463
+      },
+      "best column over the reads": [
+       "e14",
+       0.4472771540960158
+      ],
+      "clipping": {
+       "c14": 0.061462235971820926,
+       "c15": 0.1638031563837368
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": true,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.628 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_S|0.84|5.6",
+      "at": "ff_v162",
+      "free": [
+       "e14",
+       "e14_nl"
+      ],
+      "smallest column per read": {
+       "27>27": 0.2625739486289858,
+       "27>-40": 0.31980053809602627,
+       "27>85": 0.05102930936966937
+      },
+      "best column over the reads": [
+       "e14",
+       0.31980053809602627
+      ],
+      "clipping": {
+       "c14": 0.04760816057424781,
+       "c15": 0.14504607833624436
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.610 V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.15|16|INV_Sx8|0.6|1.4",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.2803298672952418,
+       "27>-40": 0.2302786223704195,
+       "27>85": 0.3300250813367665
+      },
+      "best column over the reads": [
+       "e14",
+       0.3300250813367665
+      ],
+      "clipping": {
+       "c14": 0.001494837048514863,
+       "c15": 0.02684862347309459
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|4|INV_Sx12|0.6|0.7",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3242441473345458,
+       "27>-40": 0.2884372321735075,
+       "27>85": 0.4253350063426054
+      },
+      "best column over the reads": [
+       "e14",
+       0.4253350063426054
+      ],
+      "clipping": {
+       "c14": 0.006040284334430115,
+       "c15": 0.05181844886805175
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|4|INV_Sx12|0.84|0.7",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.23943415479680177,
+       "27>-40": 0.2601303012061791,
+       "27>85": 0.3438449658540334
+      },
+      "best column over the reads": [
+       "e14",
+       0.3438449658540334
+      ],
+      "clipping": {
+       "c14": 0.004681451327325749,
+       "c15": 0.04650095520088564
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.2|4|INV_Sx4|0.42|0.7",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.48352124868772217,
+       "27>-40": 0.38380057582313026,
+       "27>85": 0.5622120351684237
+      },
+      "best column over the reads": [
+       "e14",
+       0.5622120351684237
+      ],
+      "clipping": {
+       "c14": 0.04212749232706381,
+       "c15": 0.1310197710148363
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|16|INV_Sx8|0.6|0.5",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.411874659707797,
+       "27>-40": 0.3579403627140714,
+       "27>85": 0.5449614469300833
+      },
+      "best column over the reads": [
+       "e14",
+       0.5449614469300833
+      ],
+      "clipping": {
+       "c14": 0.01592188475479925,
+       "c15": 0.08586860340511238
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|8|INV_Sn2|0.6|0.5",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.4118902007549824,
+       "27>-40": 0.3561193721697567,
+       "27>85": 0.5459394102550575
+      },
+      "best column over the reads": [
+       "e14",
+       0.5459394102550575
+      ],
+      "clipping": {
+       "c14": 0.023145677684258258,
+       "c15": 0.10661940747956652
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|16|INV_Sn8|1.2|5.6",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.07675502842182029,
+       "27>-40": 0.12040537332822437,
+       "27>85": 0.22882164463157748
+      },
+      "best column over the reads": [
+       "e15|v2_b-0.5",
+       0.3337117052456222
+      ],
+      "clipping": {
+       "c14": 2.1040610612595933e-18,
+       "c15": 2.659818103975239e-06
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|16|INV_Sx4|1.2|5.6",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.07675502842182029,
+       "27>-40": 0.14427796966504378,
+       "27>85": 0.22882164463157748
+      },
+      "best column over the reads": [
+       "e15|v2_b-0.5",
+       0.35671372082250935
+      ],
+      "clipping": {
+       "c14": 1.5526078196661262e-17,
+       "c15": 1.545626017171904e-05
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|16|INV_Sx8|0.6|5.6",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.13143162431144453,
+       "27>-40": 0.1949367995301498,
+       "27>85": 0.28279138775429746
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.3636410400015805
+      ],
+      "clipping": {
+       "c14": 1.088994242566475e-06,
+       "c15": 0.0012275967853357743
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.15|4|INV_Sn8|0.6|8",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.37728921664591103,
+       "27>-40": 0.40996557797658817,
+       "27>85": 0.3095374010104687
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.40996557797658817
+      ],
+      "clipping": {
+       "c14": 0.03180852110252762,
+       "c15": 0.11647139107207292
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|16|INV_Sx2|0.84|5.6",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.10278924245500244,
+       "27>-40": 0.31913588155285444,
+       "27>85": 0.45275112963170566
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.5800456753507469
+      ],
+      "clipping": {
+       "c14": 7.490459840900293e-05,
+       "c15": 0.05990460985160875
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.607 V"
+       ]
+      }
+     },
+     {
+      "row": "M|supply|0.3|2|INV_M|0.6|4",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.24082160470500089,
+       "27>-40": 0.37974812539556835,
+       "27>85": 0.5314746962506712
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.606181509446111
+      ],
+      "clipping": {
+       "c14": 0.035488432856846386,
+       "c15": 0.23291937673308713
+      },
+      "by column": true,
+      "by read": [
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|16|INV_Sx2|1.2|8",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.17643340361019302,
+       "27>-40": 0.22856704720750257,
+       "27>85": 0.28422139622939446
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.36043104914316093
+      ],
+      "clipping": {
+       "c14": 0.00017464950715694207,
+       "c15": 0.018816871932170458
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|16|INV_Sn2|1.2|8",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.17657905706516977,
+       "27>-40": 0.2264254551397659,
+       "27>85": 0.28422139622939446
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.36576417516994403
+      ],
+      "clipping": {
+       "c14": 0.00018023469033690324,
+       "c15": 0.01927764785178229
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|8|INV_S|1.2|8",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.25212345527867414,
+       "27>-40": 0.2954585575725972,
+       "27>85": 0.3055983483860867
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.34159735723087487
+      ],
+      "clipping": {
+       "c14": 0.004239115852035888,
+       "c15": 0.05448640241808532
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.15|8|INV_S|1.2|4",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.35262676553491673,
+       "27>-40": 0.3891478399351564,
+       "27>85": 0.3330441443208696
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.3891478399351564
+      ],
+      "clipping": {
+       "c14": 0.019080943059481693,
+       "c15": 0.09157494000780907
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|2|INV_Sx4|0.6|1.4",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.37703939352177657,
+       "27>-40": 0.39031301389582024,
+       "27>85": 0.37729575846260266
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.39031301389582024
+      ],
+      "clipping": {
+       "c14": 0.037892948401289206,
+       "c15": 0.12449987154824232
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|2|INV_Sx4|1.68|0.7",
+      "at": "ff_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.37703939352177657,
+       "27>-40": 0.43479018264620406,
+       "27>85": 0.39354902047820123
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.43479018264620406
+      ],
+      "clipping": {
+       "c14": 0.06198661084665531,
+       "c15": 0.16070521584994332
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": true,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|4|INV_Sn4|1.2|8",
+      "at": "ss_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b-0.5",
+       "e15|v0.6_b+0",
+       "e15|v0.6_b+0.5"
+      ],
+      "smallest column per read": {
+       "27>27": 0.032407935725524604,
+       "27>-40": 0.04488073292685572,
+       "27>85": 0.03665487057879043
+      },
+      "best column over the reads": [
+       "e14",
+       0.04488073292685572
+      ],
+      "clipping": {
+       "c14": 0.00015061917984559892,
+       "c15": 0.010530133417974936
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.630 V",
+        "up: 30 uS at 1.620 V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|4|INV_Sn8|1.2|8",
+      "at": "ss_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b-0.5",
+       "e15|v0.6_b+0",
+       "e15|v0.6_b+0.5"
+      ],
+      "smallest column per read": {
+       "27>27": 0.07711852260590141,
+       "27>-40": 0.08509772745554828,
+       "27>85": 0.06415533545945894
+      },
+      "best column over the reads": [
+       "e14",
+       0.08509772745554828
+      ],
+      "clipping": {
+       "c14": 0.00015061917984559892,
+       "c15": 0.010530133417974936
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.630 V",
+        "up: 30 uS at 1.651 V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|4|INV_Sn12|1.2|8",
+      "at": "ss_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b-0.5",
+       "e15|v0.6_b+0",
+       "e15|v0.6_b+0.5"
+      ],
+      "smallest column per read": {
+       "27>27": 0.09730539329601143,
+       "27>-40": 0.10566564059094782,
+       "27>85": 0.07575124096525576
+      },
+      "best column over the reads": [
+       "e14",
+       0.10566564059094782
+      ],
+      "clipping": {
+       "c14": 0.00015061917984559892,
+       "c15": 0.010530133417974936
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.630 V",
+        "up: 30 uS at 1.660 V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.15|4|INV_Sx12|0.42|5.6",
+      "at": "ss_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.30043704558428874,
+       "27>-40": 0.3407865715309998,
+       "27>85": 0.21803504954529623
+      },
+      "best column over the reads": [
+       "e14",
+       0.3407865715309998
+      ],
+      "clipping": {
+       "c14": 0.03376480912072795,
+       "c15": 0.11963643448855953
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "up: 30 uS at 1.619 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|2|INV_Sx8|0.6|4",
+      "at": "ss_v162",
+      "free": [
+       "e14",
+       "e14_nl"
+      ],
+      "smallest column per read": {
+       "27>27": 0.28177809698725886,
+       "27>-40": 0.30152443758511777,
+       "27>85": 0.20365441927680814
+      },
+      "best column over the reads": [
+       "e14",
+       0.30152443758511777
+      ],
+      "clipping": {
+       "c14": 0.004523545487054159,
+       "c15": 0.04755763102707223
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.694 V",
+        "up: 30 uS at 1.800 V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.3|4|INV_Sx8|0.84|5.6",
+      "at": "ss_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b-0.5",
+       "e15|v0.6_b+0",
+       "e15|v0.6_b+0.5"
+      ],
+      "smallest column per read": {
+       "27>27": 0.16069189454465765,
+       "27>-40": 0.1712592963689019,
+       "27>85": 0.1294259737025359
+      },
+      "best column over the reads": [
+       "e14",
+       0.1712592963689019
+      ],
+      "clipping": {
+       "c14": 0.00018404338328112456,
+       "c15": 0.011538698542174972
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.667 V",
+        "up: 30 uS at 1.712 V"
+       ]
+      }
+     },
+     {
+      "row": "M|supply|0.3|8|INV_Sx12|0.6|4",
+      "at": "ss_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b+0"
+      ],
+      "smallest column per read": {
+       "27>27": 0.10931098407883631,
+       "27>-40": 0.14688486652238036,
+       "27>85": 0.09604146792338839
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.14688486652238036
+      ],
+      "clipping": {
+       "c14": 1.2048645569899571e-06,
+       "c15": 0.001342842525230745
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "up: 30 uS at 1.577 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      }
+     },
+     {
+      "row": "M|supply|0.3|8|INV_Sx8|0.6|4",
+      "at": "ss_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b+0"
+      ],
+      "smallest column per read": {
+       "27>27": 0.10931098407883631,
+       "27>-40": 0.14688486652238036,
+       "27>85": 0.11343307761926902
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.15041754746198924
+      ],
+      "clipping": {
+       "c14": 1.2048645569899571e-06,
+       "c15": 0.001342842525230745
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at 1.799 V"
+       ]
+      }
+     },
+     {
+      "row": "M|supply|0.3|4|INV_Sn12|1.2|8",
+      "at": "ss_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b+0"
+      ],
+      "smallest column per read": {
+       "27>27": 0.15706052268760742,
+       "27>-40": 0.18444416989537918,
+       "27>85": 0.10254518542876469
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.18444416989537918
+      ],
+      "clipping": {
+       "c14": 0.00015061917984559892,
+       "c15": 0.010530133417974936
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.630 V",
+        "up: 30 uS at 1.660 V"
+       ]
+      }
+     },
+     {
+      "row": "M|supply|0.15|8|INV_Sx12|0.42|5.6",
+      "at": "ss_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b+0"
+      ],
+      "smallest column per read": {
+       "27>27": 0.2604629308816396,
+       "27>-40": 0.2998664955108771,
+       "27>85": 0.22019691401679592
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.2998664955108771
+      ],
+      "clipping": {
+       "c14": 0.005331021008779477,
+       "c15": 0.050223551835962776
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.588 V",
+        "up: 30 uS at 1.618 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      }
+     },
+     {
+      "row": "M|supply|0.2|4|INV_Sx8|0.6|5.6",
+      "at": "ss_v162",
+      "free": [
+       "e14",
+       "e14_nl",
+       "e15|v1_b+0",
+       "e15|v0.6_b+0"
+      ],
+      "smallest column per read": {
+       "27>27": 0.26994779217222675,
+       "27>-40": 0.3019759247375095,
+       "27>85": 0.2140816595448661
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.3019759247375095
+      ],
+      "clipping": {
+       "c14": 0.007139566392065264,
+       "c15": 0.05788646902866068
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.671 V",
+        "up: 30 uS at 1.717 V"
+       ]
+      }
+     },
+     {
+      "row": "M|supply|0.3|2|INV_Sn8|1.2|8",
+      "at": "ss_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b+0"
+      ],
+      "smallest column per read": {
+       "27>27": 0.21759213864775412,
+       "27>-40": 0.23728927478475917,
+       "27>85": 0.22071755278016963
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.24402268881848901
+      ],
+      "clipping": {
+       "c14": 0.0032624892736952756,
+       "c15": 0.04043048903473372
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at 1.587 V",
+        "up: 30 uS at 1.651 V"
+       ]
+      }
+     },
+     {
+      "row": "M|dac_remap|0.2|16|INV_Sx8|0.6|5.6",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.279778427094933,
+       "27>-40": 0.330306916910251,
+       "27>85": 0.08886386317952764
+      },
+      "best column over the reads": [
+       "e14",
+       0.330306916910251
+      ],
+      "clipping": {
+       "c14": 1.406697088104162e-06,
+       "c15": 0.02490855646076539
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_Sx8|1.2|5.6",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3794696680060872,
+       "27>-40": 0.4570961930395859,
+       "27>85": 0.06421930126930392
+      },
+      "best column over the reads": [
+       "e14",
+       0.4570961930395859
+      ],
+      "clipping": {
+       "c14": 0.0511451740124754,
+       "c15": 0.1508330844921675
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_Sx4|1.2|5.6",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.38983444662206773,
+       "27>-40": 0.4696754007486947,
+       "27>85": 0.06822817057148288
+      },
+      "best column over the reads": [
+       "e14",
+       0.4696754007486947
+      ],
+      "clipping": {
+       "c14": 0.0511451740124754,
+       "c15": 0.21358742834711178
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_Sx12|0.6|2.8",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3465333904676068,
+       "27>-40": 0.4345887299525085,
+       "27>85": 0.09828153715181065
+      },
+      "best column over the reads": [
+       "e14",
+       0.4345887299525085
+      ],
+      "clipping": {
+       "c14": 0.050895300725565966,
+       "c15": 0.15026814334436261
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.2|16|INV_Sx12|0.42|1.4",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.2853221321260875,
+       "27>-40": 0.23614296732424128,
+       "27>85": 0.3340188834501502
+      },
+      "best column over the reads": [
+       "e14",
+       0.3340188834501502
+      ],
+      "clipping": {
+       "c14": 8.92679422155664e-05,
+       "c15": 0.007470983354006548
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.2|2|INV_Sx12|0.42|1.4",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.2851877021154632,
+       "27>-40": 0.23587685622784008,
+       "27>85": 0.33414012093315154
+      },
+      "best column over the reads": [
+       "e14",
+       0.33414012093315154
+      ],
+      "clipping": {
+       "c14": 0.039302970230822305,
+       "c15": 0.12696823514810504
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|dac_remap|0.2|8|INV_Sx12|0.42|1.4",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.28523068169843163,
+       "27>-40": 0.23576107589322465,
+       "27>85": 0.3339230670993142
+      },
+      "best column over the reads": [
+       "e14",
+       0.3339230670993142
+      ],
+      "clipping": {
+       "c14": 0.001141928668663579,
+       "c15": 0.023980283019513448
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|8|INV_Sx4|1.2|8",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.18686413157166815,
+       "27>-40": 0.20299782844066078,
+       "27>85": 0.3030388385831233
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.3306493972532768
+      ],
+      "clipping": {
+       "c14": 0.00015615595930744324,
+       "c15": 0.010195914385728349
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|8|INV_Sn4|1.2|8",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.18686413157166815,
+       "27>-40": 0.20299782844066078,
+       "27>85": 0.3030388385831233
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.3439187173778402
+      ],
+      "clipping": {
+       "c14": 0.00015615595930744324,
+       "c15": 0.010195914385728349
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.15|16|INV_Sx2|1.2|8",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.2693570683425277,
+       "27>-40": 0.3031485439628373,
+       "27>85": 0.2908337541073311
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.34736415898045164
+      ],
+      "clipping": {
+       "c14": 0.005086978945360536,
+       "c15": 0.05911955205540691
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|1|INV_M|0.6|1.4",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3052592686273564,
+       "27>-40": 0.34615161269976646,
+       "27>85": 0.35174513184022005
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.41308786802669245
+      ],
+      "clipping": {
+       "c14": 0.05006530643612506,
+       "c15": 0.22638948954784116
+      },
+      "by column": true,
+      "by read": [
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|1|INV_Sx12|0.42|1.4",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3052592686273564,
+       "27>-40": 0.35225022229158104,
+       "27>85": 0.32310479819844384
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.4226339045879906
+      ],
+      "clipping": {
+       "c14": 0.03856440220455455,
+       "c15": 0.12913110518800966
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|1|INV_Sx12|0.6|1",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3052592686273564,
+       "27>-40": 0.33368240007844413,
+       "27>85": 0.27250780922958073
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.33368240007844413
+      ],
+      "clipping": {
+       "c14": 0.03588426836787823,
+       "c15": 0.12239116597743148
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.3|1|INV_M|0.84|1.4",
+      "at": "sf_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.30650321216885407,
+       "27>-40": 0.33140484257867997,
+       "27>85": 0.3276866835529119
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.33140484257867997
+      ],
+      "clipping": {
+       "c14": 0.03930954576830682,
+       "c15": 0.16267468862456305
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|16|INV_Sx12|0.42|2.8",
+      "at": "fs_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.13175545473042305,
+       "27>-40": 0.19185678948582668,
+       "27>85": 0.28727833671398406
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.3729031292731902
+      ],
+      "clipping": {
+       "c14": 1.3566965536166742e-06,
+       "c15": 0.0012983397311963443
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|16|INV_Sx8|0.42|2.8",
+      "at": "fs_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.13175545473042305,
+       "27>-40": 0.2120630325912919,
+       "27>85": 0.28727833671398406
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.40280340063036507
+      ],
+      "clipping": {
+       "c14": 1.3566965536166742e-06,
+       "c15": 0.006423571268368617
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|16|INV_Sx12|0.42|2.8",
+      "at": "ss_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.1316199634742891,
+       "27>-40": 0.18429022053043137,
+       "27>85": 0.28694762941813207
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.3335598283244248
+      ],
+      "clipping": {
+       "c14": 1.3916051554868736e-06,
+       "c15": 0.0013165544932011693
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     },
+     {
+      "row": "M|supply|0.2|16|INV_Sx8|0.42|2.8",
+      "at": "ss_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.1316199634742891,
+       "27>-40": 0.19945956544269322,
+       "27>85": 0.28694762941813207
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.35769739572935827
+      ],
+      "clipping": {
+       "c14": 1.3916051554868736e-06,
+       "c15": 0.004240440339250492
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {}
+     }
+    ],
+    "rows left out by the screen": [
+     {
+      "row": "M|dac_remap|0.2|16|INV_Sx12|0.6|0.5",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.43892938009335836,
+       "27>-40": 0.3581991765052103,
+       "27>85": 0.5738478833104658
+      },
+      "best column over the reads": [
+       "e14",
+       0.5738478833104658
+      ],
+      "clipping": {
+       "c14": 0.056189536740352215,
+       "c15": 0.16764119983012946
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0010560755814635,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|dac_remap|0.2|8|INV_Sn4|1.2|0.5",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3097447695311661,
+       "27>-40": 0.24955150754095662,
+       "27>85": 0.3776285392409624
+      },
+      "best column over the reads": [
+       "e14",
+       0.3776285392409624
+      ],
+      "clipping": {
+       "c14": 0.07022472505263493,
+       "c15": 0.1940991666824147
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0223240265988693,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_M|1.2|0.7",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.22536459268958525,
+       "27>-40": 0.22026979794607804,
+       "27>85": 0.3571166213603752
+      },
+      "best column over the reads": [
+       "e14",
+       0.3571166213603752
+      ],
+      "clipping": {
+       "c14": 0.08901244781048005,
+       "c15": 0.2796653619440823
+      },
+      "by column": true,
+      "by read": [
+       "27>85"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0096082446589154,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_M|1.2|1",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.15420531116049702,
+       "27>-40": 0.18405005544115233,
+       "27>85": 0.260410440457097
+      },
+      "best column over the reads": [
+       "e14",
+       0.260410440457097
+      ],
+      "clipping": {
+       "c14": 0.06192655179143115,
+       "c15": 0.243760560760698
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0096082446589154,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|supply|0.2|16|INV_Sx12|0.6|0.5",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.13141029590043135,
+       "27>-40": 0.34475056703722295,
+       "27>85": 0.22460529685984068
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.34475056703722295
+      ],
+      "clipping": {
+       "c14": 0.056189536740352215,
+       "c15": 0.16764119983012946
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0010560755814635,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|supply|0.2|8|INV_Sn4|1.2|0.5",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.1871798307669519,
+       "27>-40": 0.34618693721719196,
+       "27>85": 0.23340119640010326
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.34618693721719196
+      ],
+      "clipping": {
+       "c14": 0.07022472505263493,
+       "c15": 0.1940991666824147
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0223240265988693,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|supply|0.3|1|INV_M|1.2|0.7",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3072289810495846,
+       "27>-40": 0.34456946160798635,
+       "27>85": 0.3251916517281638
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.34456946160798635
+      ],
+      "clipping": {
+       "c14": 0.08901244781048005,
+       "c15": 0.2796653619440823
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0096082446589154,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|supply|0.3|1|INV_M|1.2|1",
+      "at": "ff_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3072289810495846,
+       "27>-40": 0.3189260413122639,
+       "27>85": 0.31131699353036724
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.3189260413122639
+      ],
+      "clipping": {
+       "c14": 0.06192655179143115,
+       "c15": 0.243760560760698
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0096082446589154,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|dac_remap|0.2|2|INV_Sn12|0.6|8",
+      "at": "ss_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.38207777297653134,
+       "27>-40": 0.4334926579929332,
+       "27>85": 0.22164404306761507
+      },
+      "best column over the reads": [
+       "e14",
+       0.4334926579929332
+      ],
+      "clipping": {
+       "c14": 0.0418929561605091,
+       "c15": 0.13365187293413497
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.694 V",
+        "up: 30 uS at 1.782 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 2.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|dac_remap|0.2|2|INV_Sn2|0.42|5.6",
+      "at": "ss_v162",
+      "free": [
+       "e14",
+       "e14_nl"
+      ],
+      "smallest column per read": {
+       "27>27": 0.15569712781492126,
+       "27>-40": 0.19665571206557467,
+       "27>85": 0.13382446203284165
+      },
+      "best column over the reads": [
+       "e14",
+       0.19665571206557467
+      ],
+      "clipping": {
+       "c14": 0.044744917268601726,
+       "c15": 0.1379115356269537
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.763 V",
+        "up: 30 uS at 1.793 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 2.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|supply|0.2|2|INV_Sn12|0.6|8",
+      "at": "ss_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3756864089772059,
+       "27>-40": 0.43626705019241474,
+       "27>85": 0.3025329617244818
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.43626705019241474
+      ],
+      "clipping": {
+       "c14": 0.0418929561605091,
+       "c15": 0.13365187293413497
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.694 V",
+        "up: 30 uS at 1.782 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 2.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|supply|0.2|2|INV_Sn2|0.42|5.6",
+      "at": "ss_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3756864089772035,
+       "27>-40": 0.4447580142719515,
+       "27>85": 0.30794154701829646
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.4447580142719515
+      ],
+      "clipping": {
+       "c14": 0.044744917268601726,
+       "c15": 0.1379115356269537
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.763 V",
+        "up: 30 uS at 1.793 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 2.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|dac_remap|0.15|4|INV_S|1.68|0.7",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.22314468929804787,
+       "27>-40": 0.18958065693267204,
+       "27>85": 0.2830126895336012
+      },
+      "best column over the reads": [
+       "e14",
+       0.2830126895336012
+      ],
+      "clipping": {
+       "c14": 0.08444160301197831,
+       "c15": 0.19992226739482524
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0018704081080145,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|dac_remap|0.15|8|INV_S|1.68|0.7",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.22325739758827828,
+       "27>-40": 0.18949404146521617,
+       "27>85": 0.283011759772324
+      },
+      "best column over the reads": [
+       "e14",
+       0.283011759772324
+      ],
+      "clipping": {
+       "c14": 0.08752421361594602,
+       "c15": 0.20593011386695645
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0440455379282976,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|supply|0.15|4|INV_S|1.68|0.7",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3914046547916946,
+       "27>-40": 0.47990488176360113,
+       "27>85": 0.39202639532242933
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.47990488176360113
+      ],
+      "clipping": {
+       "c14": 0.08444160301197831,
+       "c15": 0.19992226739482524
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0018704081080145,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|supply|0.15|8|INV_S|1.68|0.7",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3904506706929337,
+       "27>-40": 0.4791984812520198,
+       "27>85": 0.3910853390903791
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.4791984812520198
+      ],
+      "clipping": {
+       "c14": 0.08752421361594602,
+       "c15": 0.20593011386695645
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0440455379282976,
+      "left out for": "clipped"
+     },
+     {
+      "row": "M|supply|0.3|1|INV_Sx4|0.42|2.8",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3052592686273564,
+       "27>-40": 0.6490428679398036,
+       "27>85": 0.7177655371165377
+      },
+      "best column over the reads": [
+       "e14_nl",
+       1.0189908690325553
+      ],
+      "clipping": {
+       "c14": 0.12037860969808643,
+       "c15": 0.97286888205495
+      },
+      "by column": true,
+      "by read": [
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 0.6571590077774405,
+      "left out for": "error"
+     },
+     {
+      "row": "M|supply|0.3|1|INV_Sn4|0.42|2.8",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3052592686273564,
+       "27>-40": 0.6608017927000478,
+       "27>85": 0.7382017687985287
+      },
+      "best column over the reads": [
+       "e14_nl",
+       1.03980389395103
+      ],
+      "clipping": {
+       "c14": 0.14801125432135856,
+       "c15": 0.9819061661331399
+      },
+      "by column": true,
+      "by read": [
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 0.6660052368031597,
+      "left out for": "error"
+     },
+     {
+      "row": "M|dac_remap|0.3|1|INV_M|0.6|5.6",
+      "at": "sf_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 1.6016207469451524,
+       "27>-40": 2.3599497111513776,
+       "27>85": 0.30261038362264225
+      },
+      "best column over the reads": [
+       "e14",
+       2.3599497111513776
+      ],
+      "clipping": {
+       "c14": 0.9956050618708827,
+       "c15": 0.9999900199419741
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": true,
+      "no operating point": {
+       "85": [
+        "lo: 30 uS at nan V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 3.0,
+      "left out for": "mixed"
+     },
+     {
+      "row": "M|supply|0.3|16|INV_M|0.6|0.7",
+      "at": "fs_v162",
+      "free": [
+       "e14",
+       "e14_nl"
+      ],
+      "smallest column per read": {
+       "27>27": 0.23457809982680333,
+       "27>-40": 0.2844720859489236,
+       "27>85": 0.25672018176949646
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.2844720859489236
+      ],
+      "clipping": {
+       "c14": 0.04685475819308722,
+       "c15": 0.19901404756750382
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "up: supply 1.575 V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0,
+      "left out for": "mixed"
+     },
+     {
+      "row": "M|supply|0.3|16|INV_M|0.6|1",
+      "at": "fs_v162",
+      "free": [
+       "e14",
+       "e14_nl"
+      ],
+      "smallest column per read": {
+       "27>27": 0.23457809982680333,
+       "27>-40": 0.28665260896307976,
+       "27>85": 0.2803658653253154
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.28665260896307976
+      ],
+      "clipping": {
+       "c14": 0.04249809316491843,
+       "c15": 0.2073328833550567
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "up: supply 1.575 V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0,
+      "left out for": "mixed"
+     },
+     {
+      "row": "M|dac_remap|0.15|16|INV_Sn12|0.42|5.6",
+      "at": "fs_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b-0.5",
+       "e15|v0.6_b+0",
+       "e15|v0.6_b+0.5"
+      ],
+      "smallest column per read": {
+       "27>27": 0.20180376269266925,
+       "27>-40": 0.2655873811137745,
+       "27>85": 0.056099242755792166
+      },
+      "best column over the reads": [
+       "e14",
+       0.2655873811137745
+      ],
+      "clipping": {
+       "c14": 0.0001994095881383585,
+       "c15": 0.011367181989053222
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.623 V",
+        "up: 30 uS at 1.589 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|dac_remap|0.15|16|INV_Sn2|0.42|5.6",
+      "at": "fs_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.3906223828105746,
+       "27>-40": 0.48376247528542293,
+       "27>85": 0.11027169380319382
+      },
+      "best column over the reads": [
+       "e14",
+       0.48376247528542293
+      ],
+      "clipping": {
+       "c14": 0.036929896538515375,
+       "c15": 0.28283268670006156
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.623 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at 1.736 V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|dac_remap|0.3|4|INV_Sn2|0.42|2.8",
+      "at": "fs_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b-0.5",
+       "e15|v0.6_b+0",
+       "e15|v0.6_b+0.5"
+      ],
+      "smallest column per read": {
+       "27>27": 0.1187895177383079,
+       "27>-40": 0.1766421530983816,
+       "27>85": 0.04751033475609254
+      },
+      "best column over the reads": [
+       "e14",
+       0.1766421530983816
+      ],
+      "clipping": {
+       "c14": 0.00042187169628266687,
+       "c15": 0.016632237004125923
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.604 V",
+        "up: 30 uS at 1.581 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at 1.773 V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|dac_remap|0.3|4|INV_Sn4|0.42|2.8",
+      "at": "fs_v162",
+      "free": [
+       "e15",
+       "e14",
+       "e14_nl",
+       "e15|v2_b-0.5",
+       "e15|v2_b+0",
+       "e15|v2_b+0.5",
+       "e15|v1_b-0.5",
+       "e15|v1_b+0",
+       "e15|v1_b+0.5",
+       "e15|v0.6_b-0.5",
+       "e15|v0.6_b+0",
+       "e15|v0.6_b+0.5"
+      ],
+      "smallest column per read": {
+       "27>27": 0.07306992048569819,
+       "27>-40": 0.1214618616109212,
+       "27>85": 0.060576816940608846
+      },
+      "best column over the reads": [
+       "e14",
+       0.1214618616109212
+      ],
+      "clipping": {
+       "c14": 0.00042187169628266687,
+       "c15": 0.016632237004125923
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.604 V",
+        "up: 30 uS at 1.595 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|supply|0.15|16|INV_Sn12|0.42|5.6",
+      "at": "fs_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.18281925223675066,
+       "27>-40": 0.25914129744220926,
+       "27>85": 0.29743564274000184
+      },
+      "best column over the reads": [
+       "e15|v1_b-0.5",
+       0.3680538199879266
+      ],
+      "clipping": {
+       "c14": 0.0001994095881383585,
+       "c15": 0.011367181989053222
+      },
+      "by column": true,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.623 V",
+        "up: 30 uS at 1.589 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at nan V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|supply|0.15|16|INV_Sn2|0.42|5.6",
+      "at": "fs_v162",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.23260807995932029,
+       "27>-40": 0.49456241620257696,
+       "27>85": 0.5211708208968541
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.6009068362129699
+      ],
+      "clipping": {
+       "c14": 0.036929896538515375,
+       "c15": 0.28283268670006156
+      },
+      "by column": true,
+      "by read": [
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": false,
+      "no operating point": {
+       "27": [
+        "lo: 30 uS at 1.623 V"
+       ],
+       "85": [
+        "lo: 30 uS at nan V",
+        "up: 30 uS at 1.736 V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|supply|0.3|16|INV_M|0.84|1.4",
+      "at": "fs_v162",
+      "free": [
+       "e14",
+       "e14_nl"
+      ],
+      "smallest column per read": {
+       "27>27": 0.23457809982680333,
+       "27>-40": 0.2622727631460155,
+       "27>85": 0.2541672638320155
+      },
+      "best column over the reads": [
+       "e15|v0.6_b+0",
+       0.2622727631460155
+      ],
+      "clipping": {
+       "c14": 0.022525710791287477,
+       "c15": 0.14047821526112772
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "up: supply 1.575 V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|supply|0.3|16|INV_M|0.84|2.8",
+      "at": "fs_v162",
+      "free": [
+       "e14_nl"
+      ],
+      "smallest column per read": {
+       "27>27": 0.23457809982680333,
+       "27>-40": 0.2687682106296686,
+       "27>85": 0.27985154142126023
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.32475079052493466
+      ],
+      "clipping": {
+       "c14": 0.013919937536773112,
+       "c15": 0.11196460831625603
+      },
+      "by column": false,
+      "by read": [],
+      "clipped": false,
+      "no operating point": {
+       "85": [
+        "up: supply 1.575 V"
+       ]
+      },
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 1.0,
+      "left out for": "no operating point"
+     },
+     {
+      "row": "M|dac_remap|0.2|8|INV_M|0.6|5.6",
+      "at": "tt_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.2875711923394316,
+       "27>-40": 0.34828193352666315,
+       "27>85": 0.1305049576413933
+      },
+      "best column over the reads": [
+       "e14",
+       0.34828193352666315
+      ],
+      "clipping": {
+       "c14": 0.13476336697637062,
+       "c15": 0.365842953439592
+      },
+      "by column": true,
+      "by read": [
+       "27>-40"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 12.0,
+      "left out for": "mixed"
+     },
+     {
+      "row": "M|dac_remap|0.2|16|INV_M|0.6|5.6",
+      "at": "tt_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.38612869562781005,
+       "27>-40": 0.462558237503569,
+       "27>85": 0.15797485823445717
+      },
+      "best column over the reads": [
+       "e14",
+       0.462558237503569
+      ],
+      "clipping": {
+       "c14": 0.18000227773821478,
+       "c15": 0.45493919204351907
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 14.0,
+      "left out for": "mixed"
+     },
+     {
+      "row": "M|supply|0.2|8|INV_M|0.6|5.6",
+      "at": "tt_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.42399705275592514,
+       "27>-40": 0.5432800764463415,
+       "27>85": 0.6548164964248905
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.774123191608091
+      ],
+      "clipping": {
+       "c14": 0.13476336697637062,
+       "c15": 0.365842953439592
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 12.0,
+      "left out for": "mixed"
+     },
+     {
+      "row": "M|supply|0.2|16|INV_M|0.6|5.6",
+      "at": "tt_v198",
+      "free": [],
+      "smallest column per read": {
+       "27>27": 0.4239835714486603,
+       "27>-40": 0.6107438389004617,
+       "27>85": 0.7559864642843688
+      },
+      "best column over the reads": [
+       "e14_nl",
+       0.8724032635216146
+      ],
+      "clipping": {
+       "c14": 0.18000227773821478,
+       "c15": 0.45493919204351907
+      },
+      "by column": true,
+      "by read": [
+       "27>27",
+       "27>-40",
+       "27>85"
+      ],
+      "clipped": true,
+      "no operating point": {},
+      "measure of the screen (error: LSB; clipped: over the cutoff; else corners at which it is out)": 14.0,
+      "left out for": "mixed"
+     }
+    ],
+    "own sweeps": {
+     "seconds in the simulator": {
+      "ff_v198": 125.2,
+      "ff_v162": 135.7,
+      "ss_v162": 63.2,
+      "sf_v198": 233.0,
+      "fs_v162": 107.3,
+      "ff_v180": 65.0,
+      "sf_v162": 92.8,
+      "fs_v198": 65.5,
+      "ss_v198": 54.5,
+      "sf_v180": 56.7,
+      "fs_v180": 55.1,
+      "ss_v180": 55.4,
+      "tt_v198": 84.6,
+      "tt_v162": 39.6,
+      "tt_v180": 28.1
+     },
+     "rows": {
+      "ff_v198": {
+       "kept": 12,
+       "dead": 24,
+       "left": 8
+      },
+      "ff_v162": {
+       "kept": 12,
+       "dead": 24,
+       "left": 0
+      },
+      "ss_v162": {
+       "kept": 12,
+       "dead": 12,
+       "left": 4
+      },
+      "sf_v198": {
+       "kept": 12,
+       "dead": 13,
+       "left": 7
+      },
+      "fs_v162": {
+       "kept": 12,
+       "dead": 0,
+       "left": 10
+      },
+      "ff_v180": {
+       "kept": 12,
+       "dead": 0,
+       "left": 0
+      },
+      "sf_v162": {
+       "kept": 12,
+       "dead": 1,
+       "left": 0
+      },
+      "fs_v198": {
+       "kept": 12,
+       "dead": 2,
+       "left": 0
+      },
+      "ss_v198": {
+       "kept": 12,
+       "dead": 2,
+       "left": 0
+      },
+      "sf_v180": {
+       "kept": 12,
+       "dead": 0,
+       "left": 0
+      },
+      "fs_v180": {
+       "kept": 12,
+       "dead": 0,
+       "left": 0
+      },
+      "ss_v180": {
+       "kept": 12,
+       "dead": 0,
+       "left": 0
+      },
+      "tt_v198": {
+       "kept": 12,
+       "dead": 0,
+       "left": 4
+      },
+      "tt_v162": {
+       "kept": 12,
+       "dead": 0,
+       "left": 0
+      },
+      "tt_v180": {
+       "kept": 12,
+       "dead": 0,
+       "left": 0
+      }
+     }
+    },
+    "left-out rows that the measured ratios leave possible": {
+     "smallest ratio of the error to the best neighbour": {
+      "dac_remap": [
+       0.6092934064632088,
+       "sf_v180",
+       "M|dac_remap|0.2|4|INV_Sn8|0.42|2.8"
+      ],
+      "supply": [
+       0.7721125451282329,
+       "sf_v198",
+       "M|supply|0.3|1|INV_M|0.84|1.4"
+      ]
+     },
+     "smallest ratio of the clipping to the lowest neighbour": [
+      0.8021431531768015,
+      "tt_v198",
+      "M|supply|0.3|16|INV_S|0.6|0.5"
+     ],
+     "rows": 120,
+     "recomputed and failing per corner": {
+      "sf_v198": [
+       120,
+       115
+      ],
+      "ff_v198": [
+       5,
+       3
+      ],
+      "ss_v162": [
+       2,
+       2
+      ]
+     },
+     "usable": [],
+     "failing": {
+      "M|dac_remap|0.15|4|INV_S|0.42|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5650225235467095
+       ],
+       "clipping": {
+        "c14": 0.10825778367976065,
+        "c15": 0.22571537281551154
+       }
+      },
+      "M|dac_remap|0.15|4|INV_S|1.68|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.2830126895336012
+       ],
+       "clipping": {
+        "c14": 0.08444160301197833,
+        "c15": 0.19992226739482524
+       }
+      },
+      "M|dac_remap|0.15|8|INV_S|1.68|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.283011759772324
+       ],
+       "clipping": {
+        "c14": 0.08752421361594608,
+        "c15": 0.20593011386695656
+       }
+      },
+      "M|dac_remap|0.15|16|INV_S|0.6|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.48613656944402783
+       ],
+       "clipping": {
+        "c14": 0.09967352414289782,
+        "c15": 0.22193302218958594
+       }
+      },
+      "M|dac_remap|0.15|16|INV_S|0.6|1": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.39763677413161685
+       ],
+       "clipping": {
+        "c14": 0.07006252045072764,
+        "c15": 0.18850531889140862
+       }
+      },
+      "M|dac_remap|0.15|16|INV_S|0.84|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.41637424689097685
+       ],
+       "clipping": {
+        "c14": 0.08791964773245593,
+        "c15": 0.21047960696670667
+       }
+      },
+      "M|dac_remap|0.15|16|INV_S|1.2|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3576217459757842
+       ],
+       "clipping": {
+        "c14": 0.08653917370166199,
+        "c15": 0.20930427545233704
+       }
+      },
+      "M|dac_remap|0.15|16|INV_S|1.2|1": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.28096754795975337
+       ],
+       "clipping": {
+        "c14": 0.06176153295501384,
+        "c15": 0.17798826002546672
+       }
+      },
+      "M|dac_remap|0.15|16|INV_S|1.68|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.2833005648677131
+       ],
+       "clipping": {
+        "c14": 0.0912708024985296,
+        "c15": 0.21309181365490118
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sn12|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5762887443861451
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.16905429521754484
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sn12|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.37346667804527545
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.1696539535564007
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sn2|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.37431166129411575
+       ],
+       "clipping": {
+        "c14": 0.07719684412153444,
+        "c15": 0.19799457217937078
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sn4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5766090668935457
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.17217846718056573
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sn4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.37359287204599284
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.17927772178005838
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sn8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5762627617488872
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.16905429521754484
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sn8|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.37336302412947986
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.1696539535564007
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sx12|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5760907732767959
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.16905429521754484
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sx12|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3734189169885218
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.1696539535564007
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sx2|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.37427604905200285
+       ],
+       "clipping": {
+        "c14": 0.07587882492066442,
+        "c15": 0.1953664805009411
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sx4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5764679069283817
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.16905429521754484
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sx4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3735561283987216
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.17466514182771994
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sx8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5761385156553732
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.16905429521754484
+       }
+      },
+      "M|dac_remap|0.2|4|INV_Sx8|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3733977794005783
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.1696539535564007
+       }
+      },
+      "M|dac_remap|0.2|8|INV_Sn2|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3742914839509749
+       ],
+       "clipping": {
+        "c14": 0.08172001895295869,
+        "c15": 0.2070441491464016
+       }
+      },
+      "M|dac_remap|0.2|8|INV_Sn4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5766168670627881
+       ],
+       "clipping": {
+        "c14": 0.06525431340517632,
+        "c15": 0.17968480734028394
+       }
+      },
+      "M|dac_remap|0.2|8|INV_Sn4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.37357463115223544
+       ],
+       "clipping": {
+        "c14": 0.06839476297395425,
+        "c15": 0.18811980741055012
+       }
+      },
+      "M|dac_remap|0.2|8|INV_Sn8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e14",
+        0.5762729904359211
+       ],
+       "clipping": {
+        "c14": 0.05733269336368577,
+        "c15": 0.16625778401241206
+       }
+      },
+      "M|dac_remap|0.2|8|INV_Sx2|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.37425613280562126
+       ],
+       "clipping": {
+        "c14": 0.08034207202822859,
+        "c15": 0.20434035412545754
+       }
+      },
+      "M|dac_remap|0.2|8|INV_Sx4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5764743249733408
+       ],
+       "clipping": {
+        "c14": 0.0634234348241436,
+        "c15": 0.17577857296419425
+       }
+      },
+      "M|dac_remap|0.2|16|INV_Sn12|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e14",
+        0.5764287138697443
+       ],
+       "clipping": {
+        "c14": 0.05881897731467132,
+        "c15": 0.1710507818150836
+       }
+      },
+      "M|dac_remap|0.2|16|INV_Sn4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3738127362039635
+       ],
+       "clipping": {
+        "c14": 0.07331980731089381,
+        "c15": 0.19859618752894242
+       }
+      },
+      "M|dac_remap|0.2|16|INV_Sn8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5764003852201187
+       ],
+       "clipping": {
+        "c14": 0.06110979083947884,
+        "c15": 0.17496846136796693
+       }
+      },
+      "M|dac_remap|0.2|16|INV_Sx12|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e14",
+        0.5762250452452552
+       ],
+       "clipping": {
+        "c14": 0.0563184830960649,
+        "c15": 0.16548573006811337
+       }
+      },
+      "M|dac_remap|0.2|16|INV_Sx4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5766107650371043
+       ],
+       "clipping": {
+        "c14": 0.06743260613607983,
+        "c15": 0.18461190106401365
+       }
+      },
+      "M|dac_remap|0.2|16|INV_Sx4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3737674623963136
+       ],
+       "clipping": {
+        "c14": 0.0709289756594044,
+        "c15": 0.19366513222772352
+       }
+      },
+      "M|dac_remap|0.2|16|INV_Sx8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e14",
+        0.5762744572515575
+       ],
+       "clipping": {
+        "c14": 0.05880318477480426,
+        "c15": 0.16989043039328836
+       }
+      },
+      "M|dac_remap|0.3|1|INV_M|0.6|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.45447623630986816
+       ],
+       "clipping": {
+        "c14": 0.09060436714843063,
+        "c15": 0.2749673260421469
+       }
+      },
+      "M|dac_remap|0.3|1|INV_M|0.6|1": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3450937892343538
+       ],
+       "clipping": {
+        "c14": 0.0699734973401459,
+        "c15": 0.2597674076714034
+       }
+      },
+      "M|dac_remap|0.3|1|INV_M|0.84|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3794722906154231
+       ],
+       "clipping": {
+        "c14": 0.084102475648299,
+        "c15": 0.26546959692288685
+       }
+      },
+      "M|dac_remap|0.3|1|INV_M|1.2|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.35705303843751107
+       ],
+       "clipping": {
+        "c14": 0.08257734664843776,
+        "c15": 0.2614880479033995
+       }
+      },
+      "M|dac_remap|0.3|1|INV_M|1.68|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.32386031000684184
+       ],
+       "clipping": {
+        "c14": 0.08197191436556583,
+        "c15": 0.25303820557121504
+       }
+      },
+      "M|dac_remap|0.3|1|INV_S|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5551166490902273
+       ],
+       "clipping": {
+        "c14": 0.06748355839387768,
+        "c15": 0.19561334808700398
+       }
+      },
+      "M|dac_remap|0.3|1|INV_S|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.4018101150352469
+       ],
+       "clipping": {
+        "c14": 0.0704584783380748,
+        "c15": 0.2122350140212617
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sn12|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5532552943082757
+       ],
+       "clipping": {
+        "c14": 0.06748355839387768,
+        "c15": 0.16725875708219615
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sn12|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3996791482058821
+       ],
+       "clipping": {
+        "c14": 0.0704584783380748,
+        "c15": 0.17126732313110873
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sn2|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5546686364998363
+       ],
+       "clipping": {
+        "c14": 0.06748355839387768,
+        "c15": 0.1824709999311245
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sn2|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.4009345458193079
+       ],
+       "clipping": {
+        "c14": 0.0704584783380748,
+        "c15": 0.20097855343769203
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sn4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.553802868277787
+       ],
+       "clipping": {
+        "c14": 0.06748355839387768,
+        "c15": 0.16725875708219615
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sn4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.399983619784958
+       ],
+       "clipping": {
+        "c14": 0.0704584783380748,
+        "c15": 0.1836901116419018
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sn8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5532122093313965
+       ],
+       "clipping": {
+        "c14": 0.06748355839387768,
+        "c15": 0.16725875708219615
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sn8|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.39951307954479015
+       ],
+       "clipping": {
+        "c14": 0.0704584783380748,
+        "c15": 0.17126732313110873
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sx12|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5528431666435774
+       ],
+       "clipping": {
+        "c14": 0.06748355839387768,
+        "c15": 0.16725875708219615
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sx12|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.39940209248481656
+       ],
+       "clipping": {
+        "c14": 0.0704584783380748,
+        "c15": 0.17126732313110873
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sx2|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5545109583816679
+       ],
+       "clipping": {
+        "c14": 0.06748355839387768,
+        "c15": 0.17975999523787572
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sx2|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.4008281082849746
+       ],
+       "clipping": {
+        "c14": 0.0704584783380748,
+        "c15": 0.1977268910356587
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sx4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5535147614074107
+       ],
+       "clipping": {
+        "c14": 0.06748355839387768,
+        "c15": 0.16725875708219615
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sx4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.39978978943822646
+       ],
+       "clipping": {
+        "c14": 0.0704584783380748,
+        "c15": 0.1780441051386674
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sx8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5529310317824938
+       ],
+       "clipping": {
+        "c14": 0.06748355839387768,
+        "c15": 0.16725875708219615
+       }
+      },
+      "M|dac_remap|0.3|1|INV_Sx8|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3993966872690032
+       ],
+       "clipping": {
+        "c14": 0.0704584783380748,
+        "c15": 0.17126732313110873
+       }
+      },
+      "M|dac_remap|0.3|2|INV_M|0.42|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5291262446277284
+       ],
+       "clipping": {
+        "c14": 0.0744159244462387,
+        "c15": 0.2311135403734732
+       }
+      },
+      "M|dac_remap|0.3|2|INV_M|0.42|2.8": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.3430847417911088
+       ],
+       "clipping": {
+        "c14": 0.07198529214509092,
+        "c15": 0.3403641838614412
+       }
+      },
+      "M|dac_remap|0.3|4|INV_M|0.42|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.5288645779877514
+       ],
+       "clipping": {
+        "c14": 0.07391520899480875,
+        "c15": 0.2301227666724854
+       }
+      },
+      "M|supply|0.2|4|INV_Sn12|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.4256399690041651
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.16905429521754484
+       }
+      },
+      "M|supply|0.2|4|INV_Sn12|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.39981946467578183
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.1696539535564007
+       }
+      },
+      "M|supply|0.2|4|INV_Sn2|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.39981946467578183
+       ],
+       "clipping": {
+        "c14": 0.07719684412153444,
+        "c15": 0.19799457217937078
+       }
+      },
+      "M|supply|0.2|4|INV_Sn4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.4256399690041651
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.17217846718056573
+       }
+      },
+      "M|supply|0.2|4|INV_Sn4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.39981946467578183
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.17927772178005838
+       }
+      },
+      "M|supply|0.2|4|INV_Sn8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.4256399690041651
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.16905429521754484
+       }
+      },
+      "M|supply|0.2|4|INV_Sn8|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.39981946467578183
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.1696539535564007
+       }
+      },
+      "M|supply|0.2|4|INV_Sx12|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.4256399690041651
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.16905429521754484
+       }
+      },
+      "M|supply|0.2|4|INV_Sx12|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.39981946467578183
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.1696539535564007
+       }
+      },
+      "M|supply|0.2|4|INV_Sx2|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.39981946467578183
+       ],
+       "clipping": {
+        "c14": 0.07587882492066442,
+        "c15": 0.1953664805009411
+       }
+      },
+      "M|supply|0.2|4|INV_Sx4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.4256399690041651
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.16905429521754484
+       }
+      },
+      "M|supply|0.2|4|INV_Sx4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.39981946467578183
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.17466514182771994
+       }
+      },
+      "M|supply|0.2|4|INV_Sx8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.4256399690041651
+       ],
+       "clipping": {
+        "c14": 0.06947446810782432,
+        "c15": 0.16905429521754484
+       }
+      },
+      "M|supply|0.2|4|INV_Sx8|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.39981946467578183
+       ],
+       "clipping": {
+        "c14": 0.06915611664636996,
+        "c15": 0.1696539535564007
+       }
+      },
+      "M|supply|0.2|8|INV_Sn2|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.3654832206449672
+       ],
+       "clipping": {
+        "c14": 0.08172001895295869,
+        "c15": 0.2070441491464016
+       }
+      },
+      "M|supply|0.2|8|INV_Sn4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.3759742659889472
+       ],
+       "clipping": {
+        "c14": 0.06525431340517632,
+        "c15": 0.17968480734028394
+       }
+      },
+      "M|supply|0.2|8|INV_Sn4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.34710970553786086
+       ],
+       "clipping": {
+        "c14": 0.06839476297395425,
+        "c15": 0.18811980741055012
+       }
+      },
+      "M|supply|0.2|8|INV_Sn8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e14_nl",
+        0.3759742659889472
+       ],
+       "clipping": {
+        "c14": 0.05733269336368577,
+        "c15": 0.16625778401241206
+       }
+      },
+      "M|supply|0.2|8|INV_Sx2|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.36537573615931623
+       ],
+       "clipping": {
+        "c14": 0.08034207202822859,
+        "c15": 0.20434035412545754
+       }
+      },
+      "M|supply|0.2|8|INV_Sx4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.3759742659889472
+       ],
+       "clipping": {
+        "c14": 0.0634234348241436,
+        "c15": 0.17577857296419425
+       }
+      },
+      "M|supply|0.2|16|INV_Sn12|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e14_nl",
+        0.350023926492703
+       ],
+       "clipping": {
+        "c14": 0.05881897731467132,
+        "c15": 0.1710507818150836
+       }
+      },
+      "M|supply|0.2|16|INV_Sn4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.3300480379677667
+       ],
+       "clipping": {
+        "c14": 0.07331980731089381,
+        "c15": 0.19859618752894242
+       }
+      },
+      "M|supply|0.2|16|INV_Sn8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.350023926492703
+       ],
+       "clipping": {
+        "c14": 0.06110979083947884,
+        "c15": 0.17496846136796693
+       }
+      },
+      "M|supply|0.2|16|INV_Sx12|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e14_nl",
+        0.350023926492703
+       ],
+       "clipping": {
+        "c14": 0.0563184830960649,
+        "c15": 0.16548573006811337
+       }
+      },
+      "M|supply|0.2|16|INV_Sx4|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.3614692180383703
+       ],
+       "clipping": {
+        "c14": 0.06743260613607983,
+        "c15": 0.18461190106401365
+       }
+      },
+      "M|supply|0.2|16|INV_Sx4|1.2|0.5": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14_nl",
+        0.3299832108015457
+       ],
+       "clipping": {
+        "c14": 0.0709289756594044,
+        "c15": 0.19366513222772352
+       }
+      },
+      "M|supply|0.2|16|INV_Sx8|0.6|0.5": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e14_nl",
+        0.350023926492703
+       ],
+       "clipping": {
+        "c14": 0.05880318477480426,
+        "c15": 0.16989043039328836
+       }
+      },
+      "M|supply|0.3|1|INV_M|0.6|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.3705219153653904
+       ],
+       "clipping": {
+        "c14": 0.09060436714843063,
+        "c15": 0.2749673260421469
+       }
+      },
+      "M|supply|0.3|1|INV_M|0.6|1": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.35049316802689906
+       ],
+       "clipping": {
+        "c14": 0.0699734973401459,
+        "c15": 0.2597674076714034
+       }
+      },
+      "M|supply|0.3|1|INV_M|0.84|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.35267615861397006
+       ],
+       "clipping": {
+        "c14": 0.084102475648299,
+        "c15": 0.26546959692288685
+       }
+      },
+      "M|supply|0.3|1|INV_M|1.2|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.3515369614408293
+       ],
+       "clipping": {
+        "c14": 0.08257734664843776,
+        "c15": 0.2614880479033995
+       }
+      },
+      "M|supply|0.3|1|INV_M|1.2|1": {
+       "at": "sf_v198",
+       "for": "error or clipping in every column",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.32121812741144773
+       ],
+       "clipping": {
+        "c14": 0.05785609590412902,
+        "c15": 0.22798990367303898
+       }
+      },
+      "M|supply|0.3|1|INV_M|1.68|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.36053314789009744
+       ],
+       "clipping": {
+        "c14": 0.08197191436556583,
+        "c15": 0.25303820557121504
+       }
+      },
+      "M|supply|0.3|2|INV_M|0.42|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.36030515213901126
+       ],
+       "clipping": {
+        "c14": 0.0744159244462387,
+        "c15": 0.2311135403734732
+       }
+      },
+      "M|supply|0.3|2|INV_M|0.42|1.4": {
+       "at": "sf_v198",
+       "for": "error or clipping in every column",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.3288710963187121
+       ],
+       "clipping": {
+        "c14": 0.04764542015379407,
+        "c15": 0.21056706654227433
+       }
+      },
+      "M|supply|0.3|4|INV_M|0.42|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.35941870577695106
+       ],
+       "clipping": {
+        "c14": 0.07391520899480875,
+        "c15": 0.2301227666724854
+       }
+      },
+      "M|supply|0.3|4|INV_M|0.6|0.7": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.35436447552725314
+       ],
+       "clipping": {
+        "c14": 0.05978546633111324,
+        "c15": 0.2020904716448135
+       }
+      },
+      "M|supply|0.3|4|INV_M|0.84|0.7": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.34199869875625494
+       ],
+       "clipping": {
+        "c14": 0.05604784449480705,
+        "c15": 0.19737226192203539
+       }
+      },
+      "M|supply|0.3|4|INV_M|1.2|0.7": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.34480667150554695
+       ],
+       "clipping": {
+        "c14": 0.05613984370800816,
+        "c15": 0.19755974988840488
+       }
+      },
+      "M|supply|0.3|4|INV_M|1.68|0.7": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.35435966955790504
+       ],
+       "clipping": {
+        "c14": 0.05780328942580037,
+        "c15": 0.19576724195397646
+       }
+      },
+      "M|supply|0.3|8|INV_M|0.6|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.3549202103184371
+       ],
+       "clipping": {
+        "c14": 0.06366662525397832,
+        "c15": 0.21208446441137901
+       }
+      },
+      "M|supply|0.3|8|INV_M|0.6|2": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e14_nl",
+        0.3556086350111214
+       ],
+       "clipping": {
+        "c14": 0.024420194608711053,
+        "c15": 0.1437909821177922
+       }
+      },
+      "M|supply|0.3|8|INV_M|0.6|2.8": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e14_nl",
+        0.5141223027539293
+       ],
+       "clipping": {
+        "c14": 0.03221195385679482,
+        "c15": 0.1909672496801362
+       }
+      },
+      "M|supply|0.3|8|INV_M|0.84|0.7": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.3419309357317149
+       ],
+       "clipping": {
+        "c14": 0.05965319409000319,
+        "c15": 0.2069207158839302
+       }
+      },
+      "M|supply|0.3|8|INV_M|1.2|0.7": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.3443561147550135
+       ],
+       "clipping": {
+        "c14": 0.059627967310928634,
+        "c15": 0.20675004483859288
+       }
+      },
+      "M|supply|0.3|8|INV_M|1.68|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.35399266360142473
+       ],
+       "clipping": {
+        "c14": 0.06104160429438832,
+        "c15": 0.20407215640579354
+       }
+      },
+      "M|supply|0.3|16|INV_M|0.6|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.35638780979117307
+       ],
+       "clipping": {
+        "c14": 0.0685781242281956,
+        "c15": 0.22437697664202808
+       }
+      },
+      "M|supply|0.3|16|INV_M|0.6|1": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.3308902510956894
+       ],
+       "clipping": {
+        "c14": 0.048666697106790925,
+        "c15": 0.20027485727085417
+       }
+      },
+      "M|supply|0.3|16|INV_M|0.6|2": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e14_nl",
+        0.3968981768875798
+       ],
+       "clipping": {
+        "c14": 0.02838861250604959,
+        "c15": 0.1623052824180416
+       }
+      },
+      "M|supply|0.3|16|INV_M|0.6|2.8": {
+       "at": "sf_v198",
+       "for": "error",
+       "smallest error": [
+        "e15|v1_b-0.5",
+        0.5845065045159272
+       ],
+       "clipping": {
+        "c14": 0.04229094926417597,
+        "c15": 0.23569587968585815
+       }
+      },
+      "M|supply|0.3|16|INV_M|0.84|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.342593551038526
+       ],
+       "clipping": {
+        "c14": 0.06418066601673528,
+        "c15": 0.21856561885567574
+       }
+      },
+      "M|supply|0.3|16|INV_M|1.2|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.3444907396943755
+       ],
+       "clipping": {
+        "c14": 0.06396705010491206,
+        "c15": 0.2178549429003068
+       }
+      },
+      "M|supply|0.3|16|INV_M|1.68|0.7": {
+       "at": "sf_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.3541443486561883
+       ],
+       "clipping": {
+        "c14": 0.06504743712919356,
+        "c15": 0.21407483766731852
+       }
+      },
+      "M|dac_remap|0.3|1|INV_M|1.2|1": {
+       "at": "ff_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.2604104404509563
+       ],
+       "clipping": {
+        "c14": 0.061926551791432374,
+        "c15": 0.2437605607606994
+       }
+      },
+      "M|dac_remap|0.3|2|INV_M|0.42|1.4": {
+       "at": "ff_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.2876443531587658
+       ],
+       "clipping": {
+        "c14": 0.06382391989682125,
+        "c15": 0.26659270781422495
+       }
+      },
+      "M|dac_remap|0.3|4|INV_M|0.42|1.4": {
+       "at": "ff_v198",
+       "for": "clipping",
+       "smallest error": [
+        "e14",
+        0.2871414470402283
+       ],
+       "clipping": {
+        "c14": 0.06625382090197983,
+        "c15": 0.27419689342567544
+       }
+      },
+      "M|supply|0.3|8|INV_M|0.6|1.4": {
+       "at": "ss_v162",
+       "for": "error or clipping in every column",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.3272969804600092
+       ],
+       "clipping": {
+        "c14": 0.03245888399487251,
+        "c15": 0.15132566276395423
+       }
+      },
+      "M|supply|0.3|16|INV_M|0.6|1.4": {
+       "at": "ss_v162",
+       "for": "error",
+       "smallest error": [
+        "e15|v0.6_b+0",
+        0.3503622982528421
+       ],
+       "clipping": {
+        "c14": 0.03689527508749053,
+        "c15": 0.16746903596375232
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "not_read": [
+  "S6d_space",
+  "S6d_selection",
+  "S6j_space",
+  "S6_replica_rule"
+ ],
+ "partial": false,
+ "pass": true,
+ "values_compared": 1115920,
+ "values_differ": 0,
+ "elapsed_s": 1591.9
+}

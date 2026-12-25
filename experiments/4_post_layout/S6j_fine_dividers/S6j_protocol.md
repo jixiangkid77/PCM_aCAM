@@ -37,3 +37,14 @@ Inputs, read only: the spaces of S5m and S6d, and the records and pools of S5p a
 - There is no half step between L = 0.15 and 0.5 um. No chosen cell of S5p or S6d has L below 1 um.
 
 ## Record (after the freeze)
+
+### 2026-12-25: spaces
+| run | rows | kept at every corner and supply | R1j (relative) | R2j | independent check |
+|---|---|---|---|---|---|
+| `results/S6j_space_20261225_0944` | 4033 | 2806 | 6.6e-16, 804,438 values: pass | 0.40 LSB x 0.793 = 0.317 LSB, below 0.33 LSB: **fails** | 3,873,344 values, 0 differ |
+| `results/S6j_space_20261225_1505` (`--after` the first) | 1612 | 780 | 9.8e-16, 228,582 values: pass | over both runs: 0.55 LSB x 0.772 = 0.425 LSB: pass | 1,115,920 values, 0 differ |
+
+- The failure of R2j in the first run stays on record; the second run closes the gap that it shows (Amendment 1). The selections read both runs, 3586 rows that keep an operating point and an error column everywhere, next to the co-design rows of the old grid.
+- The independent check recomputes with sweeps of its own 180 kept, 102 dropped and 42 left-out rows of the first run and 180, 78 and 33 of the second; the largest deviation is 3.3e-7.
+- The 120 rows that the ratios leave possible although no neighbour counts at some corner: 115 fail at sf, 1.98 V, 3 at ff, 1.98 V and 2 at ss, 1.62 V. None can be used.
+- After the second run a note of the plan was corrected (smallest ratio over all rows 0.61, not 0.62). No value of the plan changed.

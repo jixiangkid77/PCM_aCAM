@@ -1,0 +1,68 @@
+  ff_v198: own sweeps for 44 rows (125.2 s in the simulator)
+  ff_v162: own sweeps for 36 rows (135.7 s in the simulator)
+  ss_v162: own sweeps for 28 rows (63.2 s in the simulator)
+  sf_v198: own sweeps for 32 rows (233.0 s in the simulator)
+  fs_v162: own sweeps for 22 rows (107.3 s in the simulator)
+  ff_v180: own sweeps for 12 rows (65.0 s in the simulator)
+  sf_v162: own sweeps for 13 rows (92.8 s in the simulator)
+  fs_v198: own sweeps for 14 rows (65.5 s in the simulator)
+  ss_v198: own sweeps for 14 rows (54.5 s in the simulator)
+  sf_v180: own sweeps for 12 rows (56.7 s in the simulator)
+  fs_v180: own sweeps for 12 rows (55.1 s in the simulator)
+  ss_v180: own sweeps for 12 rows (55.4 s in the simulator)
+  tt_v198: own sweeps for 16 rows (84.6 s in the simulator)
+  tt_v162: own sweeps for 12 rows (39.6 s in the simulator)
+  tt_v180: own sweeps for 12 rows (28.1 s in the simulator)
+  sf_v198: 120 left-out rows recomputed, 115 fail
+  ff_v198: 5 left-out rows recomputed, 3 fail
+  ss_v162: 2 left-out rows recomputed, 2 fail
+A (spaces of S6j): results/S6j_space_20261225_1505: pass; values compared 1115920, differ 0
+    config_used.json has the values of the plan of S6j: 1 compared, 0 differ, largest deviation 0
+    plan: corners and supplies: 1 compared, 0 differ, largest deviation 0
+    the S6d space passed its own checks: 1 compared, 0 differ, largest deviation 0
+    inputs are the files of S5m and S6d: 31 compared, 0 differ, largest deviation 0
+    rows.json: no row twice, no row of the old grid: 1 compared, 0 differ, largest deviation 0
+    screen: fine rows: 1612 compared, 0 differ, largest deviation 0
+    screen: the rows evaluated before pass the wide screen, none is evaluated twice: 1 compared, 0 differ, largest deviation 0
+    screen: counts of the plan: 1 compared, 0 differ, largest deviation 0
+    screen: counts of the protocol: 1 compared, 0 differ, largest deviation 0
+    neighbours.json holds the rows of rows.json: 1 compared, 0 differ, largest deviation 0
+    neighbours of every row: 1612 compared, 0 differ, largest deviation 0
+    space: only rows of rows.json: 15 compared, 0 differ, largest deviation 0
+    space: a dropped row is not stored: 15 compared, 0 differ, largest deviation 0
+    space: dropped rows are rows of rows.json: 15 compared, 0 differ, largest deviation 0
+    space: every row stored or dropped: 24180 compared, 0 differ, largest deviation 0
+    space: summary counts: 15 compared, 0 differ, largest deviation 0
+    stored rows do not meet the rule for dropping: 12011 compared, 0 differ, largest deviation 0
+    linear columns are the larger branch: 216198 compared, 0 differ, largest deviation 4.68e-16
+    input remap: the nonlinear columns are the linear ones: 590760 compared, 0 differ, largest deviation 0
+    fine rows: footprint, static energy and switching points in closed form: 144132 compared, 0 differ, largest deviation 4.43e-16
+    R1j at the supply node: linear columns at P = R equal those of an S5m row with the same pull-down, inverter and D: 98046 compared, 0 differ, largest deviation 0
+    R2j: limit times the smallest ratio at least 0.33 LSB: 1 compared, 0 differ, largest deviation 0
+    own law, linear columns, fine, P = R: 3240 compared, 0 differ, largest deviation 7.26e-08
+    own law, nonlinear columns, fine at dac_remap, P = R: 2700 compared, 0 differ, largest deviation 1.62e-08
+    own top-level clipping (absolute 1e-7): 1080 compared, 0 differ, largest deviation 1.04e-08
+    own law, linear columns, fine, P and R: 6480 compared, 0 differ, largest deviation 3.3e-07
+    own law, nonlinear columns, fine at dac_remap, P and R: 5400 compared, 0 differ, largest deviation 3.3e-07
+    own law, nonlinear columns, fine at supply, P = R: 2700 compared, 0 differ, largest deviation 8.72e-09
+    own law, nonlinear columns, fine at supply, P and R: 5400 compared, 0 differ, largest deviation 3.03e-08
+    dropped rows: no error column is left for a group, own values: 78 compared, 0 differ, largest deviation 0
+    rows left out by the screen: no error column is left for a group, own values: 33 compared, 0 differ, largest deviation 0
+    left-out rows that the measured ratios leave possible: each fails at some corner (own values): 120 compared, 0 differ, largest deviation 0
+    R1j as the run states it: within the tolerance, on all rows: 16 compared, 0 differ, largest deviation 0
+    check.json: pass follows from its parts: 1 compared, 0 differ, largest deviation 0
+    check.json: R2j has my verdict: 1 compared, 0 differ, largest deviation 0
+    check.json: the run before: 1 compared, 0 differ, largest deviation 0
+    check.json: rows kept at every corner: 1 compared, 0 differ, largest deviation 0
+    check.json: the smallest error that the screen can leave out: 1 compared, 0 differ, largest deviation 0
+    check.json: covers every corner and supply: 1 compared, 0 differ, largest deviation 0
+    check.json: rows per corner: 15 compared, 0 differ, largest deviation 0
+    R2j as the run states it: not above the smallest ratio of the stored rows: 1 compared, 0 differ, largest deviation 0
+    note: config_used.json: the text of a note differs from that of the plan, every value is the same
+    note: screen: 2999 of 3037 rows left out 'for the error' are out (also or only) at corners where no neighbour counts (clipped or without an operating point); R2j says nothing about them, seeded ones are recomputed below ({'clipped': 2266, 'several': 313, 'no operating point': 338, 'mixed': 82, 'error': 38})
+    note: screen: with the values of S5m for supply neighbours that the S6d space does not hold (amendment 1); without them 1109 rows would be kept
+    note: grid: no half step between L = 0.15 and 0.5 um, although 203 rows with L = 0.5 um are within 0.55 LSB at every corner and supply
+    note: dropped rows: 18 of 78 recomputed rows exceed 0.33 LSB in every column, but not all columns in the same read; 0 are out only by error in some columns and clipping in the others
+    note: rows left out by the screen: 1 of 33 recomputed rows exceed 0.33 LSB in every column, but not all columns in the same read; 0 are out only by error in some columns and clipping in the others
+values compared 1115920, values that differ 0; pass (1591.9 s)
+exit 0
