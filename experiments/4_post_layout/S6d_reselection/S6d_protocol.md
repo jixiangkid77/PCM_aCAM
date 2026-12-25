@@ -51,7 +51,7 @@ Per scenario and target (12 groups each), as in S5p, on layout areas:
 - What S5p lists. The replica loop is ideal: replica of nominal curvature at 12.5 uS, no offset of the loop beyond the replica and converter terms of the budget.
 - The supply-converter term of the budget keeps the linear law, a / (2 D) per step. For the strongest nonlinear read (D 0.3 V, V0,ref 0.6 V, one year) a step of the replica voltage weighs up to 1.4 times more; this is at most 0.3 % of a limit.
 
-## Amendment 1 (2026-12-25, 09:55 JST; after the choices of the first selection, before its pools were complete)
+## Amendment 1 (2026-12-25, 09:45 JST; after the choices of the first selection, before its pools were complete)
 - The first selection (`uniform`, form `each`) is completed as planned. It shows what the replica rule and the single guard change against S5p.
 - The other three (`uniform` in the form `life`, `decoupled` in both forms) are made with the co-design dividers in half steps (S6j). Reason: the baseline is sampled in steps of 1.1 to 1.25 in divider area and the co-design in steps of 2, and with the smaller baselines of the replica rule this rounding decides groups (G, W15, 0.2 LSB: 41.6 um2 against 42.6 um2, the next smaller co-design cell has 22.9 um2). The first selection is repeated with the finer dividers as well, so that all four have the same grid.
 - Criteria and checks stay.
