@@ -7,6 +7,8 @@ the state (guard 1.0 at both nodes; range values of supply rows only from this r
 
     python experiments/S6d_selection.py init --baseline uniform|decoupled --form each|life --space results/S6d_space_<stamp>
                                              [--records-from results/S6d_..., repeatable] [--smoke]
+                                             [--fine results/S6j_space_<stamp>]     (co-design dividers in half steps, S6j;
+                                                                                     the last of its runs)
     python experiments/S6d_selection.py advance --run results/S6d_<baseline>_<form>_<stamp> --budget-min 80     (repeat)
     python experiments/S6d_selection.py decide --run results/S6d_<baseline>_<form>_<stamp>
     python experiments/S6d_selection.py screen-check --run results/S6d_<baseline>_<form>_<stamp>
@@ -116,8 +118,19 @@ R.check_r6n = check_reference
 
 
 # ----------------------------------------------------------------------------------------------- spaces of a run
-def merged_space(space: Path, name: str, added: List[str]) -> dict:
-    """The space file of S5m with the new columns of the supply rows and, for the decoupled baselines, the added rows.
+def fine_runs(last: Optional[Path]) -> List[Path]:
+    """The runs of the finer co-design dividers, in their order: each names the one before it."""
+    out: List[Path] = []
+    while last is not None:
+        out.insert(0, last)
+        after = json.loads((last / "plan.json").read_text()).get("after")
+        last = ROOT / after if after else None
+    return out
+
+
+def merged_space(space: Path, name: str, added: List[str], fine: Dict[Path, List[str]]) -> dict:
+    """The space file of S5m with the new columns of the supply rows and, for the decoupled baselines, the added rows;
+    with `fine` also the rows of the finer co-design dividers (S6j).
     A supply row that the space step dropped keeps its linear columns and has no nonlinear ones."""
     old = SP.read_space(SP.M_RUN / "space" / f"{name}.json.gz")
     new = SP.read_space(space / "space" / f"{name}.json.gz")["rows"]
@@ -136,11 +149,19 @@ def merged_space(space: Path, name: str, added: List[str]) -> dict:
     for tab in ("iso", "pairs"):
         for k in old[tab]:
             old[tab][k] += [new[ks][tab][k] for ks in added]
+    for run, fine_rows in fine.items():
+        more = SP.read_space(run / "space" / f"{name}.json.gz")["rows"]
+        old["keys"] += fine_rows
+        old["prune"] += [None] * len(fine_rows)
+        for tab in ("iso", "pairs"):
+            for k in old[tab]:
+                old[tab][k] += [more[ks][tab][k] for ks in fine_rows]
     return old
 
 
 def added_rows(space: Path) -> List[str]:
-    """The decoupled rows that every corner and supply keeps, in the order of the space step."""
+    """The rows of a space step that S5m does not hold and that every corner and supply keeps, in the order of the step:
+    the decoupled baselines (S6d) or the finer co-design dividers (S6j)."""
     plan = json.loads((space / "plan.json").read_text())
     known = set(SP.read_space(SP.M_RUN / "space" / f"{plan['combos'][0]}.json.gz")["keys"])
     keep = None
@@ -159,6 +180,9 @@ def phase_init(args) -> int:
     smoke, space = bool(args.smoke), ROOT / args.space
     if not json.loads((space / "check.json").read_text())["pass"]:
         raise SystemExit("the checks of the spaces did not pass")
+    fine = ROOT / args.fine if args.fine else None
+    if fine is not None and not json.loads((fine / "check.json").read_text())["pass"]:
+        raise SystemExit("the checks of the finer spaces did not pass")
     run = make_run_dir(ROOT / "results", f"S6d_{args.baseline}_{args.form}", smoke)
     q_src, qd = ROOT / R.CFG["s4q_run"], run / "s4q"
     (qd / "space").mkdir(parents=True)
@@ -166,9 +190,10 @@ def phase_init(args) -> int:
         if p.is_file():
             os.link(p, qd / p.name)
     added = added_rows(space) if args.baseline == "decoupled" else []
+    fine_rows = {r: added_rows(r) for r in fine_runs(fine)}
     for name in json.loads((q_src / "plan.json").read_text())["combos"]:
         with gzip.open(qd / "space" / f"{name}.json.gz", "wt", encoding="utf-8", compresslevel=6) as f:
-            json.dump(S.s4.clean(merged_space(space, name, added)), f)
+            json.dump(S.s4.clean(merged_space(space, name, added, fine_rows)), f)
     # records: layouts, delay, energies, Monte Carlo and data-line terms carry over; range and budget values of
     # supply rows do not
     sources = list(args.records_from or []) or [SEL["records_from"]]
@@ -188,11 +213,13 @@ def phase_init(args) -> int:
     pools = [] if smoke else list(SEL["pools_from"]) + [s for s in sources if s.startswith("results/S6d_")]
     write_json(run / "s5p.json", {"form": args.form, "pools_from": pools, "records_from": None}, indent=1)
     write_json(run / "s6d.json", {"experiment": "S6d", "baseline": args.baseline, "form": args.form, "smoke": smoke,
-                                  "space": args.space, "added_rows": len(added), "records_from": sources,
+                                  "space": args.space, "added_rows": len(added), "fine": args.fine, "fine_rows": {r.name: len(v) for r, v in fine_rows.items()},
+                                  "records_from": sources,
                                   "excluded_from_s5p": old,
                                   "start_jst": now_jst().isoformat(timespec="seconds"),
                                   "sha256": {f: sha256_file(ROOT / f) for f in FILES} | P.hashes(),
-                                  "sha256_space": {p.name: sha256_file(p) for p in sorted((space / "space").glob("*.json.gz"))}},
+                                  "sha256_space": {p.name: sha256_file(p) for p in sorted((space / "space").glob("*.json.gz"))},
+                                  "sha256_fine": {f"{r.name}/{p.name}": sha256_file(p) for r in fine_rows for p in sorted((r / "space").glob("*.json.gz"))}},
                indent=1)
     for name, obj in (("config_used.json", I.CFG), ("s5f_config_used.json", json.loads(json.dumps({"CFG": F.CFG, "ECFG_reuse": F.ECFG["reuse"]})
                                                                     .replace("supply 0.91", "supply 1 in S6d"))),
@@ -203,8 +230,14 @@ def phase_init(args) -> int:
     return 0
 
 
+def delay_budget(run: Path) -> None:
+    """The number of cells that a search may give up for their post-layout records grows with the finer dividers."""
+    F.CFG["delay_budget_per_search"] = int(SEL["delay_budget_per_search"]["fine" if meta_of(run).get("fine") else "old"])
+
+
 def phase_advance(args) -> int:
     run = ROOT / args.run
+    delay_budget(run)
     R.use_space_run(run)
     st = I.state(run)
     if st["phase"] == "r1p":
@@ -224,6 +257,17 @@ def phase_advance(args) -> int:
             return 1
     P.conditions_on(run)
     return I.phase_advance(args)
+
+
+def same_baselines(run: Path, ref: Path) -> dict:
+    """R3j: every baseline of the selection is that of the reference selection (uniform baselines, form `each`), unless a
+    condition that exceeded in the pools of one of the two excluded it."""
+    pick = lambda r: {(x["scenario"], x["group"], n): ((v or {}).get("ks") if isinstance(v, dict) else v)
+                      for x in json.loads((I.sel_dir(r) / "selections.json").read_text())["selections"] for n, v in x["U"].items()}
+    a, b = pick(run), pick(ref)
+    exc = {(e[0], e[1]) for r in (run, ref) for e in I.state(r)["excluded"]}
+    bad = [[*k, str(a.get(k)), str(b[k])] for k in b if a.get(k) != b[k] and (k[0], b[k]) not in exc and (k[0], a.get(k)) not in exc]
+    return {"reference": str(ref.relative_to(ROOT)), "compared": len(b), "differ": bad, "pass": not bad and len(a) == len(b)}
 
 
 def baseline_check(run: Path) -> dict:
@@ -275,6 +319,7 @@ def screen_report(run: Path) -> dict:
     stays below it, and the searches at the supply node that ended without a cell."""
     cap, top, none = CFG["screen"]["area_um2"], {}, []
     added = set(added_rows(ROOT / meta_of(run)["space"])) if meta_of(run)["baseline"] == "decoupled" else set()
+    runs, near = fine_runs(ROOT / meta_of(run)["fine"] if meta_of(run).get("fine") else None), {}
     for x in json.loads((I.sel_dir(run) / "selections.json").read_text())["selections"]:
         for fam in ("U", "M"):
             for slot, c in x[fam].items():
@@ -284,13 +329,18 @@ def screen_report(run: Path) -> dict:
                 elif SUPPLY in c["ks"] or c["ks"] in added:
                     k = c["ks"].split("|")[1]
                     top[k] = max(top.get(k, 0.0), c["area"])
-    return {"limit_um2": cap, "largest_chosen_um2": top, "searches_without_a_cell": none,
+    if runs:                                              # chosen co-design cells close to the footprint limit of S6j
+        fine = json.loads((ROOT / "experiments" / "S6j_config.json").read_text())["screen_wide" if len(runs) > 1 else "screen"]["area_um2"]
+        near = {"limit_um2": fine, "within_10_percent": sorted({c["ks"] for x in json.loads((I.sel_dir(run) / "selections.json").read_text())["selections"]
+                                                                for c in x["M"].values() if isinstance(c, dict) and c.get("area", 0.0) > 0.9 * fine})}
+    return {"limit_um2": cap, "largest_chosen_um2": top, "searches_without_a_cell": none, "fine": near,
             "pass": all(v < cap[k] for k, v in top.items())}
 
 
 def phase_decide(args) -> int:
     run = ROOT / args.run
     meta = meta_of(run)
+    delay_budget(run)
     P.phase_decide(args)
     d = json.loads((run / "decision_s5p.json").read_text())
     g = d["gate"]
@@ -298,14 +348,22 @@ def phase_decide(args) -> int:
     gate["status"] = g["status"]
     if meta["baseline"] == "uniform" and (run / "sel" / "selections.json").exists():
         gate["R4d"] = baseline_check(run)
+        ref = next((ROOT / r for r in meta["records_from"] if r.startswith("results/S6d_uniform_each_")), None)
+        if meta.get("fine") and meta["form"] == "each" and ref is not None:
+            gate["R3j"] = same_baselines(run, ref)
     if (run / "sel" / "selections.json").exists():
         gate["screen"] = screen_report(run)
     tag = f"{meta['baseline']}|{meta['form']}"
     labels = {k.replace("Q1p|", "Q1d|").replace("Q2p|", "Q2d|").replace(f"|{meta['form']}|", f"|{tag}|"): v
               for k, v in d["labels_if_gate_passed"].items()}
+    rt = ratios(run) if "slots" in d else {}
+    for k, e in rt.items():                                # Q2d: against both of two smallest baselines of equal area
+        n = {c: e[c + "_counts"][f"{0.8:g}"] for c in ("smallest_all", "smallest", "same_node")}
+        labels[f"Q2d|{tag}|{k}"] = (f"SMALLEST_BASELINE_{n['smallest_all']}/12 (one of two equal ones: {n['smallest']}/12); "
+                                    f"SAME_NODE_{n['same_node']}/12")
     ok = bool(all(v["pass"] for v in gate.values() if isinstance(v, dict)) and gate["status"] == "confirmed" and not meta["smoke"])
-    out = {"experiment": "S6d", "baseline": meta["baseline"], "form": meta["form"], "gate": gate | {"pass": ok},
-           "labels": labels if ok else {}, "labels_if_gate_passed": labels, "ratios": ratios(run) if "slots" in d else {},
+    out = {"experiment": "S6d", "baseline": meta["baseline"], "form": meta["form"], "fine": meta.get("fine"), "gate": gate | {"pass": ok},
+           "labels": labels if ok else {}, "labels_if_gate_passed": labels, "ratios": rt,
            "exclusions_of_this_run": [e for e in I.state(run)["excluded"] if e not in meta["excluded_from_s5p"]],
            "end_jst": now_jst().isoformat(timespec="seconds")}
     write_json(run / "decision_s6d.json", out, indent=1)
@@ -322,6 +380,7 @@ def main() -> int:
     a.add_argument("--form", choices=list(CFG["forms"]), required=True)
     a.add_argument("--space", required=True)
     a.add_argument("--records-from", action="append")
+    a.add_argument("--fine", help="spaces of the co-design dividers in half steps (S6j)")
     a.add_argument("--smoke", action="store_true")
     b = sub.add_parser("advance")
     b.add_argument("--run", required=True)

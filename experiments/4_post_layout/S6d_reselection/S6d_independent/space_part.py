@@ -1,7 +1,8 @@
 """Part A of the check R3d of S6d: the spaces of results/S6d_space_<stamp>.
 
 Written from experiments/S6d_protocol.md, experiments/S6d_config.json and the stored files only (see the docstring of
-s6d_independent_check.py for what I did not read). What is checked is listed in the docstring of that script.
+s6d_independent_check.py for what I did not read). What is checked is listed in the docstring of that script. The spaces
+of S6j use the same class with the changes in fine_part.py.
 """
 
 from __future__ import annotations
@@ -61,10 +62,11 @@ class Tally:
     def item(self, name: str, tol=None) -> dict:
         return self.items.setdefault(name, {"compared": 0, "differ": 0, "max_dev": 0.0, "tolerance": tol})
 
-    def num(self, name, mine, stored, tol, where) -> bool:
+    def num(self, name, mine, stored, tol, where, floor: float = 0.0) -> bool:
+        """Relative comparison; a difference of at most `floor` (absolute) counts as none, for values that vanish."""
         it = self.item(name, tol)
         it["compared"] += 1
-        d = dev(mine, stored)
+        d = 0.0 if abs(float(mine) - float(stored)) <= floor else dev(mine, stored)
         if d > it["max_dev"]:
             it["max_dev"], it["max_dev_at"] = (d if math.isfinite(d) else 1e300), where
         if d > tol:
@@ -221,11 +223,20 @@ def screen_sets(cfg: dict, old: Old, inverters: dict) -> dict:
 
 # --------------------------------------------------------------------------------------------- the check
 class SpaceCheck:
+    PART = "A (spaces)"
+    NEW = "decoupled rows"                        # names of the added rows in the items
+    CLOSED = "decoupled rows: footprint, static energy and switching points in closed form"
+    AT_SUPPLY = ("R2d at the supply node: linear columns at P = R equal those of an S5m row with the same pull-down, "
+                 "inverter and D")
+    NONE_IS_OUT = ("dropped rows",)               # classes in which a missing operating point is a reason
+    MEASURE = "linear error over limit in S5m"    # what the rows left out by the screen are sorted by
+
     def __init__(self, root: Path, run: Path, cfg: dict, consts: dict, args):
         self.root, self.run, self.cfg, self.args = root, run, cfg, args
         self.c = consts                       # jcfg, inverters, lib_of, g_lo, g_hi, a1y
         self.T = Tally()
         self.smoke = run.name.endswith("_smoke")
+        self.partial = [x for x in (getattr(args, "combos", None) or "").split(",") if x]
         self.complete = True
         self.info = {}
 
@@ -234,12 +245,15 @@ class SpaceCheck:
         self.T.fail(f"incomplete: {what}")
 
     # ---------------------------------------------------------------- files
+    def files(self) -> None:
+        for f in ("plan.json", "rows.json", "config_used.json") + (() if self.partial else ("check.json",)):
+            if not (self.run / f).exists():
+                self.missing(f"{f} is not there")
+
     def load(self) -> bool:
         T, run, cfg = self.T, self.run, self.cfg
         want = list(cfg["smoke"]["combos"] if self.smoke else cfg["combo_order"])
-        for f in ("plan.json", "rows.json", "config_used.json", "check.json"):
-            if not (run / f).exists():
-                self.missing(f"{f} is not there")
+        self.files()
         if not (run / "rows.json").exists() or not (run / "plan.json").exists():
             return False
         self.rows = jload(run / "rows.json")
@@ -254,7 +268,23 @@ class SpaceCheck:
         for n in want:
             f = f"{cfg['s5m_run']}/space/{n}.json.gz"
             T.same("inputs are the S5m files", sha(self.root / f), inputs.get(f), f)
-        self.combos, self.d, self.dead = [], {}, {}
+        return self.load_spaces(want)
+
+    def load_spaces(self, want: list) -> bool:
+        """The files of the corners and supplies; with --combos only those named there."""
+        T, run = self.T, self.run
+        self.combos, self.d, self.dead, self.gone = [], {}, {}, set()
+        if self.partial:
+            other = [n for n in self.partial if n not in want]
+            if other:
+                self.missing(f"--combos: {other} are not in the plan")
+            for n in want:                        # rows dropped at any finished corner are not evaluated further
+                q = run / "space" / f"{n}.dead.json"
+                if n not in self.partial and q.exists():
+                    dead = jload(q)
+                    self.gone |= {x if isinstance(x, str) else x[0] for x in dead}
+            want = [n for n in want if n in self.partial]
+            self.info["partial"] = want
         for n in want:
             p = run / "space" / f"{n}.json.gz"
             q = run / "space" / f"{n}.dead.json"
@@ -314,9 +344,13 @@ class SpaceCheck:
                                f"{len(lit - s)}. rows.json equals the rule if the baseline is judged only where it is "
                                f"not clipped at 27 C. The extra rows cost time only")
                 self.info[f"screen {name}"] = info
-        # every row is either in every space or dropped somewhere
+        self.check_presence(ro, rn)
+
+    def check_presence(self, ro: list, rn: list) -> None:
+        """Every row is either in every space or dropped somewhere."""
+        T = self.T
         allrows = set(ro) | set(rn)
-        gone = {k for v in self.dead.values() for k in v}
+        gone = self.gone | {k for v in self.dead.values() for k in v}
         self.kept = [k for k in ro + rn if k not in gone]
         n_null = 0
         for n in self.combos:
@@ -414,10 +448,7 @@ class SpaceCheck:
                                 mi[i, 6:] = [old.col(n, "iso", t, c)[j] for c in LIN]
                                 use[i, 6:] = True
                     names = ISO_KEEP + LIN
-                    for name, sl in (("decoupled rows: footprint, static energy and switching points in closed form",
-                                      [0, 1, 4, 5]),
-                                     ("R2d at the supply node: linear columns at P = R equal those of an S5m row with the "
-                                      "same pull-down, inverter and D", list(range(6, 12)))):
+                    for name, sl in ((self.CLOSED, [0, 1, 4, 5]), (self.AT_SUPPLY, list(range(6, 12)))):
                         m_, s_, u_ = mi[:, sl], st[:, sl], use[:, sl]
                         T.bulk(name, np.where(u_, m_, 0.0), np.where(u_, s_, 0.0), 1e-11,
                                lambda a, b, sl=sl: f"{n} {t} {kn[a]} {names[sl[b]]}")
@@ -529,9 +560,9 @@ class SpaceCheck:
                 "clipping": clip, "by column": not worst[c0] <= lim, "by read": [t for t, x in low.items() if not x <= lim],
                 "clipped": min(clip.values()) > cut}
 
-    def elsewhere(self, k: str, tried: str, rec: dict) -> bool:
-        """A row left out by the screen that is usable where I looked first: the two next corners and supplies at which
-        its linear error (that of its baseline) is largest against the limit."""
+    def next_corners(self, k: str, tried: str) -> list:
+        """(measure, corner and supply) for the search below: the linear error of the row (of its baseline) against the
+        limit of the screen."""
         old, lim = self.old, self.cfg["screen"]["linear_lsb"]
         i = old.index[k] if k in old.index else self.S["base"][k]
         p = L.parse(k)
@@ -542,7 +573,13 @@ class SpaceCheck:
             v = [x for x in v if math.isfinite(x)]
             if n != tried and v:
                 r.append((max(v), n))
-        for _, n in sorted(r, reverse=True)[:2]:
+        return r
+
+    def elsewhere(self, k: str, tried: str, rec: dict) -> bool:
+        """A row left out by the screen that is usable where I looked first: the two next corners and supplies at which
+        the measure of the screen is largest."""
+        p = L.parse(k)
+        for _, n in sorted(self.next_corners(k, tried), reverse=True)[:2]:
             corner, v = n.split("_v")
             pts = {t: L.Point(self.c["lib_of"](corner), t, int(v) / 100.0, self.c["inverters"]) for t in L.TEMPS}
             for q in pts.values():
@@ -550,14 +587,40 @@ class SpaceCheck:
             val = {f"27>{t}": L.row_values(pts[27], pts[t], k, self.c["a1y"], self.c["g_lo"], self.c["g_hi"],
                                            rule=self.args.rule) for t in (27, -40, 85)}
             vd = self.verdict27(val, L.top_clipping(pts[27], k, self.c["g_lo"], self.c["g_hi"]), k[0])
-            rec.setdefault("other corners", []).append({"at": n, **vd})
-            if not vd["free"]:
+            none = {t: x for t in L.TEMPS for x in [L.no_operating_point(pts[t], k, self.c["a1y"])] if x}
+            rec.setdefault("other corners", []).append({"at": n, "no operating point": none, **vd})
+            if not vd["free"] or (none and "rows left out by the screen" in self.NONE_IS_OUT):
                 return True
         return False
 
+    def kept_class(self, k: str) -> tuple:
+        """Classes of the kept rows; each gets its own seeded rows."""
+        return ("old" if k in self.is_old else "new",) + L.parse(k)[:2]
+
+    def dead_class(self, n: str, k: str) -> tuple:
+        """Classes of the rows dropped at n."""
+        return ("old" if k in self.is_old else "new",) + L.parse(k)[1:2]
+
+    def dead_rows(self, n: str, rows: list, m: int, rng) -> list:
+        """The dropped rows that I recompute at n, from the sorted rows of one class."""
+        return [rows[i] for i in sorted(rng.choice(len(rows), min(m, len(rows)), replace=False))]
+
+    def left_rows(self, jobs: dict) -> None:
+        """Rows the screen left out for their linear error alone, those nearest to the limit first."""
+        ro, rn = self.is_old, self.is_new
+        for src in (self.S["left_old"], self.S["left_new"]):
+            by = {}
+            for k, (why, w, at) in src.items():
+                if why == ["linear"] and k not in ro and k not in rn:
+                    by.setdefault(L.parse(k)[1:3], []).append((w, k, at))
+            for c in sorted(by):
+                for w, k, at in sorted(by[c])[:self.args.left]:
+                    if at[0] in jobs:
+                        jobs[at[0]]["left"].append((k, w, at))
+
     def check_sweeps(self) -> None:
         T, a = self.T, self.args
-        ro, rn = set(self.rows["old"]), set(self.rows["new"])
+        ro, rn = self.is_old, self.is_new = set(self.rows["old"]), set(self.rows["new"])
         jobs = {n: {"kept": [], "dead": [], "left": []} for n in self.combos}
         for ci, n in enumerate(self.cfg["combo_order"]):
             if n not in self.d:
@@ -566,29 +629,18 @@ class SpaceCheck:
             cls = {}
             for k in self.d[n]["rows"]:
                 if all(self.d[n]["rows"][k]["iso"].get(str(t)) for t in L.TEMPS):
-                    cls.setdefault(("old" if k in ro else "new",) + L.parse(k)[:2], []).append(k)
+                    cls.setdefault(self.kept_class(k), []).append(k)
             for c in sorted(cls):
                 pick = sorted(cls[c])
                 m = min(a.rows, len(pick))
                 jobs[n]["kept"] += [pick[i] for i in sorted(rng.choice(len(pick), m, replace=False))]
             cls = {}
             for k in self.dead[n]:
-                cls.setdefault(("old" if k in ro else "new",) + L.parse(k)[1:2], []).append(k)
+                cls.setdefault(self.dead_class(n, k), []).append(k)
             for c in sorted(cls):
-                pick = sorted(cls[c])
-                m = min(a.dead, len(pick))
-                jobs[n]["dead"] += [pick[i] for i in sorted(rng.choice(len(pick), m, replace=False))]
+                jobs[n]["dead"] += self.dead_rows(n, sorted(cls[c]), a.dead, rng)
         if not self.smoke and a.left:
-            # rows the screen left out for their linear error alone, those nearest to the limit first
-            for src in (self.S["left_old"], self.S["left_new"]):
-                by = {}
-                for k, (why, w, at) in src.items():
-                    if why == ["linear"] and k not in ro and k not in rn:
-                        by.setdefault(L.parse(k)[1:3], []).append((w, k, at))
-                for c in sorted(by):
-                    for w, k, at in sorted(by[c])[:a.left]:
-                        if at[0] in jobs:
-                            jobs[at[0]]["left"].append((k, w, at))
+            self.left_rows(jobs)
         own_time = {}
         for n in self.combos:
             corner, v = n.split("_v")
@@ -604,7 +656,7 @@ class SpaceCheck:
             a1 = self.c["a1y"]
             for k in jobs[n]["kept"]:
                 p = L.parse(k)
-                kind = "decoupled" if k in rn else "supply row"
+                kind = self.NEW.split(" rows")[0] if k in rn else "supply row"
                 st = self.d[n]["rows"][k]
                 for tp in L.TEMPS:
                     for tr in L.TEMPS:
@@ -634,12 +686,14 @@ class SpaceCheck:
                     vd = self.verdict27(val, L.top_clipping(pts[27], k, *g), k[0])
                     none = {t: x for t in (-40, 27, 85) for x in [L.no_operating_point(pts[t], k, a1)] if x}
                     vd["no operating point"] = none
-                    ok = not vd["free"] or (what == "dropped rows" and bool(none))
+                    ok = not vd["free"] or (what in self.NONE_IS_OUT and bool(none))
                     it = T.item(f"{what}: no error column is left for a group, own values", "rule")
                     it["compared"] += 1
                     rec = {"row": k, "at": n, **vd}
                     if w is not None:
-                        rec["linear error over limit in S5m"] = w
+                        rec[self.MEASURE] = w
+                        if len(at) == 2:
+                            rec["left out for"] = at[1]
                     self.info.setdefault(what, []).append(rec)
                     if not ok and w is not None and self.elsewhere(k, n, rec):
                         ok = True
@@ -658,9 +712,12 @@ class SpaceCheck:
                        f"the same read; {n2} are out only by error in some columns and clipping in the others")
         self.info["own sweeps"] = {"seconds in the simulator": own_time,
                                    "rows": {n: {q: len(v) for q, v in j.items()} for n, j in jobs.items()}}
+        self.dropped_in_s5m()
+
+    def dropped_in_s5m(self) -> None:
         # dropped supply rows of S5m: a linear column within 0.33 LSB in every read and no clipping would contradict,
         # unless S5m found no operating point at one of the temperatures
-        lim = float(self.cfg["prune_lsb"])
+        T, lim = self.T, float(self.cfg["prune_lsb"])
         it = T.item("dropped supply rows: S5m holds nothing that contradicts the drop", "rule")
         for n in self.combos:
             for k in self.dead[n]:
@@ -707,7 +764,10 @@ class SpaceCheck:
         if self.complete and not any(re.match("own law, nonlinear", k) for k in T.items):
             self.missing("no nonlinear value was recomputed")
         ok = self.complete and not T.fails
-        return {"part": "A (spaces)", "run": str(self.run.relative_to(self.root)) if self.run.is_relative_to(self.root)
+        if self.partial:
+            T.note(f"partial run: only {', '.join(self.combos)}; this is not the check of the whole space")
+        return {"part": self.PART, "partial": bool(self.partial),
+                "run": str(self.run.relative_to(self.root)) if self.run.is_relative_to(self.root)
                 else self.run.name, "smoke": self.smoke, "complete": self.complete, "pass": ok,
                 "compared": sum(v["compared"] for v in T.items.values()),
                 "differ": sum(v["differ"] for v in T.items.values()), "items": T.items, "failures": T.fails[:200],

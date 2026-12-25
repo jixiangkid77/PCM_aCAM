@@ -4,6 +4,11 @@ The search checks are those of the earlier independent checks: experiments/S5p_i
 which runs experiments/S5n_independent/s5n_selection_check.py. Their files stay as they are; I replace, in this
 process, what S6d changes: the guard, the candidate spaces, and the source of the range values of supply rows with a
 nonlinear read. The pool evaluation, the range recomputation, the labels and the comparisons with S5p are written here.
+
+A selection whose s6d.json names a space of S6j under 'fine' has the co-design rows of that space as candidates beside
+the old ones; every item below then covers both. Added for it: R3j and Q1j against the first selection of S6d (uniform,
+form each, old grid), own sweeps for range values of the finer rows at both nodes, and what the footprint limit of the
+screen of S6j can hide (chosen co-design cells near it, searches that end without a cell).
 """
 
 from __future__ import annotations
@@ -17,15 +22,18 @@ import re
 import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
 import own_law as L
-from space_part import PAIRS, SEED, Old, Tally, gload, jload, num, screen_sets
+from fine_part import Fine
+from space_part import CUT, PAIRS, SEED, Old, Tally, gload, jload, num, screen_sets, sha
 
 TOL_REC = 1e-9            # numbers that follow from stored numbers
 TOL_POOL = 1e-6           # pool errors from the stored pools
 TOL_OWN = 1e-6            # own sweeps
+FLOOR_LSB = 1e-12         # errors that vanish (P = R without drift at the supply node) hold rounding only
 POINTS = ("1", "1d", "30d", "1y")
 TYPES = ("L6T", "UINV")
 FF_UM2 = 20.0192
@@ -48,46 +56,43 @@ class Merged:
     """The candidate rows of an S6d selection, in the form of the S4q class Spaces: input-remap rows of S5m unchanged;
     supply rows with the values of the S6d space; decoupled rows for the selection 'decoupled'. A supply row that the
     screen left out keeps its S5m values in all columns that the supply rule does not change and has none in the
-    nonlinear ones, so it can enter the linear groups only. A row dropped at some corner and supply has no value."""
+    nonlinear ones, so it can enter the linear groups only. With a space of S6j its co-design rows are added. A row
+    dropped at some corner and supply has no value."""
 
-    def __init__(self, old: Old, space: Path, decoupled: bool, lib):
+    def __init__(self, old: Old, space: Path, decoupled: bool, lib, fine: Path = None):
         rows = jload(space / "rows.json")
         new = list(rows["new"]) if decoupled else []
-        data = {}
-        for n in old.combos:
-            p = space / "space" / f"{n}.json.gz"
-            if not p.exists():
-                raise FileNotFoundError(f"space/{n}.json.gz of {space.name} is not there")
-            data[n] = gload(p)["rows"]
-        here = set.intersection(*[set(d) for d in data.values()])
-        self.keys = list(old.keys) + new
+        more = list(jload(fine / "rows.json")["new"]) if fine else []
+        for d in [space] + ([fine] if fine else []):
+            for n in old.combos:
+                if not (d / "space" / f"{n}.json.gz").exists():
+                    raise FileNotFoundError(f"space/{n}.json.gz of {d.name} is not there")
+        self.keys = list(old.keys) + new + more
         self.key_t = [lib.parse_ks(k) for k in self.keys]
         self.index = {k: i for i, k in enumerate(self.key_t)}
         self.n = len(self.keys)
-        self.n_new, self.n_kept = len(new), len(here)
+        self.n_new, self.n_fine = len(new), len(more)
         self.cols, self.iso_cols = list(old.pcols), list(old.icols)
         asked = set(rows["old"])
         sup = [i for i, p in enumerate(old.part) if p[1] == "supply"]
         run_ = [i for i in sup if old.keys[i] in asked]
         self.iso, self.pair, self.combo_of_tag = {}, {}, {}
         n0 = len(old.keys)
+        n1 = n0 + len(new)
+        sources = [(space, run_ + list(range(n0, n1)))] + ([(fine, list(range(n1, self.n)))] if fine else [])
+        here, arrays = {}, {}                     # rows stored at every corner and supply; every array of values
         for n in old.combos:
             corner, v = n.split("_v")
             tag = {t: lib.tag_of(corner, t, int(v) / 100.0) for t in L.TEMPS}
+            here_n = {}
             for kind, t in [("iso", str(x)) for x in L.TEMPS] + [("pair", p) for p in PAIRS]:
                 cols = self.iso_cols if kind == "iso" else self.cols
                 a = np.full((self.n, len(cols)), np.nan)
                 a[:n0] = old.v[(n, kind, t)]
                 a[np.ix_(sup, [j for j, c in enumerate(cols) if c in NL])] = np.nan
                 a[run_] = np.nan
-                part = "iso" if kind == "iso" else "pairs"
-                for i in run_ + list(range(n0, self.n)):
-                    k = self.keys[i]
-                    if k in here:
-                        r = data[n][k]
-                        r = r[part].get(t) if r.get(part) else None
-                        if r is not None:
-                            a[i] = [num(r.get(c)) for c in cols]
+                here_n[(kind, t)] = a
+                arrays[(n, kind, t)] = a
                 d = {c: a[:, j] for j, c in enumerate(cols)}
                 if kind == "iso":
                     self.iso[tag[int(t)]] = d
@@ -95,7 +100,24 @@ class Merged:
                 else:
                     tp, tr = (int(x) for x in t.split(">"))
                     self.pair[(tag[tp], tag[tr])] = d
-            del data[n]
+            for folder, idx in sources:           # one file in memory at a time
+                data = gload(folder / "space" / f"{n}.json.gz")["rows"]
+                here[folder] = here[folder] & set(data) if folder in here else set(data)
+                for i in idx:
+                    r = data.get(self.keys[i])
+                    if r is None:
+                        continue
+                    for (kind, t), a in here_n.items():
+                        x = (r.get("iso" if kind == "iso" else "pairs") or {}).get(t)
+                        if x is not None:
+                            a[i] = [num(x.get(c)) for c in (self.iso_cols if kind == "iso" else self.cols)]
+                del data
+        gone = [i for folder, idx in sources for i in idx if self.keys[i] not in here[folder]]
+        # what the space holds of the rows that it dropped at some corner (values at the corners evaluated before)
+        self.gone, self.before = {i: j for j, i in enumerate(gone)}, {q: a[gone].copy() for q, a in arrays.items()}
+        for a in arrays.values():                 # the columns in iso and pair are views of these arrays
+            a[gone] = np.nan
+        self.n_kept, self.n_fine_kept = len(here[space]), len(here[fine]) if fine else 0
         self.area = np.full(self.n, np.nan)
         for d in self.iso.values():
             self.area = np.where(np.isfinite(d["area_um2"]), d["area_um2"], self.area)
@@ -289,7 +311,8 @@ class SelectionCheck:
         self.E, self.shared = earlier, shared
         self.T = Tally()
         self.complete, self.info = True, {}
-        self.s6d = run.name.startswith("S6d_") or (run / "s6d.json").exists()
+        self.s6d = run.name.startswith(("S6d_", "S6j_")) or (run / "s6d.json").exists()
+        self.fine, self.fcfg = None, None
         self.smoke = run.name.endswith("_smoke")
 
     def missing(self, what: str) -> None:
@@ -366,7 +389,56 @@ class SelectionCheck:
                 self.missing(f"the space {self.space.name} is not there")
                 return False
             self.info["space"] = self.rel(self.space)
+            return self.find_fine()
         return True
+
+    def find_fine(self) -> bool:
+        """The space of S6j named under 'fine' (or by --sel-fine); None for a selection on the old grid."""
+        T = self.T
+
+        def walk(o):
+            if isinstance(o, str):
+                m = re.search(r"[\w./-]*S6j_space_\w+", o)
+                return m.group(0) if m else None
+            return next((r for v in (o.values() if isinstance(o, dict) else o if isinstance(o, list) else ())
+                         for r in [walk(v)] if r), None)
+        said = self.meta.get("fine")
+        p = self.args.sel_fine or (walk(said) or walk(self.meta) if said else None)
+        if p is None:
+            if said:
+                self.missing(f"s6d.json names a finer space that I cannot read: {str(said)[:100]}")
+                return False
+            return True
+        p = Path(p)
+        self.fine = p if p.is_absolute() else self.root / p
+        if not (self.fine / "rows.json").exists():
+            self.missing(f"the space {self.fine.name} is not there")
+            return False
+        self.info["fine space"] = self.rel(self.fine)
+        self.fcfg = jload(self.root / "experiments" / "S6j_config.json")
+        T.same("the finer space belongs to the plan of S6j", self.fcfg, jload(self.fine / "config_used.json"),
+               self.fine.name)
+        T.same("the finer space was made on the space of the selection", self.fcfg["s6d_space"], self.rel(self.space),
+               self.fine.name)
+        c = self.fine / "check.json"
+        T.same("the finer space passed its own checks", True, jload(c).get("pass") if c.exists() else None, self.fine.name)
+        # hashes of the space files that the run took, where it stores them under the names of the files
+        for q, v in self.meta.items():
+            if q.startswith("sha256_") and isinstance(v, dict):
+                d = self.fine if "fine" in q or "s6j" in q.lower() else self.space
+                for f, h in v.items():
+                    f = d / "space" / Path(f).name
+                    T.same("the space files are those that the run took", sha(f) if f.exists() else None, h,
+                           f"{q} {d.name} {f.name}")
+        n = (self.R_plan("s5f_config_used.json").get("rule") or {}).get("delay_budget_per_search")
+        if n not in (None, 8):
+            T.note(f"the co-design searches of this run stop after {n} rejections, those of S5p and of the first selection "
+                   f"of S6d after 8")
+        return True
+
+    def R_plan(self, name: str) -> dict:
+        d = jload(self.run / name)
+        return d.get("CFG", d)
 
     def find_space(self):
         def walk(o):
@@ -394,12 +466,15 @@ class SelectionCheck:
             if "old" not in self.shared:
                 self.shared["old"] = Old(self.root / self.cfg["s5m_run"])
             try:
-                merged = Merged(self.shared["old"], self.space, self.which == "decoupled", self.E.lib)
+                merged = Merged(self.shared["old"], self.space, self.which == "decoupled", self.E.lib, self.fine)
             except FileNotFoundError as e:
                 self.missing(str(e))
                 return False
-            self.info["candidate rows"] = {"of S5m": merged.n - merged.n_new, "decoupled": merged.n_new,
+            self.info["candidate rows"] = {"of S5m": merged.n - merged.n_new - merged.n_fine, "decoupled": merged.n_new,
                                            "in the S6d space at every corner": merged.n_kept}
+            if self.fine:
+                self.info["candidate rows"].update({"fine co-design rows": merged.n_fine,
+                                                    "of them in the S6j space at every corner": merged.n_fine_kept})
             self.candidates(merged)
         out = Path(self.args.out)
         out = out.with_name(f"{out.stem}_searches_{self.run.name}.json")
@@ -462,12 +537,75 @@ class SelectionCheck:
                                              none}
             if none:
                 self.above_the_limit(none)
+            if self.fine:
+                self.co_design_limit()
         return True
+
+    def co_design_limit(self) -> None:
+        """The footprint limit of the screen of S6j. A chosen co-design cell above it fails: the finer rows between the
+        limit and that cell were not evaluated. For a search without a cell I count the finer rows between the limit and
+        the baseline, and how many of them have a neighbour in the old grid that meets the error and the clipping of the
+        search: these were neither evaluated nor are they out by the logic of the screen. The count is a note, since the
+        plan leaves these rows out on purpose."""
+        T, lim = self.T, float(self.fcfg["screen"]["area_um2"])
+        if "above" not in self.shared:
+            F = Fine(self.root, self.fcfg, self.cfg, self.shared["old"], self.c["inverters"], screen=False)
+            self.shared["above"] = [(r, L.parse(r), float(a), F.nb[r]) for r, a in zip(F.rows, F.foot) if a > lim]
+        rows, sp, sel = self.shared["above"], self.R.sp, self.R.sel
+        near, open_, ends = [], [], {}
+        name = "chosen co-design footprints within the limit of the finer screen"
+        for s in self.sels:
+            for lab, x in (s.get("M") or {}).items():
+                if not isinstance(x, dict):
+                    continue
+                u, node = lab.split(">")
+                w = f"{s['scenario']}|{s['group']}|M {lab}"
+                base = (s.get("U") or {}).get(u) or {}
+                if "ks" in x:
+                    T.item(name, "rule")["compared"] += 1
+                    if float(x["area"]) > lim:
+                        T.item(name)["differ"] += 1
+                        T.fail(f"{w}: footprint {x['area']} above the limit {lim} of the screen, the finer rows between them "
+                               f"were not evaluated")
+                    if float(x["area"]) >= 0.9 * lim:
+                        near.append([w, x["ks"], float(x["area"])])
+                    continue
+                ends[x.get("status")] = ends.get(x.get("status"), 0) + 1
+                if "ks" not in base or x.get("status") != "none":
+                    continue
+                enc, _, t = s["group"].split("|")
+                em, cl = sel.emax(s["scenario"], col_of(s["group"])), np.max(sel.cvals(s["scenario"], enc)[0], axis=0)
+                ok = sel.feasible(s["scenario"]) & (em <= float(t) * self.guard[node]) & (cl <= CUT["M"])
+                cand = [r for r in rows if r[1][1] == node and r[2] < float(base["area"])]
+                hit = [r for r in cand if any(ok[sp.index[self.E.r8.nkey(q)]] for q in r[3])]
+                if cand:
+                    open_.append([w, float(base["area"]), len(cand), len(hit)])
+        T.item(name, "rule")
+        self.info["footprint limit of the finer screen"] = {
+            "limit": lim, "chosen cells within 10 % of it": near, "searches without a cell": ends,
+            "searches without a cell and with finer rows between the limit and the baseline":
+                {"columns": ["search", "footprint of the baseline", "rows", "rows with a neighbour that meets error and "
+                             "clipping"], "rows": open_}}
+        if near:
+            T.note(f"{len(near)} chosen co-design cells lie within 10 % of the footprint limit {lim:g} um2 of the finer screen "
+                   f"(largest {max(x[2] for x in near):.2f} um2)")
+        n = [x for x in open_ if x[3]]
+        if n:
+            T.note(f"{len(n)} co-design searches end without a cell although finer rows between {lim:g} um2 and the footprint "
+                   f"of the baseline, with a neighbour in the old grid that meets the error and the clipping, were not "
+                   f"evaluated (at most {max(x[3] for x in n)} rows in a search); the limit is not tested for them")
+
+    def data_line(self, pt, k: str, a: float) -> dict:
+        """Data-line term of the budget (LSB, per level set) at the read point pt, from my own divider curve."""
+        p = L.parse(k)
+        cur = pt.branch("lo", *p[3:])["c"][0]
+        return self.Tm.e_dl_curve(SimpleNamespace(v_at=cur.volt), p[1], p[2], a, self.Tm.g_lo, self.Tm.dg)
 
     def above_the_limit(self, none: list) -> None:
         """Baseline searches without a cell: the rows that the screen left out for their footprint alone, with my own
-        sweeps. Such a row is out for a search if its budget value (one year, without the data-line term, which makes it
-        a lower bound) exceeds L at one pair of the scenario."""
+        sweeps. Such a row is out for a search if its budget value after one year, with all its terms, exceeds L at one pair
+        of the scenario (the budget is the largest value over the drift range, so this is a lower bound). The corners at
+        which these rows are worst come first, then the others."""
         T = self.T
         if "left" not in self.shared:
             S = screen_sets(self.cfg, self.shared["old"], self.c["inverters"])
@@ -484,7 +622,9 @@ class SelectionCheck:
         it = T.item(name, "rule")
         it["compared"] += len(todo)
         g = self.guard
-        for n in ("ff_v162", "sf_v198", "fs_v198", "tt_v162"):
+        first = ["ff_v162", "sf_v198", "fs_v198", "tt_v162"]
+        seen = self.info.setdefault("rows above the footprint limit", {})
+        for n in first + [x for x in self.cfg["combo_order"] if x not in first]:
             rows = sorted({x[0] for x in todo})
             if not rows:
                 break
@@ -501,7 +641,7 @@ class SelectionCheck:
             i = self.Tm.idx(self.Tm.a_named["1y"])
 
             def fails(k, scn, col, L_):
-                p, lv = L.parse(k), self.BE.lv_of(col)
+                p, lv, a1 = L.parse(k), self.BE.lv_of(col), self.Tm.a_named["1y"]
                 add = float(self.Tm.e_rep[lv][i]) ** 2
                 if p[1] == "supply":
                     add += float(self.Tm.e_sl(self.Tm.a_named["1y"], p[2], lv)) ** 2
@@ -511,17 +651,28 @@ class SelectionCheck:
                     if (k, tp, tr) not in val:
                         val[(k, tp, tr)] = L.row_values(pts[tp], pts[tr], k, self.c["a1y"], self.c["g_lo"],
                                                         self.c["g_hi"], rule=self.rule)
-                    if not math.sqrt((val[(k, tp, tr)][col] / g[p[1]]) ** 2 + add) <= L_:
+                    dl = self.data_line(pts[tr], k, a1)[lv]
+                    b = math.sqrt((val[(k, tp, tr)][col] / g[p[1]]) ** 2 + add + dl ** 2)
+                    q = seen.setdefault(f"{k} for {scn} {col} {L_:g}", [0.0, None])
+                    if not b / L_ <= q[0]:
+                        q[:] = [b / L_, f"{n} {tp}>{tr}"]
+                    if not b <= L_:
                         return True
                 return False
             todo = [x for x in todo if not fails(x[0], x[2], x[3], x[4])]
+        self.info["rows above the footprint limit"] = {"columns": "budget value over the limit, at", "closest": dict(
+            sorted(seen.items(), key=lambda x: x[1][0])[:6])}
         if todo:
             it["differ"] += len(todo)
             T.fail(f"{name}: {len(todo)} pairs of row and search have no proof, e.g. {[x[:2] for x in todo[:3]]}")
 
     def candidates(self, mine: Merged) -> None:
         """The candidate rows that the run stores (s4q/space, S4q layout) against those I put together from S5m and the
-        S6d space: the same rows are usable (values at every corner, supply and temperature), with the same values."""
+        S6d space: the same rows are usable (values at every corner, supply and temperature), with the same values.
+
+        One class differs by the form of the records only: a supply row that the space dropped at some corner has no value
+        in my list. In the run it keeps its linear columns of S5m, and its nonlinear ones at the corners evaluated before
+        the drop. Such rows are compared in dropped_candidates(), which proves for each that it fails every search."""
         T, d0 = self.T, self.run / "s4q" / "space"
         files = {n: d0 / f"{n}.json.gz" for n in self.shared["old"].combos}
         if not all(p.exists() for p in files.values()):
@@ -531,6 +682,7 @@ class SelectionCheck:
         fine = np.ones(mine.n, bool)
         for v in mine.iso.values():
             fine &= np.isfinite(v["e15"])
+        side, old = {}, self.shared["old"]
         for n, p in files.items():
             d = gload(p)
             if at is None:
@@ -545,6 +697,9 @@ class SelectionCheck:
                 if len(lost):
                     T.fail(f"candidate rows of the run: {len(lost)} usable rows are missing, e.g. "
                            f"{[mine.keys[i] for i in lost[:3]]}")
+                oi = {k: i for i, k in enumerate(mine.key_t[:len(old.keys)])}
+                rest = [i for i, k in enumerate(keys) if k in oi and k[1] == "supply" and not fine[oi[k]]]
+                src = np.array([oi[keys[i]] for i in rest], int)
             corner, v = n.split("_v")
             tag = {str(t): lib.tag_of(corner, t, int(v) / 100.0) for t in L.TEMPS}
             for t, rec in d["iso"].items():
@@ -553,15 +708,72 @@ class SelectionCheck:
                 mi = np.column_stack([mine.iso[tag[t]][c][use] for c in mine.iso_cols])
                 T.bulk("candidate rows of the run: values", mi, st, 1e-12,
                        lambda a, b: f"{n} {t} {mine.keys[use[a]]} {mine.iso_cols[b]}")
+                side[(n, "iso", t)] = self.aside([rec[i] for i in rest], mine.iso_cols)
             for q, rec in d["pairs"].items():
                 tp, tr = q.split(">")
                 st = np.array([[num(rec[at[i]].get(c)) if rec[at[i]] else math.nan for c in mine.cols] for i in use])
                 mi = np.column_stack([mine.pair[(tag[tp], tag[tr])][c][use] for c in mine.cols])
                 T.bulk("candidate rows of the run: values", mi, st, 1e-12,
                        lambda a, b: f"{n} {q} {mine.keys[use[a]]} {mine.cols[b]}")
-        more = [k for k, y in zip(keys, ok) if y and (k not in mine.index or not fine[mine.index[k]])]
+                side[(n, "pair", q)] = self.aside([rec[i] for i in rest], mine.cols)
+        both = self.dropped_candidates(mine, [mine.keys[i] for i in src], ok[rest], side, src)
+        more = [k for k, y in zip(keys, ok) if y and (k not in mine.index or not fine[mine.index[k]])
+                and lib.ks_of(k) not in both]
         T.same("candidate rows of the run: the same rows are usable", [int(fine.sum()), []],
-               [int(ok.sum()), [lib.ks_of(k) for k in more[:5]]], "s4q/space")
+               [int(ok.sum()) - len(both), [lib.ks_of(k) for k in more[:5]]], "s4q/space")
+
+    @staticmethod
+    def aside(rec: list, cols: list) -> np.ndarray:
+        return np.array([[num((r or {}).get(c)) for c in cols] for r in rec]).reshape(len(rec), len(cols))
+
+    def dropped_candidates(self, mine: Merged, keys: list, ok: np.ndarray, side: dict, src: np.ndarray) -> set:
+        """Supply rows that are usable in the files of the run and have no value in my list. Accepted, and returned, are the
+        rows that the space dropped at some corner, if their nonlinear values are those of the space (none at the corner
+        that dropped them), their other values those of S5m, and they fail every search. For every error column: at some
+        corner and supply it exceeds the loosest limit (1.10 r* for a baseline, r* for a co-design cell, r* the largest
+        target) or has no value in a read after programming at 27 C, or the clipping of its number of levels at 27 C
+        exceeds the cutoff. Both scenarios hold these reads and programming points, so this covers C and G."""
+        T, old = self.T, self.shared["old"]
+        use = [j for j, k in enumerate(keys) if ok[j] and int(src[j]) in mine.gone]
+        head = "dropped supply rows in the files of the run: "
+        a, b, c = head + "nonlinear values of the space", head + "other values of S5m", head + "each fails every search"
+        if not use:
+            return set()
+        at = [mine.gone[int(src[j])] for j in use]
+        top = max(float(s["group"].split("|")[-1]) for s in self.sels) * self.guard["supply"]
+        lim = np.array([(1.10 if keys[j][0] == "U" else 1.0) * top for j in use])
+        cut = np.array([CUT[keys[j][0]] for j in use])
+        worst = {q: np.zeros(len(use)) for q in L.COLS_ERR + ("c15", "c14")}
+        for (n, kind, t), st in side.items():
+            st, cols = st[use], mine.iso_cols if kind == "iso" else mine.cols
+            for name, mi, pick in ((a, mine.before[(n, kind, t)][at], [q for q in cols if q in NL]),
+                                   (b, old.v[(n, kind, t)][src[use]], [q for q in cols if q not in NL])):
+                x = [cols.index(q) for q in pick]
+                T.bulk(name, mi[:, x], st[:, x], 1e-12,
+                       lambda i, j, n=n, t=t, pick=pick: f"{n} {t} {keys[use[i]]} {pick[j]}")
+            if t in ("27", "27>-40", "27>85"):
+                for q in worst:
+                    if q in cols and (q[0] == "e" or t == "27"):
+                        v = st[:, cols.index(q)] / (lim if q[0] == "e" else cut)
+                        worst[q] = np.maximum(worst[q], np.where(np.isfinite(v), v, np.inf))
+        info = {}
+        for q in L.COLS_ERR:
+            cl = worst["c14" if q.startswith("e14") else "c15"]
+            m = np.maximum(worst[q], cl)
+            T.item(c, "rule")["compared"] += len(use)
+            j = np.flatnonzero(m <= 1.0)
+            if len(j):
+                T.item(c)["differ"] += len(j)
+                T.fail(f"{c}: {len(j)} rows can pass with {q}, e.g. {[keys[use[i]] for i in j[:3]]}")
+            i = int(np.argmin(m))
+            info[q] = {"out by the error": int(((worst[q] > 1) & np.isfinite(worst[q])).sum()), "without a value at some "
+                       "corner": int(np.isinf(worst[q]).sum()), "out by the clipping only": int(((worst[q] <= 1) & (m > 1)).sum()),
+                       "closest": [keys[use[i]], float(worst[q][i]), float(cl[i])]}
+        self.info["dropped supply rows in the files of the run"] = {
+            "rows": len(use), "closest": "row, error over the loosest limit, clipping over the cutoff", "columns": info}
+        T.note(f"{len(use)} supply rows that the space dropped stay in the files of the run with their linear columns of S5m, and "
+               f"with nonlinear ones only at the corners evaluated before the drop; every one fails every search")
+        return {keys[j] for j in use}
 
     # ---------------------------------------------------------------- range values with own sweeps
     def ranges(self) -> None:
@@ -580,13 +792,30 @@ class SelectionCheck:
         for q, m in (("chosen", n - n // 2), ("other", n // 2)):
             c = sorted(cand[q])
             jobs += [c[i] for i in sorted(rng.choice(len(c), min(m, len(c)), replace=False))]
+        if self.fine and n:
+            # finer rows at both nodes, the chosen ones first: their range values are new at the input remap as well
+            asked, by = {self.E.r8.nkey(k) for k in jload(self.fine / "rows.json")["new"]}, {}
+            for src in (self.R.rng_own, self.R.rng_s6d):
+                for k, pairs in src.items():
+                    if k in asked:
+                        own.setdefault(k, pairs)
+                        by.setdefault((k[1], k not in chosen), set()).update((self.E.r8.kstr(k), pk) for pk in pairs)
+            for node in NODES:
+                m = n
+                for other in (False, True):
+                    c = sorted(by.get((node, other), set()) - set(jobs))
+                    got = [c[i] for i in sorted(rng.choice(len(c), min(m, len(c)), replace=False))]
+                    jobs, m = jobs + got, m - len(got)
+            self.info["range values of finer rows"] = {f"{q[0]}, {'other' if q[1] else 'chosen'}": len(v)
+                                                       for q, v in sorted(by.items())}
         if self.s6d and not jobs and n:
             self.missing("no range value of a supply row with a nonlinear read in sel/range.json")
         pts, worst = {}, {}
         grid = self.Tm.grid
-        g = self.guard["supply"]
         for ks, pk in jobs:
             k = self.E.r8.nkey(ks)
+            g = self.guard[k[1]]
+            rows = "supply rows" if k[1] == "supply" else "input-remap rows"
             cols = own[k][pk][0]
             tags = pk.split(">")
             for tg in tags:
@@ -598,6 +827,13 @@ class SelectionCheck:
             val = [L.row_values(pp, pr, ks, a, self.c["g_lo"], self.c["g_hi"], rule=self.rule) for a in grid]
             ip = {q: self.Tm.idx(self.Tm.a_named[q]) for q in ("1y", "1d", "30d")}
             exact = self.BE.budget.get(k, {}).get(pk, {})
+            st = self.BE.edl.get(k, {}).get(tags[1])
+            if st is not None:
+                for i in (0, len(grid) - 1):
+                    dl = self.data_line(pr, ks, grid[i])
+                    for lv in (16, 15):
+                        T.num(f"data-line term of {rows}, own sweeps", dl[lv], float(st[lv][i]), TOL_OWN,
+                              f"{ks} {tags[1]} a {grid[i]:.3f}")
             for c in L.COLS_ERR:
                 if c not in cols:
                     continue
@@ -607,15 +843,15 @@ class SelectionCheck:
                 what = "nonlinear" if c in NL else "linear"
                 for q, m in enumerate(mine):
                     if m is not None:
-                        T.num(f"range values of supply rows, {what} columns, own sweeps, {self.rule} rule", m, rec[q],
-                              TOL_OWN, f"{ks} {pk} {c} [{q}]")
+                        T.num(f"range values of {rows}, {what} columns, own sweeps, {self.rule} rule", m, rec[q],
+                              TOL_OWN, f"{ks} {pk} {c} [{q}]", FLOOR_LSB)
                 i = self.Tm.idx(rec[1])
                 T.num("range values: the maximum lies at the stored drift factor", float(np.max(e)),
-                      e[i] if i >= 0 else math.nan, TOL_OWN, f"{ks} {pk} {c}")
+                      e[i] if i >= 0 else math.nan, TOL_OWN, f"{ks} {pk} {c}", FLOOR_LSB)
                 if c in exact:
                     ea = self.BE.e_add2(k, tags[1], self.BE.lv_of(c), True)
                     if ea is not None:
-                        T.num(f"exact budget values of supply rows, own sweeps, guard {g:g}",
+                        T.num(f"exact budget values of {rows}, own sweeps, guard {g:g}",
                               float(np.sqrt(np.max((e / g) ** 2 + ea))), float(exact[c][0]), TOL_OWN, f"{ks} {pk} {c}")
         self.info["range rows"] = [f"{a} {b}" for a, b in jobs]
 
@@ -803,7 +1039,8 @@ class SelectionCheck:
             "|".join(k): {"n": len(x), "min": min(x), "median": float(np.median(x)), "max": max(x)} for k, x in v.items()}
 
     def other_runs(self) -> list:
-        return sorted(p for p in (self.root / "results").glob("S6d_*") if p != self.run and "space" not in p.name)
+        return sorted(p for q in ("S6d_*", "S6j_*") for p in (self.root / "results").glob(q)
+                      if p != self.run and "space" not in p.name)
 
     # ---------------------------------------------------------------- labels
     def area(self, ks: str):
@@ -908,7 +1145,8 @@ class SelectionCheck:
             q1 = {"class": cl, "ADVANTAGE_GROUPS": [G["adv"], G["groups"]], "undetermined": G["undet"],
                   "ARRAY_CASES_WITH_CO_DESIGN": [G["with"], G["cases"]], "pairs": len(r), "distinct cell pairs": len(cells),
                   "median": m1, "median of distinct": m2}
-            q2 = {"SMALLEST_BASELINE": [sum(x <= R_MAX for x in G["small"]), G["groups"]],
+            # S6d: with two smallest baselines of the same area a group counts only if both are met (protocol, Q2d)
+            q2 = {"SMALLEST_BASELINE": [sum(x <= R_MAX for x in G["small_every" if self.s6d else "small"]), G["groups"]],
                   "SAME_NODE": [sum(x <= R_MAX for x in G["same"]), G["groups"]]}
             more = {}
             for nm, v, c in (("against_smallest_baseline", G["small"], G["cells_small"]),
@@ -941,6 +1179,7 @@ class SelectionCheck:
                         T.num("Q2: distribution of the ratios", v["r"][q], x["r"][q], 1e-12, f"{w} r {q}")
         self.find_counts(dec, res)
         self.info["labels"] = res
+        self.against_first()
         if self.s6d and self.which == "uniform":
             old = {(s["scenario"], s["group"]): s for s in jload(self.root / self.cfg["s5p_run"] / "sel" /
                                                                 "selections.json")["selections"]}
@@ -949,6 +1188,116 @@ class SelectionCheck:
                 a, b = ((x or {}).get("U", {}).get("dac_remap") or {} for x in (o, s))
                 T.same("R4d: baseline at the input remap as in S5p", a.get("ks", a.get("status")),
                        b.get("ks", b.get("status")), f"{s['scenario']}|{s['group']}")
+
+    # ---------------------------------------------------------------- R3j and Q1j
+    def first_selection(self):
+        """The first selection of S6d: uniform baselines, form each, old grid; the one named in the run, else the last."""
+        found, said = [], json.dumps(self.meta)
+        near = [self.root / x for x in re.findall(r"[\w./-]*S6d_uniform_each_\w+", said)]
+        for p in self.other_runs() + [x for x in near if x.resolve().parent != (self.root / "results").resolve()]:
+            f = p / "s6d.json"
+            if not f.exists() or p.name.endswith("_smoke"):
+                continue
+            v = [x for x in jload(f).values() if isinstance(x, str)]
+            if "uniform" in v and "each" in v and not jload(f).get("fine"):
+                found.append(p)
+        named = [p for p in found if p.name in said]
+        return (named or found or [None])[-1]
+
+    def against_first(self) -> None:
+        """R3j: every baseline of the uniform selection of the form each is that of the first selection of S6d, unless the
+        pools of this run excluded it. Q1j: layout area of the co-design cell on the finer grid over that on the old one."""
+        if not (self.fine and self.which == "uniform" and self.form == "each"):
+            return
+        T, first = self.T, self.first_selection()
+        if first is None or not (first / "sel" / "selections.json").exists():
+            self.missing("R3j: the first selection of S6d is not there")
+            return
+        fj, fs = jload(first / "sel" / "selections.json"), jload(first / "state.json")
+        if not self.smoke and (fj.get("status") != "decided" or fs.get("status") != "confirmed"):
+            self.missing(f"R3j: {first.name} is not complete ({fj.get('status')}, {fs.get('status')})")
+        old = {(s["scenario"], s["group"]): s for s in fj["selections"]}
+        out_ = {(x[0], x[1], x[2], round(float(x[3]), 9)) for x in self.state["excluded"]}
+        cells = {}
+        if (first / "sel" / "cells.json").exists():
+            for c in jload(first / "sel" / "cells.json")["cells"]:
+                if c.get("clean"):
+                    cells[self.E.r8.nkey(c["cell"])] = float(c["area_um2"])
+        moved, ratios, stopped = [], {}, []
+        for s in self.sels:
+            g = (s["scenario"], s["group"])
+            o = old.get(g)
+            if o is None:
+                self.missing(f"R3j: {'|'.join(g)} is not in {first.name}")
+                continue
+            t, col, same = float(s["group"].split("|")[-1]), col_of(s["group"]), {}
+            for n in NODES:
+                a, b = ((x.get("U") or {}).get(n) or {} for x in (o, s))
+                x, y = a.get("ks", a.get("status")), b.get("ks", b.get("status"))
+                same[n] = x == y
+                if x != y and "ks" in a and (g[0], x, col, round(1.10 * t, 9)) in out_:
+                    moved.append(["|".join(g), n, x, y])
+                    T.item("R3j: baseline as in the first selection of S6d", "exact")["compared"] += 1
+                    continue
+                T.same("R3j: baseline as in the first selection of S6d", x, y, f"{'|'.join(g)}|{n}")
+            for lab, a in (o.get("M") or {}).items():
+                b, w = (s.get("M") or {}).get(lab) or {}, f"{'|'.join(g)}|{lab}"
+                if "ks" not in (a or {}):
+                    continue
+                gone = (g[0], a["ks"], col, round(t, 9)) in out_
+                if "ks" not in b:
+                    if b.get("status") == "none_within_budget":
+                        stopped.append(w)
+                    elif same[lab.split(">")[0]] and not gone:
+                        T.fail(f"Q1j: {w}: {a['ks']} on the old grid, {b.get('status')} on the finer one")
+                    continue
+                if same[lab.split(">")[0]] and not gone:
+                    it = T.item("Q1j: with the same baseline the finer grid ends on no larger footprint", "rule")
+                    it["compared"] += 1
+                    if float(b["area"]) > float(a["area"]) * (1 + 1e-12):
+                        it["differ"] += 1
+                        T.fail(f"Q1j: {w}: {a['ks']} ({a['area']}) on the old grid, {b['ks']} ({b['area']}) on the finer one")
+                x = cells.get(self.E.r8.nkey(a["ks"]), self.area(a["ks"]))
+                y = self.area(b["ks"])
+                if x and y:
+                    ratios[(*g, lab)] = y / x
+        if moved:
+            T.note(f"R3j: {len(moved)} baselines differ from {first.name} because the pools excluded the cell of that run")
+        if stopped:
+            T.note(f"{len(stopped)} searches end at the rejection limit on the finer grid and had a cell on the old one: "
+                   f"{stopped[:4]}")
+        by = {}
+        for (scn, name, lab), r in ratios.items():
+            t = name.split("|")[-1]
+            for q in ("all", lab, f"{scn}|{t}", f"{scn}|{t}|{lab}", scn, t):
+                by.setdefault(q, []).append(r)
+        for scn, name in sorted({q[:2] for q in ratios}):
+            v = [r for q, r in ratios.items() if q[:2] == (scn, name)]
+            by.setdefault("groups, smallest ratio", []).append(min(v))
+            v = [ratios[(scn, name, f"{n}>{n}")] for n in NODES if (scn, name, f"{n}>{n}") in ratios]
+            if v:
+                by.setdefault("groups, same node", []).append(min(v))
+        med = {q: {"n": len(v), "min": min(v), "q1": float(np.percentile(v, 25)), "median": float(np.median(v)),
+                   "q3": float(np.percentile(v, 75)), "max": max(v)} for q, v in sorted(by.items())}
+        self.info["R3j"] = {"first selection": self.rel(first), "baselines moved by the pools": moved}
+        self.info["Q1j"] = {"ratios": med, "searches": {"|".join(q): r for q, r in ratios.items()},
+                            "at the rejection limit on the finer grid only": stopped}
+        hit = []
+
+        def walk(o, path):
+            if isinstance(o, dict):
+                for q, v in o.items():
+                    walk(v, path + [str(q)])
+            elif isinstance(o, (int, float)) and not isinstance(o, bool) and path[-1] == "median" \
+                    and any("q1j" in q.lower() for q in path):
+                hit.append(("/".join(path), float(o)))
+        dec = jload(self.run / "decision_s6d.json")
+        walk(dec, [])
+        for p, v in hit:
+            T.num("Q1j: stored medians", min((m["median"] for m in med.values()), key=lambda m: abs(m - v), default=math.nan),
+                  v, 1e-9, p)
+        if not hit:
+            T.note("no stored median of Q1j was recognised; mine are in the output")
 
     def compare_label(self, lab: dict, q: str, scn: str, t: str, mine: dict) -> None:
         T = self.T
@@ -999,12 +1348,14 @@ class SelectionCheck:
                     st = next((x for x in res if x in p), None)
                     nm = "against_smallest_baseline" if "small" in p.lower() else (
                         "same_node" if "same" in p.lower() else None)
+                    # two tables for the smallest baseline: with the better of two tied ones, and with all of them
+                    which = "counts if every tied baseline must be met" if "smallest_all" in p.lower() else "counts"
                     if st and nm:
                         for r in want & set(ks):
                             v = o[ks[r]]
                             v = int(str(v).split("/")[0])
                             found += 1
-                            T.same("Q2: counts at the other ratios", res[st]["ratios"][nm]["counts"][f"{r:g}"], v, f"{p} {r:g}")
+                            T.same("Q2: counts at the other ratios", res[st]["ratios"][nm][which][f"{r:g}"], v, f"{p} {r:g}")
                         return
                 for k, v in o.items():
                     walk(v, path + [str(k)])

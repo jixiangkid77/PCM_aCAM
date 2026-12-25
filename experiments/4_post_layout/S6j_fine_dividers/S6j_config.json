@@ -1,14 +1,34 @@
 {
   "title": "S6j: the co-design dividers in half steps, W and L in steps of about 1.4 instead of 2",
   "s6d_space": "results/S6d_space_20261224_1608",
-  "w_div_um": [0.42, 0.6, 0.84, 1.2, 1.68],
-  "l_div_um": [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0, 5.6, 8.0],
+  "w_div_um": [
+    0.42,
+    0.6,
+    0.84,
+    1.2,
+    1.68
+  ],
+  "l_div_um": [
+    0.5,
+    0.7,
+    1.0,
+    1.4,
+    2.0,
+    2.8,
+    4.0,
+    5.6,
+    8.0
+  ],
   "grid_note": "the values of the co-design space of S4 (W 0.42, 0.84, 1.68; L 0.5, 1, 2, 4, 8 um) and one value between each two; pull-down (k = 1, 2, 4, 8, 16), inverters, D and nodes as before. L = 0.15 um is not refined: no row with it comes near a limit",
   "screen": {
-    "error_lsb": 0.40,
-    "ratios_from": 0.8,
+    "error_lsb": 0.4,
     "area_um2": 31.0,
     "note": "a new row lies between two or four rows of the old grid (the next values of W and of L). It is left out where the smallest error of these neighbours exceeds error_lsb at a corner and supply (a neighbour without an operating point or clipped there does not count), with the error the smallest of its columns, each at its largest over the reads at 27, -40 and 85 C after programming at 27 C; and where its footprint exceeds area_um2. The largest co-design cell chosen in S6d has 28.5 um2. R2j measures the smallest ratio of a row to its neighbours; the limit times the ratio must not fall below 0.33 LSB"
   },
-  "check_tol": 1e-12
+  "check_tol": 1e-12,
+  "screen_wide": {
+    "error_lsb": 0.55,
+    "area_um2": 45.0,
+    "note": "amendment 1: a second run evaluates the rows between the limits of `screen` and these. In the first run the error of a row went down to 0.62 of that of its best neighbour, so 0.40 LSB was too low; 45 um2 is above every baseline that the searches of 0.2 and 0.3 LSB start from at the input remap"
+  }
 }
