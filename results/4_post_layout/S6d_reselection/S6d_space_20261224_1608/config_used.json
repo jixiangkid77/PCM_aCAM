@@ -1,0 +1,86 @@
+{
+ "title": "S6d: the final selection of S5p with the replica supply rule for nonlinear reads at the supply node, the same guard at both nodes, and a second baseline whose pull-down is sized apart from its dividers",
+ "s5m_run": "results/S5m_20261211_2201",
+ "s5p_run": "results/S5p_each_20261216_1142",
+ "decoupled": {
+  "pulldown_k": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "note": "dividers of the baseline, W = 0.42 sqrt(k), L = 0.15 sqrt(k) um, at the 29 values of k; pull-down at a smaller k from this list; the inverters, D and nodes of the baseline"
+ },
+ "prune_lsb": 0.33,
+ "prune_note": "1.10 x 0.3 LSB: a row whose error columns all exceed it at 27 C, or in a read after programming at 27 C, meets no limit of C or G",
+ "screen": {
+  "linear_lsb": {
+   "27": {
+    "0.15": 0.38,
+    "0.2": 0.4,
+    "0.3": 0.46
+   },
+   "other": {
+    "0.15": 0.46,
+    "0.2": 0.46,
+    "0.3": 0.56
+   },
+   "dac_remap": 0.36
+  },
+  "area_um2": {
+   "dac_remap": 45.0,
+   "supply": 90.0
+  },
+  "ratios_from": 0.8,
+  "note": "rows left out before the run, from the linear values of S5m (for a decoupled row those of the baseline with the same dividers) at all corners and supplies: supply rows whose smallest linear error column exceeds the limit '27' when read at 27 C, or the limit 'other' when read at -40 or 85 C after programming at 27 C, per D; input-remap rows that exceed 'dac_remap' in one of these reads; and rows whose footprint exceeds its limit. The limits leave room for the nonlinear columns, which the replica rule can put below the linear one, and for the decoupled row, which can lie a few per cent below its baseline. R7d measures both: over the rows of the run whose linear error lies between 0.8 of a limit and the limit, the smallest ratio times the limit must not fall below 0.33 LSB. The largest baselines of S5p have 42.7 um2 (input remap) and 85.0 um2 (supply); every search takes the smallest feasible cell, so a larger row can matter only if a chosen cell reaches the limit or a search ends without a cell, and S6d_selection.py reports both."
+ },
+ "combo_order": [
+  "ff_v198",
+  "ff_v162",
+  "ss_v162",
+  "sf_v198",
+  "fs_v162",
+  "ff_v180",
+  "sf_v162",
+  "fs_v198",
+  "ss_v198",
+  "sf_v180",
+  "fs_v180",
+  "ss_v180",
+  "tt_v198",
+  "tt_v162",
+  "tt_v180"
+ ],
+ "check_tol": 1e-12,
+ "smoke": {
+  "combos": [
+   "ff_v198"
+  ],
+  "rows": [
+   "U|supply|0.3|28|INV_Sn4|2.2224|0.7937",
+   "U|supply|0.15|128|INV_Sn12|4.7518|1.6971",
+   "M|supply|0.2|16|INV_Sn8|0.84|2",
+   "M|supply|0.3|8|INV_Sn4|0.84|2",
+   "U|dac_remap|0.3|8|INV_Sn2|2.9098|1.0392",
+   "U|supply|0.3|8|INV_Sn4|2.2224|0.7937",
+   "U|dac_remap|0.2|16|INV_Sn4|4.1151|1.4697"
+  ]
+ },
+ "guard": {
+  "dac_remap": 1.0,
+  "supply": 1.0,
+  "note": "S4 set 0.91 at the supply node from the isothermal bias of six tt designs; against the device pools the two-point model has no such bias (protocol, Why)"
+ },
+ "supply_rule": "nonlinear reads at the supply node: V_PCM = V*(D, a, V0,ref) with a s(V*) = s(D) for the curvature V0,ref of a replica at 12.5 uS; linear read: D / a",
+ "selections": {
+  "uniform": "baselines as in S5p (pull-down and dividers upsized together)",
+  "decoupled": "these and the rows whose pull-down has a smaller k of its own"
+ },
+ "forms": [
+  "each",
+  "life"
+ ]
+}

@@ -27,7 +27,7 @@ from types import SimpleNamespace
 import numpy as np
 
 import own_law as L
-from fine_part import Fine, chain, plan_of, screen_of
+from fine_part import Fine, chain, plan_of, screen_of, values_of
 from space_part import CUT, PAIRS, SEED, Old, Tally, gload, jload, num, screen_sets, sha
 
 TOL_REC = 1e-9            # numbers that follow from stored numbers
@@ -435,7 +435,8 @@ class SelectionCheck:
         T.same("the finer space was made on the space of the selection", self.fcfg["s6d_space"], self.rel(self.space),
                self.fine.name)
         for p in self.fines:
-            T.same("the finer spaces belong to the plan of S6j", plan_of(self.fcfg, p), jload(p / "config_used.json"), p.name)
+            T.same("the finer spaces have the values of the plan of S6j", values_of(plan_of(self.fcfg, p)),
+                   values_of(jload(p / "config_used.json")), p.name)
             c = jload(p / "check.json") if (p / "check.json").exists() else {}
             ok = c.get("pass")
             if p is not self.fine and ok is False and (c.get("R1j") or {}).get("max_rel", 1.0) <= self.fcfg["check_tol"] \

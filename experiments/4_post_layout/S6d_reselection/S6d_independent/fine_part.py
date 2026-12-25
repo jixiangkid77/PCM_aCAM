@@ -23,7 +23,8 @@ read experiments/S6j_space.py. The class is SpaceCheck of space_part.py with the
 Amendment 1: a run can follow another one ('after' in plan.json). It holds the rows that the wide screen (screen_wide)
 keeps and that no run before it evaluated. R2j then covers the rows of all these runs, for best neighbours between
 0.33 LSB and the limit of the screen of the run. The first run fails R2j; its record counts as right if it says so
-itself and a later run follows it.
+itself and a later run follows it. For the last run I also recompute every row left out by its neighbours that the
+measured ratios leave possible (check_possible): none of them may be usable at every corner and supply.
 """
 
 from __future__ import annotations
@@ -72,6 +73,13 @@ def plan_of(fcfg: dict, run: Path) -> dict:
     if jload(run / "plan.json").get("after") or "screen_wide" in jload(run / "config_used.json"):
         return fcfg
     return dict({k: v for k, v in fcfg.items() if k != "screen_wide"}, screen=dict(fcfg["screen"], ratios_from=0.8))
+
+
+def values_of(plan):
+    """A plan without its notes: a sentence corrected afterwards changes no value of a run."""
+    if isinstance(plan, dict):
+        return {k: values_of(v) for k, v in plan.items() if not k.endswith("note")}
+    return plan
 
 
 class Fine:
@@ -197,8 +205,10 @@ class FineCheck(SpaceCheck):
         if not all((run / f).exists() for f in ("rows.json", "plan.json", "neighbours.json", "config_used.json")):
             return False
         self.fcfg = jload(self.root / CONFIG)
-        T.same("config_used.json is the plan of S6j", plan_of(self.fcfg, run), jload(run / "config_used.json"),
-               "config_used.json")
+        plan, used = plan_of(self.fcfg, run), jload(run / "config_used.json")
+        T.same("config_used.json has the values of the plan of S6j", values_of(plan), values_of(used), "config_used.json")
+        if plan != used and values_of(plan) == values_of(used):
+            T.note("config_used.json: the text of a note differs from that of the plan, every value is the same")
         try:
             self.earlier = chain(self.root, run)[1:]
         except FileNotFoundError as e:
@@ -307,7 +317,7 @@ class FineCheck(SpaceCheck):
         T, F = self.T, self.F
         prune = float(self.cfg["prune_lsb"])
         lim, lo = float(self.limits["error_lsb"]), prune
-        self.r2j, every, self.low = {}, [], {}
+        self.r2j, every, self.low, self.low_clip = {}, [], {}, (math.inf,)
         for n in self.combos:
             rows = {k: r for k, r in self.d[n]["rows"].items() if k in F.index}
             for p in self.earlier:                # the rows of the runs before this one belong to R2j as well
@@ -320,6 +330,11 @@ class FineCheck(SpaceCheck):
             v = np.array([[[num((r["iso"] if k2 == "iso" else r["pairs"])[t].get(c)) for c in L.COLS_ERR]
                            for r in rows.values()] for _, k2, t in READ27])
             e = np.min(np.max(v, axis=0), axis=1)
+            for k, r in rows.items():             # clipping against the lowest of the neighbours, where it is near the cutoff
+                x = min(num(r["iso"]["27"][q]) for q in ("c14", "c15"))
+                if x > CUT["M"] / 2:
+                    m = min(float(F.clip[n][y]) for y in F.at[F.index[k]] if y >= 0)
+                    self.low_clip = min(self.low_clip, (x / m, n, k))
             del rows
             b = F.B[[F.index[k] for k in keys], F.combos.index(n)]
             # smallest ratio outside the band as well, per node and per node and divider: an error with a minimum between two
@@ -408,6 +423,73 @@ class FineCheck(SpaceCheck):
 
     def dropped_in_s5m(self) -> None:
         return
+
+    # ---------------------------------------------------------------- the rows that the screen could have lost
+    CORNERS = ("sf_v198", "ff_v198", "ss_v162")   # where these rows are worst; the other corners and supplies follow
+
+    def possible(self) -> list:
+        """Rows left out by their neighbours that the measured ratios leave possible. A row stays if at every corner and
+        supply a neighbour has an operating point, the lowest clipping of the neighbours times the smallest ratio of
+        clipping is within the cutoff, and the smallest error of the neighbours (also of those that do not count) times
+        the smallest ratio of error at the node is within 0.33 LSB, or no neighbour has a stored error."""
+        F, lim, out = self.F, float(self.cfg["prune_lsb"]), []
+        for k in F.by_error:
+            nb, r = [x for x in F.at[F.index[k]] if x >= 0], self.low[L.parse(k)[1]][0]
+            for n in F.combos:
+                if all(F.state[n][x] == "no operating point" for x in nb) or \
+                        np.nanmin([F.clip[n][x] for x in nb]) * self.low_clip[0] > CUT["M"]:
+                    break
+                e = [F.err[n][x] for x in nb if np.isfinite(F.err[n][x])]
+                if e and min(e) * r > lim:
+                    break
+            else:
+                out.append(k)
+        return out
+
+    def check_possible(self) -> None:
+        """Own values of all these rows, corner by corner; a row that fails at one corner is out. For a run after another."""
+        T, F, a1 = self.T, self.F, self.c["a1y"]
+        if not self.earlier:
+            return
+        if self.partial or not self.complete:
+            T.note("the left-out rows that the measured ratios leave possible need every corner: not recomputed here")
+            return
+        left = rows = self.possible()
+        name = "left-out rows that the measured ratios leave possible: each fails at some corner (own values)"
+        T.item(name, "rule")["compared"] += len(rows)
+        fails, per = {}, {}
+        for n in [*self.CORNERS, *(x for x in F.combos if x not in self.CORNERS)]:
+            if not left:
+                break
+            corner, v = n.split("_v")
+            pts = {t: L.Point(self.c["lib_of"](corner), t, int(v) / 100.0, self.c["inverters"]) for t in L.TEMPS}
+            for q in pts.values():
+                q.prepare([L.parse(k)[3:] for k in left])
+            stay = []
+            for k in left:
+                none = [t for t in L.TEMPS if L.no_operating_point(pts[t], k, a1)]
+                if none:
+                    fails[k] = {"at": n, "for": "no operating point", "read at": none}
+                    continue
+                val = {f"27>{t}": L.row_values(pts[27], pts[t], k, a1, self.c["g_lo"], self.c["g_hi"], rule=self.args.rule)
+                       for t in (27, -40, 85)}
+                vd = self.verdict27(val, L.top_clipping(pts[27], k, self.c["g_lo"], self.c["g_hi"]), k[0])
+                if vd["free"]:
+                    stay.append(k)
+                    continue
+                fails[k] = {"at": n, "for": "clipping" if vd["clipped"] else "error" if vd["by column"] else
+                            "error or clipping in every column", "smallest error": vd["best column over the reads"],
+                            "clipping": vd["clipping"]}
+            per[n] = [len(left), len(left) - len(stay)]
+            print(f"  {n}: {len(left)} left-out rows recomputed, {len(left) - len(stay)} fail", flush=True)
+            left = stay
+        if left:
+            T.item(name)["differ"] += len(left)
+            T.fail(f"{name}: {len(left)} are usable at every corner and supply, e.g. {left[:5]}")
+        self.info["left-out rows that the measured ratios leave possible"] = {
+            "smallest ratio of the error to the best neighbour": {q: self.low[q] for q in ("dac_remap", "supply")},
+            "smallest ratio of the clipping to the lowest neighbour": self.low_clip, "rows": len(rows),
+            "recomputed and failing per corner": per, "usable": left, "failing": fails}
 
     # ---------------------------------------------------------------- the check of the run itself
     def check_own_record(self) -> None:

@@ -55,3 +55,37 @@ Per scenario and target (12 groups each), as in S5p, on layout areas:
 - The first selection (`uniform`, form `each`) is completed as planned. It shows what the replica rule and the single guard change against S5p.
 - The other three (`uniform` in the form `life`, `decoupled` in both forms) are made with the co-design dividers in half steps (S6j). Reason: the baseline is sampled in steps of 1.1 to 1.25 in divider area and the co-design in steps of 2, and with the smaller baselines of the replica rule this rounding decides groups (G, W15, 0.2 LSB: 41.6 um2 against 42.6 um2, the next smaller co-design cell has 22.9 um2). The first selection is repeated with the finer dividers as well, so that all four have the same grid.
 - Criteria and checks stay.
+
+## Record
+
+### Spaces: `results/S6d_space_20261224_1608` (2026-12-24, 16:08 to 2026-12-25, 03:38 JST)
+- 7854 rows (1457 supply rows of S5m, 6397 decoupled baselines) at 15 corners and supplies; 5314 meet the rule for keeping a row everywhere (1216 and 4098).
+- R1d: largest relative difference 2.6e-15 over 1,017,678 values. R2d: 9.8e-16 over 1,123,866 values.
+- R7d: the replica rule puts the smallest error column down to 0.82 (read at 27 °C) and 0.72 (other reads) of the linear one, a decoupled row lies at 0.995 of its baseline or higher. The smallest error that the screen can have left out is 0.348 LSB, above the 0.33 LSB asked for.
+- R3d, part A: 6,509,246 values, 0 differ.
+
+### First selection: `results/S6d_uniform_each_20261225_0338` (uniform baselines, form `each`; confirmed 2026-12-25, 10:57 JST)
+- Three rounds of 148 conditions: 5, 2 and 0 exceeded their limit in the pools. All gates pass (R2p to R6p, R4d with 48 of 48 baselines at the input remap as in S5p, R10p, the footprint limits). R3d, part B: 8,626,406 values, 0 differ.
+- **Q1d.** Against S5p, form `each`:
+
+| Scenario, target | Groups with an advantage | Array cases with a co-design cell | Pairs |
+|---|---|---|---|
+| C, 0.2 LSB | 3 of 12 (S5p 8) | 32 of 120 (86) | 6 (14) |
+| C, 0.3 LSB | 2 (5) | 21 (61) | 5 (10) |
+| G, 0.2 LSB | 3 (8) | 30 (84) | 5 (11) |
+| G, 0.3 LSB | 1 (10) | 15 (100) | 4 (17) |
+
+  All four classes are REDUCED.
+- **Q2d.** Groups at A(M) / A(U) <= 0.80: 13 of 48 against the smallest baseline (S5p, same convention: 37), 46 of 48 against the baseline at the same node (47).
+
+| Scenario, target | Smallest baseline | One of two equal ones | Same node |
+|---|---|---|---|
+| C, 0.2 LSB | 4 of 12 | 4 | 12 |
+| C, 0.3 LSB | 3 | 10 | 10 |
+| G, 0.2 LSB | 3 | 3 | 12 |
+| G, 0.3 LSB | 3 | 3 | 12 |
+
+- **Where the change comes from.** The baselines at the input remap are those of S5p. At the supply node the replica rule and the guard of 1.0 make the baseline smaller: in the 31 groups that had one before, its area falls to 0.71 of the old one (median; 0.26 to 1.01), and 15 more groups now have one. The smallest baseline of a group lies at the supply node in 28 groups instead of 7.
+- **Co-design against the supply-node baselines** (46 searches per node). Cells at the input remap: 6 chosen; in the other 40 no cell with a smaller footprint meets the leakage condition. Cells at the supply node: 3 chosen, 30 searches end after rejections on the post-layout records (delay or energy), 10 have no row within the error limit, 3 none within the leakage condition.
+- The linear rule at the supply node had made the nonlinear baselines too large, and with it the advantage of the co-design in S5p. The numbers of S5p against the smallest baseline and in the arrays are no longer used. The comparison at the same node stands.
+- With half steps in the co-design dividers: S6j.

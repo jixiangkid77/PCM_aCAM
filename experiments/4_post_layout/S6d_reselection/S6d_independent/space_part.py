@@ -714,6 +714,9 @@ class SpaceCheck:
                                    "rows": {n: {q: len(v) for q, v in j.items()} for n, j in jobs.items()}}
         self.dropped_in_s5m()
 
+    def check_possible(self) -> None:
+        return
+
     def dropped_in_s5m(self) -> None:
         # dropped supply rows of S5m: a linear column within 0.33 LSB in every read and no clipping would contradict,
         # unless S5m found no operating point at one of the temperatures
@@ -759,6 +762,7 @@ class SpaceCheck:
             self.check_stored()
             self.check_ratios()
             self.check_sweeps()
+            self.check_possible()
             self.check_own_record()
         T = self.T
         if self.complete and not any(re.match("own law, nonlinear", k) for k in T.items):

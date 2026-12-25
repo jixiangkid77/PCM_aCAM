@@ -1,0 +1,56 @@
+  ff_v198: own sweeps for 19 rows (526.5 s in the simulator)
+  ff_v162: own sweeps for 19 rows (461.6 s in the simulator)
+  ss_v162: own sweeps for 11 rows (77.0 s in the simulator)
+  sf_v198: own sweeps for 17 rows (448.8 s in the simulator)
+  fs_v162: own sweeps for 15 rows (162.5 s in the simulator)
+  ff_v180: own sweeps for 8 rows (57.6 s in the simulator)
+  sf_v162: own sweeps for 12 rows (150.3 s in the simulator)
+  fs_v198: own sweeps for 11 rows (205.9 s in the simulator)
+  ss_v198: own sweeps for 9 rows (37.3 s in the simulator)
+  sf_v180: own sweeps for 8 rows (42.1 s in the simulator)
+  fs_v180: own sweeps for 8 rows (26.9 s in the simulator)
+  ss_v180: own sweeps for 8 rows (28.4 s in the simulator)
+  tt_v198: own sweeps for 8 rows (42.6 s in the simulator)
+  tt_v162: own sweeps for 10 rows (38.1 s in the simulator)
+  tt_v180: own sweeps for 8 rows (33.8 s in the simulator)
+A (spaces): results/S6d_space_20261224_1608: pass; values compared 6509246, differ 0
+    plan: corners and supplies: 1 compared, 0 differ, largest deviation 0
+    config_used.json is the plan of S6d: 1 compared, 0 differ, largest deviation 0
+    the S5m spaces hold the 15 corners and supplies: 1 compared, 0 differ, largest deviation 0
+    inputs are the S5m files: 15 compared, 0 differ, largest deviation 0
+    rows.json: no row twice: 1 compared, 0 differ, largest deviation 0
+    screen: supply rows of S5m: 1457 compared, 0 differ, largest deviation 0
+    screen: decoupled rows: 6397 compared, 0 differ, largest deviation 0
+    space: only rows of rows.json: 15 compared, 0 differ, largest deviation 0
+    space: a dropped row is not stored: 15 compared, 0 differ, largest deviation 0
+    space: dropped rows are rows of rows.json: 15 compared, 0 differ, largest deviation 0
+    space: every row stored or dropped: 117810 compared, 0 differ, largest deviation 0
+    space: summary counts: 15 compared, 0 differ, largest deviation 0
+    R1d: supply rows keep the linear and other values of S5m: 1344744 compared, 0 differ, largest deviation 2.55e-15
+    linear columns are the larger branch: 1108836 compared, 0 differ, largest deviation 4.65e-16
+    input remap: the nonlinear columns are the linear ones: 2579310 compared, 0 differ, largest deviation 0
+    decoupled rows: footprint, static energy and switching points in closed form: 739224 compared, 0 differ, largest deviation 5.98e-16
+    R2d at the supply node: linear columns at P = R equal those of an S5m row with the same pull-down, inverter and D: 592974 compared, 0 differ, largest deviation 0
+    R7d: limit times ratios at least 0.33 LSB: 5 compared, 0 differ, largest deviation 0
+    R7d: the stored ratio is not above that of the kept rows: 3 compared, 0 differ, largest deviation 0
+    own law, linear columns, decoupled, P = R: 1080 compared, 0 differ, largest deviation 1.3e-07
+    own law, nonlinear columns, decoupled at dac_remap, P = R: 900 compared, 0 differ, largest deviation 4.38e-10
+    own top-level clipping (absolute 1e-7): 720 compared, 0 differ, largest deviation 9.17e-09
+    own law, linear columns, decoupled, P and R: 2160 compared, 0 differ, largest deviation 7.4e-08
+    own law, nonlinear columns, decoupled at dac_remap, P and R: 1800 compared, 0 differ, largest deviation 6.62e-08
+    own law, nonlinear columns, decoupled at supply, P = R: 900 compared, 0 differ, largest deviation 1.95e-08
+    own law, nonlinear columns, decoupled at supply, P and R: 1800 compared, 0 differ, largest deviation 3.85e-08
+    own law, linear columns, supply row, P = R: 1080 compared, 0 differ, largest deviation 7.26e-08
+    own law, nonlinear columns, supply row at supply, P = R: 1800 compared, 0 differ, largest deviation 4.21e-08
+    own law, linear columns, supply row, P and R: 2160 compared, 0 differ, largest deviation 1.36e-07
+    own law, nonlinear columns, supply row at supply, P and R: 3600 compared, 0 differ, largest deviation 7.55e-08
+    dropped rows: no error column is left for a group, own values: 37 compared, 0 differ, largest deviation 0
+    rows left out by the screen: no error column is left for a group, own values: 14 compared, 0 differ, largest deviation 0
+    dropped supply rows: S5m holds nothing that contradicts the drop: 352 compared, 0 differ, largest deviation 0
+    check.json: pass: 1 compared, 0 differ, largest deviation 0
+    check.json: covers every corner and supply: 1 compared, 0 differ, largest deviation 0
+    check.json: R1d within 1e-12: 1 compared, 0 differ, largest deviation 0
+    check.json: R2d within 1e-12: 1 compared, 0 differ, largest deviation 0
+    note: screen: with the linear limit read literally (at all corners and supplies) the rule keeps 6030 decoupled rows; rows.json holds 367 more and lacks 0. rows.json equals the rule if the baseline is judged only where it is not clipped at 27 C. The extra rows cost time only
+    note: dropped rows: 4 of 37 recomputed rows exceed 0.33 LSB in every column, but not all columns in the same read; 0 are out only by error in some columns and clipping in the others
+values compared 6509246, values that differ 0; pass (2476.6 s)

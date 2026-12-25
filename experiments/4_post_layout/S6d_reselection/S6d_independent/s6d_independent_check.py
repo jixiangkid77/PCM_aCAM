@@ -30,7 +30,9 @@ Part A (--space), module space_part.py, own sweeps and own law in own_law.py:
 For a space of S6j (module fine_part.py) A2 compares the rows, their neighbours and the screen with the rule of S6j, A3
 is R1j, A4 is R2j; the stored rows must not meet the rule for dropping; the seeded rows of A5 are chosen by what is new in
 them (W, L or both), the dropped ones also by the best neighbours, and those of the screen by the reason that puts them
-out. A run that follows another one (amendment 1 of S6j) has the wide screen, and R2j covers the rows of both.
+out. A run that follows another one (amendment 1 of S6j) has the wide screen, and R2j covers the rows of both. For such a
+run every left-out row that the measured ratios leave possible is recomputed as well; the output file holds these rows with
+the corner at which each fails.
 Part B (--selection), module selection_part.py:
   B1 files and plans of the run, the guard and the supply rule;
   B2 every search in the order of the rule from the stored records: the rows ahead fail for a proved reason, the chosen
