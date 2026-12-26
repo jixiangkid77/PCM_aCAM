@@ -9,6 +9,9 @@ A selection whose s6d.json names a space of S6j under 'fine' has the co-design r
 the old ones; every item below then covers both. Added for it: R3j and Q1j against the first selection of S6d (uniform,
 form each, old grid), own sweeps for range values of the finer rows at both nodes, and what the footprint limit of the
 screen of S6j can hide (chosen co-design cells near it, searches that end without a cell).
+
+Amendment 2 of S6d: a co-design cell may have up to static_energy_ratio (s6d.json; 1.0 where it is missing) times the
+static energy of its baseline. Baseline searches have no such limit.
 """
 
 from __future__ import annotations
@@ -146,7 +149,7 @@ class Earlier:
         self.spaces = self.lib.Spaces
 
     def run(self, run: Path, out: Path, guard: dict, replica: bool, merged, form: str, own_screen: bool,
-            gives_up: int = None) -> dict:
+            gives_up: int = None, energy_ratio: float = 1.0) -> dict:
         r7, r8, lib = self.r7, self.r8, self.lib
         got = {}
         Base, BaseB, BaseT, Base7 = self.keep["Records"], self.keep["BudgetEval"], self.keep["Terms"], self.keep7["Checker7"]
@@ -210,6 +213,10 @@ class Earlier:
             def __init__(self, *a, **k):
                 super().__init__(*a, **k)
                 got["C"] = self
+
+            def evaluate(self, i, scn, g, factor, cap, u_key):
+                # the earlier check hands over the static energy of the baseline as the cap of a co-design search
+                return super().evaluate(i, scn, g, factor, cap * energy_ratio if self.sp.key_t[i][0] == "M" else cap, u_key)
 
             if not own_screen:
                 def own_ratio(self, k, u):
@@ -475,6 +482,49 @@ class SelectionCheck:
             self.T.note(f"cells that a search may give up: plan {n}, files of the run {told}; I check with {n}")
         return n
 
+    def energy_ratio(self) -> float:
+        """Largest static energy of a co-design cell over that of its baseline: the value that the run states; a run
+        without one has the strict rule."""
+        return float(self.meta.get("static_energy_ratio", 1.0)) if self.s6d else 1.0
+
+    def static_energy(self) -> None:
+        """The ratio of the run against the plan and the decision; the chosen co-design cells against the limit, and their
+        static energies over those of their baselines (largest value over the corners, supplies and temperatures)."""
+        T, r, plan = self.T, self.energy_ratio(), self.plan["static_energy_ratio"]
+        name, dec = self.meta.get("static_energy"), jload(self.run / "decision_s6d.json")
+        told = "static_energy" in self.meta or "static_energy_ratio" in self.meta
+        T.same("static energy: the ratio of the run is that of the plan", plan.get(name if told else "strict"), r,
+               f"s6d.json, rule {name if told else 'strict (not named)'}")
+        for q in ("static_energy", "static_energy_ratio"):
+            if told or q in dec:
+                T.same("static energy: the decision repeats the rule of the run", self.meta.get(q), dec.get(q),
+                       f"decision_s6d.json {q}")
+        item, rows = T.item("static energy of the chosen co-design cells within the limit", "rule"), {}
+        for s in self.sels:
+            for lab, x in (s.get("M") or {}).items():
+                u = (s.get("U") or {}).get(lab.split(">")[0]) or {}
+                if not (isinstance(x, dict) and "ks" in x and "ks" in u):
+                    continue
+                w, i = f"{s['scenario']}|{s['group']}|{lab}", [self.R.sp.index.get(self.E.r8.nkey(k["ks"])) for k in (x, u)]
+                e = [None if j is None else self.C.e2(j, s["scenario"]) for j in i]
+                item["compared"] += 1
+                if None in e:
+                    item["differ"] += 1
+                    T.fail(f"static energy: {w}: no value for {x['ks']} or {u['ks']}")
+                    continue
+                rows[w] = [e[0] / e[1], x["ks"], u["ks"]]
+                if e[0] > r * e[1]:
+                    item["differ"] += 1
+                    T.fail(f"static energy: {w}: {x['ks']} has {e[0] / e[1]:.5f} of that of {u['ks']}, limit {r:g}")
+        v = np.array([x[0] for x in rows.values()])
+        cells = {tuple(x[1:]): x[0] for x in rows.values()}
+        self.info["static energy of the chosen co-design cells over that of the baseline"] = {
+            "rule": name if told else "strict (not named)", "limit": r, "n": len(v), "distinct pairs of cells": len(cells),
+            "min": float(v.min()) if len(v) else None, "median": float(np.median(v)) if len(v) else None,
+            "max": float(v.max()) if len(v) else None, "above 1.00": int((v > 1.0).sum()),
+            "distinct pairs above 1.00": sum(x > 1.0 for x in cells.values()),
+            "searches": {"columns": "ratio, co-design cell, baseline", **rows}}
+
     def R_plan(self, name: str) -> dict:
         d = jload(self.run / name)
         return d.get("CFG", d)
@@ -525,10 +575,12 @@ class SelectionCheck:
         out = Path(self.args.out)
         out = out.with_name(f"{out.stem}_searches_{self.run.name}.json")
         got = self.E.run(self.run, out, self.guard, self.rule == "replica", merged, self.form, not self.args.no_screen,
-                         self.cells_given_up())
+                         self.cells_given_up(), self.energy_ratio())
         self.got = got
         j = got["json"]
         self.R, self.BE, self.Tm, self.C = got["R"], got["BE"], got["T"], got["C"]
+        if self.s6d:
+            self.static_energy()
         tot = j["totals"]
         it = T.item("searches in the order of the rule (searches)", "outcome")
         it["compared"] += tot["searches"]
@@ -825,8 +877,9 @@ class SelectionCheck:
     # ---------------------------------------------------------------- range values with own sweeps
     def ranges(self) -> None:
         T, n = self.T, self.args.range_rows
-        own = {k: v for k, v in self.R.rng_own.items() if k[1] == "supply"}
-        own.update({k: v for k, v in self.R.rng_s6d.items() if k not in own})
+        # the records can hold rows of another selection (decoupled baselines in a uniform run): only rows of this one
+        own = {k: v for k, v in self.R.rng_own.items() if k[1] == "supply" and k in self.R.sp.index}
+        own.update({k: v for k, v in self.R.rng_s6d.items() if k not in own and k in self.R.sp.index})
         chosen = {self.E.r8.nkey(x["ks"]) for s in self.sels for q in ("U", "M") for x in (s.get(q) or {}).values()
                   if isinstance(x, dict) and "ks" in x}
         cand = {"chosen": [], "other": []}
@@ -1239,56 +1292,66 @@ class SelectionCheck:
                        b.get("ks", b.get("status")), f"{s['scenario']}|{s['group']}")
 
     # ---------------------------------------------------------------- R3j and Q1j
-    def first_selection(self):
-        """The first selection of S6d: uniform baselines, form each, old grid; the one named in the run, else the last."""
-        found, said = [], json.dumps(self.meta)
-        near = [self.root / x for x in re.findall(r"[\w./-]*S6d_uniform_each_\w+", said)]
-        for p in self.other_runs() + [x for x in near if x.resolve().parent != (self.root / "results").resolve()]:
-            f = p / "s6d.json"
-            if not f.exists() or p.name.endswith("_smoke"):
-                continue
-            v = [x for x in jload(f).values() if isinstance(x, str)]
-            if "uniform" in v and "each" in v and not jload(f).get("fine"):
-                found.append(p)
-        named = [p for p in found if p.name in said]
-        return (named or found or [None])[-1]
+    def references(self) -> tuple:
+        """(selection for R3j, selection for Q1j), both with uniform baselines and the form each. R3j: the first such
+        selection in the order of records_from; it can be on the finer grid itself. Q1j: the one on the old grid."""
+        def fits(p):
+            if not (p / "s6d.json").exists() or p.name.endswith("_smoke") or p.resolve() == self.run.resolve():
+                return False
+            v = [x for x in jload(p / "s6d.json").values() if isinstance(x, str)]
+            return "uniform" in v and "each" in v
+        src = self.meta.get("records_from") or []
+        named = [Path(x) if Path(x).is_absolute() else self.root / x for x in ([src] if isinstance(src, str) else src)]
+        named = [p for p in named if fits(p)]
+        old = [p for p in named + [p for p in self.other_runs() if fits(p)] if not jload(p / "s6d.json").get("fine")]
+        old = old[0] if old else None
+        return (named[0] if named else old), old
+
+    def reference(self, p, what: str) -> dict:
+        """The searches of a reference selection, which must be complete."""
+        if p is None or not (p / "sel" / "selections.json").exists():
+            self.missing(f"{what}: the reference selection is not there")
+            return {}
+        fj, fs = jload(p / "sel" / "selections.json"), jload(p / "state.json")
+        if not self.smoke and (fj.get("status") != "decided" or fs.get("status") != "confirmed"):
+            self.missing(f"{what}: {p.name} is not complete ({fj.get('status')}, {fs.get('status')})")
+        return {(s["scenario"], s["group"]): s for s in fj["selections"]}
 
     def against_first(self) -> None:
-        """R3j: every baseline of the uniform selection of the form each is that of the first selection of S6d, unless the
-        pools of this run excluded it. Q1j: layout area of the co-design cell on the finer grid over that on the old one."""
+        """R3j: every baseline of a uniform selection of the form each is that of the reference, unless the pools of this
+        run excluded it. Q1j: layout area of the co-design cell on the finer grid over that on the old one."""
         if not (self.fine and self.which == "uniform" and self.form == "each"):
             return
-        T, first = self.T, self.first_selection()
-        if first is None or not (first / "sel" / "selections.json").exists():
-            self.missing("R3j: the first selection of S6d is not there")
+        T, (ref, first) = self.T, self.references()
+        base, old = self.reference(ref, "R3j"), self.reference(first, "Q1j")
+        if not base or not old:
             return
-        fj, fs = jload(first / "sel" / "selections.json"), jload(first / "state.json")
-        if not self.smoke and (fj.get("status") != "decided" or fs.get("status") != "confirmed"):
-            self.missing(f"R3j: {first.name} is not complete ({fj.get('status')}, {fs.get('status')})")
-        old = {(s["scenario"], s["group"]): s for s in fj["selections"]}
         out_ = {(x[0], x[1], x[2], round(float(x[3]), 9)) for x in self.state["excluded"]}
         cells = {}
         if (first / "sel" / "cells.json").exists():
             for c in jload(first / "sel" / "cells.json")["cells"]:
                 if c.get("clean"):
                     cells[self.E.r8.nkey(c["cell"])] = float(c["area_um2"])
-        moved, ratios, stopped = [], {}, []
+        moved, ratios, stopped, name = [], {}, [], "R3j: baseline as in the reference selection"
         for s in self.sels:
             g = (s["scenario"], s["group"])
-            o = old.get(g)
-            if o is None:
-                self.missing(f"R3j: {'|'.join(g)} is not in {first.name}")
+            t, col = float(s["group"].split("|")[-1]), col_of(s["group"])
+            if g not in base or g not in old:
+                self.missing(f"R3j, Q1j: {'|'.join(g)} is not in {ref.name} or {first.name}")
                 continue
-            t, col, same = float(s["group"].split("|")[-1]), col_of(s["group"]), {}
+
+            def cell(q, n):
+                x = (q.get("U") or {}).get(n) or {}
+                return x.get("ks", x.get("status")), "ks" in x
             for n in NODES:
-                a, b = ((x.get("U") or {}).get(n) or {} for x in (o, s))
-                x, y = a.get("ks", a.get("status")), b.get("ks", b.get("status"))
-                same[n] = x == y
-                if x != y and "ks" in a and (g[0], x, col, round(1.10 * t, 9)) in out_:
+                (x, chosen), (y, _) = cell(base[g], n), cell(s, n)
+                if x != y and chosen and (g[0], x, col, round(1.10 * t, 9)) in out_:
                     moved.append(["|".join(g), n, x, y])
-                    T.item("R3j: baseline as in the first selection of S6d", "exact")["compared"] += 1
+                    T.item(name, "exact")["compared"] += 1
                     continue
-                T.same("R3j: baseline as in the first selection of S6d", x, y, f"{'|'.join(g)}|{n}")
+                T.same(name, x, y, f"{ref.name} {'|'.join(g)}|{n}")
+            o = old[g]
+            same = {n: cell(o, n)[0] == cell(s, n)[0] for n in NODES}
             for lab, a in (o.get("M") or {}).items():
                 b, w = (s.get("M") or {}).get(lab) or {}, f"{'|'.join(g)}|{lab}"
                 if "ks" not in (a or {}):
@@ -1311,7 +1374,7 @@ class SelectionCheck:
                 if x and y:
                     ratios[(*g, lab)] = y / x
         if moved:
-            T.note(f"R3j: {len(moved)} baselines differ from {first.name} because the pools excluded the cell of that run")
+            T.note(f"R3j: {len(moved)} baselines differ from {ref.name} because the pools excluded the cell of that run")
         if stopped:
             T.note(f"{len(stopped)} searches end at the rejection limit on the finer grid and had a cell on the old one: "
                    f"{stopped[:4]}")
@@ -1328,8 +1391,8 @@ class SelectionCheck:
                 by.setdefault("groups, same node", []).append(min(v))
         med = {q: {"n": len(v), "min": min(v), "q1": float(np.percentile(v, 25)), "median": float(np.median(v)),
                    "q3": float(np.percentile(v, 75)), "max": max(v)} for q, v in sorted(by.items())}
-        self.info["R3j"] = {"first selection": self.rel(first), "baselines moved by the pools": moved}
-        self.info["Q1j"] = {"ratios": med, "searches": {"|".join(q): r for q, r in ratios.items()},
+        self.info["R3j"] = {"reference": self.rel(ref), "baselines moved by the pools": moved}
+        self.info["Q1j"] = {"old grid": self.rel(first), "ratios": med, "searches": {"|".join(q): r for q, r in ratios.items()},
                             "at the rejection limit on the finer grid only": stopped}
         hit = []
 

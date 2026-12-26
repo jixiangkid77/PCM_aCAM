@@ -384,7 +384,7 @@ def phase_decide(args) -> int:
                                     f"SAME_NODE_{n['same_node']}/12")
     ok = bool(all(v["pass"] for v in gate.values() if isinstance(v, dict)) and gate["status"] == "confirmed" and not meta["smoke"])
     out = {"experiment": "S6d", "baseline": meta["baseline"], "form": meta["form"], "fine": meta.get("fine"),
-           "static_energy_ratio": STATIC["ratio"], "gate": gate | {"pass": ok},
+           "static_energy": meta.get("static_energy", "strict"), "static_energy_ratio": STATIC["ratio"], "gate": gate | {"pass": ok},
            "labels": labels if ok else {}, "labels_if_gate_passed": labels, "ratios": rt,
            "exclusions_of_this_run": [e for e in I.state(run)["excluded"] if e not in meta["excluded_from_s5p"]],
            "end_jst": now_jst().isoformat(timespec="seconds")}

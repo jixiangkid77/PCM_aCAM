@@ -39,13 +39,17 @@ Part B (--selection), module selection_part.py:
      cell meets every condition (the search checks of S5n and S5p, with the guard and the supply rule as options); their
      full output goes to <out>_searches_<run>.json. For baseline searches that end without a cell: the rows that the
      screen left out for their footprint fail as well (own sweeps);
+     The static energy of a co-design cell is limited to static_energy_ratio of s6d.json (1.0 where it is missing) times
+     that of its baseline (amendment 2 of S6d); the ratio is compared with the plan and with decision_s6d.json, and the
+     static energies of the chosen cells over those of their baselines are in the output;
   B3 range values of seeded supply rows with a nonlinear read recomputed with own sweeps and the replica rule;
   B4 the pool sign-off: terms, pool error of seeded conditions from the stored pools, budget values, decisions;
   B5 labels and counts of Q1d, Q2d (and Q1p, Q2p for an S5p run), R4d, Q3d from the records and layout areas.
   With the finer rows of S6j ('fine' in s6d.json names the last run, the runs before it follow from 'after' in their
   plans) all of this covers the old and the new co-design rows, and a search may give up 24 cells instead of 8; added are
-  R3j (baselines against the first selection of S6d), Q1j (areas on the finer grid over those on the old one), own sweeps
-  for range values of finer rows, and what the footprint limit of the finer screen can hide.
+  R3j (baselines against the first uniform selection of the form each in records_from), Q1j (areas on the finer grid over
+  those on the old one), own sweeps for range values of finer rows, and what the footprint limit of the finer screen can
+  hide.
 """
 
 from __future__ import annotations
