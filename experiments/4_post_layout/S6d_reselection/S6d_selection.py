@@ -9,6 +9,8 @@ the state (guard 1.0 at both nodes; range values of supply rows only from this r
                                              [--records-from results/S6d_..., repeatable] [--smoke]
                                              [--fine results/S6j_space_<stamp>]     (co-design dividers in half steps, S6j;
                                                                                      the last of its runs)
+                                             [--static-energy tolerance]            (amendment 2: the static energy of a
+                                                                                     co-design cell within 5 % of its baseline)
     python experiments/S6d_selection.py advance --run results/S6d_<baseline>_<form>_<stamp> --budget-min 80     (repeat)
     python experiments/S6d_selection.py decide --run results/S6d_<baseline>_<form>_<stamp>
     python experiments/S6d_selection.py screen-check --run results/S6d_<baseline>_<form>_<stamp>
@@ -117,6 +119,21 @@ def check_reference(pb_ref: dict) -> dict:
 R.check_r6n = check_reference
 
 
+STATIC = {"ratio": 1.0}
+_search = F.select_f
+
+
+def select_f(*a, **kw):
+    """The search of S5p; a co-design search (it knows its baseline, the argument ref) may exceed the static energy of the
+    baseline by the ratio of the run (amendment 2; 1 in the runs before it)."""
+    if a[11] is not None:
+        a = a[:10] + (a[10] * STATIC["ratio"],) + a[11:]
+    return _search(*a, **kw)
+
+
+F.select_f = select_f
+
+
 # ----------------------------------------------------------------------------------------------- spaces of a run
 def fine_runs(last: Optional[Path]) -> List[Path]:
     """The runs of the finer co-design dividers, in their order: each names the one before it."""
@@ -215,7 +232,8 @@ def phase_init(args) -> int:
     write_json(run / "s5p.json", {"form": args.form, "pools_from": pools, "records_from": None}, indent=1)
     write_json(run / "s6d.json", {"experiment": "S6d", "baseline": args.baseline, "form": args.form, "smoke": smoke,
                                   "space": args.space, "added_rows": len(added), "fine": args.fine, "fine_rows": {r.name: len(v) for r, v in fine_rows.items()},
-                                  "records_from": sources,
+                                  "records_from": sources, "static_energy": args.static_energy,
+                                  "static_energy_ratio": float(SEL["static_energy_ratio"][args.static_energy]),
                                   "excluded_from_s5p": old,
                                   "start_jst": now_jst().isoformat(timespec="seconds"),
                                   "sha256": {f: sha256_file(ROOT / f) for f in FILES} | P.hashes(),
@@ -239,6 +257,7 @@ def delay_budget(fine: Optional[str]) -> None:
 def phase_advance(args) -> int:
     run = ROOT / args.run
     delay_budget(meta_of(run).get("fine"))
+    STATIC["ratio"] = float(meta_of(run).get("static_energy_ratio", 1.0))
     R.use_space_run(run)
     st = I.state(run)
     if st["phase"] == "r1p":
@@ -342,6 +361,7 @@ def phase_decide(args) -> int:
     run = ROOT / args.run
     meta = meta_of(run)
     delay_budget(meta.get("fine"))
+    STATIC["ratio"] = float(meta.get("static_energy_ratio", 1.0))
     P.phase_decide(args)
     d = json.loads((run / "decision_s5p.json").read_text())
     g = d["gate"]
@@ -363,7 +383,8 @@ def phase_decide(args) -> int:
         labels[f"Q2d|{tag}|{k}"] = (f"SMALLEST_BASELINE_{n['smallest_all']}/12 (one of two equal ones: {n['smallest']}/12); "
                                     f"SAME_NODE_{n['same_node']}/12")
     ok = bool(all(v["pass"] for v in gate.values() if isinstance(v, dict)) and gate["status"] == "confirmed" and not meta["smoke"])
-    out = {"experiment": "S6d", "baseline": meta["baseline"], "form": meta["form"], "fine": meta.get("fine"), "gate": gate | {"pass": ok},
+    out = {"experiment": "S6d", "baseline": meta["baseline"], "form": meta["form"], "fine": meta.get("fine"),
+           "static_energy_ratio": STATIC["ratio"], "gate": gate | {"pass": ok},
            "labels": labels if ok else {}, "labels_if_gate_passed": labels, "ratios": rt,
            "exclusions_of_this_run": [e for e in I.state(run)["excluded"] if e not in meta["excluded_from_s5p"]],
            "end_jst": now_jst().isoformat(timespec="seconds")}
@@ -382,6 +403,7 @@ def main() -> int:
     a.add_argument("--space", required=True)
     a.add_argument("--records-from", action="append")
     a.add_argument("--fine", help="spaces of the co-design dividers in half steps (S6j)")
+    a.add_argument("--static-energy", choices=list(SEL["static_energy_ratio"])[:2], default="strict")
     a.add_argument("--smoke", action="store_true")
     b = sub.add_parser("advance")
     b.add_argument("--run", required=True)
