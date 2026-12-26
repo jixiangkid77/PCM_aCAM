@@ -48,3 +48,24 @@ Inputs, read only: the spaces of S5m and S6d, and the records and pools of S5p a
 - The independent check recomputes with sweeps of its own 180 kept, 102 dropped and 42 left-out rows of the first run and 180, 78 and 33 of the second; the largest deviation is 3.3e-7.
 - The 120 rows that the ratios leave possible although no neighbour counts at some corner: 115 fail at sf, 1.98 V, 3 at ff, 1.98 V and 2 at ss, 1.62 V. None can be used.
 - After the second run a note of the plan was corrected (smallest ratio over all rows 0.61, not 0.62). No value of the plan changed.
+
+### 2026-12-26: uniform baselines, form `each`: `results/S6d_uniform_each_20261225_1739` (confirmed 2026-12-26, 08:49 JST)
+- Three rounds of 151 conditions: 5, 2 and 0 exceed their limit in the pools. All gates pass (R2p to R6p, R4d, R10p, the limits of the screens). R3j: 96 of 96 baselines are those of the first selection of S6d. R4j: 17,454,187 values, 0 differ.
+- An earlier start of this selection at 17:11 JST was stopped after half an hour and is not kept: the limit of 24 rejections had not reached the search.
+- **Q1d, Q2d** (in brackets: the first selection of S6d, with the old dividers):
+
+| Scenario, target | Groups with an advantage | Array cases with a co-design cell | Pairs | Smallest baseline | One of two equal ones | Same node |
+|---|---|---|---|---|---|---|
+| C, 0.2 LSB | 3 of 12 (3) | 32 of 120 (32) | 6 (6) | 4 of 12 (4) | 4 (4) | 12 (12) |
+| C, 0.3 LSB | 2 (2) | 41 (21) | 7 (5) | 3 (3) | 10 (10) | 10 (10) |
+| G, 0.2 LSB | 3 (3) | 30 (30) | 5 (5) | 3 (3) | 3 (3) | 12 (12) |
+| G, 0.3 LSB | 2 (1) | 23 (15) | 5 (4) | 3 (3) | 3 (3) | 12 (12) |
+
+  All four classes stay REDUCED. The groups at A(M) / A(U) <= 0.80 stay 13 of 48 against the smallest baseline and 46 of 48 at the same node; the array cases with a co-design cell go from 98 to 126 of 480.
+- **Q1j.** The co-design cells of the finer grid have 0.904 of the area of the old ones at the median of 55 searches with a cell in both (0.605 to 1.027 on layout areas; 10 are unchanged). The old grid had therefore cost the co-design about 10 % of its area.
+- Same node: the ratios of the 52 pairs run from 0.38 to 1.02 with the median 0.607 (old dividers: 0.672, 49 pairs); 40 pairs are at or below 0.70, 50 at or below 0.80.
+- Smallest baseline: 22 of 48 groups have a co-design cell (20), with ratios from 0.47 to 1.02 and the median 0.711 (0.786). The others have no cell within the footprint of the baseline.
+- **Why there is none.** The smallest baseline lies at the supply node in 28 groups and at both nodes in 7. Against a supply-node baseline a co-design cell at the input remap does not meet the leakage condition within a smaller footprint (40 of 46 searches). A cell at the supply node meets the error limit but settles later than the baseline: 229 of the 235 rejections there are for the delay and 6 for a layout that the generator cannot draw. 6 searches end with a cell, 35 without one after such rejections, and 5 have no row within the limits.
+- Two searches at the input remap (C, W14, 0.3 LSB, against a baseline of k = 16) stop at the limit of 24 rejections, all for the delay. They count as having no cell.
+- 15 different co-design cells are chosen, 9 of them with a size that the old grid did not have. No chosen footprint comes within 10 % of the 45 um2 of the screen.
+- The rounding of the old dividers did not cause the change against S5p; it stands with the finer grid.

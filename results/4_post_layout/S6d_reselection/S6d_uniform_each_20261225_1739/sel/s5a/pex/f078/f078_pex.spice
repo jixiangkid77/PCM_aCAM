@@ -1,0 +1,69 @@
+* NGSPICE file created from f078.ext - technology: sky130A
+
+.option scale=5000u
+
+.subckt f078 VGND VPWR ML DL X Y SLLO SLHI VPB VNB
+M1000 a_757_47# Y VPWR VPB sky130_fd_pr__pfet_01v8 w=168 l=1600
++  ad=8904 pd=442 as=8904 ps=442
+M1001 a_757_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=200 l=60
++  ad=22400 pd=1024 as=66336 ps=3208
+M1002 VGND a_757_47# ML VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=0 pd=0 as=18816 ps=896
+M1003 VGND Y a_757_47# VNB sky130_fd_pr__nfet_01v8 w=200 l=60
++  ad=0 pd=0 as=0 ps=0
+M1004 a_757_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=200 l=60
++  ad=0 pd=0 as=0 ps=0
+M1005 VGND Y a_757_47# VNB sky130_fd_pr__nfet_01v8 w=200 l=60
++  ad=0 pd=0 as=0 ps=0
+M1006 Y DL VGND VNB sky130_fd_pr__nfet_01v8 w=120 l=200
++  ad=6360 pd=346 as=0 ps=0
+M1007 ML a_757_47# VGND VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=0 pd=0 as=0 ps=0
+M1008 VGND X ML VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=0 pd=0 as=0 ps=0
+M1009 ML X VGND VNB sky130_fd_pr__nfet_01v8_lvt w=168 l=120
++  ad=0 pd=0 as=0 ps=0
+M1010 VGND DL X VNB sky130_fd_pr__nfet_01v8 w=120 l=200
++  ad=0 pd=0 as=6360 ps=346
+C0 VGND ML 1.52fF
+C1 VGND DL 0.21fF
+C2 VGND a_757_47# 0.93fF
+C3 VPWR VPB 0.01fF
+C4 VPWR ML 0.20fF
+C5 VPWR DL 0.03fF
+C6 VPWR a_757_47# 0.16fF
+C7 VGND X 0.32fF
+C8 SLHI Y 0.18fF
+C9 VPWR X 0.23fF
+C10 DL SLLO 0.02fF
+C11 a_757_47# SLLO 0.12fF
+C12 X SLLO 0.34fF
+C13 VGND Y 0.26fF
+C14 a_757_47# VPB 0.00fF
+C15 DL ML 0.17fF
+C16 ML a_757_47# 1.41fF
+C17 DL a_757_47# 0.01fF
+C18 SLHI VGND 0.16fF
+C19 VPWR Y 0.27fF
+C20 X ML 0.57fF
+C21 DL X 0.13fF
+C22 X a_757_47# 0.57fF
+C23 Y SLLO 0.13fF
+C24 SLHI SLLO 2.09fF
+C25 VPWR VGND 0.16fF
+C26 Y ML 0.21fF
+C27 Y DL 0.20fF
+C28 Y a_757_47# 0.22fF
+C29 SLHI ML 0.46fF
+C30 SLHI DL 0.19fF
+C31 SLHI a_757_47# 0.37fF
+C32 Y X 0.36fF
+C33 SLHI X 0.12fF
+C34 SLLO VNB 0.07fF
+C35 VGND VNB 0.10fF
+C36 X VNB 0.19fF
+C37 VPWR VNB 0.10fF
+C38 Y VNB 0.24fF
+C39 VPB VNB 0.11fF
+C40 a_757_47# VNB 0.18fF
+.ends

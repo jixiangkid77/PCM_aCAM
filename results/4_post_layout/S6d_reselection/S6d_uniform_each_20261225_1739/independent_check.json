@@ -1,0 +1,1320 @@
+{
+ "check": "S6d R3d (independent check)",
+ "parts": [
+  {
+   "part": "B (selection)",
+   "run": "results/S6d_uniform_each_20261225_1739",
+   "form": "each",
+   "selection": "uniform",
+   "smoke": false,
+   "complete": true,
+   "pass": true,
+   "compared": 17454187,
+   "differ": 0,
+   "items": {
+    "the form and the selection of the folder": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "plan: guard 1.0 at both nodes": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "the finer space was made on the space of the selection": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "the finer spaces have the values of the plan of S6j": {
+     "compared": 2,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "the finer spaces passed their own checks": {
+     "compared": 2,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "the space files are those that the run took": {
+     "compared": 45,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "hashes for every finer space": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "s6d.json: finer rows per run": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "candidate rows of the run: no row twice, all known to me": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "candidate rows of the run: values": {
+     "compared": 16506990,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-12
+    },
+    "dropped supply rows in the files of the run: nonlinear values of the space": {
+     "compared": 253800,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-12
+    },
+    "dropped supply rows in the files of the run: other values of S5m": {
+     "compared": 203040,
+     "differ": 0,
+     "max_dev": 1.2143139489302812e-15,
+     "tolerance": 1e-12,
+     "max_dev_at": "ff_v198 -40>85 M|supply|0.3|4|INV_Sx2|0.84|4 e15_L6T"
+    },
+    "dropped supply rows in the files of the run: each fails every search": {
+     "compared": 2256,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "rule"
+    },
+    "candidate rows of the run: the same rows are usable": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "searches in the order of the rule (searches)": {
+     "compared": 284,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "outcome"
+    },
+    "rows ahead of an outcome proved failing (rows)": {
+     "compared": 36854,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "proof"
+    },
+    "stored numbers behind the searches (S5n check)": {
+     "compared": 438746,
+     "differ": 0,
+     "max_dev": 6.42038035429984e-12,
+     "tolerance": 1e-09
+    },
+    "records within the caps of the plan": {
+     "compared": 3,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "rule"
+    },
+    "chosen footprints within the limits of the screen": {
+     "compared": 94,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "rule"
+    },
+    "rows above the footprint limit fail the searches without a cell (own sweeps)": {
+     "compared": 66,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "rule"
+    },
+    "chosen co-design footprints within the limit of the finer screen": {
+     "compared": 58,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "rule"
+    },
+    "sign-off: one record per planned condition": {
+     "compared": 3,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "sign-off: guard of the condition": {
+     "compared": 453,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 0.0
+    },
+    "sign-off: the pair is the binding one": {
+     "compared": 453,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-09
+    },
+    "sign-off: model value of the condition": {
+     "compared": 453,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-09
+    },
+    "sign-off: drift factors": {
+     "compared": 1812,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-12
+    },
+    "sign-off: added terms": {
+     "compared": 1812,
+     "differ": 0,
+     "max_dev": 2.1955111864417042e-16,
+     "tolerance": 1e-09,
+     "max_dev_at": "round 0 G U|supply|0.3|64|INV_Sn12|3.36|1.2 e15|v2_b-0.5 L 0.22 @1d"
+    },
+    "sign-off: pool budget value over L": {
+     "compared": 1812,
+     "differ": 0,
+     "max_dev": 2.0903068401128722e-16,
+     "tolerance": 1e-09,
+     "max_dev_at": "round 0 C U|supply|0.3|28|INV_Sn4|2.2224|0.7937 e15|v1_b-0.5 L 0.33 @1"
+    },
+    "sign-off: model error at the point": {
+     "compared": 1812,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-09
+    },
+    "sign-off: value of the condition": {
+     "compared": 453,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-09
+    },
+    "sign-off: exceeds": {
+     "compared": 453,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "sign-off: exceeding list of the round": {
+     "compared": 3,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "sign-off: nothing exceeds in the last round": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "sign-off: the last round holds the chosen records": {
+     "compared": 1,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "exclusions: those of S5p at the input remap and those of the rounds": {
+     "compared": 36,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "pool error from the stored pools, nonlinear read at supply": {
+     "compared": 96,
+     "differ": 0,
+     "max_dev": 5.995828633678924e-14,
+     "tolerance": 1e-06,
+     "max_dev_at": "round 0 G U|supply|0.3|64|INV_Sn12|3.36|1.2 e15|v2_b-0.5 ff85_v162>ffm40_v162 @30d L6T"
+    },
+    "pool error from the stored pools, linear read at dac_remap": {
+     "compared": 48,
+     "differ": 0,
+     "max_dev": 2.2097090295244998e-14,
+     "tolerance": 1e-06,
+     "max_dev_at": "round 0 C U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348 e15 sf27_v162>sf85_v162 @1y L6T"
+    },
+    "pool error from the stored pools, nonlinear read at dac_remap": {
+     "compared": 24,
+     "differ": 0,
+     "max_dev": 8.100730195718628e-14,
+     "tolerance": 1e-06,
+     "max_dev_at": "round 0 G M|dac_remap|0.2|8|INV_Sn2|0.84|2.8 e15|v2_b+0.5 ff85_v198>ffm40_v198 @1d UINV"
+    },
+    "pool error from the stored pools, linear read at supply": {
+     "compared": 24,
+     "differ": 0,
+     "max_dev": 5.851611618239868e-14,
+     "tolerance": 1e-06,
+     "max_dev_at": "round 0 G U|supply|0.3|56|INV_Sn8|3.143|1.1225 e15 ff85_v162>ffm40_v162 @1d UINV"
+    },
+    "R6d: pool errors equal those of S5p (input remap or linear read)": {
+     "compared": 224,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-09
+    },
+    "data-line term of supply rows, own sweeps": {
+     "compared": 48,
+     "differ": 0,
+     "max_dev": 3.048661128639675e-11,
+     "tolerance": 1e-06,
+     "max_dev_at": "M|supply|0.3|16|INV_Sx4|0.6|1 ss85_v162 a 1.000"
+    },
+    "range values of supply rows, linear columns, own sweeps, replica rule": {
+     "compared": 120,
+     "differ": 0,
+     "max_dev": 9.904302220813235e-09,
+     "tolerance": 1e-06,
+     "max_dev_at": "M|supply|0.3|8|INV_Sx8|1.68|2 fs85>fs27 e15 [2]"
+    },
+    "range values: the maximum lies at the stored drift factor": {
+     "compared": 216,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-06
+    },
+    "exact budget values of supply rows, own sweeps, guard 1": {
+     "compared": 144,
+     "differ": 0,
+     "max_dev": 2.4918077147080803e-09,
+     "tolerance": 1e-06,
+     "max_dev_at": "U|supply|0.3|20|INV_Sn4|1.8783|0.6708 sf85>sf27 e15|v2_b-0.5"
+    },
+    "range values of supply rows, nonlinear columns, own sweeps, replica rule": {
+     "compared": 600,
+     "differ": 0,
+     "max_dev": 1.01443149125049e-08,
+     "tolerance": 1e-06,
+     "max_dev_at": "M|supply|0.3|8|INV_Sx8|1.68|2 fs85>fs27 e15|v0.6_b-0.5 [2]"
+    },
+    "data-line term of input-remap rows, own sweeps": {
+     "compared": 24,
+     "differ": 0,
+     "max_dev": 8.547175005959315e-11,
+     "tolerance": 1e-06,
+     "max_dev_at": "M|dac_remap|0.3|4|INV_Sn4|0.42|1.4 ss85_v198 a 1.000"
+    },
+    "range values of input-remap rows, linear columns, own sweeps, replica rule": {
+     "compared": 60,
+     "differ": 0,
+     "max_dev": 1.2237842352590467e-08,
+     "tolerance": 1e-06,
+     "max_dev_at": "M|dac_remap|0.3|4|INV_Sn4|0.42|1.4 ss27_v198>ss85_v198 e14 [0]"
+    },
+    "exact budget values of input-remap rows, own sweeps, guard 1": {
+     "compared": 72,
+     "differ": 0,
+     "max_dev": 1.173476006267286e-08,
+     "tolerance": 1e-06,
+     "max_dev_at": "M|dac_remap|0.3|4|INV_Sn4|0.42|1.4 ss27_v198>ss85_v198 e15"
+    },
+    "range values of input-remap rows, nonlinear columns, own sweeps, replica rule": {
+     "compared": 300,
+     "differ": 0,
+     "max_dev": 1.2237842352590467e-08,
+     "tolerance": 1e-06,
+     "max_dev_at": "M|dac_remap|0.3|4|INV_Sn4|0.42|1.4 ss27_v198>ss85_v198 e14_nl [0]"
+    },
+    "labels Q1d": {
+     "compared": 28,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "labels Q2d": {
+     "compared": 12,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "Q2: counts of the decision": {
+     "compared": 24,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "Q2: distribution of the ratios": {
+     "compared": 48,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": 1e-12
+    },
+    "Q2: counts at the other ratios": {
+     "compared": 72,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "R3j: baseline as in the first selection of S6d": {
+     "compared": 96,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    },
+    "Q1j: with the same baseline the finer grid ends on no larger footprint": {
+     "compared": 55,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "rule"
+    },
+    "R4d: baseline at the input remap as in S5p": {
+     "compared": 48,
+     "differ": 0,
+     "max_dev": 0.0,
+     "tolerance": "exact"
+    }
+   },
+   "failures": [],
+   "n_failures": 0,
+   "notes": [
+    "S6j_space_20261225_0944 fails R2j alone; S6j_space_20261225_1505 follows it with a wider screen",
+    "188 supply rows that the space dropped stay in the files of the run with their linear columns of S5m, and with nonlinear ones only at the corners evaluated before the drop; every one fails every search",
+    "slot_summary taken from decision_s5p.json of the run (not in decision_s6d.json)",
+    "Q2 C, 0.3 LSB: 7 groups have two baselines of the same smallest area; counts with the better of the two {'0.7': 0, '0.75': 10, '0.8': 10, '0.85': 10, '0.9': 10, '1': 10}, with both {'0.7': 0, '0.75': 3, '0.8': 3, '0.85': 3, '0.9': 3, '1': 3}",
+    "no stored median of Q1j was recognised; mine are in the output"
+   ],
+   "info": {
+    "space": "results/S6d_space_20261224_1608",
+    "fine space": "results/S6j_space_20261225_1505",
+    "finer spaces": [
+     "S6j_space_20261225_1505",
+     "S6j_space_20261225_0944"
+    ],
+    "candidate rows": {
+     "of S5m": 6966,
+     "decoupled": 0,
+     "in the S6d space at every corner": 5314,
+     "fine co-design rows": 5645,
+     "of them kept at every corner": {
+      "S6j_space_20261225_1505": 780,
+      "S6j_space_20261225_0944": 2806
+     }
+    },
+    "dropped supply rows in the files of the run": {
+     "rows": 188,
+     "closest": "row, error over the loosest limit, clipping over the cutoff",
+     "columns": {
+      "e15": {
+       "out by the error": 188,
+       "without a value at some corner": 0,
+       "out by the clipping only": 0,
+       "closest": [
+        "M|supply|0.2|16|INV_S|1.68|8",
+        1.2824637690798912,
+        1.0757318651910526
+       ]
+      },
+      "e14": {
+       "out by the error": 188,
+       "without a value at some corner": 0,
+       "out by the clipping only": 0,
+       "closest": [
+        "U|supply|0.15|16|INV_Sx4|1.68|0.6",
+        1.0128567254904595,
+        0.7193021220098855
+       ]
+      },
+      "e14_nl": {
+       "out by the error": 0,
+       "without a value at some corner": 188,
+       "out by the clipping only": 0,
+       "closest": [
+        "U|supply|0.15|12|INV_Sx8|1.4549|0.5196",
+        null,
+        0.8988363287065858
+       ]
+      },
+      "e15|v2_b-0.5": {
+       "out by the error": 0,
+       "without a value at some corner": 188,
+       "out by the clipping only": 0,
+       "closest": [
+        "U|supply|0.15|12|INV_Sx8|1.4549|0.5196",
+        null,
+        2.3727454730534614
+       ]
+      },
+      "e15|v2_b+0": {
+       "out by the error": 0,
+       "without a value at some corner": 188,
+       "out by the clipping only": 0,
+       "closest": [
+        "U|supply|0.15|12|INV_Sx8|1.4549|0.5196",
+        null,
+        2.3727454730534614
+       ]
+      },
+      "e15|v2_b+0.5": {
+       "out by the error": 0,
+       "without a value at some corner": 188,
+       "out by the clipping only": 0,
+       "closest": [
+        "U|supply|0.15|12|INV_Sx8|1.4549|0.5196",
+        null,
+        2.3727454730534614
+       ]
+      },
+      "e15|v1_b-0.5": {
+       "out by the error": 0,
+       "without a value at some corner": 188,
+       "out by the clipping only": 0,
+       "closest": [
+        "U|supply|0.15|12|INV_Sx8|1.4549|0.5196",
+        null,
+        2.3727454730534614
+       ]
+      },
+      "e15|v1_b+0": {
+       "out by the error": 0,
+       "without a value at some corner": 188,
+       "out by the clipping only": 0,
+       "closest": [
+        "U|supply|0.15|12|INV_Sx8|1.4549|0.5196",
+        null,
+        2.3727454730534614
+       ]
+      },
+      "e15|v1_b+0.5": {
+       "out by the error": 0,
+       "without a value at some corner": 188,
+       "out by the clipping only": 0,
+       "closest": [
+        "U|supply|0.15|12|INV_Sx8|1.4549|0.5196",
+        null,
+        2.3727454730534614
+       ]
+      },
+      "e15|v0.6_b-0.5": {
+       "out by the error": 0,
+       "without a value at some corner": 188,
+       "out by the clipping only": 0,
+       "closest": [
+        "U|supply|0.15|12|INV_Sx8|1.4549|0.5196",
+        null,
+        2.3727454730534614
+       ]
+      },
+      "e15|v0.6_b+0": {
+       "out by the error": 0,
+       "without a value at some corner": 188,
+       "out by the clipping only": 0,
+       "closest": [
+        "U|supply|0.15|12|INV_Sx8|1.4549|0.5196",
+        null,
+        2.3727454730534614
+       ]
+      },
+      "e15|v0.6_b+0.5": {
+       "out by the error": 0,
+       "without a value at some corner": 188,
+       "out by the clipping only": 0,
+       "closest": [
+        "U|supply|0.15|12|INV_Sx8|1.4549|0.5196",
+        null,
+        2.3727454730534614
+       ]
+      }
+     }
+    },
+    "cells that a search may give up": {
+     "plan": 24,
+     "files of the run": {
+      "s5f_config_used.json": 24,
+      "s6d_config_used.json": 24
+     }
+    },
+    "searches": {
+     "parts": {
+      "a_chosen_leak_and_footprint": true,
+      "b_rows_ahead_proved": true,
+      "b_no_close_row_unproved": true,
+      "c_own_nominal_vs_leak_model": true,
+      "d_baseline_searches_and_other_conditions": true
+     },
+     "outcomes": {
+      "U chosen": 94,
+      "M chosen": 58,
+      "M none": 128,
+      "U none": 2,
+      "M none_within_budget": 2
+     },
+     "rows ahead of baselines": 195,
+     "rows ahead of co-design cells": 36659,
+     "proved by": {
+      "energy_cap": 16662,
+      "screen": 19190,
+      "budget": 241,
+      "delay": 219,
+      "delay_and_leak": 82,
+      "clipping": 214,
+      "leak_weight": 6,
+      "unbuildable": 6,
+      "exclusion": 39
+     },
+     "close rows": 37,
+     "chosen co-design cells": 58,
+     "largest leakage ratio": 1.0471143310143387,
+     "own weights against the stored model": {
+      "cells_compared": 2056,
+      "max_rel_dev": 0.0034654240477653975
+     },
+     "guard": {
+      "dac_remap": 1.0,
+      "supply": 1.0
+     },
+     "supply rule": "replica",
+     "own nominal screen": true
+    },
+    "screen footprint": {
+     "largest chosen over the limit": [
+      0.9496393306666666,
+      "G|W15|v2_b-0.5|0.2|U dac_remap"
+     ],
+     "baseline searches without a cell (a larger row may have been left out)": [
+      "C|W15|v0.6_b-0.5|0.2|U supply",
+      "G|W15|v0.6_b-0.5|0.2|U supply"
+     ]
+    },
+    "rows above the footprint limit": {
+     "columns": "budget value over the limit, at",
+     "closest": {
+      "U|supply|0.15|256|INV_Sn12|6.72|2.4 for C e15|v0.6_b-0.5 0.22": [
+       1.00103396973403,
+       "ff_v162 27>-40"
+      ],
+      "U|supply|0.15|256|INV_Sn12|6.72|2.4 for G e15|v0.6_b-0.5 0.22": [
+       1.00103396973403,
+       "ff_v162 27>-40"
+      ],
+      "U|supply|0.15|256|INV_Sx4|6.72|2.4 for C e15|v0.6_b-0.5 0.22": [
+       1.0274153748802528,
+       "ff_v162 27>85"
+      ],
+      "U|supply|0.15|256|INV_Sx4|6.72|2.4 for G e15|v0.6_b-0.5 0.22": [
+       1.0274153748802528,
+       "ff_v162 27>85"
+      ],
+      "U|supply|0.15|256|INV_Sx12|6.72|2.4 for C e15|v0.6_b-0.5 0.22": [
+       1.0276752606951818,
+       "ff_v162 27>-40"
+      ],
+      "U|supply|0.15|256|INV_Sx12|6.72|2.4 for G e15|v0.6_b-0.5 0.22": [
+       1.0276752606951818,
+       "ff_v162 27>-40"
+      ]
+     }
+    },
+    "footprint limit of the finer screen": {
+     "limit": 45.0,
+     "chosen cells within 10 % of it": [],
+     "searches without a cell": {
+      "none": 128,
+      "none_within_budget": 2
+     },
+     "searches without a cell and with finer rows between the limit and the baseline": {
+      "columns": [
+       "search",
+       "footprint of the baseline",
+       "rows",
+       "rows with a neighbour that meets error and clipping"
+      ],
+      "rows": [
+       [
+        "G|W15|v1_b-0.5|0.2|M supply>supply",
+        46.8891146,
+        21,
+        0
+       ],
+       [
+        "G|W15|v0.6_b+0.5|0.2|M supply>supply",
+        51.810027719999994,
+        111,
+        0
+       ]
+      ]
+     }
+    },
+    "exclusions": {
+     "start": 28,
+     "of the rounds": 7,
+     "in state.json": 35
+    },
+    "pool conditions recomputed": {
+     "conditions": 16,
+     "supply node, nonlinear read": 8,
+     "distinct conditions of the run": 158
+    },
+    "model over pool error, last round": {
+     "dac_remap|linear": {
+      "n": 60,
+      "min": 0.9684511706282395,
+      "median": 1.0041959445183264,
+      "max": 1.0274306148193115
+     },
+     "dac_remap|nonlinear": {
+      "n": 336,
+      "min": 0.9653034018719031,
+      "median": 1.0034507285670342,
+      "max": 1.0367945489338515
+     },
+     "supply|nonlinear": {
+      "n": 172,
+      "min": 0.9650641105286235,
+      "median": 0.9955629630607806,
+      "max": 1.0226079990748682
+     },
+     "supply|linear": {
+      "n": 36,
+      "min": 0.9817287433425455,
+      "median": 0.9957266754958483,
+      "max": 1.0151344084725662
+     }
+    },
+    "range values of finer rows": {
+     "dac_remap, chosen": 405,
+     "dac_remap, other": 1077,
+     "supply, chosen": 360,
+     "supply, other": 3399
+    },
+    "range rows": [
+     "M|supply|0.3|16|INV_S|0.84|0.7 fs27_v198>fsm40_v198",
+     "U|supply|0.2|80|INV_Sn8|3.7566|1.3416 sf85>sf85",
+     "U|supply|0.3|20|INV_Sn4|1.8783|0.6708 sf85>sf27",
+     "M|supply|0.3|16|INV_Sx4|0.6|1 ss27_v162>ss85_v162",
+     "M|supply|0.3|8|INV_Sx8|1.68|2 fs85>fs27",
+     "U|supply|0.2|24|INV_Sn12|2.0576|0.7348 ffm40_v162>ffm40_v162",
+     "M|dac_remap|0.2|8|INV_Sn2|0.84|2.8 fs27_v198>fs27_v198",
+     "M|dac_remap|0.2|8|INV_Sn2|0.84|2.8 sfm40_v198>sfm40_v198",
+     "M|dac_remap|0.2|8|INV_Sn2|0.84|2.8 ssm40>ss85",
+     "M|dac_remap|0.3|4|INV_Sn2|0.84|1.4 sf27>sf27",
+     "M|dac_remap|0.3|4|INV_Sn4|0.42|1.4 ss27_v198>ss85_v198",
+     "M|dac_remap|0.3|8|INV_Sn2|0.84|1.4 sfm40>sf27",
+     "M|supply|0.15|16|INV_Sn8|1.2|2 sf85_v162>sf27_v162",
+     "M|supply|0.15|16|INV_Sn8|1.2|2 tt85_v162>tt85_v162",
+     "M|supply|0.2|16|INV_Sn8|0.6|1.4 fs27_v198>fsm40_v198",
+     "M|supply|0.2|16|INV_Sn8|0.6|1.4 ss27_v162>ssm40_v162",
+     "M|supply|0.2|16|INV_Sn8|0.6|1.4 tt85>tt85",
+     "M|supply|0.3|16|INV_S|0.84|0.7 fs27_v162>fsm40_v162"
+    ],
+    "labels": {
+     "C|0.2": {
+      "Q1": {
+       "class": "REDUCED",
+       "ADVANTAGE_GROUPS": [
+        3,
+        12
+       ],
+       "undetermined": 0,
+       "ARRAY_CASES_WITH_CO_DESIGN": [
+        32,
+        120
+       ],
+       "pairs": 6,
+       "distinct cell pairs": 3,
+       "median": 0.6073234770656751,
+       "median of distinct": 0.4600076523348519
+      },
+      "Q2": {
+       "SMALLEST_BASELINE": [
+        4,
+        12
+       ],
+       "SAME_NODE": [
+        12,
+        12
+       ],
+       "one of two equal ones": [
+        4,
+        12
+       ]
+      },
+      "ratios": {
+       "against_smallest_baseline": {
+        "groups": 12,
+        "with_cell": 4,
+        "counts": {
+         "0.7": 4,
+         "0.75": 4,
+         "0.8": 4,
+         "0.85": 4,
+         "0.9": 4,
+         "1": 4
+        },
+        "distinct cell pairs": 1,
+        "r": {
+         "n": 4,
+         "min": 0.6073234770656751,
+         "q1": 0.6073234770656751,
+         "median": 0.6073234770656751,
+         "q3": 0.6073234770656751,
+         "max": 0.6073234770656751
+        },
+        "groups with a tie of two baselines": 0,
+        "counts if every tied baseline must be met": {
+         "0.7": 4,
+         "0.75": 4,
+         "0.8": 4,
+         "0.85": 4,
+         "0.9": 4,
+         "1": 4
+        }
+       },
+       "same_node": {
+        "groups": 12,
+        "with_cell": 12,
+        "counts": {
+         "0.7": 12,
+         "0.75": 12,
+         "0.8": 12,
+         "0.85": 12,
+         "0.9": 12,
+         "1": 12
+        },
+        "distinct cell pairs": 2,
+        "r": {
+         "n": 12,
+         "min": 0.6073234770656751,
+         "q1": 0.6073234770656751,
+         "median": 0.6073234770656751,
+         "q3": 0.6073234770656751,
+         "max": 0.6902410245532162
+        }
+       }
+      }
+     },
+     "C|0.3": {
+      "Q1": {
+       "class": "REDUCED",
+       "ADVANTAGE_GROUPS": [
+        2,
+        12
+       ],
+       "undetermined": 0,
+       "ARRAY_CASES_WITH_CO_DESIGN": [
+        41,
+        120
+       ],
+       "pairs": 7,
+       "distinct cell pairs": 4,
+       "median": 0.7113065326633167,
+       "median of distinct": 0.6632628124975425
+      },
+      "Q2": {
+       "SMALLEST_BASELINE": [
+        3,
+        12
+       ],
+       "SAME_NODE": [
+        10,
+        12
+       ],
+       "one of two equal ones": [
+        10,
+        12
+       ]
+      },
+      "ratios": {
+       "against_smallest_baseline": {
+        "groups": 12,
+        "with_cell": 12,
+        "counts": {
+         "0.7": 0,
+         "0.75": 10,
+         "0.8": 10,
+         "0.85": 10,
+         "0.9": 10,
+         "1": 10
+        },
+        "distinct cell pairs": 2,
+        "r": {
+         "n": 12,
+         "min": 0.7113065326633167,
+         "q1": 0.7113065326633167,
+         "median": 0.7113065326633167,
+         "q3": 0.7113065326633167,
+         "max": 1.0164835164835164
+        },
+        "groups with a tie of two baselines": 7,
+        "counts if every tied baseline must be met": {
+         "0.7": 0,
+         "0.75": 3,
+         "0.8": 3,
+         "0.85": 3,
+         "0.9": 3,
+         "1": 3
+        }
+       },
+       "same_node": {
+        "groups": 12,
+        "with_cell": 12,
+        "counts": {
+         "0.7": 2,
+         "0.75": 10,
+         "0.8": 10,
+         "0.85": 10,
+         "0.9": 10,
+         "1": 10
+        },
+        "distinct cell pairs": 4,
+        "r": {
+         "n": 12,
+         "min": 0.583735418362206,
+         "q1": 0.7113065326633167,
+         "median": 0.7113065326633167,
+         "q3": 0.7113065326633167,
+         "max": 1.0164835164835164
+        }
+       }
+      }
+     },
+     "G|0.2": {
+      "Q1": {
+       "class": "REDUCED",
+       "ADVANTAGE_GROUPS": [
+        3,
+        12
+       ],
+       "undetermined": 0,
+       "ARRAY_CASES_WITH_CO_DESIGN": [
+        30,
+        120
+       ],
+       "pairs": 5,
+       "distinct cell pairs": 3,
+       "median": 0.47105708986286166,
+       "median of distinct": 0.37101237721619074
+      },
+      "Q2": {
+       "SMALLEST_BASELINE": [
+        3,
+        12
+       ],
+       "SAME_NODE": [
+        12,
+        12
+       ],
+       "one of two equal ones": [
+        3,
+        12
+       ]
+      },
+      "ratios": {
+       "against_smallest_baseline": {
+        "groups": 12,
+        "with_cell": 3,
+        "counts": {
+         "0.7": 3,
+         "0.75": 3,
+         "0.8": 3,
+         "0.85": 3,
+         "0.9": 3,
+         "1": 3
+        },
+        "distinct cell pairs": 1,
+        "r": {
+         "n": 3,
+         "min": 0.47105708986286166,
+         "q1": 0.47105708986286166,
+         "median": 0.47105708986286166,
+         "q3": 0.47105708986286166,
+         "max": 0.47105708986286166
+        },
+        "groups with a tie of two baselines": 0,
+        "counts if every tied baseline must be met": {
+         "0.7": 3,
+         "0.75": 3,
+         "0.8": 3,
+         "0.85": 3,
+         "0.9": 3,
+         "1": 3
+        }
+       },
+       "same_node": {
+        "groups": 12,
+        "with_cell": 12,
+        "counts": {
+         "0.7": 12,
+         "0.75": 12,
+         "0.8": 12,
+         "0.85": 12,
+         "0.9": 12,
+         "1": 12
+        },
+        "distinct cell pairs": 2,
+        "r": {
+         "n": 12,
+         "min": 0.3808132875143184,
+         "q1": 0.47105708986286166,
+         "median": 0.47105708986286166,
+         "q3": 0.47105708986286166,
+         "max": 0.47105708986286166
+        }
+       }
+      }
+     },
+     "G|0.3": {
+      "Q1": {
+       "class": "REDUCED",
+       "ADVANTAGE_GROUPS": [
+        2,
+        12
+       ],
+       "undetermined": 0,
+       "ARRAY_CASES_WITH_CO_DESIGN": [
+        23,
+        120
+       ],
+       "pairs": 5,
+       "distinct cell pairs": 3,
+       "median": 0.6073234770656751,
+       "median of distinct": 0.6533812729498164
+      },
+      "Q2": {
+       "SMALLEST_BASELINE": [
+        3,
+        12
+       ],
+       "SAME_NODE": [
+        12,
+        12
+       ],
+       "one of two equal ones": [
+        3,
+        12
+       ]
+      },
+      "ratios": {
+       "against_smallest_baseline": {
+        "groups": 12,
+        "with_cell": 3,
+        "counts": {
+         "0.7": 3,
+         "0.75": 3,
+         "0.8": 3,
+         "0.85": 3,
+         "0.9": 3,
+         "1": 3
+        },
+        "distinct cell pairs": 1,
+        "r": {
+         "n": 3,
+         "min": 0.6073234770656751,
+         "q1": 0.6073234770656751,
+         "median": 0.6073234770656751,
+         "q3": 0.6073234770656751,
+         "max": 0.6073234770656751
+        },
+        "groups with a tie of two baselines": 0,
+        "counts if every tied baseline must be met": {
+         "0.7": 3,
+         "0.75": 3,
+         "0.8": 3,
+         "0.85": 3,
+         "0.9": 3,
+         "1": 3
+        }
+       },
+       "same_node": {
+        "groups": 12,
+        "with_cell": 12,
+        "counts": {
+         "0.7": 12,
+         "0.75": 12,
+         "0.8": 12,
+         "0.85": 12,
+         "0.9": 12,
+         "1": 12
+        },
+        "distinct cell pairs": 2,
+        "r": {
+         "n": 12,
+         "min": 0.5164835164835165,
+         "q1": 0.6073234770656751,
+         "median": 0.6073234770656751,
+         "q3": 0.6073234770656751,
+         "max": 0.6073234770656751
+        }
+       }
+      }
+     }
+    },
+    "R3j": {
+     "first selection": "results/S6d_uniform_each_20261225_0338",
+     "baselines moved by the pools": []
+    },
+    "Q1j": {
+     "ratios": {
+      "0.2": {
+       "n": 28,
+       "min": 0.6053489736070381,
+       "q1": 0.6053489736070381,
+       "median": 0.9039999999999999,
+       "q3": 0.9103580034423406,
+       "max": 1.0
+      },
+      "0.3": {
+       "n": 27,
+       "min": 0.8961696739474517,
+       "q1": 0.8961696739474517,
+       "median": 0.9039999999999999,
+       "q3": 0.9411928320301399,
+       "max": 1.026768182728912
+      },
+      "C": {
+       "n": 27,
+       "min": 0.8961696739474517,
+       "q1": 0.8961696739474517,
+       "median": 0.9039999999999999,
+       "q3": 0.9039999999999999,
+       "max": 1.0
+      },
+      "C|0.2": {
+       "n": 14,
+       "min": 0.9039999999999999,
+       "q1": 0.9039999999999999,
+       "median": 0.9039999999999999,
+       "q3": 0.9039999999999999,
+       "max": 1.0
+      },
+      "C|0.2|dac_remap>dac_remap": {
+       "n": 12,
+       "min": 0.9039999999999999,
+       "q1": 0.9039999999999999,
+       "median": 0.9039999999999999,
+       "q3": 0.9039999999999999,
+       "max": 1.0
+      },
+      "C|0.2|supply>dac_remap": {
+       "n": 2,
+       "min": 0.9039999999999999,
+       "q1": 0.9103580034423406,
+       "median": 0.9167160068846815,
+       "q3": 0.9230740103270223,
+       "max": 0.929432013769363
+      },
+      "C|0.3": {
+       "n": 13,
+       "min": 0.8961696739474517,
+       "q1": 0.8961696739474517,
+       "median": 0.8961696739474517,
+       "q3": 0.8961696739474517,
+       "max": 1.0
+      },
+      "C|0.3|dac_remap>dac_remap": {
+       "n": 10,
+       "min": 0.8961696739474517,
+       "q1": 0.8961696739474517,
+       "median": 0.8961696739474517,
+       "q3": 0.8961696739474517,
+       "max": 0.8961696739474517
+      },
+      "C|0.3|supply>dac_remap": {
+       "n": 1,
+       "min": 0.9888789142947669,
+       "q1": 0.9888789142947669,
+       "median": 0.9888789142947669,
+       "q3": 0.9888789142947669,
+       "max": 0.9888789142947669
+      },
+      "C|0.3|supply>supply": {
+       "n": 2,
+       "min": 0.9783856640602798,
+       "q1": 0.9837892480452098,
+       "median": 0.98919283203014,
+       "q3": 0.99459641601507,
+       "max": 1.0
+      },
+      "G": {
+       "n": 28,
+       "min": 0.6053489736070381,
+       "q1": 0.6053489736070381,
+       "median": 0.9039999999999999,
+       "q3": 1.0,
+       "max": 1.026768182728912
+      },
+      "G|0.2": {
+       "n": 14,
+       "min": 0.6053489736070381,
+       "q1": 0.6053489736070381,
+       "median": 0.6053489736070381,
+       "q3": 0.9013372434017595,
+       "max": 1.0
+      },
+      "G|0.2|dac_remap>dac_remap": {
+       "n": 12,
+       "min": 0.6053489736070381,
+       "q1": 0.6053489736070381,
+       "median": 0.6053489736070381,
+       "q3": 0.6053489736070381,
+       "max": 1.0
+      },
+      "G|0.2|supply>dac_remap": {
+       "n": 2,
+       "min": 1.0,
+       "q1": 1.0,
+       "median": 1.0,
+       "q3": 1.0,
+       "max": 1.0
+      },
+      "G|0.3": {
+       "n": 14,
+       "min": 0.9039999999999999,
+       "q1": 0.9039999999999999,
+       "median": 0.9039999999999999,
+       "q3": 0.976,
+       "max": 1.026768182728912
+      },
+      "G|0.3|dac_remap>dac_remap": {
+       "n": 12,
+       "min": 0.9039999999999999,
+       "q1": 0.9039999999999999,
+       "median": 0.9039999999999999,
+       "q3": 0.9039999999999999,
+       "max": 1.0
+      },
+      "G|0.3|supply>dac_remap": {
+       "n": 1,
+       "min": 1.0,
+       "q1": 1.0,
+       "median": 1.0,
+       "q3": 1.0,
+       "max": 1.0
+      },
+      "G|0.3|supply>supply": {
+       "n": 1,
+       "min": 1.026768182728912,
+       "q1": 1.026768182728912,
+       "median": 1.026768182728912,
+       "q3": 1.026768182728912,
+       "max": 1.026768182728912
+      },
+      "all": {
+       "n": 55,
+       "min": 0.6053489736070381,
+       "q1": 0.8961696739474517,
+       "median": 0.9039999999999999,
+       "q3": 0.9167160068846815,
+       "max": 1.026768182728912
+      },
+      "dac_remap>dac_remap": {
+       "n": 46,
+       "min": 0.6053489736070381,
+       "q1": 0.8961696739474517,
+       "median": 0.9039999999999999,
+       "q3": 0.9039999999999999,
+       "max": 1.0
+      },
+      "groups, same node": {
+       "n": 46,
+       "min": 0.6053489736070381,
+       "q1": 0.8961696739474517,
+       "median": 0.9039999999999999,
+       "q3": 0.9039999999999999,
+       "max": 1.0
+      },
+      "groups, smallest ratio": {
+       "n": 46,
+       "min": 0.6053489736070381,
+       "q1": 0.8961696739474517,
+       "median": 0.9039999999999999,
+       "q3": 0.9039999999999999,
+       "max": 1.0
+      },
+      "supply>dac_remap": {
+       "n": 6,
+       "min": 0.9039999999999999,
+       "q1": 0.944293738900714,
+       "median": 0.9944394571473835,
+       "q3": 1.0,
+       "max": 1.0
+      },
+      "supply>supply": {
+       "n": 3,
+       "min": 0.9783856640602798,
+       "q1": 0.98919283203014,
+       "median": 1.0,
+       "q3": 1.0133840913644558,
+       "max": 1.026768182728912
+      }
+     },
+     "searches": {
+      "C|W14|linear|0.2|dac_remap>dac_remap": 1.0,
+      "C|W14|nonlinear|0.2|dac_remap>dac_remap": 1.0,
+      "C|W15|linear|0.2|dac_remap>dac_remap": 0.9039999999999999,
+      "C|W15|v2_b-0.5|0.2|dac_remap>dac_remap": 0.9039999999999999,
+      "C|W15|v2_b+0|0.2|dac_remap>dac_remap": 0.9039999999999999,
+      "C|W15|v2_b+0.5|0.2|dac_remap>dac_remap": 0.9039999999999999,
+      "C|W15|v1_b-0.5|0.2|dac_remap>dac_remap": 0.9039999999999999,
+      "C|W15|v1_b-0.5|0.2|supply>dac_remap": 0.9039999999999999,
+      "C|W15|v1_b+0|0.2|dac_remap>dac_remap": 0.9039999999999999,
+      "C|W15|v1_b+0.5|0.2|dac_remap>dac_remap": 0.9039999999999999,
+      "C|W15|v0.6_b-0.5|0.2|dac_remap>dac_remap": 0.9039999999999999,
+      "C|W15|v0.6_b+0|0.2|dac_remap>dac_remap": 0.9039999999999999,
+      "C|W15|v0.6_b+0.5|0.2|dac_remap>dac_remap": 0.9039999999999999,
+      "C|W15|v0.6_b+0.5|0.2|supply>dac_remap": 0.929432013769363,
+      "C|W15|linear|0.3|dac_remap>dac_remap": 0.8961696739474517,
+      "C|W15|v2_b-0.5|0.3|dac_remap>dac_remap": 0.8961696739474517,
+      "C|W15|v2_b+0|0.3|dac_remap>dac_remap": 0.8961696739474517,
+      "C|W15|v2_b+0.5|0.3|dac_remap>dac_remap": 0.8961696739474517,
+      "C|W15|v1_b-0.5|0.3|dac_remap>dac_remap": 0.8961696739474517,
+      "C|W15|v1_b+0|0.3|dac_remap>dac_remap": 0.8961696739474517,
+      "C|W15|v1_b+0.5|0.3|dac_remap>dac_remap": 0.8961696739474517,
+      "C|W15|v0.6_b-0.5|0.3|dac_remap>dac_remap": 0.8961696739474517,
+      "C|W15|v0.6_b-0.5|0.3|supply>dac_remap": 0.9888789142947669,
+      "C|W15|v0.6_b-0.5|0.3|supply>supply": 0.9783856640602798,
+      "C|W15|v0.6_b+0|0.3|dac_remap>dac_remap": 0.8961696739474517,
+      "C|W15|v0.6_b+0.5|0.3|dac_remap>dac_remap": 0.8961696739474517,
+      "C|W15|v0.6_b+0.5|0.3|supply>supply": 1.0,
+      "G|W14|linear|0.2|dac_remap>dac_remap": 1.0,
+      "G|W14|nonlinear|0.2|dac_remap>dac_remap": 1.0,
+      "G|W15|linear|0.2|dac_remap>dac_remap": 0.6053489736070381,
+      "G|W15|v2_b-0.5|0.2|dac_remap>dac_remap": 0.6053489736070381,
+      "G|W15|v2_b+0|0.2|dac_remap>dac_remap": 0.6053489736070381,
+      "G|W15|v2_b+0.5|0.2|dac_remap>dac_remap": 0.6053489736070381,
+      "G|W15|v1_b-0.5|0.2|dac_remap>dac_remap": 0.6053489736070381,
+      "G|W15|v1_b-0.5|0.2|supply>dac_remap": 1.0,
+      "G|W15|v1_b+0|0.2|dac_remap>dac_remap": 0.6053489736070381,
+      "G|W15|v1_b+0.5|0.2|dac_remap>dac_remap": 0.6053489736070381,
+      "G|W15|v0.6_b-0.5|0.2|dac_remap>dac_remap": 0.6053489736070381,
+      "G|W15|v0.6_b+0|0.2|dac_remap>dac_remap": 0.6053489736070381,
+      "G|W15|v0.6_b+0.5|0.2|dac_remap>dac_remap": 0.6053489736070381,
+      "G|W15|v0.6_b+0.5|0.2|supply>dac_remap": 1.0,
+      "G|W14|linear|0.3|dac_remap>dac_remap": 1.0,
+      "G|W14|nonlinear|0.3|dac_remap>dac_remap": 1.0,
+      "G|W15|linear|0.3|dac_remap>dac_remap": 0.9039999999999999,
+      "G|W15|v2_b-0.5|0.3|dac_remap>dac_remap": 0.9039999999999999,
+      "G|W15|v2_b+0|0.3|dac_remap>dac_remap": 0.9039999999999999,
+      "G|W15|v2_b+0.5|0.3|dac_remap>dac_remap": 0.9039999999999999,
+      "G|W15|v1_b-0.5|0.3|dac_remap>dac_remap": 0.9039999999999999,
+      "G|W15|v1_b+0|0.3|dac_remap>dac_remap": 0.9039999999999999,
+      "G|W15|v1_b+0.5|0.3|dac_remap>dac_remap": 0.9039999999999999,
+      "G|W15|v0.6_b-0.5|0.3|dac_remap>dac_remap": 0.9039999999999999,
+      "G|W15|v0.6_b-0.5|0.3|supply>dac_remap": 1.0,
+      "G|W15|v0.6_b-0.5|0.3|supply>supply": 1.026768182728912,
+      "G|W15|v0.6_b+0|0.3|dac_remap>dac_remap": 0.9039999999999999,
+      "G|W15|v0.6_b+0.5|0.3|dac_remap>dac_remap": 0.9039999999999999
+     },
+     "at the rejection limit on the finer grid only": []
+    }
+   },
+   "elapsed_s": 3315.4
+  }
+ ],
+ "not_read": [
+  "S6d_space",
+  "S6d_selection",
+  "S6j_space",
+  "S6_replica_rule"
+ ],
+ "partial": false,
+ "pass": true,
+ "values_compared": 17454187,
+ "values_differ": 0,
+ "elapsed_s": 3317.1
+}
