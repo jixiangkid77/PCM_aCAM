@@ -69,3 +69,24 @@ Inputs, read only: the spaces of S5m and S6d, and the records and pools of S5p a
 - Two searches at the input remap (C, W14, 0.3 LSB, against a baseline of k = 16) stop at the limit of 24 rejections; every rejected cell settles later than the baseline (1.15 to 2.55 times) at 0.80 to 0.98 of its area. They count as having no cell.
 - 15 different co-design cells are chosen, 9 of them with a size that the old grid did not have. No chosen footprint comes within 10 % of the 45 um2 of the screen.
 - The rounding of the old dividers did not cause the change against S5p; it stands with the finer grid.
+
+### 2026-12-27: uniform baselines, form `each`, static energy within 5 %: `results/S6d_uniform_each_20261226_1500` (S6d, amendment 2; confirmed 2026-12-27, 07:48 JST)
+- Three rounds of 189, 188 and 188 conditions: 5, 3 and 0 exceed their limit in the pools. Of the eight, four belong to baselines at the supply node and four to co-design cells at the input remap; each was replaced by the search. All gates pass (R2p to R6p, R4d, R10p, the limits of the screens). R3j: 96 of 96 baselines are those of the first selection of S6d. R4j: 17,665,241 values, 0 differ.
+- **Q1d, Q2d** (in brackets: the same selection with the strict rule, no static energy above that of the baseline):
+
+| Scenario, target | Groups with an advantage | Array cases with a co-design cell | Pairs | Smallest baseline | One of two equal ones | Same node |
+|---|---|---|---|---|---|---|
+| C, 0.2 LSB | 12 of 12 (3) | 120 of 120 (32) | 15 (6) | 12 of 12 (4) | 12 (4) | 12 (12) |
+| C, 0.3 LSB | 12 (2) | 120 (41) | 15 (7) | 12 (3) | 12 (10) | 12 (10) |
+| G, 0.2 LSB | 11 (3) | 110 (30) | 13 (5) | 11 (3) | 11 (3) | 12 (12) |
+| G, 0.3 LSB | 12 (2) | 120 (23) | 15 (5) | 12 (3) | 12 (3) | 12 (12) |
+
+  All four classes are HOLDS (REDUCED). The groups at A(M) / A(U) <= 0.80 are 47 of 48 against the smallest baseline (13) and 48 of 48 at the same node (46). A co-design cell is chosen in 470 of 480 array cases (126).
+- Smallest baseline: 47 groups have a co-design cell, with ratios from 0.47 to 0.78 and the median 0.593 (strict: 22 groups, 0.47 to 1.02, 0.711). Same node: 89 pairs from 0.38 to 0.81 with the median 0.573; 78 are at or below 0.70, 87 at or below 0.80 (52 pairs, median 0.607).
+- **The group without a cell** is G, W15, v2_b-0.5, 0.2 LSB. Its smallest baseline (supply, D 0.3 V, k 80, INV_Sn4, 49.4 um2) came in after the round 0 of the pools. The smallest co-design cell within the error limit has 0.596 of its area, 0.75 of its settling time and 0.85 of its search time and energy, and 1.053 of its leakage, where 1.05 is allowed. The other ten cells of the search fail as well. At the input remap the same group has a cell at 0.47.
+- **The chosen pairs** (36 different ones), at the worst condition of each: settling time 0.16 to 0.90 of the baseline's (median 0.55), search time 0.36 to 0.94 (0.73), search energy 0.59 to 0.94 (0.78), leakage 1.01 to 1.05 (1.03). Static energy: 0.977 to 1.049, median 1.019; 26 of the 36 lie above 1. The new tolerance is thus used in most pairs, for 2 % at the median.
+- **What decides now.** At the supply node 41 of 46 searches end with a cell (6), one ends without one after 11 rejections, 4 have no row within the limits. Of the 75 rejections there 65 fail in the leakage alone. At the input remap all 48 searches end with a cell (46); of the 56 rejections 30 fail in the leakage alone and 20 in the settling time alone. A supply-node baseline against a cell at the input remap: 6 of 46, as before.
+- **Correction to the entry above.** It ends with the statement that the long, narrow divider has no advantage at the supply node. That holds for the cells that the strict rule had left in the search, not for the co-design: the smaller cells were out for a static energy a few per cent above that of the baseline before any of them was extracted.
+- **Q1j** with this rule contains the effect of both the finer grid and the tolerance: 0.783 of the area of the old co-design cells at the median of 55 searches (0.605 to 1.027; 10 unchanged). The finer grid alone gives 0.904.
+- 29 different co-design cells are chosen, 18 of them with a size that the old grid did not have; 27 baselines.
+- `sel/edl.json` (127 MB) is stored as `sel/edl.json.gz`; the README gives the command that restores it.

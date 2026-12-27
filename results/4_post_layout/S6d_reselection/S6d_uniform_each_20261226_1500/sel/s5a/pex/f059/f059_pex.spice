@@ -1,0 +1,59 @@
+* NGSPICE file created from f059.ext - technology: sky130A
+
+.option scale=5000u
+
+.subckt f059 VGND VPWR ML DL X Y SLLO SLHI VPB VNB
+M1000 Y DL VGND VNB sky130_fd_pr__nfet_01v8 w=84 l=280
++  ad=4452 pd=274 as=42119 ps=2210
+M1001 VGND Y a_563_47# VNB sky130_fd_pr__nfet_01v8 w=189 l=42
++  ad=0 pd=0 as=20601 ps=974
+M1002 ML X VGND VNB sky130_fd_pr__nfet_01v8_lvt w=119 l=42
++  ad=6664 pd=350 as=0 ps=0
+M1003 a_563_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=189 l=42
++  ad=0 pd=0 as=0 ps=0
+M1004 a_563_47# Y VPWR VPB sky130_fd_pr__pfet_01v8 w=84 l=800
++  ad=4452 pd=274 as=4452 ps=274
+M1005 a_563_47# Y VGND VNB sky130_fd_pr__nfet_01v8 w=189 l=42
++  ad=0 pd=0 as=0 ps=0
+M1006 VGND a_563_47# ML VNB sky130_fd_pr__nfet_01v8_lvt w=119 l=42
++  ad=0 pd=0 as=0 ps=0
+M1007 X DL VGND VNB sky130_fd_pr__nfet_01v8 w=84 l=280
++  ad=4452 pd=274 as=0 ps=0
+C0 a_563_47# X 0.25fF
+C1 SLLO X 0.19fF
+C2 VPWR X 0.10fF
+C3 DL Y 0.19fF
+C4 a_563_47# VPB 0.00fF
+C5 VGND a_563_47# 0.56fF
+C6 ML DL 0.10fF
+C7 SLLO VGND 0.05fF
+C8 VPWR VPB 0.01fF
+C9 VPWR VGND 0.10fF
+C10 SLLO a_563_47# 0.07fF
+C11 Y SLHI 0.16fF
+C12 Y X 0.37fF
+C13 ML X 0.41fF
+C14 Y VGND 0.17fF
+C15 Y a_563_47# 0.19fF
+C16 DL SLHI 0.10fF
+C17 ML VGND 1.16fF
+C18 Y SLLO 0.06fF
+C19 ML a_563_47# 0.11fF
+C20 Y VPWR 0.26fF
+C21 DL X 0.24fF
+C22 ML VPWR 0.12fF
+C23 DL VGND 0.08fF
+C24 DL a_563_47# 0.00fF
+C25 DL SLLO 0.12fF
+C26 DL VPWR 0.03fF
+C27 ML Y 0.11fF
+C28 SLHI a_563_47# 0.01fF
+C29 VGND X 0.40fF
+C30 SLHI SLLO 0.86fF
+C31 SLHI VNB 0.05fF
+C32 VGND VNB 0.16fF
+C33 VPWR VNB 0.09fF
+C34 Y VNB 0.12fF
+C35 VPB VNB 0.06fF
+C36 a_563_47# VNB 0.23fF
+.ends
