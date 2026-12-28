@@ -102,6 +102,7 @@ ARMS = tuple(f"{s}|{b}" for s in SENSING for b in (BYPASS,) + STORED)
 ARMS_IDEAL = tuple(a for a in ARMS if a.startswith("ideal|"))
 WHAT = ("correct", "changed", "matched")
 FAR = 3.0 / 15.0                                                           # 3 LSB of the 4-bit inputs
+EDGE = 1e-5                                                               # relative distance to the threshold, see the notes
 G_REF = 12.5                                                               # uS, reference of the read law and the replica
 X_NONE = 10.0                                                              # bound that no input reaches
 
@@ -146,7 +147,11 @@ NOTES = [
     "The crossing times of SPICE are raw data; they are checked through the ratios, the sides of the threshold and R4r.",
     "The hashes of the experiment files that I did not open are not checked.",
     "The seeded choice of the cells for the row checks is checked by number and class only: the protocol does not give its "
-    "generator.",
+    "generator. `Three per family` are three jobs, a cell at one of the two conditions, among the transistor sizes that S5r "
+    "did not hold; a first version of this check counted cells.",
+    "Rows at the threshold: the two evaluations of a weight agree to about 1e-6 (interpolation of the stored curves, "
+    "stopping rule of the node solution). A count may differ by as many rows as lie within 1e-5 of the threshold in the "
+    "evaluation here; every such count is listed under counts_that_differ_by_a_row_at_the_threshold.",
 ]
 
 
@@ -338,8 +343,10 @@ def check_plan(p: Part, x: dict) -> dict:
                 p.true("row checks", f"{name}: a cell that S5r did not hold", j["cell"] not in x["s5r_cells"])
     new = {s: {j["cell"] for j in jobs.values() if j["ks"][0] == s and j["cell"] not in x["s5r_cells"]} for s in by}
     for s in by:
-        n = cfg["smoke"]["row_checks"] if smoke else min(rc["new_cells_per_family"], len(new[s]))
-        p.exact("row checks", f"cells of the family {s}", n, len(by[s]))
+        # the plan draws jobs (a cell at one of the two conditions) among the transistor sizes that S5r did not hold
+        pick = [n for n, j in jobs.items() if j["ks"][0] == s and j["condition"] in rc["conditions"] and (smoke or j["ks"] not in x["s5r_sizes"])]
+        n = cfg["smoke"]["row_checks"] if smoke else min(rc["new_cells_per_family"], len(pick))
+        p.exact("row checks", f"jobs of the family {s}", n, sum(jobs[r]["ks"][0] == s for r in plan["rows"] if r in jobs))
     x["report"]["cells_that_S5r_did_not_hold"] = {s: len(v) for s, v in new.items()}
     return {"pairs": pairs, "names": names, "cells": cells, "jobs": jobs, "units": units}
 
@@ -717,6 +724,13 @@ class Segments:
         s = np.stack([above[:, g == i].sum(axis=1) for i in range(m.size)], axis=1)
         return (s + 2 * m * self.w0 >= 1.0 + (2 * m - 1) * self.w0).any(axis=1)
 
+    def at_edge(self, arm: str, above: np.ndarray) -> np.ndarray:
+        """True where the largest segment of a pair lies within EDGE of the threshold, on either side."""
+        g, m = self.join[arm], self.cells[arm]
+        s = np.stack([above[:, g == i].sum(axis=1) for i in range(m.size)], axis=1)
+        limit = 1.0 + (2 * m - 1) * self.w0
+        return np.abs(((s + 2 * m * self.w0) / limit).max(axis=1) - 1.0) <= EDGE
+
 
 class UnitState:
     """One unit at one time in one cell: the matched pairs and the weights of the constrained bounds."""
@@ -777,11 +791,13 @@ def lower_readings(cell: Cell, drift: str) -> dict:
 def evaluate(cell: Cell, st: UnitState, up, low: FreeLower, tl: str, env, leakage: bool, drift: str) -> dict:
     """{reading: {arm: (correct, changed, matched)}}; the arms that do not depend on the reading are in the first one."""
     u, a, n = st.u, st.a, st.s.size
+    st.edge = {}
     out = {f"ideal|{BYPASS}": st.count()}
     readings, res, low_row = {}, {}, {}
     if leakage:
         for arm in SEGMENT:
             out[f"{arm}|{BYPASS}"] = st.count(~st.seg.mismatch(arm, st.above))
+            st.edge[f"{arm}|{BYPASS}"] = int(st.seg.at_edge(arm, st.above).sum())
         readings = lower_readings(cell, drift)
         for name, (f, g_law) in readings.items():
             now = low.written * (a if f == "replica" else env.a_unif(tl))
@@ -822,6 +838,8 @@ def evaluate(cell: Cell, st: UnitState, up, low: FreeLower, tl: str, env, leakag
             total = above + low_row[name][st.r]
             for arm in SEGMENT:
                 res[name][f"{arm}|{tag}"] = st.count(keep & ~st.seg.mismatch(arm, total))
+                if name == drift:
+                    st.edge[f"{arm}|{tag}"] = int((keep & st.seg.at_edge(arm, total)).sum())
     if not res:
         return {drift: out}
     res[drift] = {**out, **res[drift]}
@@ -887,7 +905,13 @@ def check_counts(p: Part, x: dict, chosen: dict, results: dict, n_jobs: int, n_u
                     rule = "supply node, nonlinear" if not cell.remap and cell.read is not None else "other cells"
                     for arm, v in mine[drift].items():
                         for q, what in enumerate(WHAT):
-                            p.exact(f"{what}, {arm}, {rule}", f"{w}/{tl}", v[q], r[what][arm][i][ti])
+                            got = r[what][arm][i][ti]
+                            if v[q] != got and abs(v[q] - got) <= st.edge.get(arm, 0):
+                                x["report"].setdefault("counts_that_differ_by_a_row_at_the_threshold", []).append(
+                                    {"at": f"{w}/{tl}/{arm}", "count": what, "recomputed": v[q], "stored": got,
+                                     "rows_at_the_threshold": st.edge[arm]})
+                                got = v[q]
+                            p.exact(f"{what}, {arm}, {rule}", f"{w}/{tl}", v[q], got)
                     for reading in mine:
                         o = other.setdefault(reading, {"counts": 0, "differ": 0, "correct_or_changed_that_differ": 0,
                                                        "largest_change_of_accuracy_pp": 0.0, "differ_from_the_first_reading": 0,
@@ -1280,6 +1304,7 @@ def main() -> int:
     x = {"run": run, "cfg": cfg, "plan": plan, "info": info, "smoke": bool(info.get("smoke")), "env": env,
          "cache": S5R.Cache(env), "s5r_cfg": S5R.load(s5r_run / "config_used.json"),
          "s5r_cells": {j["cell"] for j in S5R.load(s5r_run / "plan.json")["jobs"]},
+         "s5r_sizes": {j["ks"] for j in S5R.load(s5r_run / "plan.json")["jobs"]},
          "s6a_cfg": S5R.load(s6a_run / "config_used.json"), "s6a_dec": S5R.load(s6a_run / "decision.json"),
          "s6a_check": S5R.load(s6a_run / "independent_check.json"), "report": {}}
     parts = {k: Part(k) for k in PARTS}

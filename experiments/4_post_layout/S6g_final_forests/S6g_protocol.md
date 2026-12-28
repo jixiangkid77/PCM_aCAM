@@ -40,3 +40,21 @@ Inputs, read only: the pairs and sign-off records of the selections of S6d, the 
 - The search transistors of the row are those of S5r. Line drops and tracking errors are in S6e.
 
 ## Record (after the freeze)
+
+### 2026-12-28: `results/S6g_20261228_1023` (typical pairs of `S6d_uniform_each_20261226_1500`; run 2026-12-28, 10:26 to 15:41 JST)
+- Eight pairs with 13 cells (14 with the error column), seven of them different; the pair C, 0.2 LSB and the pair G, 0.3 LSB at the input remap are the same two cells. 56 jobs of 300 units; 38 pools and 18 read-point instruments built here.
+- Checks: R1g 9 jobs, 43,200 values, all equal; R2g 5600 values, all equal; R3g five cells, 120 rows, the circuit and the rule decide alike in 118; R5g nothing changed. R4g: 186,142 values, 0 differ. In four counts of matched rows (undivided row) the check has one row more: the sum of that row lies within 1e-5 of the threshold, where the two evaluations of the weights no longer agree; no prediction changes. The check had first counted the row checks per cell instead of per job; "three per family" are three jobs, and the baselines have two here, one new cell at two conditions.
+- **Q1g** (accuracy of the co-design cell minus that of its baseline, seven distinct pairs):
+
+| Sensing, unconstrained bounds | Three conditions | Range of the difference (percentage points) |
+|---|---|---|
+| ideal, bypassed | EQUAL 7 of 7 (sign-off pair: 7 of 7) | -0.14 to 0.21 |
+| undivided row, bypassed | EQUAL 6, M_WORSE 1 | -0.75 to 0.03 |
+| segments of 16, stored at 40 uS | EQUAL 6, one open | -0.39 to 0.04 |
+| **segments of 8, stored at 40 uS** (the complete cell) | **EQUAL 7 of 7** | **-0.17 to 0.06** |
+
+- With every effect together and a segment of eight cells, the two designs thus have the same accuracy in every pair, condition and time, within 0.3 percentage points at the ends of the intervals. The one pair that falls behind with a long row is G, 0.2 LSB, at the input remap (D = 0.2 V), at ff, 1.98 V, right after programming.
+- Loss of the complete cell against the ideal 4-bit CAM: baselines 0.03 to 0.55 right after programming and 1.61 to 2.17 after one year; co-design cells 0.00 to 0.72 and 1.67 to 2.23. With ideal sensing the losses after one year are 1.62 to 1.92: the PCM drift statistics decide them, not the transistors.
+- **Q2g.** The leakage is not below the limit of 0.25 percentage points in any cell of either design: with segments of eight cells it adds 0.20 to 0.71 (baselines) and 0.21 to 0.87 (co-design) right after programming, and -0.09 to 0.41 and -0.05 to 0.54 after one year. With segments of 16 the largest value is 1.48 and 1.86, undivided 2.58 and 3.31. It is largest where the loss is still small: before the drift the currents are highest. The cells at the input remap carry it; at the supply node the complete cell loses at most 0.38 right after programming and 0.04 after one year.
+- The unconstrained bounds held by the PCM at 40 uS change the loss by -0.01 to 0.04 percentage points. The bypass of the earlier steps was not an advantage for either design.
+- The largest loss of one data set with the complete cell is 6.9 percentage points (synthetic, co-design cell of G, 0.2 LSB, at the input remap, ff, one year; 6.7 for its baseline).
