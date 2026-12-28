@@ -90,3 +90,25 @@ Inputs, read only: the spaces of S5m and S6d, and the records and pools of S5p a
 - **Q1j** with this rule contains the effect of both the finer grid and the tolerance: 0.783 of the area of the old co-design cells at the median of 55 searches (0.605 to 1.027; 10 unchanged). The finer grid alone gives 0.904.
 - 29 different co-design cells are chosen, 18 of them with a size that the old grid did not have; 27 baselines.
 - `sel/edl.json` (127 MB) is stored as `sel/edl.json.gz`; the README gives the command that restores it.
+
+### 2026-12-28: decoupled baselines, form `each`, static energy within 5 %: `results/S6d_decoupled_each_20261227_0815` (confirmed 2026-12-28, 12:19 JST)
+- The baselines of this selection may have a pull-down smaller than the one that belongs to their dividers (k = 1, 2, 4 to 64 at every size of the dividers). The co-design cells to choose from are those of the uniform selection.
+- Three rounds of 165 conditions: 3, 1 and 0 exceed their limit in the pools (two baselines at the supply node, two co-design cells at the input remap); each was replaced by the search. All gates pass (R2p to R6p, R4d, R10p, the limits of the screens). R4j: 27,872,331 values, 0 differ.
+- R10p met a cell for which the layout generator finds no place for the gate contact of the pMOS (k = 16, INV_M, 1.2 um x 2 um). It counts as not buildable, as a cell that fails the design rules, and the next one was taken: 6 of 6 cells fail on their records.
+- **Q1d, Q2d** (in brackets: the uniform baselines with the same rule):
+
+| Scenario, target | Groups with an advantage | Array cases with a co-design cell | Pairs | Smallest baseline | One of two equal ones | Same node |
+|---|---|---|---|---|---|---|
+| C, 0.2 LSB | 7 of 12 (12) | 112 of 120 (120) | 15 (15) | 8 of 12 (12) | 8 (12) | 10 (12) |
+| C, 0.3 LSB | 7 (12) | 104 (120) | 13 (15) | 10 (12) | 10 (12) | 10 (12) |
+| G, 0.2 LSB | 7 (11) | 77 (110) | 8 (13) | 7 (11) | 7 (11) | 7 (12) |
+| G, 0.3 LSB | 7 (12) | 120 (120) | 15 (15) | 9 (12) | 9 (12) | 10 (12) |
+
+  All four classes are REDUCED (uniform: HOLDS). At A(M) / A(U) <= 0.80 lie 34 of 48 groups against the smallest baseline (47) and 37 of 48 at the same node (48). A co-design cell is chosen in 413 of 480 array cases (470).
+- Smallest baseline: 41 groups have a co-design cell, all smaller than the baseline, with ratios from 0.66 to 0.94 and the median 0.683 (uniform: 0.47 to 0.78, 0.593). Same node: 69 pairs from 0.66 to 0.94 with the median 0.686; 37 are at or below 0.70, 55 at or below 0.80.
+- **Q3d.** A(U decoupled) / A(U uniform) is 0.812 at the median of 94 baselines (0.707 to 0.965); 0.787 at the input remap, 0.850 at the supply node. The tie of the pull-down to the divider thus costs the uniform baseline about a fifth of its area. The chosen baselines have k = 1 to 32, most of them 4, where the uniform ones have 10 to 112.
+- **What remains against the stronger baseline** is the shape of the dividers: at the median the co-design cell is still about 32 % smaller, and in 34 of 48 groups at least 20 %.
+- **The seven groups without a cell** are C, W14 (both reads) at 0.2 LSB and five of G, W15, nonlinear, at 0.2 LSB. In six of them the smallest baseline lies at the input remap (two different cells) and the search stopped at the limit of 24 rejections, with 52 and 71 rows inside the screen still open; the cells rejected last have 0.92 and 0.69 of the area of the baseline. These groups are undecided, not shown to have no cell, and count as having none. In the seventh (v2_b-0.5) the baseline lies at the supply node, and the ten cells of the search fail.
+- In all, 16 searches at the input remap stop at that limit; they concern four different baselines.
+- **The chosen pairs** (29 different ones), at the worst condition of each: settling time 0.19 to 1.00 of the baseline's (median 0.91), search time 0.43 to 0.99 (0.94), search energy 0.74 to 0.98 (0.94), leakage 1.00 to 1.05 (1.03). Static energy: 0.979 to 1.020, median 0.995; 9 of the 29 lie above 1. These baselines are faster than the uniform ones (at the median 0.64 of the settling time, 0.76 of the search time, 0.80 of the search energy and 1.03 of the static energy, 94 pairs), so the delay decides the searches: 545 of the 605 rejections fail in settling time, search time or search energy and not in the leakage.
+- 17 different co-design cells are chosen, 15 of them with a size that the old grid did not have; 34 baselines.

@@ -394,6 +394,22 @@ def phase_decide(args) -> int:
     return 0
 
 
+def phase_screen_check(args) -> int:
+    """R10p of S5p. A cell for which the generator finds no place for a contact counts as not buildable, as one whose
+    layout fails the design rules, and the next one takes its place."""
+    make = P.F.Layouts.make
+
+    def make_or_skip(self, ks, log):
+        try:
+            return make(self, ks, log)
+        except AssertionError:
+            self.failed.add(ks)
+            log(f"layout of {ks}: none from the generator")
+            return False
+    P.F.Layouts.make = make_or_skip
+    return P.phase_screen_check(args)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="phase", required=True)
@@ -412,7 +428,7 @@ def main() -> int:
         sub.add_parser(name).add_argument("--run", required=True)
     args = ap.parse_args()
     return {"init": phase_init, "advance": phase_advance, "decide": phase_decide,
-            "screen-check": P.phase_screen_check}[args.phase](args)
+            "screen-check": phase_screen_check}[args.phase](args)
 
 
 if __name__ == "__main__":
