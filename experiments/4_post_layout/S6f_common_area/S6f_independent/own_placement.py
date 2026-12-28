@@ -73,6 +73,7 @@ def push(a: Part, b: Part, axis: int, at: tuple = (0, 0)) -> int:
 
 FAR = -10 ** 7
 STEP = 5
+ROOM = 1000                                        # places beside the band (nm); 400 missed four boxes on the rail
 
 
 def profile(a: Part, b: Part) -> tuple:
@@ -266,7 +267,7 @@ class Placer:
                 break
             for wk in ws:
                 q = self.parts[wk]
-                at = np.arange(b0 - q.x1 - 400 - (b0 - q.x1 - 400) % STEP, b1 + 400, STEP)
+                at = np.arange(b0 - q.x1 - ROOM - (b0 - q.x1 - ROOM) % STEP, b1 + ROOM, STEP)
                 y = np.maximum.reduce([np.zeros(len(at), int), *(read(self._profile(k, wk), at - xk) for k, xk in zip(keys, x))])
                 lo_, hi_ = np.minimum(lo, at + q.lo), np.maximum(hi, at + q.hi)
                 top_, well_ = np.maximum(top, y + q.top + BOTTOM), np.maximum(well, y + q.n_top + BOTTOM + WELL)

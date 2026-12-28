@@ -34,3 +34,22 @@ Plan: `experiments/S6f_config.json`; code: `experiments/S6f_common_area.py`, `ex
 - The routing of the write transistors, their gate line and the capacitance that they add to X and Y; sharing of write transistors between cells; gates above VDD; the voltage that the PCM needs. The programming current of a device in this process: no value is known, the reference is that of another chip.
 
 ## Record (after the freeze)
+
+### 2026-12-28: `results/S6f_20261228_1928` (all chosen pairs of `S6d_uniform_each_20261226_1500` and `S6d_decoupled_each_20261227_0815`)
+- 58 pairs (30 different) with uniform and 51 pairs (27 different) with decoupled baselines. R2f and R4f pass for both. R3f: 164,841 values, 0 differ. Its first version differed in 114 values: its own search looked for places of the write transistors only up to 0.4 um beside the band and missed four boxes (now 1 um), and it let the added area become negative where the freely placed cell is smaller than the plain one in a row; the added area is zero there.
+- Before this run the placement code was changed for run time only: spacing rules between two blocks that another rule covers everywhere are left out. 13 cells with write transistors of 0.42 to 2.0 um were placed with both versions, with the same box and position in every case.
+- **Dividers as write path.** With the gate at VDD the dividers of the uniform baselines deliver 296 to 394 uA at tt, 27 °C, 1.8 V (171 to 228 uA at ss, 85 °C, 1.62 V), those of the decoupled ones 305 to 397 uA (179 to 229 uA) and those of the co-design cells 37 to 161 uA (17 to 92 uA). At ss no divider delivers the reference currents of 360 and 400 uA; at tt those of the co-design cells do not, and the largest value of a baseline is 397 uA.
+- **Q1f, Q2f:**
+
+| Baselines | Scenario, target | common write area (um2) | tt, one row | tt, above | ss, one row | ss, above |
+|---|---|---|---|---|---|---|
+| uniform | all four | HELD_TO_6 | HELD_TO_600 | HELD_TO_600 | HELD_TO_600 | HELD_TO_600 |
+| decoupled | C, 0.2 LSB | NOT_HELD | NOT_HELD | NOT_HELD | NOT_HELD | NOT_HELD |
+| decoupled | C, 0.3 LSB | HELD_TO_4.5 | HELD_TO_50 | HELD_TO_50 | NOT_HELD | NOT_HELD |
+| decoupled | G, 0.2 LSB | NOT_HELD | NOT_HELD | NOT_HELD | NOT_HELD | NOT_HELD |
+| decoupled | G, 0.3 LSB | HELD_TO_6 | HELD_TO_100 | HELD_TO_200 | HELD_TO_50 | HELD_TO_100 |
+
+- **Uniform baselines.** The write path does not change the outcome: 42 to 47 of 48 groups stay at or below 0.80 against the smallest baseline and 46 to 48 at the same node, at every programming current up to 600 uA, both points of the drive current and both placements (47 and 48 without it). The median ratio of the pairs goes from 0.591 to at most 0.680. With a common write area of 6 um2 it is 0.659, with 44 groups.
+- **Decoupled baselines.** The advantage gets smaller with the write path. The median ratio of the pairs goes from 0.686 to between 0.76 and 0.83 for 100 to 600 uA (0.87 in one case), and the groups at or below 0.80 fall from 34 to between 5 and 29 against the smallest baseline and from 37 to between 5 and 34 at the same node. At 360 uA: 22 and 30 groups at tt in one row, 29 and 34 at ss. The co-design cells are still smaller at the median, but no longer by 20 % in most groups. The two groups of C and the five of G at 0.2 LSB that have no cell count against it here as well.
+- **Arrays** with the uniform baselines: robust cases over the periphery box, without write path and with it at 400 uA (tt, one row), of 24 (two targets, one shared table): C 0 and 0 (iris), 0 and 0 (wine), 12 and 2 (breast cancer), 21 and 15 (digits), 21 and 4 (synthetic); G 0 and 0, 1 and 0, 17 and 13, 23 and 23, 23 and 17. With the decoupled baselines: digits 15 and 4 (C), 16 and 7 (G), synthetic 6 and 3, 9 and 2, no robust case for the three small data sets.
+- The programming current of a device in this process is not known; the reference currents are those of another chip. The statement that holds without it is that against uniform baselines; against decoupled ones the area advantage of the cell depends on how the PCM is written.

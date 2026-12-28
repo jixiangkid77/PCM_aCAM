@@ -14,6 +14,7 @@ the state (guard 1.0 at both nodes; range values of supply rows only from this r
     python experiments/S6d_selection.py advance --run results/S6d_<baseline>_<form>_<stamp> --budget-min 80     (repeat)
     python experiments/S6d_selection.py decide --run results/S6d_<baseline>_<form>_<stamp>
     python experiments/S6d_selection.py screen-check --run results/S6d_<baseline>_<form>_<stamp>
+    python experiments/S6d_selection.py follow-up --run results/S6d_<baseline>_<form>_<stamp> --postlayout results/S6h_<stamp>
 """
 from __future__ import annotations
 
@@ -410,6 +411,40 @@ def phase_screen_check(args) -> int:
     return P.phase_screen_check(args)
 
 
+def phase_follow_up(args) -> int:
+    """Amendment 4: a further round of a confirmed selection, in a folder of its own. The cells whose budget with the
+    error of the extracted cell (S6h) exceeds the limit are excluded at every condition of the last round where that is
+    so, as those that exceed in the pools; `advance` then repeats the searches concerned."""
+    src, post = ROOT / args.run, ROOT / args.postlayout
+    meta, st = meta_of(src), I.state(src)
+    if st["status"] != "confirmed":
+        raise SystemExit("the selection is not confirmed")
+    ratio: Dict[str, float] = {}
+    for c in json.loads((post / "decision.json").read_text())["cases"]:
+        if c["budget_extracted_over_L"] > 1.0:
+            ratio[c["ks"]] = max(ratio.get(c["ks"], 0.0), c["ratio"])
+    out = []
+    for r in json.loads((src / f"confirm_r{st['round']}.json").read_text())["rows"]:
+        if r["ks"] in ratio:
+            e = r["points"][r["binding_point"]]["e_sys"] / r["L"]
+            b = float(np.sqrt(r["budget_sys_over_L"] ** 2 + (ratio[r["ks"]] ** 2 - 1.0) * e ** 2))
+            if b > 1.0:
+                out.append({"condition": [r["scenario"], r["ks"], r["col"], r["L"]], "budget_pool_over_L": r["budget_sys_over_L"],
+                            "ratio_extracted": ratio[r["ks"]], "budget_extracted_over_L": b})
+    if not out:
+        raise SystemExit("no condition exceeds with the extracted error")
+    run = make_run_dir(ROOT / "results", f"S6d_{meta['baseline']}_{meta['form']}", meta["smoke"])
+    shutil.copytree(src, run, dirs_exist_ok=True, ignore=shutil.ignore_patterns("decision*.json", "independent_check.*", "r10p.json", "run_info_*.json",
+                                                                                "edl.json.gz", "run.log"))
+    st.update({"status": "running", "round": st["round"] + 1, "excluded": st["excluded"] + [o["condition"] for o in out]})
+    I.save_state(run, st)
+    write_json(run / "s6d.json", meta | {"follows": args.run, "postlayout_run": args.postlayout, "postlayout_exclusions": out,
+                                         "start_jst": now_jst().isoformat(timespec="seconds"),
+                                         "sha256": {f: sha256_file(ROOT / f) for f in FILES} | P.hashes()}, indent=1)
+    print(run.relative_to(ROOT))
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="phase", required=True)
@@ -426,9 +461,12 @@ def main() -> int:
     b.add_argument("--budget-min", type=float, default=0.0)
     for name in ("decide", "screen-check"):
         sub.add_parser(name).add_argument("--run", required=True)
+    c = sub.add_parser("follow-up")
+    c.add_argument("--run", required=True)
+    c.add_argument("--postlayout", required=True, help="run of S6h on the final cells of the selection")
     args = ap.parse_args()
     return {"init": phase_init, "advance": phase_advance, "decide": phase_decide,
-            "screen-check": phase_screen_check}[args.phase](args)
+            "screen-check": phase_screen_check, "follow-up": phase_follow_up}[args.phase](args)
 
 
 if __name__ == "__main__":

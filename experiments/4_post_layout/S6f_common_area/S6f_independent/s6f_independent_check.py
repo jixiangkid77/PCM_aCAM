@@ -706,7 +706,8 @@ def write_path(t: Ledger, name: str, rec: dict, s: Selection, pairs: dict, cfg: 
         if q["divider_nm"]:
             v["wider"] = src[(k, "wider", q["divider_nm"])] - a0
         low = min(v.values())
-        return low, {n for n, x in v.items() if x - low <= 1e-9}
+        # a cell placed freely can come out smaller than the plain one in a row; the added area is then zero
+        return max(low, 0.0), {n for n, x in v.items() if x - low <= 1e-9}
 
     out, mine, info = {}, {}, {}
     for pt in w["points"]:

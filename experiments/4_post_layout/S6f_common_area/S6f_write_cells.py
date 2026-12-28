@@ -66,21 +66,25 @@ def _pmos_boxes(sizes, band, nd_top):
 
 
 def _needs(a_shapes, b_shapes, axis: int):
-    """The pairs of rectangles that a spacing rule ties when b moves along the axis: (a0, a1, b0, b1, need), a0..a1 the
-    extent of a across the axis widened by the rule, need the shift along the axis."""
+    """What the spacing rules ask when b moves along the axis: (lo, hi, need), the shift along the axis that is needed
+    while the offset of b across it lies in the open interval (lo, hi). An interval inside another one with at least the
+    same need is left out."""
     out = set()
     for la, lb, d in C.PAIR_RULES:
         for a in (s for s in a_shapes if s.layer in la):
             for b in (s for s in b_shapes if s.layer in lb):
-                out.add((a.x0 - d, a.x1 + d, b.x0, b.x1, a.y1 + d - b.y0) if axis == 1 else (a.y0 - d, a.y1 + d, b.y0, b.y1, a.x1 + d - b.x0))
-    return out
+                out.add((a.x0 - d - b.x1, a.x1 + d - b.x0, a.y1 + d - b.y0) if axis == 1 else (a.y0 - d - b.y1, a.y1 + d - b.y0, a.x1 + d - b.x0))
+    keep = []
+    for lo, hi, need in sorted(out, key=lambda t: (-t[2], t[0], -t[1])):
+        if not any(l <= lo and h >= hi for l, h, _ in keep):
+            keep.append((lo, hi, need))
+    return keep
 
 
 def _lift(pairs, dx: np.ndarray, base: np.ndarray, up=0) -> np.ndarray:
     """Largest of `base` and the shifts along y that the pairs need when b stands at the x offsets dx."""
-    for a0, a1, b0, b1, need in pairs:
-        hit = (a0 < b1 + dx) & (b0 + dx < a1)
-        base = np.where(hit, np.maximum(base, need + up), base)
+    for lo, hi, need in pairs:
+        base = np.where((dx > lo) & (dx < hi), np.maximum(base, need + up), base)
     return base
 
 

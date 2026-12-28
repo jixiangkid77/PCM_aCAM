@@ -69,6 +69,11 @@ Per scenario and target (12 groups each), as in S5p, on layout areas:
 - **The two selections of the form `life` are not run.** Their outcome is bounded by those of the form `each`. For the leakage weights w of a cell at the two drift ends 0 and 1 of a condition, max(w_M0, w_M1) / max(w_U0, w_U1) <= max(w_M0 / w_U0, w_M1 / w_U1): the larger weight of the co-design cell belongs to one drift end, and the weight of the baseline at that end is not above its larger one. A co-design cell that meets the condition in the form `each` thus meets it in the form `life`. The baselines do not depend on the leakage. In every search the smallest cell that passes the conditions is therefore, in the form `life`, not larger than in the form `each`, as long as the pools reject no further cell and the limit of 24 rejections is not what ends the search.
 - The counts against the baselines are given for the form `each`, the stricter one.
 
+## Amendment 4 (2026-12-28, 19:30 JST; after S6h on the typical pairs of the uniform selection, before the round)
+- **One more round after the layout.** S6h finds two of 13 cells above their limit once the error of the extracted cell takes the place of that of the pools (a co-design cell by 3.0 %, a baseline by 0.1 %). They are treated like cells that exceed in the pools: excluded at every condition of the last round where the budget with the ratio of S6h exceeds the limit (ten conditions of the co-design cell, one of the baseline), and the searches concerned are repeated (`follow-up`, then `advance`, in a folder of its own). The rule takes cells of both designs and any amount above the limit.
+- The new cells go through the pools as before and through the step of S6h. The selection of the first run stays in the repository.
+- The rounds cover the cells that S6h has simulated, not the others.
+
 ## Record
 
 ### Spaces: `results/S6d_space_20261224_1608` (2026-12-24, 16:08 to 2026-12-25, 03:38 JST)
