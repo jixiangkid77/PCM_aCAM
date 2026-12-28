@@ -23,3 +23,9 @@ Plan: `experiments/S6i_config.json`; code: `experiments/S6i_new_instances.py` (p
 - Q1i is over these cells. With 13 cells the median ratio of new to old error is less certain than stated above; it can only show a large bias.
 
 ## Record (after the freeze)
+
+### 2026-12-28: `results/S6i_20261228_1023` (typical pairs of `S6d_uniform_each_20261226_1500`; run 2026-12-28, 16:43 to 18:25 JST)
+- 13 cells in 16 uses (cell, column and limit), 31 pools of 2000 new instances. Checks: R1i (the old instances give the stored errors) 0 deviation, R1q and R3i pass. Independent check: 2301 values, 0 differ; devices of six pools simulated again.
+- **Q1i: `HELD_13/13_CELLS`.** Every cell stays within its limit in all its uses, the largest budget is 0.978 of the limit (sign-off: 0.997). From sampling alone one cell above the limit would be expected (0 to 4). The upper end of the 95 % interval is above the limit in three of the 16 uses, all of baselines (1.002 to 1.007).
+- The median ratio of the error on the new instances to that on the old ones is 0.982 for the baselines (0.948 to 1.025) and 0.986 for the co-design cells (0.959 to 1.018). A selection that had fitted itself to its instances would show a ratio above one; there is no sign of it, and none of a difference between the designs. The new instances are common to all cells, so the ratios below one are one draw, not 16.
+- The cell that S6h finds above its limit after extraction has 0.979 on the old and 0.968 on the new instances: the excess comes from the extracted inverter, not from the pools.
