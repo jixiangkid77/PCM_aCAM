@@ -40,3 +40,10 @@ Inputs, read only: the chosen pairs, sign-off conditions and layouts of the sele
 - Gradients inside a row, and the temperature dependence of the PCM read (S5k).
 
 ## Record (after the freeze)
+
+### 2026-12-28: `results/S6e_20261228_1023` (typical pairs of `S6d_uniform_each_20261226_1500`; run 2026-12-28, 18:23 to 19:15 JST)
+- Eight pairs with 13 cells, seven of the pairs different; 56 cases. R1e (5 mV against five times 1 mV): largest deviation 0.030 LSB, within the limits of the plan; R2e (two rows of 32 cells as one circuit) passes in the four cases tested. R3e: 165,748 values, 0 differ; eight cases and all line tests simulated again.
+- **Q1e: `LINES_HELD_8`** for the baselines and for the co-design cells, at both corners of the metal. With a strap every eight cells the rms shift stays at or below 0.034 LSB (baselines) and 0.022 LSB (co-design), at every condition, data set and drift time.
+- At equal section length the lines shift the bounds of a baseline about three times as much as those of its co-design cell (median of the seven pairs over the four conditions 2.84 to 3.35, all pairs 1.6 to 6.9). The step from 8 to 16 cells is larger than this advantage in part of the cells only: five of the seven co-design cells hold a section of 16 cells at every condition and at both corners, a sixth one at the typical corner of the metal, and none of the six baselines does. The label is that of the worst cell (M supply 0.3 k8 INV_Sn4 1.68/2).
+- **Q2e.** The error of the reference temperature that costs 0.05 LSB is at least 0.35 K for the baselines and 0.69 K for the co-design cells (0.35 to 1.07 K and 0.69 to 2.75 K over cells and conditions). The median ratio of a pair is 2.4 to 3.2 in favour of the co-design; in one pair at the pair of its sign-off temperatures it is 0.86.
+- For the sections of eight cells of a segmented match line (S6a, S6g) a strap at every segment boundary is thus enough for both designs.

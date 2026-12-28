@@ -1,0 +1,1014 @@
+{
+ "check": "R3e of S6e",
+ "run": "S6e_20261228_1023",
+ "pass": true,
+ "values_compared": 165748,
+ "values_that_differ": 0,
+ "parts_without_a_value": [],
+ "parts": {
+  "files": {
+   "compared": 879,
+   "differ": 0,
+   "largest_relative_deviation": 0.0,
+   "first": []
+  },
+  "technology": {
+   "compared": 130,
+   "differ": 0,
+   "largest_relative_deviation": 0.0,
+   "first": []
+  },
+  "plan": {
+   "compared": 3996,
+   "differ": 0,
+   "largest_relative_deviation": 1.586032892321652e-16,
+   "first": []
+  },
+  "currents": {
+   "compared": 126368,
+   "differ": 0,
+   "largest_relative_deviation": 3.875687649600546e-16,
+   "first": []
+  },
+  "rows": {
+   "compared": 25088,
+   "differ": 0,
+   "largest_relative_deviation": 3.034561806682569e-15,
+   "first": []
+  },
+  "sensitivities": {
+   "compared": 3328,
+   "differ": 0,
+   "largest_relative_deviation": 0.0,
+   "first": []
+  },
+  "line_tests": {
+   "compared": 58,
+   "differ": 0,
+   "largest_relative_deviation": 0.0,
+   "first": []
+  },
+  "decision": {
+   "compared": 5901,
+   "differ": 0,
+   "largest_relative_deviation": 0.0,
+   "first": []
+  }
+ },
+ "information": {
+  "technology": {
+   "sheet resistance": {
+    "met1": 0.125,
+    "met2": 0.125,
+    "met3": 0.047,
+    "met4": 0.047
+   },
+   "drawn widths (um)": {
+    "gnd": [
+     0.3
+    ],
+    "vdd": [
+     0.3
+    ],
+    "sl_lo": [
+     0.3
+    ],
+    "sl_hi": [
+     0.3
+    ]
+   }
+  },
+  "choice of the use of a pair: pairs that each reading explains": {
+   "larger of the two cells": 7,
+   "baseline": 7,
+   "co-design cell": 6,
+   "pairs": 7
+  },
+  "largest deviation": {
+   "plan": 3.0950797480500114e-12,
+   "sensitivities": 0.00017843049631727226,
+   "currents": 2.4045397301523757e-11,
+   "line_tests": 0.00021165909623221957
+  },
+  "simulated cases": [
+   {
+    "case": "e002_tt27_tt27_v2_b+0.5_L15",
+    "stored values at 1y against V0 of the programmed and of the drifted conductance": {
+     "largest difference of a shift (LSB)": [
+      0.00012064435725944733,
+      0.0010589901076242525
+     ],
+     "of a current (uA)": [
+      1.1508108647886178e-05,
+      0.33770881733757513
+     ],
+     "of a bound (LSB)": [
+      3.0398867969627652e-05,
+      0.10574839167536151
+     ]
+    },
+    "largest rms of a data set (LSB) per section length, t0 and one year": {
+     "premises of the run, typical metal": {
+      "4": [
+       0.00547,
+       0.00616
+      ],
+      "8": [
+       0.01707,
+       0.01946
+      ],
+      "16": [
+       0.06054,
+       0.06898
+      ],
+      "32": [
+       0.15466,
+       0.17709
+      ],
+      "64": [
+       0.66775,
+       0.76332
+      ]
+     },
+     "real switching current of the pull-down instead of its nominal gate voltage": {
+      "4": [
+       0.00546,
+       0.00615
+      ],
+      "8": [
+       0.01704,
+       0.01944
+      ],
+      "16": [
+       0.06044,
+       0.06893
+      ],
+      "32": [
+       0.15436,
+       0.17693
+      ],
+      "64": [
+       0.66655,
+       0.76267
+      ]
+     },
+     "the same with the p-well at 0 V": {
+      "4": [
+       0.00675,
+       0.00758
+      ],
+      "8": [
+       0.02107,
+       0.02395
+      ],
+      "16": [
+       0.07472,
+       0.08488
+      ],
+      "32": [
+       0.19094,
+       0.21791
+      ],
+      "64": [
+       0.82416,
+       0.93921
+      ]
+     },
+     "high corner of the metal": {
+      "4": [
+       0.00643,
+       0.00726
+      ],
+      "8": [
+       0.02008,
+       0.02294
+      ],
+      "16": [
+       0.07123,
+       0.08133
+      ],
+      "32": [
+       0.18206,
+       0.20882
+      ],
+      "64": [
+       0.78592,
+       0.90002
+      ]
+     }
+    }
+   },
+   {
+    "case": "e003_tt27_tt27_v2_b+0.5_L15",
+    "stored values at 1y against V0 of the programmed and of the drifted conductance": {
+     "largest difference of a shift (LSB)": [
+      1.3441214956944059e-05,
+      0.000690560437644927
+     ],
+     "of a current (uA)": [
+      7.295110886664099e-06,
+      0.2955974183373456
+     ],
+     "of a bound (LSB)": [
+      1.3130657679383262e-05,
+      0.10578333653124
+     ]
+    },
+    "largest rms of a data set (LSB) per section length, t0 and one year": {
+     "premises of the run, typical metal": {
+      "4": [
+       0.00255,
+       0.00326
+      ],
+      "8": [
+       0.00814,
+       0.01041
+      ],
+      "16": [
+       0.02904,
+       0.03703
+      ],
+      "32": [
+       0.07427,
+       0.09516
+      ],
+      "64": [
+       0.32501,
+       0.41385
+      ]
+     },
+     "real switching current of the pull-down instead of its nominal gate voltage": {
+      "4": [
+       0.00254,
+       0.00326
+      ],
+      "8": [
+       0.00812,
+       0.0104
+      ],
+      "16": [
+       0.02896,
+       0.03698
+      ],
+      "32": [
+       0.07403,
+       0.09503
+      ],
+      "64": [
+       0.32409,
+       0.41334
+      ]
+     },
+     "the same with the p-well at 0 V": {
+      "4": [
+       0.00317,
+       0.00402
+      ],
+      "8": [
+       0.01011,
+       0.01283
+      ],
+      "16": [
+       0.03603,
+       0.0456
+      ],
+      "32": [
+       0.09222,
+       0.11726
+      ],
+      "64": [
+       0.40327,
+       0.50986
+      ]
+     },
+     "high corner of the metal": {
+      "4": [
+       0.00299,
+       0.00384
+      ],
+      "8": [
+       0.00954,
+       0.01226
+      ],
+      "16": [
+       0.03404,
+       0.04359
+      ],
+      "32": [
+       0.08716,
+       0.11209
+      ],
+      "64": [
+       0.38138,
+       0.48742
+      ]
+     }
+    }
+   },
+   {
+    "case": "e002_ff27_v198_ff85_v198_v2_b-0.5_L15",
+    "stored values at 1y against V0 of the programmed and of the drifted conductance": {
+     "largest difference of a shift (LSB)": [
+      9.635294551979534e-05,
+      0.0010230201156573582
+     ],
+     "of a current (uA)": [
+      2.4045397301523757e-05,
+      0.12620913788505134
+     ],
+     "of a bound (LSB)": [
+      9.843177031332306e-05,
+      0.16859597490199563
+     ]
+    },
+    "largest rms of a data set (LSB) per section length, t0 and one year": {
+     "premises of the run, typical metal": {
+      "4": [
+       0.0065,
+       0.00709
+      ],
+      "8": [
+       0.02074,
+       0.02241
+      ],
+      "16": [
+       0.07388,
+       0.07937
+      ],
+      "32": [
+       0.19471,
+       0.20239
+      ],
+      "64": [
+       0.84349,
+       0.87096
+      ]
+     },
+     "real switching current of the pull-down instead of its nominal gate voltage": {
+      "4": [
+       0.00649,
+       0.00709
+      ],
+      "8": [
+       0.0207,
+       0.02239
+      ],
+      "16": [
+       0.07375,
+       0.0793
+      ],
+      "32": [
+       0.19426,
+       0.20217
+      ],
+      "64": [
+       0.84176,
+       0.87011
+      ]
+     },
+     "the same with the p-well at 0 V": {
+      "4": [
+       0.00798,
+       0.00868
+      ],
+      "8": [
+       0.02544,
+       0.02741
+      ],
+      "16": [
+       0.09058,
+       0.09705
+      ],
+      "32": [
+       0.23875,
+       0.24748
+      ],
+      "64": [
+       1.03408,
+       1.06504
+      ]
+     },
+     "high corner of the metal": {
+      "4": [
+       0.00765,
+       0.00836
+      ],
+      "8": [
+       0.0244,
+       0.02642
+      ],
+      "16": [
+       0.08693,
+       0.09357
+      ],
+      "32": [
+       0.22924,
+       0.23864
+      ],
+      "64": [
+       0.99294,
+       1.02686
+      ]
+     }
+    }
+   },
+   {
+    "case": "e006_sf27_v198_sfm40_v198_v2_b-0.5_L15",
+    "stored values at 1y against V0 of the programmed and of the drifted conductance": {
+     "largest difference of a shift (LSB)": [
+      1.6259024438303182e-05,
+      0.0013278343781752966
+     ],
+     "of a current (uA)": [
+      6.471000221785101e-06,
+      0.06647574804805709
+     ],
+     "of a bound (LSB)": [
+      1.8708267667588707e-05,
+      0.16934475050429865
+     ]
+    },
+    "largest rms of a data set (LSB) per section length, t0 and one year": {
+     "premises of the run, typical metal": {
+      "4": [
+       0.00163,
+       0.00203
+      ],
+      "8": [
+       0.00518,
+       0.00646
+      ],
+      "16": [
+       0.01847,
+       0.02296
+      ],
+      "32": [
+       0.0476,
+       0.05888
+      ],
+      "64": [
+       0.20844,
+       0.25603
+      ]
+     },
+     "real switching current of the pull-down instead of its nominal gate voltage": {
+      "4": [
+       0.00162,
+       0.00202
+      ],
+      "8": [
+       0.00516,
+       0.00646
+      ],
+      "16": [
+       0.01841,
+       0.02294
+      ],
+      "32": [
+       0.04743,
+       0.05879
+      ],
+      "64": [
+       0.2078,
+       0.25568
+      ]
+     },
+     "the same with the p-well at 0 V": {
+      "4": [
+       0.00202,
+       0.00248
+      ],
+      "8": [
+       0.00642,
+       0.00791
+      ],
+      "16": [
+       0.02289,
+       0.02808
+      ],
+      "32": [
+       0.0589,
+       0.07196
+      ],
+      "64": [
+       0.25806,
+       0.31303
+      ]
+     },
+     "high corner of the metal": {
+      "4": [
+       0.00191,
+       0.00239
+      ],
+      "8": [
+       0.00607,
+       0.00761
+      ],
+      "16": [
+       0.02166,
+       0.02704
+      ],
+      "32": [
+       0.0559,
+       0.06937
+      ],
+      "64": [
+       0.24477,
+       0.30161
+      ]
+     }
+    }
+   },
+   {
+    "case": "e012_ss27_v162_ssm40_v162_linear_L15",
+    "largest rms of a data set (LSB) per section length, t0 and one year": {
+     "premises of the run, typical metal": {
+      "4": [
+       0.00127,
+       0.00168
+      ],
+      "8": [
+       0.00405,
+       0.00538
+      ],
+      "16": [
+       0.01451,
+       0.01916
+      ],
+      "32": [
+       0.03736,
+       0.04946
+      ],
+      "64": [
+       0.16522,
+       0.21615
+      ]
+     },
+     "real switching current of the pull-down instead of its nominal gate voltage": {
+      "4": [
+       0.00127,
+       0.00167
+      ],
+      "8": [
+       0.00403,
+       0.00537
+      ],
+      "16": [
+       0.01446,
+       0.01913
+      ],
+      "32": [
+       0.03721,
+       0.04937
+      ],
+      "64": [
+       0.16462,
+       0.21581
+      ]
+     },
+     "the same with the p-well at 0 V": {
+      "4": [
+       0.00156,
+       0.00205
+      ],
+      "8": [
+       0.00497,
+       0.00657
+      ],
+      "16": [
+       0.01782,
+       0.02342
+      ],
+      "32": [
+       0.04597,
+       0.06051
+      ],
+      "64": [
+       0.20324,
+       0.26449
+      ]
+     },
+     "high corner of the metal": {
+      "4": [
+       0.00149,
+       0.00197
+      ],
+      "8": [
+       0.00473,
+       0.00633
+      ],
+      "16": [
+       0.01698,
+       0.02255
+      ],
+      "32": [
+       0.04379,
+       0.05824
+      ],
+      "64": [
+       0.19366,
+       0.25452
+      ]
+     }
+    }
+   },
+   {
+    "case": "e007_ss27_v162_ssm40_v162_v0.6_b-0.5_L15",
+    "stored values at 1y against V0 of the programmed and of the drifted conductance": {
+     "largest difference of a shift (LSB)": [
+      6.758949440210937e-05,
+      0.002819895363756375
+     ],
+     "of a current (uA)": [
+      2.220846497840413e-06,
+      0.05286776945192408
+     ],
+     "of a bound (LSB)": [
+      0.0001155629008271486,
+      0.0001238425993734804
+     ]
+    },
+    "largest rms of a data set (LSB) per section length, t0 and one year": {
+     "premises of the run, typical metal": {
+      "4": [
+       0.00485,
+       0.00299
+      ],
+      "8": [
+       0.01498,
+       0.00924
+      ],
+      "16": [
+       0.05325,
+       0.03286
+      ],
+      "32": [
+       0.13617,
+       0.08586
+      ],
+      "64": [
+       0.58997,
+       0.37122
+      ]
+     },
+     "real switching current of the pull-down instead of its nominal gate voltage": {
+      "4": [
+       0.00484,
+       0.00299
+      ],
+      "8": [
+       0.01496,
+       0.00923
+      ],
+      "16": [
+       0.05316,
+       0.03282
+      ],
+      "32": [
+       0.13589,
+       0.08572
+      ],
+      "64": [
+       0.58891,
+       0.37066
+      ]
+     },
+     "the same with the p-well at 0 V": {
+      "4": [
+       0.00611,
+       0.00377
+      ],
+      "8": [
+       0.01887,
+       0.01165
+      ],
+      "16": [
+       0.06704,
+       0.04139
+      ],
+      "32": [
+       0.17153,
+       0.1082
+      ],
+      "64": [
+       0.74292,
+       0.46765
+      ]
+     },
+     "high corner of the metal": {
+      "4": [
+       0.0057,
+       0.00352
+      ],
+      "8": [
+       0.01761,
+       0.01088
+      ],
+      "16": [
+       0.06259,
+       0.03866
+      ],
+      "32": [
+       0.16015,
+       0.10106
+      ],
+      "64": [
+       0.69378,
+       0.43686
+      ]
+     }
+    }
+   },
+   {
+    "case": "e011_ff27_v198_ff85_v198_linear_L15",
+    "largest rms of a data set (LSB) per section length, t0 and one year": {
+     "premises of the run, typical metal": {
+      "4": [
+       0.00679,
+       0.00739
+      ],
+      "8": [
+       0.02166,
+       0.02336
+      ],
+      "16": [
+       0.07718,
+       0.08272
+      ],
+      "32": [
+       0.20447,
+       0.21125
+      ],
+      "64": [
+       0.88601,
+       0.90919
+      ]
+     },
+     "real switching current of the pull-down instead of its nominal gate voltage": {
+      "4": [
+       0.00677,
+       0.00738
+      ],
+      "8": [
+       0.02162,
+       0.02334
+      ],
+      "16": [
+       0.07704,
+       0.08266
+      ],
+      "32": [
+       0.204,
+       0.21103
+      ],
+      "64": [
+       0.88421,
+       0.90834
+      ]
+     },
+     "the same with the p-well at 0 V": {
+      "4": [
+       0.00833,
+       0.00904
+      ],
+      "8": [
+       0.02657,
+       0.02856
+      ],
+      "16": [
+       0.09465,
+       0.10115
+      ],
+      "32": [
+       0.25074,
+       0.25829
+      ],
+      "64": [
+       1.08634,
+       1.11174
+      ]
+     },
+     "high corner of the metal": {
+      "4": [
+       0.00798,
+       0.00871
+      ],
+      "8": [
+       0.02548,
+       0.02754
+      ],
+      "16": [
+       0.09083,
+       0.09753
+      ],
+      "32": [
+       0.24074,
+       0.2491
+      ],
+      "64": [
+       1.04308,
+       1.07204
+      ]
+     }
+    }
+   },
+   {
+    "case": "e005_ff27_v198_ff85_v198_v0.6_b+0.5_L15",
+    "stored values at 1y against V0 of the programmed and of the drifted conductance": {
+     "largest difference of a shift (LSB)": [
+      3.705376796681037e-05,
+      0.002563634243918589
+     ],
+     "of a current (uA)": [
+      6.564245844207107e-06,
+      0.36811028579466754
+     ],
+     "of a bound (LSB)": [
+      1.48021888826122e-05,
+      1.4802646084888238e-05
+     ]
+    },
+    "largest rms of a data set (LSB) per section length, t0 and one year": {
+     "premises of the run, typical metal": {
+      "4": [
+       0.00283,
+       0.0026
+      ],
+      "8": [
+       0.00921,
+       0.0084
+      ],
+      "16": [
+       0.03303,
+       0.03007
+      ],
+      "32": [
+       0.08713,
+       0.08131
+      ],
+      "64": [
+       0.38328,
+       0.35572
+      ]
+     },
+     "real switching current of the pull-down instead of its nominal gate voltage": {
+      "4": [
+       0.00282,
+       0.00259
+      ],
+      "8": [
+       0.00917,
+       0.00837
+      ],
+      "16": [
+       0.0329,
+       0.02999
+      ],
+      "32": [
+       0.08669,
+       0.08104
+      ],
+      "64": [
+       0.38155,
+       0.35466
+      ]
+     },
+     "the same with the p-well at 0 V": {
+      "4": [
+       0.00358,
+       0.00324
+      ],
+      "8": [
+       0.01165,
+       0.01048
+      ],
+      "16": [
+       0.04173,
+       0.03752
+      ],
+      "32": [
+       0.10976,
+       0.10136
+      ],
+      "64": [
+       0.48307,
+       0.44363
+      ]
+     },
+     "high corner of the metal": {
+      "4": [
+       0.00331,
+       0.00305
+      ],
+      "8": [
+       0.01079,
+       0.00987
+      ],
+      "16": [
+       0.0387,
+       0.03535
+      ],
+      "32": [
+       0.1022,
+       0.09564
+      ],
+      "64": [
+       0.44952,
+       0.41839
+      ]
+     }
+    }
+   }
+  ],
+  "cases of the run": 56,
+  "R1e, own values": {
+   "e000_ffm40_v162_ff85_v162_v0.6_b-0.5_L15": {
+    "t0": {
+     "largest deviation (LSB)": 0.008861724884363653,
+     "within the limits": true,
+     "shifts outside the sweep": 0,
+     "shifts": 128
+    },
+    "1y": {
+     "largest deviation (LSB)": 0.017024535386251927,
+     "within the limits": true,
+     "shifts outside the sweep": 0,
+     "shifts": 128
+    }
+   },
+   "e004_ss27_v162_ssm40_v162_v0.6_b+0.5_L15": {
+    "t0": {
+     "largest deviation (LSB)": 0.01588502083832033,
+     "within the limits": true,
+     "shifts outside the sweep": 0,
+     "shifts": 128
+    },
+    "1y": {
+     "largest deviation (LSB)": 0.030015508557555748,
+     "within the limits": true,
+     "shifts outside the sweep": 0,
+     "shifts": 128
+    }
+   },
+   "e008_ff85_v198_ffm40_v198_v0.6_b-0.5_L15": {
+    "t0": {
+     "largest deviation (LSB)": 0.0018390197694252708,
+     "within the limits": true,
+     "shifts outside the sweep": 0,
+     "shifts": 128
+    },
+    "1y": {
+     "largest deviation (LSB)": 0.0037459479771266846,
+     "within the limits": true,
+     "shifts outside the sweep": 0,
+     "shifts": 128
+    }
+   },
+   "e012_ff27_v198_ff85_v198_linear_L15": {
+    "t0": {
+     "largest deviation (LSB)": 0.0017538269330568124,
+     "within the limits": true,
+     "shifts outside the sweep": 0,
+     "shifts": 128
+    },
+    "1y": {
+     "largest deviation (LSB)": 0.0024785182075752754,
+     "within the limits": true,
+     "shifts outside the sweep": 0,
+     "shifts": 128
+    }
+   }
+  },
+  "readings that fit everywhere": {
+   "distributions over": [
+    "distinct cases",
+    "distinct pairs"
+   ]
+  },
+  "rms closest to the criterion": {
+   "results/S6d_uniform_each_20261226_1500 U": [
+    "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697 ss27_v162>ssm40_v162 typical at 16 cells: 0.05326 LSB",
+    "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348 ss27_v162>ssm40_v162 typical at 16 cells: 0.05519 LSB",
+    "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697 tt27>tt27 typical at 16 cells: 0.05934 LSB",
+    "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392 ss27_v162>ssm40_v162 typical at 16 cells: 0.05976 LSB"
+   ],
+   "results/S6d_uniform_each_20261226_1500 M": [
+    "M|supply|0.3|8|INV_Sn4|1.68|2 ss27_v162>ssm40_v162 typical at 16 cells: 0.05030 LSB",
+    "M|supply|0.3|4|INV_Sn2|0.6|1 ss27_v162>ssm40_v162 typical at 32 cells: 0.04945 LSB",
+    "M|supply|0.3|8|INV_Sn2|0.84|1 ff27_v198>ff85_v198 high at 16 cells: 0.05169 LSB",
+    "M|dac_remap|0.2|8|INV_Sn2|0.84|2.8 ff27_v198>ff85_v198 high at 32 cells: 0.05170 LSB"
+   ]
+  },
+  "largest shift over the rms at the held section, smallest and largest case": {
+   "results/S6d_uniform_each_20261226_1500 U": [
+    2.74,
+    3.09
+   ],
+   "results/S6d_uniform_each_20261226_1500 M": [
+    2.01,
+    2.83
+   ]
+  }
+ },
+ "notes": []
+}
