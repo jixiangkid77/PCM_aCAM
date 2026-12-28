@@ -78,6 +78,7 @@ def enc_of(lv: dict, top: int, w: np.ndarray) -> np.ndarray:
 
 
 def phase_init(args) -> int:
+    FC.PAIRS["rule"] = args.pairs
     best, sources, files = {}, {}, {}
     for rel in args.selection:
         sel = ROOT / rel
@@ -113,7 +114,7 @@ def phase_init(args) -> int:
                                    | {f: sha256_file(ROOT / f) for f in sorted({v for c in cases for v in c["pools_signoff"].values()})}},
                indent=1)
     write_json(run / "config_used.json", CFG, indent=1)
-    write_json(run / "run_info_init.json", {"experiment": "S6i", "start_jst": now_jst().isoformat(timespec="seconds"),
+    write_json(run / "run_info_init.json", {"experiment": "S6i", "pairs": args.pairs, "start_jst": now_jst().isoformat(timespec="seconds"),
                                             "sha256": {f: sha256_file(ROOT / f) for f in FILES}}, indent=1)
     print(run.relative_to(ROOT), {"cases": len(cases), "pools": len(pools)})
     return 0
@@ -175,6 +176,7 @@ def main() -> int:
     sub = ap.add_subparsers(dest="phase", required=True)
     q = sub.add_parser("init")
     q.add_argument("--selection", action="append", required=True)
+    q.add_argument("--pairs", choices=("all", "typical"), default="all", help="every chosen pair, or one per scenario, target and node")
     q.add_argument("--smoke", action="store_true")
     q = sub.add_parser("run")
     q.add_argument("--run", required=True)

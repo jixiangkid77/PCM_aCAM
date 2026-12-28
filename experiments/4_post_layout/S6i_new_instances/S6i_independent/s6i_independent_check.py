@@ -103,6 +103,7 @@ def check_plan(t, run: Path, plan: dict, cfg: dict, smoke: bool) -> dict:
                  and not d.name.endswith("_smoke")}
         if there - set(sources):
             t.note(f"selections of S6d on the disk that this run does not cover: {', '.join(sorted(there - set(sources)))}")
+    H.PAIRS["rule"] = info.get("pairs", "all")
     sels = [H.load_selection(t, P, s) for s in sources]
     at = {}
     for s in sels:

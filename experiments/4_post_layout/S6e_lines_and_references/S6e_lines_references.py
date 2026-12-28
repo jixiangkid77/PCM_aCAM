@@ -359,6 +359,7 @@ def section(cell: dict, pt: dict, ch: dict, read, g_lo, g_hi, cur: dict) -> dict
 
 # ----------------------------------------------------------------------------------------------- phases
 def phase_init(args) -> int:
+    FC.PAIRS["rule"] = args.pairs
     smoke, lay = bool(args.smoke), FC.layout_index(CFG["layouts"] + args.layouts)
     run = make_run_dir(ROOT / "results", "S6e", smoke)
     (run / "cases").mkdir()
@@ -398,7 +399,7 @@ def phase_init(args) -> int:
     write_json(run / "plan.json", {"cells": {c["ks"]: cells[c["ks"]] for c in todo}, "cases": todo, "sources": sources,
                                    "inputs": FC.input_hashes(args.selection)}, indent=1)
     write_json(run / "config_used.json", CFG, indent=1)
-    write_json(run / "run_info_init.json", {"experiment": "S6e", "smoke": smoke, "cases": len(todo),
+    write_json(run / "run_info_init.json", {"experiment": "S6e", "pairs": args.pairs, "smoke": smoke, "cases": len(todo),
                                             "start_jst": now_jst().isoformat(timespec="seconds"),
                                             "sha256": {f: sha256_file(ROOT / f) for f in FILES}}, indent=1)
     print(run.relative_to(ROOT))
@@ -510,6 +511,7 @@ def main() -> int:
     sub = ap.add_subparsers(dest="phase", required=True)
     q = sub.add_parser("init")
     q.add_argument("--selection", action="append", required=True)
+    q.add_argument("--pairs", choices=("all", "typical"), default="all", help="every chosen pair, or one per scenario, target and node")
     q.add_argument("--layouts", action="append", default=[], help="further folders with the layouts of the cells")
     q.add_argument("--smoke", action="store_true")
     q = sub.add_parser("run")

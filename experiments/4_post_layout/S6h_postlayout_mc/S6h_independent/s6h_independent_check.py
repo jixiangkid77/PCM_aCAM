@@ -63,6 +63,9 @@ sys.dont_write_bytecode = True
 
 import numpy as np  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "S6d_independent"))
+from typical_pairs import typical_ids  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -106,6 +109,9 @@ def v_read(key: dict, read, a: float, rule: str) -> float:
     return key["d"] / a if read is None or rule == "linear" else L.v_star(key["d"], a, read[0])
 
 
+PAIRS = {"rule": "all"}
+
+
 def load_selection(t, part: str, run: str) -> dict:
     """Pairs of the array choice, the sign-off rows behind them, and one record per use (role of a pair)."""
     folder = ROOT / run
@@ -122,6 +128,10 @@ def load_selection(t, part: str, run: str) -> dict:
                 chosen.add((g["scenario"], g["group"], x["U_node"], x["M_node"], x["U"], x["M"]))
     mine = [tuple(p[q] for q in ("scenario", "group", "U_node", "M_node", "U", "M")) for p in pairs]
     t.same(part, "pairs of the selection are its distinct array choices", run, sorted(mine), sorted(chosen))
+    if PAIRS["rule"] == "typical":                                         # one pair per scenario, target and baseline node
+        kept = typical_ids(folder)
+        pairs = [p for p, m in zip(pairs, mine) if m[:4] in kept]
+        mine = [m for m in mine if m[:4] in kept]
     slots = {}
     for r in conf["rows"]:
         for s in r["slots"]:
@@ -277,6 +287,7 @@ def check_plan(t, run: Path, plan: dict, cfg: dict, cfg_b: dict, smoke: bool, ru
         left = sorted(there - set(sources))
         if left:
             t.note(f"selections of S6d on the disk that this run does not cover: {', '.join(left)}")
+    PAIRS["rule"] = info.get("pairs", "all")
     sels = [load_selection(t, P, s) for s in sources]
     for s in sels:
         st = plan["sources"][s["run"]]

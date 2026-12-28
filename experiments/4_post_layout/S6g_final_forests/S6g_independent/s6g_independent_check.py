@@ -59,6 +59,9 @@ sys.dont_write_bytecode = True
 
 import numpy as np  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "S6d_independent"))
+from typical_pairs import typical_ids  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -239,6 +242,9 @@ def check_plan(p: Part, x: dict) -> dict:
         stored = plan["sources"].get(f, [])
         chosen = guarded(p, f"{f}/decision_s5p.json",
                          lambda f=f: S5R.load(ROOT / f / "decision_s5p.json")["part_b"]["s5p"]["pairs"], [])
+        if info.get("pairs") == "typical":                                 # one pair per scenario, target and baseline node
+            kept = typical_ids(ROOT / f)
+            chosen = [q for q in chosen if tuple(q[k] for k in ("scenario", "group", "U_node", "M_node")) in kept]
         mine = []
         for q in chosen:
             col = column_of(q["group"])

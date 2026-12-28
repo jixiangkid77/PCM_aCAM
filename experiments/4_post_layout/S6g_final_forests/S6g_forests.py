@@ -265,6 +265,7 @@ def build_fn(a: dict) -> dict:
 
 # ----------------------------------------------------------------------------------------------- phases
 def phase_init(args) -> int:
+    FC.PAIRS["rule"] = args.pairs
     smoke, sm = bool(args.smoke), CFG["smoke"]
     ctx = J.load_ctx()
     R.CFG["pool_sources"] = list(CFG["pool_sources"]) + list(args.selection)
@@ -326,7 +327,7 @@ def phase_init(args) -> int:
                                    "inputs": FC.input_hashes(args.selection) | {f"{CFG['s6a_run']}/plan.json": sha256_file(S6A / "plan.json")}},
                indent=1)
     write_json(run / "config_used.json", CFG, indent=1)
-    write_json(run / "run_info_init.json", {"experiment": "S6g", "smoke": smoke, "totals": totals,
+    write_json(run / "run_info_init.json", {"experiment": "S6g", "pairs": args.pairs, "smoke": smoke, "totals": totals,
                                             "start_jst": now_jst().isoformat(timespec="seconds"),
                                             "sha256": {f: sha256_file(ROOT / f) for f in FILES}}, indent=1)
     print(run.relative_to(ROOT), json.dumps(totals))
@@ -443,6 +444,7 @@ def main() -> int:
     sub = ap.add_subparsers(dest="phase", required=True)
     q = sub.add_parser("init")
     q.add_argument("--selection", action="append", required=True)
+    q.add_argument("--pairs", choices=("all", "typical"), default="all", help="every chosen pair, or one per scenario, target and node")
     q.add_argument("--smoke", action="store_true")
     q = sub.add_parser("run")
     q.add_argument("--run", required=True)

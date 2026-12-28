@@ -28,6 +28,12 @@ Inputs, read only: the chosen pairs, sign-off conditions and layouts of the sele
 - Two workers, segments of at most 70 min.
 - Corrected on 2026-12-24 at 20:40 JST, before the main run, after the independent check of the smoke run: V0 of the read had followed the drifted conductance, the p-well had stayed at 0 V, the tap columns and the temperature of the metal were left out, and every cell was read at its own sign-off pair only. At 23:50 JST: the high-resistance corner of the metal, and the wider sweep of R1e, which had left out the bounds beyond ± 1 LSB.
 
+## Amendment 1 (2026-12-28, 10:25 JST; before any run on the selections of S6d)
+- To limit the run time, the run takes one pair per scenario, target and node of the baseline instead of every chosen pair (`--pairs typical`): the two cells that most groups of that slot choose together, in the group where the larger of their two sign-off budgets is largest. Ties go to the smaller area ratio. The rule uses the stored selection only.
+- Selection: `results/S6d_uniform_each_20261226_1500`. The rule gives eight pairs with 13 different cells. They stand for 33 of the 58 chosen pairs of groups and cells. In a slot at the input remap all groups choose the same two cells; at the supply node four to six of 10 to 12 do.
+- The independent check derives the pairs with its own version of the rule (`S6d_independent/typical_pairs.py`).
+- Q1e and Q2e are over these cells and pairs.
+
 ## Not modelled
 - The straps themselves and their area: met4 is free above the cells. Vias, and the resistance inside a cell. The data lines carry no static current. Transient drops of the match-line discharge.
 - In the drawn array the ground rail and the VDD rail of a row are shared with two different neighbours; here one neighbour shares both. The body current and the discharge of the match line.

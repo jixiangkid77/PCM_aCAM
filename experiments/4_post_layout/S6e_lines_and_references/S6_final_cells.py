@@ -36,18 +36,50 @@ def last_round(run: Path) -> dict:
     return json.loads((run / f"confirm_r{st['selected_round']}.json").read_text())
 
 
+PAIRS = {"rule": "all"}                                       # all, or typical (one pair per scenario, target and baseline node)
+
+
 def final_pairs(run: Path) -> List[dict]:
     """The chosen pairs of the array choice, with the error column of their group."""
     ps = json.loads((run / "decision_s5p.json").read_text())["part_b"]["s5p"]["pairs"]
-    return [dict({k: p[k] for k in ("scenario", "group", "U_node", "M_node", "U", "M", "r_cell")}, col=col_of(p["group"]))
-            for p in ps]
+    out = [dict({k: p[k] for k in ("scenario", "group", "U_node", "M_node", "U", "M", "r_cell")}, col=col_of(p["group"]))
+           for p in ps]
+    return typical_pairs(run, out) if PAIRS["rule"] == "typical" else out
+
+
+def target(p: dict) -> float:
+    return float(p["group"].split("|")[-1])
+
+
+def limit_target(r: dict) -> float:
+    """Target of a sign-off row: the limit of a baseline is 1.1 of it."""
+    return round(float(r["L"]) / (1.1 if r["ks"].startswith("U") else 1.0), 6)
+
+
+def typical_pairs(run: Path, pairs: List[dict]) -> List[dict]:
+    """Per scenario, target and node of the baseline: the two cells that most groups choose together, in the group where the
+    larger of their two sign-off budgets is largest. Ties: the smaller area ratio, then the names."""
+    bud: Dict[tuple, float] = {}
+    for r in last_round(run)["rows"]:
+        k = (r["scenario"], r["ks"], r["col"], limit_target(r))
+        bud[k] = max(bud.get(k, 0.0), float(r["budget_sys_over_L"]))
+    slots: Dict[tuple, Dict[tuple, List[dict]]] = {}
+    for p in pairs:
+        slots.setdefault((p["scenario"], target(p), p["U_node"]), {}).setdefault((p["U"], p["M"]), []).append(p)
+    out = []
+    for (scn, lsb, _), v in sorted(slots.items()):
+        two = min(v, key=lambda k: (-len(v[k]), v[k][0]["r_cell"], k))
+        b = lambda p: max(bud[(scn, p[f], p["col"], lsb)] for f in ("U", "M"))
+        out.append(min(v[two], key=lambda p: (-b(p), p["group"])))
+    return out
 
 
 def conditions(run: Path, pairs: List[dict]) -> List[dict]:
     """The sign-off rows of the cells of the pairs, one per cell, column, scenario and limit."""
-    want = {(p["scenario"], p[f], p["col"]) for p in pairs for f in ("U", "M")}
-    rows = [r for r in last_round(run)["rows"] if (r["scenario"], r["ks"], r["col"]) in want]
-    if {(r["scenario"], r["ks"], r["col"]) for r in rows} != want:
+    want = {(p["scenario"], p[f], p["col"], target(p)) for p in pairs for f in ("U", "M")}
+    use = lambda r: (r["scenario"], r["ks"], r["col"], limit_target(r))
+    rows = [r for r in last_round(run)["rows"] if use(r) in want]
+    if {use(r) for r in rows} != want:
         raise SystemExit("a final cell without its sign-off condition")
     return rows
 

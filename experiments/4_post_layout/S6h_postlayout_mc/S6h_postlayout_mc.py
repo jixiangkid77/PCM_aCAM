@@ -55,6 +55,7 @@ B.D5.Map, B.case_fn = Map, case_fn
 
 
 def phase_init(args) -> int:
+    FC.PAIRS["rule"] = args.pairs
     smoke, best, sources = bool(args.smoke), {}, {}
     files: Dict[str, dict] = {}
     for rel in args.selection:
@@ -104,7 +105,7 @@ def phase_init(args) -> int:
         "transient_instances": sm["transient_instances"] if smoke else B.CFG["transient"]["instances"],
         "inputs": FC.input_hashes(args.selection) | {f"{CFG['s6b_run']}/decision.json": sha256_file(S6B / "decision.json")}}, indent=1)
     write_json(run / "config_used.json", {"S6h": CFG, "S6b": B.CFG}, indent=1)
-    write_json(run / "run_info_init.json", {"experiment": "S6h", "smoke": smoke, "start_jst": now_jst().isoformat(timespec="seconds"),
+    write_json(run / "run_info_init.json", {"experiment": "S6h", "pairs": args.pairs, "smoke": smoke, "start_jst": now_jst().isoformat(timespec="seconds"),
                                             "sha256": {f: sha256_file(ROOT / f) for f in FILES}}, indent=1)
     print(run.relative_to(ROOT), {"cells": len(cells), "cases": len(cases), "stored": len(stored)})
     return 0
@@ -147,6 +148,7 @@ def main() -> int:
     sub = ap.add_subparsers(dest="phase", required=True)
     q = sub.add_parser("init")
     q.add_argument("--selection", action="append", required=True)
+    q.add_argument("--pairs", choices=("all", "typical"), default="all", help="every chosen pair, or one per scenario, target and node")
     q.add_argument("--smoke", action="store_true")
     q = sub.add_parser("run")
     q.add_argument("--run", required=True)

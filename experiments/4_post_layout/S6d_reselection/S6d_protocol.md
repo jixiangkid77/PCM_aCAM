@@ -65,6 +65,10 @@ Per scenario and target (12 groups each), as in S5p, on layout areas:
 - **Runs.** All four selections are made with the new rule and start from the records at hand. The baselines do not depend on it (R3j). The uniform selection of the form `each` with the strict rule, `results/S6d_uniform_each_20261225_1739`, stays on record, and its counts are given next to those of the new rule. The decoupled selection that had begun with the strict rule is stopped; its records of the baselines are used.
 - **Reported with it:** the static energy of every chosen co-design cell over that of its baseline.
 
+## Amendment 3 (2026-12-28, 10:25 JST; with the first selection of amendment 2 confirmed and the second in its pools)
+- **The two selections of the form `life` are not run.** Their outcome is bounded by those of the form `each`. For the leakage weights w of a cell at the two drift ends 0 and 1 of a condition, max(w_M0, w_M1) / max(w_U0, w_U1) <= max(w_M0 / w_U0, w_M1 / w_U1): the larger weight of the co-design cell belongs to one drift end, and the weight of the baseline at that end is not above its larger one. A co-design cell that meets the condition in the form `each` thus meets it in the form `life`. The baselines do not depend on the leakage. In every search the smallest cell that passes the conditions is therefore, in the form `life`, not larger than in the form `each`, as long as the pools reject no further cell and the limit of 24 rejections is not what ends the search.
+- The counts against the baselines are given for the form `each`, the stricter one.
+
 ## Record
 
 ### Spaces: `results/S6d_space_20261224_1608` (2026-12-24, 16:08 to 2026-12-25, 03:38 JST)

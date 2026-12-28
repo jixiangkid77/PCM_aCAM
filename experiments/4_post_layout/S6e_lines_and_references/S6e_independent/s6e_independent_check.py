@@ -70,6 +70,9 @@ sys.dont_write_bytecode = True
 
 import numpy as np  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "S6d_independent"))
+from typical_pairs import typical_ids  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from pcm_acam.spice_iv import run_netlist  # noqa: E402
@@ -211,6 +214,9 @@ def last_signoff(run: str) -> list:
     return jload(f[-1])["rows"]
 
 
+PAIRS = {"rule": "all"}
+
+
 def derive_pairs(t, run: str, ar, sizes: dict, conditions: dict) -> dict:
     """Distinct pairs of cells of the array choice, each with its use of the largest budget over the limit and the
     conditions at which its cells are read. {(U, M): record}"""
@@ -221,7 +227,10 @@ def derive_pairs(t, run: str, ar, sizes: dict, conditions: dict) -> dict:
         for x in r["slots"]:
             slots.setdefault((r["scenario"], x, r["ks"]), []).append(r)
     uses = {}
+    kept = typical_ids(ROOT / run) if PAIRS["rule"] == "typical" else None  # one pair per scenario, target and baseline node
     for (scn, g, u, m), (ku, km, _) in pairs.items():
+        if kept is not None and (scn, g, u, m) not in kept:
+            continue
         rows = []
         for ks, slot in ((ku, f"{g} U {u}"), (km, f"{g} M {u}>{m}")):
             r = slots.get((scn, slot, ks), [])
@@ -1025,6 +1034,7 @@ def check(t, run: Path, a) -> None:
         t.same("files", "selections of the run are those of S6d", all(Path(s).name.startswith("S6d_") for s in plan["sources"]), True)
     t.tree("files", "conditions of the plan are those of S5r", {k: list(v) for k, v in cfg["conditions"].items()}, S5R)
     check_technology(t, cfg, plan)
+    PAIRS["rule"] = info.get("pairs", "all")
     check_plan(t, run, plan, cfg, smoke)
     rows = Rows(cfg)
     rng = np.random.default_rng(SEED)

@@ -16,4 +16,10 @@ Plan: `experiments/S6i_config.json`; code: `experiments/S6i_new_instances.py` (p
 - **R1i.** The evaluation on the old pools gives the stored sign-off errors (1e-9 LSB). **R1q** of S4q for every new pool. **R3i.** Sign-off records and old pools unchanged. All final cells bind at one year; the plan stops otherwise. The label stands only if these pass.
 - **R2i.** Independent check (`experiments/S6i_independent/`), written without reading the code of this step.
 
+## Amendment 1 (2026-12-28, 10:25 JST; before any run on the selections of S6d)
+- To limit the run time, the run takes one pair per scenario, target and node of the baseline instead of every chosen pair (`--pairs typical`): the two cells that most groups of that slot choose together, in the group where the larger of their two sign-off budgets is largest. Ties go to the smaller area ratio. The rule uses the stored selection only.
+- Selection: `results/S6d_uniform_each_20261226_1500`. The rule gives eight pairs with 13 different cells. They stand for 33 of the 58 chosen pairs of groups and cells. In a slot at the input remap all groups choose the same two cells; at the supply node four to six of 10 to 12 do.
+- The independent check derives the pairs with its own version of the rule (`S6d_independent/typical_pairs.py`).
+- Q1i is over these cells. With 13 cells the median ratio of new to old error is less certain than stated above; it can only show a large bias.
+
 ## Record (after the freeze)

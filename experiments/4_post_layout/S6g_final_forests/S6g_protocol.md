@@ -30,6 +30,12 @@ Inputs, read only: the pairs and sign-off records of the selections of S6d, the 
 - Two workers, segments of at most 70 min. Smoke first.
 - Corrected on 2026-12-24 at 20:05 JST, before the main run: the first code let the stored lower bounds drift with the factor estimated from the replicas instead of the uniform one. The independent check found it in the smoke run (8 of 1728 counts, matched rows only).
 
+## Amendment 1 (2026-12-28, 10:25 JST; before any run on the selections of S6d)
+- To limit the run time, the run takes one pair per scenario, target and node of the baseline instead of every chosen pair (`--pairs typical`): the two cells that most groups of that slot choose together, in the group where the larger of their two sign-off budgets is largest. Ties go to the smaller area ratio. The rule uses the stored selection only.
+- Selection: `results/S6d_uniform_each_20261226_1500`. The rule gives eight pairs with 13 different cells. They stand for 33 of the 58 chosen pairs of groups and cells. In a slot at the input remap all groups choose the same two cells; at the supply node four to six of 10 to 12 do.
+- The independent check derives the pairs with its own version of the rule (`S6d_independent/typical_pairs.py`).
+- The counts of Q1g and Q2g are thus over these pairs and cells.
+
 ## Not modelled
 - The search transistors of the row are those of S5r. Line drops and tracking errors are in S6e.
 
