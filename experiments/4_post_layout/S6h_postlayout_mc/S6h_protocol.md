@@ -24,3 +24,21 @@ Plan: `experiments/S6h_config.json`; code: `experiments/S6h_postlayout_mc.py`, w
 - As in S6b. The replica loop is ideal.
 
 ## Record (after the freeze)
+
+### 2026-12-28: `results/S6h_20261228_1024` (typical pairs of `S6d_uniform_each_20261226_1500`; run 2026-12-28, 15:40 to 17:05 JST)
+- 13 cells in 16 cases (cell, read law and temperature pair of its sign-off); four cases come from S6b, which holds the same cells at the input remap, twelve were run here. No failed case.
+- Checks: R1b to R3b and R5b pass (nominal bounds within 0.0003 LSB of the levels). R4h: 125,046 values, 0 differ; three cases with three instances each simulated again, largest deviation of a bound 4.4e-5 LSB. The field `final_pairs` of the plan counts the selections that hold a cell, not its pairs; the check had expected the pairs. No decision reads it.
+- **Q1h: `EXTRACTED_AGREES_15/16`.** The error of the extracted cell over that of its pools lies between 0.995 and 1.056, median 1.003.
+- **Q2h: `BUDGET_HELD_11/13_CELLS`.** Two cells are above their limit:
+  - M dac_remap 0.2 k8 INV_Sn2 0.84/2.8 (G, 0.2 LSB, ff 85 > -40 °C, 1.98 V): 0.979 of the limit on the pools, 1.030 (1.009 to 1.052) with the extracted error, 0.206 LSB instead of 0.2. It is also the case with the ratio 1.056. This cell is the co-design cell of every group of G at 0.2 LSB at the input remap, so the target is missed there by 3 %. The limit of its baseline is 0.22 LSB.
+  - U supply 0.3 k56 INV_Sn8 3.143/1.1225 (G, 0.2 LSB): 0.997 on the pools, 1.001 (0.999 to 1.003).
+- **Q3h: `DECISION_AGREES_4096/4096`** at 0.02 LSB and at 0.05 LSB.
+
+| cells | cells / cases | ratio, lower branch | ratio, upper branch | ratio of the case: min, median, max | largest difference of an instance and level (LSB) | largest budget over limit: pools, extracted |
+|---|---|---|---|---|---|---|
+| U, input remap | 3 / 4 | 0.999-1.000 | 0.999-1.001 | 0.999, 0.999, 1.001 | 0.004 | 0.990, 0.990 |
+| U, supply node | 3 / 4 | 1.000-1.002 | 1.001-1.005 | 1.001, 1.003, 1.005 | 0.011 | 0.997, 1.001 |
+| M, input remap | 3 / 4 | 1.000-1.000 | 1.000-1.056 | 1.000, 1.002, 1.056 | 0.124 | 0.979, 1.030 |
+| M, supply node | 4 / 4 | 0.999-1.000 | 0.995-1.011 | 0.995, 1.003, 1.011 | 0.030 | 0.950, 0.950 |
+
+- As in S6b the difference comes from the upper branch, whose inverter has devices with several fingers in the layout and one merged device in the pools; the lower branch agrees within 0.2 %.

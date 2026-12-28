@@ -332,7 +332,8 @@ def check_plan(t, run: Path, plan: dict, cfg: dict, cfg_b: dict, smoke: bool, ru
             for q in ("U", "M"):
                 counts.setdefault(p[q], {}).setdefault(s["run"], 0)
                 counts[p[q]][s["run"]] += 1
-    final = {ks: {"sum over the selections": sum(v.values()), "largest of the selections": max(v.values())}
+    final = {ks: {"sum over the selections": sum(v.values()), "largest of the selections": max(v.values()),
+                  "number of selections with the cell": len(v)}
              for ks, v in counts.items()}
 
     derived, have = {}, set()
