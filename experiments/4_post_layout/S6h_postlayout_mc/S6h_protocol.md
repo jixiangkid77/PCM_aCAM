@@ -42,3 +42,9 @@ Plan: `experiments/S6h_config.json`; code: `experiments/S6h_postlayout_mc.py`, w
 | M, supply node | 4 / 4 | 0.999-1.000 | 0.995-1.011 | 0.995, 1.003, 1.011 | 0.030 | 0.950, 0.950 |
 
 - As in S6b the difference comes from the upper branch, whose inverter has devices with several fingers in the layout and one merged device in the pools; the lower branch agrees within 0.2 %.
+
+### 2026-12-28: `results/S6h_20261228_2046` (typical pairs of `S6d_uniform_each_20261228_1929`, the selection after the round of amendment 4 of S6d; run 2026-12-28, 20:46 to 21:18 JST)
+- The same eight slots with 13 cells in 16 cases. Four cases come from S6b as before, nine from the first run (same cell, read law, temperature pair, pools and budget terms; `cases_taken_over.json`), three were run here: the new co-design cell, and two cells of the slot G, 0.2 LSB, supply, whose typical pair now stands in the group with the linear read. All checks pass; R4h: 125,049 values, 0 differ.
+- **Q1h: `EXTRACTED_AGREES_16/16`**, ratios from 0.995 to 1.034. **Q2h: `BUDGET_HELD_13/13_CELLS`**, the largest budget with the extracted error is 0.990 of the limit. **Q3h: `DECISION_AGREES_4096/4096`** at 0.02 LSB and at 0.05 LSB.
+- The new co-design cell, M dac_remap 0.2 k8 INV_Sn4 0.84/2.8, has 0.929 of its limit on the pools and 0.958 (0.943 to 0.973) with the extracted error; its ratio of 1.034 is again the largest.
+- These are the cells of the typical pairs. The new baseline of the round (U supply 0.3 k64 INV_Sn4 3.36/1.2, one group) and the other final cells were not simulated after extraction.
