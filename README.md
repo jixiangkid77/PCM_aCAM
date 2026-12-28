@@ -28,7 +28,7 @@ The index of each stage lists its steps with the question, the code, the results
 | [1_mechanism](experiments/1_mechanism/) | E0.1-E6 | Mechanism, first-order laws and the published cell. Which mismatch each compensation node re-exposes, the laws that predict it, and what it costs a forest. |
 | [2_codesign](experiments/2_codesign/) | P0-P0d, S1, S4-S4p | Co-design at one temperature. The laws as the cost model of a cell-level co-design, against uniformly upsized baselines, signed off over process, voltage and temperature with programming and read at the same point. |
 | [3_temperature_and_layout](experiments/3_temperature_and_layout/) | S4q-S4x | Across temperatures and over the drift range; layouts. Programming and read at different temperatures, the whole drift range, the spread of the PCM activation energy, and the cell layouts. |
-| [4_post_layout](experiments/4_post_layout/) | S5a-S6d, S6j | After layout: final cells, accuracy and array. Extracted cells, the final selections with delay, energy, leakage and compensation error in the rule, their forest accuracy, and the array around them. |
+| [4_post_layout](experiments/4_post_layout/) | S5a-S6j | After layout: final cells, accuracy and array. Extracted cells, the final selections with delay, energy, leakage and compensation error in the rule, their forest accuracy, and the array around them. |
 
 **Running the code.** `python make_workspace.py` links the files of all steps into `workspace/` (no second copy on the disk where the file system has hard links); run every command in that folder. The scripts, plans and records, and the rest of this README, name a file by its path there, for example `results/S5r_20261217_0952` for `results/4_post_layout/S5r_row_leakage/S5r_20261217_0952`.
 

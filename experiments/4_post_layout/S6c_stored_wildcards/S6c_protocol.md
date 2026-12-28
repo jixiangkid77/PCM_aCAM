@@ -78,7 +78,7 @@ The labels are written only if R0c, R1c, R2c and R5c pass, and stand only if R3c
 - **Q2c: `PAIRS_EQUAL_30/30`** in all four cases, at the G_open of Q1c.
 
 ### Reported
-- **Digits decides.** It has 61 of 64 upper bounds of a row without a constraint, and inputs at full scale. The largest added loss of the other data sets is 0.66 pp, at 25 uS (synthetic, segments, one year); from 30 uS on none exceeds 0.06 pp.
+- **Digits decides.** It has 61 of 64 upper bounds of a row without a constraint, and inputs at full scale. The largest added losses of the other data sets are 0.74 pp (wine) and 0.66 pp (synthetic), at 25 uS (segments of 16, one year); from 30 uS on wine reaches 0.25 pp in one cell, the others at most 0.06 pp.
 - **At the top of the window** (25 uS, `window`, one year) digits loses 52 pp with the co-design cells and 56 pp with the baselines (ff, 27 > 85 °C), and 92 % of its matching rows. Right after programming the largest loss is 7.0 pp. The loss is that of the PCM: the conductance needed for full scale is 22.5 uS, and the programming noise and, over the year, the spread of the drift exponent bring part of the 25 uS states below it.
 - **The two designs differ** at 25 uS: by -1.8 to +1.3 pp in the mean of the data sets, with 19 of 30 pair points outside ±0.25 pp. From 30 uS on all 30 are inside. So the requirement on the PCM is the same for both, and no cell size meets it.
 - **35 uS** is enough in the mean (at most 0.19 pp with ideal sensing, 0.26 pp in segments), but the interval of 2 and 5 of the 300 combinations reaches above 0.25 pp.

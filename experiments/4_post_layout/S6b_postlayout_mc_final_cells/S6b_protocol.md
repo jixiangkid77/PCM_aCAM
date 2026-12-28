@@ -79,7 +79,7 @@ The labels are written only if R1b, R2b, R3b and R5b pass, and stand only if R4b
 
 ### Decisions
 - **Q1b: `EXTRACTED_AGREES_39/39`.** The error of the extracted cell over that of its pools lies between 0.990 and 1.022, median 1.000. The 95 % intervals lie within 0.984 and 1.033.
-- **Q2b: `BUDGET_HELD_34/35_CELLS`.** One cell is above its limit: M dac_remap 0.3 k2 INV_Sn4 0.84/2 at 0.2 LSB in G (V0,ref 2 V, beta -0.5; sf 85 > -40 °C, 1.98 V): 0.997 of the limit on the pools, 1.017 (1.013 to 1.021) with the extracted error, which is 0.2034 LSB instead of 0.2.
+- **Q2b: `BUDGET_HELD_34/35_CELLS`.** One cell is above its limit: M dac_remap 0.3 k2 INV_Sn4 0.84/2 at 0.2 LSB in G (V0,ref 2 V, beta -0.5; sf 85 > -40 °C, 1.98 V): 0.997 of the limit on the pools, 1.017 (1.013 to 1.021) with the extracted error, a budget of 0.2034 LSB instead of 0.2 (the error of the cell alone is 0.197 LSB).
 - **Q3b: `DECISION_AGREES_9931/9984` at 0.02 LSB and `DECISION_AGREES_9984/9984` at 0.05 LSB.** The 53 others are all at the upper bound, 0.02 LSB outside it, in four co-design cells (36, 13, 3 and 1): there the match line has not discharged at the sense time of the nominal cell, so the dynamic bound lies between 0.02 and 0.05 LSB above the static one.
 
 | cells | cells / cases | ratio, lower branch | ratio, upper branch | ratio of the case: min, median, max | largest difference of an instance and level (LSB) | largest budget over limit: pools, extracted |

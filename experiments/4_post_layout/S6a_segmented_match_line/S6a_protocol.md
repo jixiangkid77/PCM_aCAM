@@ -95,7 +95,7 @@ The labels are written only if R0s, R1s, R2s, R4s and R5s pass, and stand only i
 | largest cost of M - cost of U, median and largest of the pairs (pp) | 0.32, 0.60 | 0.19, 0.29 | 0.09, 0.14 | 0.09, 0.17 | 0.10, 0.18 |
 | the same for the 18 pairs that fail undivided | 0.46, 0.60 | 0.20, 0.29 | 0.11, 0.14 | 0.10, 0.17 | |
 | cost of a cell at t0, over cells, conditions and both readings (pp) | 0.53-4.78 | 0.34-2.67 | 0.18-1.24 | 0.11-0.61 | |
-| median cost at ff 85 °C, t0 / one year, static (pp) | 2.32 / 0.88 | 1.33 / 0.49 | 0.64 / 0.27 | 0.36 / 0.14 | 0.67 / 0.33 |
+| median cost at ff 85 °C, t0 / one year, static (pp) | 2.32 / 0.88 | 1.33 / 0.49 | 0.64 / 0.27 | 0.36 / 0.14 | 0.66 / 0.33 |
 
 - The pairs that stay `different` in Q1 at 16 and 8 cells (7) are those in which the co-design cell loses less than its baseline; none of them has the cause leakage.
 - At 16 cells most pairs are open in Q2: no pair is shown above 0.25 pp, and 16 are shown at or below it. At 8 cells 48 of 52 are shown at or below it.
