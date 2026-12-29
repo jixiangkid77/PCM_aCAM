@@ -137,3 +137,17 @@ Inputs, read only: the spaces of S5m and S6d, and the records and pools of S5p a
 - **Labels and counts of the groups do not change**: all four classes REDUCED, 34 of 48 groups at or below 0.80 against the smallest baseline, 37 of 48 at the same node, 41 of 48 with a co-design cell; median ratios 0.683 (0.753 against both of two equal baselines). Pairs 50 instead of 51; array cases with a co-design cell 406 of 480 instead of 413 (G, 0.3 LSB: 113 of 120 instead of 120).
 - All gates pass; the check of the screen repeats 6 of 6. R4j: 27,887,723 values, 0 differ.
 - S6h on every final cell of this selection (`S6h_20261230_0322`): 37 of 37 cells within their limit after extraction. The new baseline is in no pair and was not simulated after extraction; the smallest baseline of its group is the one at the input remap.
+
+### 2026-12-30: uniform baselines, second round after the layout (S6d, amendment 4): `results/S6d_uniform_each_20261230_0305` (follows `S6d_uniform_each_20261228_1929`; confirmed 2026-12-30, 04:17 JST)
+- Round 4 starts from the last round of the run before, without the three cells that S6h finds above their limit among all 47 (`S6h_20261229_1349`): M dac_remap 0.3 k2 INV_Sn4 0.84/2 at two conditions (1.018 of the limit with the extracted error), U supply 0.15 k112 INV_Sn12 4.4449/1.5875 (1.002) and U supply 0.3 k40 INV_Sn4 2.6563/0.9487 (1.001) at one each. All other searches, records and pools are those of the runs before.
+- The searches end on three cells, all in G:
+
+| group | left out | new cell | drawn area (um2), old and new | budget on the pools, over the limit |
+|---|---|---|---|---|
+| W15, v1_b-0.5 and v0.6_b+0.5, 0.2 LSB | M dac_remap 0.3 k2 INV_Sn4 0.84/2 | M dac_remap 0.3 k4 INV_S 1.2/2 | 21.96, 23.66 | 0.938, 0.940 |
+| W15, v0.6_b+0.5, 0.2 LSB | U supply 0.15 k112 INV_Sn12 4.4449/1.5875 | U supply 0.15 k128 INV_Sn12 4.7518/1.6971 | 65.39, 71.51 | 0.976 |
+| W15, v1_b+0.5, 0.3 LSB | U supply 0.3 k40 INV_Sn4 2.6563/0.9487 | U supply 0.3 k48 INV_Sn2 2.9098/1.0392 | 33.35, 34.05 | 0.979 |
+
+- 188 conditions, four of them new, four new pools, none exceeds. All gates pass; the check of the screen repeats 6 of 6. R4j: 17,691,719 values, 0 differ. (The check had taken the exclusions after the layout from one round only; it now follows the chain of rounds.)
+- **Labels and counts do not change**: all four classes HOLDS, 47 of 48 groups at or below 0.80 against the smallest baseline, 48 of 48 at the same node, 470 of 480 array cases with a co-design cell. The smallest baseline of the group W15, v1_b+0.5, 0.3 LSB is now the one at the input remap, against which the co-design cell has 0.526 of the area (0.593 before). Median ratios: 0.587 against the smallest baseline (0.593 before), 0.642 against both of two equal baselines, 0.573 over the 89 pairs at the same node (unchanged).
+- S6h on every final cell of this selection (`S6h_20261230_0429`): 47 of 47 cells within their limit after extraction. This selection and `S6d_decoupled_each_20261230_0208` are the final ones; S6e, S6f, S6g and S6i take their pairs from them.

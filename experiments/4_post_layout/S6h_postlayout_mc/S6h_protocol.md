@@ -89,3 +89,9 @@ Plan: `experiments/S6h_config.json`; code: `experiments/S6h_postlayout_mc.py`, w
 ### 2026-12-30: `results/S6h_20261230_0322` (every chosen pair of `S6d_decoupled_each_20261230_0208`, the selection after its round of amendment 4 of S6d)
 - All 37 cells (22 baselines, 15 co-design cells) in 50 cases. All of them were simulated for the first selection (`S6h_20261228_2019`) and are taken over. The new baseline of the round, U supply 0.2 k8 INV_Sn4 3.7566/1.3416, has no co-design cell against it and is therefore in no pair; it was not simulated. All checks pass; R4h: 516,292 values, 0 differ.
 - **Q1h: `EXTRACTED_AGREES_50/50`**, ratios from 0.960 to 1.020. **Q2h: `BUDGET_HELD_37/37_CELLS`**, the largest budget with the extracted error is 0.999 (baseline) and 0.990 (co-design) of the limit. **Q3h:** 12798 of 12798 decisions agree at 0.05 LSB, 12790 at 0.02 LSB (the baseline named in the record of `S6h_20261228_2019`).
+
+### 2026-12-30: `results/S6h_20261230_0429` (every chosen pair of `S6d_uniform_each_20261230_0305`, the selection after its second round of amendment 4 of S6d; run 2026-12-30, 04:29 to 05:04 JST)
+- All 47 cells (23 baselines, 24 co-design cells) in 60 cases: four from S6b, 53 taken over from the runs before, and the three new cells of the round. All checks pass; R4h: 577,744 values, 0 differ.
+- **Q1h: `EXTRACTED_AGREES_60/60`**, ratios from 0.994 to 1.034. **Q2h: `BUDGET_HELD_47/47_CELLS`**, the largest budget with the extracted error is 0.994 (co-design) and 0.999 (baseline) of the limit. **Q3h: `DECISION_AGREES_15358/15358`** at 0.02 LSB and at 0.05 LSB.
+- The new cells, on the pools and with the extracted error: M dac_remap 0.3 k4 INV_S 1.2/2 0.940 and 0.952 (0.945 to 0.958); U supply 0.15 k128 INV_Sn12 4.7518/1.6971 0.976 and 0.982; U supply 0.3 k48 INV_Sn2 2.9098/1.0392 0.979 and 0.978.
+- With `S6h_20261230_0322` every cell of both final selections (84 cell entries, 110 cases) stays within its limit after extraction.

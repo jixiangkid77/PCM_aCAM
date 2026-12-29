@@ -1065,20 +1065,23 @@ class SelectionCheck:
                 T.note(f"{len(carried)} exclusions come from the pool sign-off of another S6d selection")
             extra -= carried
         if self.s6d and extra:
-            # amendment 4: conditions of an earlier round whose budget with the extracted error of S6h exceeds the limit
-            meta = jload(self.run / "s6d.json")
-            if meta.get("postlayout_run"):
+            # amendment 4: conditions of an earlier round whose budget with the extracted error of S6h exceeds the limit; a
+            # run that follows such a round carries the exclusions of both
+            meta, over = jload(self.run / "s6d.json"), set()
+            chain = bool(meta.get("postlayout_run"))
+            while meta.get("postlayout_run"):
                 ratio = {}
                 for c in jload(self.root / meta["postlayout_run"] / "decision.json")["cases"]:
                     if c["budget_extracted_over_L"] > 1.0:
                         ratio[c["ks"]] = max(ratio.get(c["ks"], 0.0), c["ratio"])
                 r0 = int(jload(self.root / meta["follows"] / "state.json")["round"])
-                over = set()
                 for c in rounds[r0][1]["rows"]:
                     if c["ks"] in ratio:
                         q = c["points"][c["binding_point"]]["e_sys"] / float(c["L"])
                         if c["budget_sys_over_L"] ** 2 + q * q * (ratio[c["ks"]] ** 2 - 1.0) > 1.0:
                             over.add(ek((c["scenario"], c["ks"], c["col"], c["L"])))
+                meta = jload(self.root / meta["follows"] / "s6d.json")
+            if chain:
                 T.same("exclusions after the layout (S6h)", sorted(map(str, over)), sorted(map(str, extra)), "state.json")
                 extra -= over
         T.same("exclusions: those of S5p at the input remap and those of the rounds", [[], []],
