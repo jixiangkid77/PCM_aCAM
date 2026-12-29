@@ -67,3 +67,21 @@ Plan: `experiments/S6h_config.json`; code: `experiments/S6h_postlayout_mc.py`, w
 | U, supply node | 20 / 25 | 0.998-1.011 | 0.995-1.018 | 0.995, 1.001, 1.018 | 0.044 | 0.999, 1.012 |
 | M, input remap | 3 / 4 | 1.000-1.000 | 1.000-1.003 | 1.000, 1.000, 1.003 | 0.018 | 0.941, 0.941 |
 | M, supply node | 13 / 20 | 0.998-1.000 | 0.960-1.020 | 0.960, 1.000, 1.020 | 0.049 | 0.995, 0.990 |
+
+### 2026-12-30: `results/S6h_20261229_1349` (every chosen pair of `S6d_uniform_each_20261228_1929`; run 2026-12-29, 20:51, to 2026-12-30, 03:04 JST)
+- All 47 cells of the 58 pairs (23 baselines, 24 co-design cells) in 60 cases. Four cases come from S6b, nine from the runs on the typical pairs (`cases_taken_over.json`), 47 were run here.
+- Checks: R1b to R3b and R5b pass (nominal bounds within 0.0007 LSB of the levels). R4h: 577,756 values, 0 differ. In one case (h020) one transient was run to half its end. One baseline (U supply 0.3 k10 INV_Sn2 1.3282/0.4743) has two clean layouts in the folders of the plan, equal except for their time stamp; the check had expected the first and now accepts the second when it draws the same.
+- **Q1h: `EXTRACTED_AGREES_60/60`.** Ratios from 0.994 to 1.034, median 1.002.
+- **Q2h: `BUDGET_HELD_44/47_CELLS`.** Three cells are above their limit, each of them near it already on the pools:
+  - M dac_remap 0.3 k2 INV_Sn4 0.84/2 (G, 0.2 LSB, read laws of 0.6 V and 1 V; two groups): 0.998 on the pools, 1.018 (1.014 to 1.022) with the extracted error.
+  - U supply 0.15 k112 INV_Sn12 4.4449/1.5875 (G, 0.2 LSB; one group): 0.998 and 1.002 (0.999 to 1.005).
+  - U supply 0.3 k40 INV_Sn4 2.6563/0.9487 (G, 0.3 LSB; one group): 0.994 and 1.001 (1.000 to 1.003).
+- They get a further round (S6d, amendment 4). The largest budget of the other cells is 0.994 (co-design) and 0.999 (baseline).
+- **Q3h: `DECISION_AGREES_15358/15358`** at 0.02 LSB and at 0.05 LSB.
+
+| cells | cells / cases | ratio, lower branch | ratio, upper branch | ratio of the case: min, median, max | largest difference of an instance and level (LSB) | largest budget over limit: pools, extracted |
+|---|---|---|---|---|---|---|
+| U, input remap | 3 / 4 | 0.999-1.000 | 0.999-1.001 | 0.999, 0.999, 1.001 | 0.004 | 0.990, 0.990 |
+| U, supply node | 20 / 25 | 0.998-1.002 | 0.994-1.009 | 0.994, 1.002, 1.009 | 0.016 | 0.998, 1.002 |
+| M, input remap | 5 / 6 | 1.000-1.001 | 1.000-1.034 | 1.000, 1.004, 1.034 | 0.079 | 0.998, 1.018 |
+| M, supply node | 19 / 25 | 0.999-1.000 | 0.994-1.020 | 0.994, 1.004, 1.020 | 0.041 | 0.989, 0.994 |

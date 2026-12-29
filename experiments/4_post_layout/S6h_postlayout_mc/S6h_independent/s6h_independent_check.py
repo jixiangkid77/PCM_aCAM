@@ -212,12 +212,29 @@ def inverter(name: str) -> dict:
             "lp": s["lp"] * (f if m.group(1) == "x" else 1.0)}
 
 
+def twin(ks: str, layouts: list, cache: dict, first: str, stored):
+    """The stored layout with its record, if it is a clean layout of the same cell in a listed run and draws the same as
+    the first one."""
+    drawing = lambda f: [ln for ln in (ROOT / f).read_text(encoding="utf-8").splitlines() if not ln.startswith("timestamp ")]
+    for run in layouts:
+        for c in cache.setdefault(run, B.read_json(ROOT / run / "cells.json")["cells"]):
+            f = f"{run}/cells/{c['name']}/{c['name']}.mag"
+            if f == stored and B.parse_ks(c["cell"]) == B.parse_ks(ks) and c.get("clean") is True and drawing(f) == drawing(first):
+                return f, c
+    return None
+
+
 def check_cell(t, run: Path, ks: str, c: dict, layouts: list, cache: dict, final: dict) -> None:
     P, key = "plan", B.parse_ks(ks)
     path, rec = B.layout_of(ks, layouts, cache)
     if rec is None:
         t.fail(P, "clean layout of the cell", ks, c.get("layout"))
         return
+    if c.get("layout") != path:                                  # a second drawing of the cell, equal but for its time stamp
+        other = twin(ks, layouts, cache, path, c.get("layout"))
+        if other is not None:
+            path, rec = other
+            t.note(f"cell {ks}: the run uses {path}, equal to the first drawing in the list except for the time stamp")
     dev = rec["drawn"]["devices"]
     drawn = {r: {"w": dev[d]["w_drawn"] / 1000.0, "l": dev[d]["l_design"] / 1000.0, "fingers": dev[d]["fingers"]}
              for r, d in B.DRAWN_OF_ROLE.items()}
