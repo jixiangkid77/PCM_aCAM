@@ -13,7 +13,7 @@ import multiprocessing
 import os
 import sys
 import time
-from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from concurrent.futures import BrokenExecutor, FIRST_COMPLETED, ProcessPoolExecutor, wait
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -407,8 +407,8 @@ def phase_init(args) -> int:
 
 
 def pool_map(fn, jobs: List[dict], workers: int, t_end: float, log) -> List[dict]:
-    """Jobs in order; none starts after t_end."""
-    it, out = iter(jobs), []
+    """Jobs in order; none starts after t_end. A job that fails is logged and stays open; the others go on."""
+    it, out, names = iter(jobs), [], {}
     with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("fork")) as ex:
         pending = set()
         while True:
@@ -416,11 +416,16 @@ def pool_map(fn, jobs: List[dict], workers: int, t_end: float, log) -> List[dict
                 j = next(it, None)
                 if j is None:
                     break
-                pending.add(ex.submit(fn, j))
+                f = ex.submit(fn, j)
+                pending.add(f)
+                names[f] = {k: v for k, v in j.items() if k in ("case", "name", "tag", "hw")}
             if not pending:
                 return out
             fin, pending = wait(pending, return_when=FIRST_COMPLETED)
             for f in fin:
+                if isinstance(f.exception(), RuntimeError) and not isinstance(f.exception(), BrokenExecutor):
+                    log(f"  FAILED {names[f]}: {str(f.exception()).strip().splitlines()[-1][:160]}")
+                    continue
                 r = f.result()
                 out.append(r)
                 log(f"  {r['name']}" + (f": {r['elapsed_s']} s" if "elapsed_s" in r else ": checked"))
