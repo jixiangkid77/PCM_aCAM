@@ -343,6 +343,46 @@ def stage_todo(run: Path, plan: dict, stage: str) -> List[dict]:
     return [{"run": str(run), "job": n} for n in names if not (run / stage / f"{n}.json").exists()]
 
 
+def phase_take_over(args) -> int:
+    """Pools, instruments, jobs and row checks of earlier runs under the same plan of the step. A pool or instrument is taken
+    for the same transistors and condition; a job or row check for the same entry of the plan with the same pools and
+    instrument (SHA-256). The paths in a job become those that this run finds."""
+    run = ROOT / args.run
+    plan, cfg = plan_of(run), json.loads((run / "config_used.json").read_text())
+    taken: Dict[str, dict] = {k: {} for k in ("pools", "instruments", "jobs", "rows")}
+    R.CFG["pool_sources"] = list(CFG["pool_sources"]) + [s for s in plan["selections"] if s not in CFG["pool_sources"]]
+    rel = lambda f: str(f.relative_to(ROOT))
+    for src in args.source:
+        old, src_dir = plan_of(ROOT / src), ROOT / src
+        if json.loads((src_dir / "config_used.json").read_text()) != cfg:
+            raise SystemExit(f"{src}: another plan of the step")
+        for kind in ("pools", "instruments"):
+            for k, e in plan[kind].items():
+                fs = [src_dir / kind / f"{k}{x}" for x in (".npz", ".json")]
+                if R.find(kind, tuple(e["hw"]), e["tag"], run) is None and all(f.exists() for f in fs):
+                    for f in fs:
+                        os.link(f, run / kind / f.name)
+                    taken[kind][k] = {"from": src, "sha256": sha256_file(fs[0])}
+        for j in plan["jobs"]:
+            for kind in ("jobs", "rows"):
+                f, out = src_dir / kind / f"{j['name']}.json", run / kind / f"{j['name']}.json"
+                if out.exists() or not f.exists() or old["job_of"].get(j["name"]) != j or (kind == "rows" and j["name"] not in plan["rows"]):
+                    continue
+                r, hw = json.loads(f.read_text()), R.hw_of(j["ks"])
+                new = {"pool_p": R.find("pools", hw, j["pair"][0], run)}
+                if j["condition"] == "signoff":
+                    new["pool_r"] = R.find("pools", hw, j["pair"][1], run)
+                else:
+                    new["instrument"] = R.find("instruments", hw, j["pair"][1], run)
+                if any(v is None or sha256_file(v) != r["sha_" + k.replace("pool_", "")] for k, v in new.items()):
+                    continue
+                write_json(out, r | {k: rel(v) for k, v in new.items()}, indent=None)
+                taken[kind][j["name"]] = {"from": src, "sha256": sha256_file(f)}
+    write_json(run / "taken_over.json", taken, indent=1)
+    print({k: f"{len(v)} taken over" for k, v in taken.items()})
+    return 0
+
+
 def phase_run(args) -> int:
     from S6e_lines_references import pool_map
     run, t0 = ROOT / args.run, time.time()
@@ -450,8 +490,11 @@ def main() -> int:
     q.add_argument("--run", required=True)
     q.add_argument("--budget-min", type=float, default=70.0)
     sub.add_parser("decide").add_argument("--run", required=True)
+    q = sub.add_parser("take-over", help="use finished results of earlier runs that are the same")
+    q.add_argument("--run", required=True)
+    q.add_argument("--source", action="append", required=True)
     args = ap.parse_args()
-    return {"init": phase_init, "run": phase_run, "decide": phase_decide}[args.phase](args)
+    return {"init": phase_init, "run": phase_run, "decide": phase_decide, "take-over": phase_take_over}[args.phase](args)
 
 
 if __name__ == "__main__":

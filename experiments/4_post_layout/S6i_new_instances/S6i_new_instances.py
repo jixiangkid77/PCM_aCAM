@@ -120,6 +120,25 @@ def phase_init(args) -> int:
     return 0
 
 
+def phase_take_over(args) -> int:
+    """Pools of new instances that an earlier run built with the same seed for the same transistors and condition."""
+    run, taken = ROOT / args.run, {}
+    plan = json.loads((run / "plan.json").read_text())
+    for rel in args.source:
+        old = json.loads((ROOT / rel / "plan.json").read_text())["pools"]
+        if json.loads((ROOT / rel / "config_used.json").read_text())["seed"] != CFG["seed"]:
+            raise SystemExit(f"{rel}: another seed")
+        for k, e in plan["pools"].items():
+            src = [ROOT / rel / "pools" / f"{k}{x}" for x in (".npz", ".json")]
+            if old.get(k) == e and all(f.exists() for f in src) and not (run / "pools" / f"{k}.json").exists():
+                for f in src:
+                    os.link(f, run / "pools" / f.name)
+                taken[k] = {"from": rel, "sha256": sha256_file(src[0])}
+    write_json(run / "pools_taken_over.json", taken, indent=1)
+    print(len(taken), "of", len(plan["pools"]), "pools taken over")
+    return 0
+
+
 def phase_run(args) -> int:
     from S6e_lines_references import pool_map
     run, t0 = ROOT / args.run, time.time()
@@ -182,8 +201,11 @@ def main() -> int:
     q.add_argument("--run", required=True)
     q.add_argument("--budget-min", type=float, default=70.0)
     sub.add_parser("decide").add_argument("--run", required=True)
+    q = sub.add_parser("take-over", help="use finished results of earlier runs that are the same")
+    q.add_argument("--run", required=True)
+    q.add_argument("--source", action="append", required=True)
     args = ap.parse_args()
-    return {"init": phase_init, "run": phase_run, "decide": phase_decide}[args.phase](args)
+    return {"init": phase_init, "run": phase_run, "decide": phase_decide, "take-over": phase_take_over}[args.phase](args)
 
 
 if __name__ == "__main__":
