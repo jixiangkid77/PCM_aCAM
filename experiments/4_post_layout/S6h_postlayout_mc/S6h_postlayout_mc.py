@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Dict
@@ -35,7 +36,8 @@ CFG = json.loads((ROOT / "experiments" / "S6h_config.json").read_text())
 S6B = ROOT / CFG["s6b_run"]
 FILES = ["experiments/S6h_config.json", "experiments/S6h_postlayout_mc.py", "experiments/S6_replica_rule.py",
          "experiments/S6_final_cells.py"] + list(B.FILES)
-_Map, _case = B.D5.Map, B.case_fn
+_Map, _case, _run = B.D5.Map, B.case_fn, B.run_netlist
+_SHORT: list = []                                              # ends of the shortened transients of a case
 
 
 class Map(_Map):
@@ -45,13 +47,39 @@ class Map(_Map):
         super().__init__(ch, node, d, a if node == "dac_remap" else RULE.factor(d, node, a, RULE._READ[0]))
 
 
+def run_netlist(text: str, timeout: int = 1800) -> dict:
+    """ngspice; a match-line transient that stops converging is run again to half its end with the same time step. The
+    decisions are read where the reference row crosses its threshold, at about a third of the full end."""
+    try:
+        return _run(text, timeout=timeout)
+    except RuntimeError as err:
+        tran = re.search(r"^\.tran (\S+) (\S+) 0 (\S+)$", text, re.M)
+        if tran is None or "timestep too small" not in str(err).lower():
+            raise
+        end = 0.5 * float(tran[2])
+        v = _run(text.replace(tran[0], f".tran {tran[1]} {end:.6g} 0 {tran[3]}"), timeout=timeout)
+        if v["v(mlr)"][-1] >= B.ACFG["ml"]["v_ref_frac"] * v["v(mlr)"][0]:
+            raise
+        _SHORT.append(end)
+        return v
+
+
 def case_fn(a: dict) -> dict:
+    """A case that fails is logged and the run goes on; it stays open for the next segment."""
     case = json.loads((Path(a["run"]) / "plan.json").read_text())["cases"][a["case"]]
-    with RULE.reading(None if case["read"] is None else tuple(case["read"])):
-        return _case(a)
+    _SHORT.clear()
+    try:
+        with RULE.reading(None if case["read"] is None else tuple(case["read"])):
+            r = _case(a)
+    except RuntimeError as err:
+        return {"name": f"FAILED {case['name']} ({str(err).strip().splitlines()[-1][:160]})", "elapsed_s": None}
+    if _SHORT:
+        out = Path(a["run"]) / "cases" / f"{case['name']}.json"
+        write_json(out, json.loads(out.read_text()) | {"transients_to_half_end": list(_SHORT)}, indent=None)
+    return r
 
 
-B.D5.Map, B.case_fn = Map, case_fn
+B.D5.Map, B.case_fn, B.run_netlist = Map, case_fn, run_netlist
 
 
 def phase_init(args) -> int:
