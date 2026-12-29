@@ -85,3 +85,7 @@ Plan: `experiments/S6h_config.json`; code: `experiments/S6h_postlayout_mc.py`, w
 | U, supply node | 20 / 25 | 0.998-1.002 | 0.994-1.009 | 0.994, 1.002, 1.009 | 0.016 | 0.998, 1.002 |
 | M, input remap | 5 / 6 | 1.000-1.001 | 1.000-1.034 | 1.000, 1.004, 1.034 | 0.079 | 0.998, 1.018 |
 | M, supply node | 19 / 25 | 0.999-1.000 | 0.994-1.020 | 0.994, 1.004, 1.020 | 0.041 | 0.989, 0.994 |
+
+### 2026-12-30: `results/S6h_20261230_0322` (every chosen pair of `S6d_decoupled_each_20261230_0208`, the selection after its round of amendment 4 of S6d)
+- All 37 cells (22 baselines, 15 co-design cells) in 50 cases. All of them were simulated for the first selection (`S6h_20261228_2019`) and are taken over. The new baseline of the round, U supply 0.2 k8 INV_Sn4 3.7566/1.3416, has no co-design cell against it and is therefore in no pair; it was not simulated. All checks pass; R4h: 516,292 values, 0 differ.
+- **Q1h: `EXTRACTED_AGREES_50/50`**, ratios from 0.960 to 1.020. **Q2h: `BUDGET_HELD_37/37_CELLS`**, the largest budget with the extracted error is 0.999 (baseline) and 0.990 (co-design) of the limit. **Q3h:** 12798 of 12798 decisions agree at 0.05 LSB, 12790 at 0.02 LSB (the baseline named in the record of `S6h_20261228_2019`).
