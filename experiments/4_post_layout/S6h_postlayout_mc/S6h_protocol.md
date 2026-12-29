@@ -53,3 +53,17 @@ Plan: `experiments/S6h_config.json`; code: `experiments/S6h_postlayout_mc.py`, w
 - **Q1h: `EXTRACTED_AGREES_16/16`**, ratios from 0.995 to 1.034. **Q2h: `BUDGET_HELD_13/13_CELLS`**, the largest budget with the extracted error is 0.990 of the limit. **Q3h: `DECISION_AGREES_4096/4096`** at 0.02 LSB and at 0.05 LSB.
 - The new co-design cell, M dac_remap 0.2 k8 INV_Sn4 0.84/2.8, has 0.929 of its limit on the pools and 0.958 (0.943 to 0.973) with the extracted error; its ratio of 1.034 is again the largest.
 - These are the cells of the typical pairs. The new baseline of the round (U supply 0.3 k64 INV_Sn4 3.36/1.2, one group) and the other final cells were not simulated after extraction.
+
+### 2026-12-29: `results/S6h_20261228_2019` (every chosen pair of `S6d_decoupled_each_20261227_0815`; run 2026-12-28, 20:20, and 2026-12-29, 13:49 to 20:51 JST)
+- All 39 cells of the 51 pairs (23 baselines, 16 co-design cells) in 52 cases (cell, read law and temperature pair of its sign-off). Four cases come from the first run (same cell, read law, temperature pair, pools and budget terms; `cases_taken_over.json`), 48 were run here.
+- Checks: R1b to R3b and R5b pass (nominal bounds within 0.0005 LSB of the levels). R4h: 537,142 values, 0 differ. In one case (h013) one transient stopped converging and was run to half its end.
+- **Q1h: `EXTRACTED_AGREES_52/52`.** Ratios from 0.960 to 1.020, median 1.000.
+- **Q2h: `BUDGET_HELD_38/39_CELLS`.** All 16 co-design cells stay within their limit, the largest budget is 0.990. One baseline is above it: U supply 0.2 k16 INV_Sn4 3.36/1.2 (G, 0.3 LSB, 0.6 V read law), 0.999 of the limit on the pools and 1.012 (1.008 to 1.016) with the extracted error. It is the baseline of one group, which gets a further round (S6d, amendment 4).
+- **Q3h: `DECISION_AGREES_13310/13310` at 0.05 LSB, `DECISION_AGREES_13302/13310` at 0.02 LSB.** The eight differences are one baseline, U supply 0.2 k8 INV_Sn4 3.143/1.1225 (ff, 1.62 V, read at -40 °C), at the upper bound of levels 14 and 15 in all four instances: 0.02 LSB outside the bound the match line is still 5 to 50 mV above the reference (0.81 V) when the reference row crosses it. The bound seen by the transient is there between 0.02 and 0.05 LSB from the static one. The limit of this cell is 0.33 LSB, and its budget with the extracted error is 0.964 of it.
+
+| cells | cells / cases | ratio, lower branch | ratio, upper branch | ratio of the case: min, median, max | largest difference of an instance and level (LSB) | largest budget over limit: pools, extracted |
+|---|---|---|---|---|---|---|
+| U, input remap | 3 / 3 | 1.000-1.000 | 0.999-1.000 | 0.999, 1.000, 1.000 | 0.002 | 0.984, 0.983 |
+| U, supply node | 20 / 25 | 0.998-1.011 | 0.995-1.018 | 0.995, 1.001, 1.018 | 0.044 | 0.999, 1.012 |
+| M, input remap | 3 / 4 | 1.000-1.000 | 1.000-1.003 | 1.000, 1.000, 1.003 | 0.018 | 0.941, 0.941 |
+| M, supply node | 13 / 20 | 0.998-1.000 | 0.960-1.020 | 0.960, 1.000, 1.020 | 0.049 | 0.995, 0.990 |
