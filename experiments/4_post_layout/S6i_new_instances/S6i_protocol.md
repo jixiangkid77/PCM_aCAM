@@ -22,6 +22,10 @@ Plan: `experiments/S6i_config.json`; code: `experiments/S6i_new_instances.py` (p
 - The independent check derives the pairs with its own version of the rule (`S6d_independent/typical_pairs.py`).
 - Q1i is over these cells. With 13 cells the median ratio of new to old error is less certain than stated above; it can only show a large bias.
 
+## Amendment 2 (2026-12-29, 13:55 JST; after the runs on the typical pairs)
+- **Every chosen pair of both final selections** (`--pairs all`): `results/S6d_uniform_each_20261228_1929` and `results/S6d_decoupled_each_20261227_0815`, with their later rounds (S6d, amendment 4) where cells exceed their limit. The labels are then over all final cells; those over the typical pairs stay in the Record as a first sample.
+- Results of the earlier runs are used again where cell, read law, conditions, pools and settings are the same.
+
 ## Record (after the freeze)
 
 ### 2026-12-28: `results/S6i_20261228_1023` (typical pairs of `S6d_uniform_each_20261226_1500`; run 2026-12-28, 16:43 to 18:25 JST)

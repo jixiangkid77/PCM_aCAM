@@ -34,6 +34,10 @@ Inputs, read only: the chosen pairs, sign-off conditions and layouts of the sele
 - The independent check derives the pairs with its own version of the rule (`S6d_independent/typical_pairs.py`).
 - Q1e and Q2e are over these cells and pairs.
 
+## Amendment 2 (2026-12-29, 13:55 JST; after the runs on the typical pairs)
+- **Every chosen pair of both final selections** (`--pairs all`): `results/S6d_uniform_each_20261228_1929` and `results/S6d_decoupled_each_20261227_0815`, with their later rounds (S6d, amendment 4) where cells exceed their limit. The labels are then over all final cells; those over the typical pairs stay in the Record as a first sample.
+- Results of the earlier runs are used again where cell, read law, conditions, pools and settings are the same.
+
 ## Not modelled
 - The straps themselves and their area: met4 is free above the cells. Vias, and the resistance inside a cell. The data lines carry no static current. Transient drops of the match-line discharge.
 - In the drawn array the ground rail and the VDD rail of a row are shared with two different neighbours; here one neighbour shares both. The body current and the discharge of the match line.

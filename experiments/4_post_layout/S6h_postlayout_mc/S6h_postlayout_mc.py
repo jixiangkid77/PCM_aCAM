@@ -111,6 +111,34 @@ def phase_init(args) -> int:
     return 0
 
 
+def phase_take_over(args) -> int:
+    """Finished cases of earlier runs for the same cell, layout, read law, temperature pair, pools (SHA-256) and budget
+    terms. Only the name of the case and the paths differ; both become those of this run."""
+    run = ROOT / args.run
+    plan = json.loads((run / "plan.json").read_text())
+
+    def content(c: dict, cells: dict) -> str:
+        d = {k: v for k, v in c.items() if k not in ("name", "pools")}
+        d["pools"] = {t: v["sha256"] for t, v in c["pools"].items()}
+        d["layout"] = cells[c["ks"]]["sha256"]
+        return json.dumps(d, sort_keys=True)
+    done, taken = {}, {}
+    for rel in args.source:
+        old = json.loads((ROOT / rel / "plan.json").read_text())
+        for c in old["cases"]:
+            f = ROOT / rel / "cases" / f"{c['name']}.json"
+            if f.exists() and old["instances"] == plan["instances"] and old["transient_instances"] == plan["transient_instances"]:
+                done.setdefault(content(c, old["cells"]), (rel, f))
+    for c in plan["cases"]:
+        out, hit = run / "cases" / f"{c['name']}.json", done.get(content(c, plan["cells"]))
+        if hit and not out.exists():
+            write_json(out, json.loads(hit[1].read_text()) | {"case": c}, indent=None)
+            taken[c["name"]] = {"from": hit[0], "case": hit[1].stem, "sha256": sha256_file(hit[1])}
+    write_json(run / "cases_taken_over.json", taken, indent=1)
+    print(len(taken), "of", len(plan["cases"]), "cases taken over")
+    return 0
+
+
 def phase_decide(args) -> int:
     """The decision of S6b on the new cases, then all final cells with the cases taken from S6b."""
     rc = B.phase_decide(args)
@@ -155,8 +183,11 @@ def main() -> int:
     q.add_argument("--budget-min", type=float, default=70.0)
     q.add_argument("--workers", type=int, default=0)
     sub.add_parser("decide").add_argument("--run", required=True)
+    q = sub.add_parser("take-over", help="use finished cases of earlier runs that are the same")
+    q.add_argument("--run", required=True)
+    q.add_argument("--source", action="append", required=True)
     args = ap.parse_args()
-    return {"init": phase_init, "run": B.phase_run, "decide": phase_decide}[args.phase](args)
+    return {"init": phase_init, "run": B.phase_run, "decide": phase_decide, "take-over": phase_take_over}[args.phase](args)
 
 
 if __name__ == "__main__":

@@ -20,6 +20,10 @@ Plan: `experiments/S6h_config.json`; code: `experiments/S6h_postlayout_mc.py`, w
 - The independent check derives the pairs with its own version of the rule (`S6d_independent/typical_pairs.py`).
 - The labels Q1h to Q3h are over these cells.
 
+## Amendment 2 (2026-12-29, 13:55 JST; after the runs on the typical pairs)
+- **Every chosen pair of both final selections** (`--pairs all`): `results/S6d_uniform_each_20261228_1929` and `results/S6d_decoupled_each_20261227_0815`, with their later rounds (S6d, amendment 4) where cells exceed their limit. The labels are then over all final cells; those over the typical pairs stay in the Record as a first sample.
+- Results of the earlier runs are used again where cell, read law, conditions, pools and settings are the same (`take-over`, compared by content and by the SHA-256 of the pools).
+
 ## Not modelled
 - As in S6b. The replica loop is ideal.
 

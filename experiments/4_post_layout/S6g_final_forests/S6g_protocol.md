@@ -36,6 +36,10 @@ Inputs, read only: the pairs and sign-off records of the selections of S6d, the 
 - The independent check derives the pairs with its own version of the rule (`S6d_independent/typical_pairs.py`).
 - The counts of Q1g and Q2g are thus over these pairs and cells.
 
+## Amendment 2 (2026-12-29, 13:55 JST; after the runs on the typical pairs)
+- **Every chosen pair of both final selections** (`--pairs all`): `results/S6d_uniform_each_20261228_1929` and `results/S6d_decoupled_each_20261227_0815`, with their later rounds (S6d, amendment 4) where cells exceed their limit. The labels are then over all final cells; those over the typical pairs stay in the Record as a first sample.
+- Results of the earlier runs are used again where cell, read law, conditions, pools and settings are the same.
+
 ## Not modelled
 - The search transistors of the row are those of S5r. Line drops and tracking errors are in S6e.
 
