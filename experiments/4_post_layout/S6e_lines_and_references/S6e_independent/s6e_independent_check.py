@@ -256,6 +256,18 @@ def derive_pairs(t, run: str, ar, sizes: dict, conditions: dict) -> dict:
     return out
 
 
+def twin(ks: str, layouts: list, first: str, stored):
+    """The stored layout with its record, if it is a clean layout of the same cell in a listed run and draws the same as
+    the first one."""
+    drawing = lambda f: [ln for ln in (ROOT / f).read_text(encoding="utf-8").splitlines() if not ln.startswith("timestamp ")]
+    for run in layouts:
+        for c in B.read_json(ROOT / run / "cells.json")["cells"]:
+            f = f"{run}/cells/{c['name']}/{c['name']}.mag"
+            if f == stored and B.parse_ks(c["cell"]) == B.parse_ks(ks) and c.get("clean") is True and drawing(f) == drawing(first):
+                return f, c
+    return None
+
+
 def case_text(key: tuple) -> str:
     """Name of a case without its cell; a linear read has no name in the protocol."""
     _, pair, read, top = key
@@ -347,6 +359,10 @@ def check_plan(t, run: Path, plan: dict, cfg: dict, smoke: bool) -> None:
         if rec is None:
             t.count(p, False, f"{ks}: clean layout", c.get("layout"), None)
             continue
+        if c.get("layout") != path:                              # a second drawing of the cell, equal but for its time stamp
+            other = twin(ks, layouts, path, c.get("layout"))
+            if other is not None:
+                path, rec = other
         key = B.parse_ks(ks)
         t.same(p, f"{ks}: layout", c.get("layout"), path)
         t.same(p, f"{ks}: hash of the layout", c.get("sha256"), sha(ROOT / path))
@@ -606,7 +622,7 @@ class Rows:
     def pitch(self, w_um: float) -> float:
         """Length of a line per cell (um): the cell and its share of a tap column."""
         tap = self.cfg["tap_rule_um"]
-        return w_um + tap["column"] / max(1, int((tap["pitch"] - tap["column"]) // w_um))
+        return w_um + tap["column"] / max(1, int((tap["pitch"] - tap["column"]) / w_um + 1e-9))
 
     def res(self, w_um: float, temp: float, metal: str = "typical") -> dict:
         """Resistance (ohm) per cell of every line at the temperature of the read, at a corner of the metal."""

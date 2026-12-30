@@ -369,16 +369,18 @@ def phase_init(args) -> int:
     for rel in args.selection:
         sel = ROOT / rel
         pairs = FC.final_pairs(sel)
-        rows = {(r["scenario"], r["ks"], r["col"]): r for r in sorted(FC.conditions(sel, pairs), key=lambda r: r["budget_sys_over_L"])}
+        rows = {(r["scenario"], r["ks"], r["col"], FC.limit_target(r)): r
+                for r in sorted(FC.conditions(sel, pairs), key=lambda r: r["budget_sys_over_L"])}
         sources[rel] = []
         # a pair of cells with the read law and encoding of its use with the largest budget
-        budget = lambda p: max(rows[p["scenario"], p[f], p["col"]]["budget_sys_over_L"] for f in ("U", "M"))
+        row = lambda p, f: rows[p["scenario"], p[f], p["col"], FC.target(p)]
+        budget = lambda p: max(row(p, f)["budget_sys_over_L"] for f in ("U", "M"))
         for cells_of in dict.fromkeys((p["U"], p["M"]) for p in pairs):
             uses = [p for p in pairs if (p["U"], p["M"]) == cells_of]
             p = max(uses, key=budget)
             q = dict(p, uses=len(uses), cases={"U": {}, "M": {}})
             for f in ("U", "M"):
-                r = rows[p["scenario"], p[f], p["col"]]
+                r = row(p, f)
                 top = 14 if p["col"].startswith("e14") else 15
                 if r["ks"] not in cells:
                     cells[r["ks"]] = {"name": f"e{len(cells):03d}"}
