@@ -33,3 +33,17 @@ Plan: `experiments/S6i_config.json`; code: `experiments/S6i_new_instances.py` (p
 - **Q1i: `HELD_13/13_CELLS`.** Every cell stays within its limit in all its uses, the largest budget is 0.978 of the limit (sign-off: 0.997). From sampling alone one cell above the limit would be expected (0 to 4). The upper end of the 95 % interval is above the limit in three of the 16 uses, all of baselines (1.002 to 1.007).
 - The median ratio of the error on the new instances to that on the old ones is 0.982 for the baselines (95 % interval of the median 0.948 to 1.025) and 0.986 for the co-design cells (0.959 to 1.018); the single ratios run from 0.968 to 0.996 and from 0.967 to 1.030. A selection that had fitted itself to its instances would show a ratio above one; there is no sign of it, and none of a difference between the designs. The new instances are common to all cells, so the ratios below one are one draw, not 16.
 - The cell that S6h finds above its limit after extraction has 0.979 on the old and 0.968 on the new instances: the excess comes from the extracted inverter, not from the pools.
+
+### 2026-12-30: `results/S6i_20261230_0429` (every chosen pair of the final selections `S6d_uniform_each_20261230_0305` and `S6d_decoupled_each_20261230_0208`; run 2026-12-30, 05:22 to 13:51 JST)
+- All 47 and 37 cells of the two selections (76 different ones) in 188 uses (cell, column and limit), 183 pools of 2000 new instances; 29 pools come from the first run (same transistors, condition and seed; `pools_taken_over.json`), 154 were built here.
+- Checks: R1i (the old instances give the stored errors) 0 deviation, R1q and R3i pass. Independent check: 15,944 values, 0 differ; devices of nine pools simulated again. Two of its tests were changed. It had expected the pools of the sign-off in the folder of the last round; the plan names some in the folder of an earlier one, with the same bytes. And it had asked that a quadratic form of the draws gives every divider current within 0.2 standard deviations; for the shortest dividers (0.42/0.7 and 1.3282/0.4743) it misses the tails by up to 0.42, while it explains at least 0.9993 of the variance in every pool. The instances that are furthest away are now simulated again; they agree within 2.3e-6 in ln I.
+- **Q1i: `HELD_46/47_CELLS` (uniform), `HELD_34/37_CELLS` (decoupled).** Three different cells are above their limit on the new instances, each by less than its sampling error:
+
+| cell | limit (LSB) | budget over limit: sign-off | new instances (95 % interval) |
+|---|---|---|---|
+| U supply 0.15 k32 INV_Sn12 4.7518/1.6971 (decoupled) | 0.22 | 0.999 | 1.007 (0.989 to 1.026) |
+| M supply 0.3 k4 INV_Sn2 0.6/1 (both selections) | 0.2 | 0.977 | 1.004 (0.974 to 1.035) |
+| M supply 0.3 k8 INV_Sn4 1.2/1.4 (decoupled) | 0.2 | 0.981 | 1.003 (0.976 to 1.031) |
+
+- From sampling alone two of the 76 cells would be expected above their limit (0 to 21). On the 4000 instances of both samples together one is.
+- The median ratio of the error on the new instances to that on the old ones is 0.987 for the baselines (95 % interval of the median 0.956 to 1.018; single ratios 0.968 to 1.031) and 0.990 for the co-design cells (0.967 to 1.020; 0.967 to 1.038). The searches have not fitted themselves to their instances, and the designs do not differ in this.

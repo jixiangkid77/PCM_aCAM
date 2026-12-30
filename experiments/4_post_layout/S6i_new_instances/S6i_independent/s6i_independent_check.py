@@ -127,6 +127,11 @@ def check_plan(t, run: Path, plan: dict, cfg: dict, smoke: bool) -> dict:
         m = next((q for q in top[k] if q["scenario"] == c.get("scenario")), top[k][0])
         mine = {**{q: m[q] for q in ("ks", "col", "read", "pair", "scenario", "a", "L", "guard", "top", "e_model", *TERMS)},
                 "enc_signoff": m["stored_enc"], "budget_signoff": m["budget"], "pools_signoff": m["pools"]}
+        for g, f in (c.get("pools_signoff") or {}).items():      # the same pool lies in the folder of every round
+            if g in m["pools"] and f != m["pools"][g] and (ROOT / f).exists() and B.sha256(ROOT / f) == B.sha256(ROOT / m["pools"][g]):
+                m = {**m, "pools": {**m["pools"], g: f}}
+                mine["pools_signoff"] = m["pools"]
+                t.note("some pools of the sign-off are taken from an earlier round of the selection: the same bytes")
         B.compare_tree(t, P, w, c, mine)
         cases[k] = m
         order.append(k)
@@ -165,6 +170,13 @@ def near_pairs(at: dict, cases: dict, share: float = 0.03) -> list:
 def own_draws(base: int, stream: int) -> dict:
     rng = np.random.default_rng([base, stream])
     return {k: rng.standard_normal((N_INST, 4)) for k in H.DRAW_ORDER}
+
+
+def furthest(y: np.ndarray, x: np.ndarray, n: int = 2) -> list:
+    """The n rows with the largest residual of the quadratic form."""
+    m = x.shape[1]
+    a = np.column_stack([np.ones(len(y)), *x.T] + [x[:, i] * x[:, j] for i in range(m) for j in range(i, m)])
+    return [int(i) for i in np.argsort(-np.abs(y - a @ np.linalg.lstsq(a, y, rcond=None)[0]))[:n]]
 
 
 def explained(y: np.ndarray, x: np.ndarray, quadratic: bool = True) -> tuple:
@@ -218,7 +230,10 @@ def check_draws(t, run: Path, x: dict, cfg: dict, seed: int) -> None:
                                         ("divider current", a.dln[1:, mid].astype(float), (div,), [dv / np.std(dv)])):
                 # the divider curve is taken at the switching point of the instance, which adds to its variance
                 r, big = explained(v, np.column_stack([new[k] for k in keys] + more))
-                t.same(P, f"{what} follows the new draws of its devices", w, bool(r >= EXPLAINED_MIN and big <= RESIDUAL_MAX), True)
+                t.same(P, f"{what} follows the new draws of its devices", w, bool(r >= EXPLAINED_MIN), True)
+                if big > RESIDUAL_MAX:            # the smallest devices leave the quadratic form in the tails: simulate those
+                    x["far"].setdefault(name, set()).update(
+                        i + 1 for i in furthest(v, np.column_stack([new[k] for k in keys] + more)))
                 r_old = explained(v, np.column_stack([old[k] for k in keys]), False)[0]
                 t.same(P, f"{what} does not follow the draws of the E4 seed", w, bool(r_old <= EXPLAINED_OLD_MAX), True)
                 lo = x["draw_fit"].setdefault(what, {"smallest explained share": 1.0, "largest residual (sd)": 0.0,
@@ -474,7 +489,7 @@ def main() -> int:
     t0, run, t = time.time(), Path(args.run), B.Tally()
     aid = args.no_sim or args.pool_seed is not None
     out = Path(args.out) if args.out else run / f"independent_check{'_test' if aid else ''}.json"
-    x = {"values": {}, "plain": {}, "draw_fit": {}, "sample": [], "reading": None, "r1q": True}
+    x = {"values": {}, "plain": {}, "draw_fit": {}, "far": {}, "sample": [], "reading": None, "r1q": True}
     cfg = B.read_json(ROOT / CONFIG)
     seed = cfg["seed"] if args.pool_seed is None else args.pool_seed
 
@@ -496,8 +511,9 @@ def main() -> int:
     def sim_part():
         e4 = B.read_json(ROOT / "experiments/E4_config.json")["pools"]
         draws, rng = own_draws(seed, e4["rng_stream"]), np.random.default_rng(SEED + [1])
-        for name in choose_pools(x["pools"], args.pools, x["smoke"]):
-            insts = [0] + sorted(int(i) + 1 for i in rng.choice(N_INST, args.instances, replace=False))
+        todo = [(n, [0] + sorted(int(i) + 1 for i in rng.choice(N_INST, args.instances, replace=False)))
+                for n in choose_pools(x["pools"], args.pools, x["smoke"])]
+        for name, insts in todo + [(n, [0] + sorted(v)) for n, v in sorted(x["far"].items())]:
             t1 = time.time()
             x["sample"].append(simulate_pool(t, run, name, x["pools"][name], insts, draws))
             s = x["sample"][-1]
