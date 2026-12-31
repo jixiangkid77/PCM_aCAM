@@ -62,3 +62,30 @@ Inputs, read only: the pairs and sign-off records of the selections of S6d, the 
 - **Q2g.** The leakage is not below the limit of 0.25 percentage points in any cell of either design: with segments of eight cells it adds 0.20 to 0.71 (baselines) and 0.21 to 0.87 (co-design) right after programming, and -0.09 to 0.41 and -0.05 to 0.54 after one year. With segments of 16 the largest value is 1.48 and 1.86, undivided 2.58 and 3.31. It is largest where the loss is still small: before the drift the currents are highest. The cells at the input remap carry it; at the supply node the complete cell loses at most 0.38 right after programming and 0.04 after one year.
 - The unconstrained bounds held by the PCM at 40 uS change the loss by -0.01 to 0.04 percentage points. The bypass of the earlier steps was not an advantage for either design.
 - The largest loss of one data set with the complete cell is 6.9 percentage points (synthetic, co-design cell of G, 0.2 LSB, at the input remap, ff, one year; 6.7 for its baseline).
+
+### 2027-01-01: `results/S6g_20261230_0429` (every pair of `S6d_uniform_each_20261230_0305` and `S6d_decoupled_each_20261230_0208`; run 2026-12-30, 20:24 to 2027-01-01, 01:41 JST)
+- 58 and 50 pairs, 55 and 50 of them different; 98 baselines and 76 co-design cells, counted with their error columns. 696 jobs of 300 units, 48 of them taken over from the first run (same cells, pools and settings). 488 pools and 195 read-point instruments, of which 276 and 153 lie in the folder of this run (31 and 15 from the first run).
+- Checks: R1g 30 jobs, 144,000 values, all equal; R2g 69,600 values, all equal; R3g six cells that S5r did not hold, 144 rows, the circuit and the rule decide alike in 143 (the other row lies at 1.0003 of the threshold); R5g nothing changed. R4g: 1,278,823 values, 0 differ; 60 jobs were evaluated again from the pools and instruments, and 30 pools and 30 instruments were simulated again. In ten counts of matched rows the check has one row more, at the threshold, as in the first run; no prediction changes. The check had first counted the sign-off pair in the labels of Q2g, which cover the three conditions; with that pair the bounds stored at 35 uS add at most 0.035 percentage points instead of 0.032, and no count changes.
+- **Q1g** (accuracy of the co-design cell minus that of its baseline; different pairs; range of the means over pairs, conditions and times in percentage points):
+
+| Sensing, unconstrained bounds | Uniform baselines, 55 pairs | Range | Decoupled baselines, 50 pairs | Range |
+|---|---|---|---|---|
+| ideal, bypassed | EQUAL 55 (sign-off pair: 55) | -0.18 to 0.16 | EQUAL 50 (50) | -0.18 to 0.24 |
+| undivided row, stored at 40 uS | EQUAL 47, M_WORSE 1, M_BETTER 4, 3 open | -0.63 to 2.65 | EQUAL 47, M_BETTER 3 | -0.31 to 2.91 |
+| segments of 16, stored at 40 uS | EQUAL 51, M_BETTER 4 | -0.34 to 1.49 | EQUAL 47, M_BETTER 3 | -0.16 to 1.62 |
+| **segments of 8, stored at 40 uS** (the complete cell) | **EQUAL 51, M_BETTER 4** | **-0.26 to 0.71** | **EQUAL 47, M_BETTER 3** | **-0.21 to 0.76** |
+
+- The one pair that falls behind with the undivided row is again one of G, 0.2 LSB, at the input remap with D = 0.2 V, at ff, right after programming (-0.63).
+- **With the complete cell the co-design is worse in no pair.** The 98 pairs with both cells at the same node are all equal: the means differ by -0.16 to 0.13, and the intervals end at -0.27 and 0.23. The other seven pairs have a baseline at the supply node with D = 0.15 V and a co-design cell at the input remap with D = 0.3 V. There the co-design is ahead by 0.41 to 0.76 right after programming: with the smaller D of the baseline the divider node moves less per LSB, so that a cell just inside its bounds leaks more and one just outside draws less. After one year the means differ by -0.26 to 0.24. This gain belongs to the choice of node and D, not to the shape of the divider.
+- **Q2g.** The leakage is below the limit of 0.25 percentage points in no cell of either design. Right after programming, what it adds with segments of eight cells follows D more than the node or the design:
+
+| D (V) | Baselines, after programming | Co-design, after programming | Baselines, one year | Co-design, one year |
+|---|---|---|---|---|
+| 0.3 | 0.18 to 0.43 | 0.19 to 0.49 | -0.08 to 0.28 | -0.07 to 0.33 |
+| 0.2 | 0.40 to 0.73 | 0.42 to 0.86 | -0.01 to 0.41 | -0.02 to 0.58 |
+| 0.15 | 0.63 to 1.24 | 0.76 to 1.28 | 0.07 to 0.31 | 0.09 to 0.34 |
+
+  After one year it is larger at the input remap (at D = 0.2 V 0.23 to 0.58, at the supply node -0.02 to 0.20). The largest values are 2.58 and 2.71 with segments of 16, and 4.60 and 4.83 with the undivided row, all at D = 0.15 V. The first run had no cell with D = 0.15 V; its statement that the cells at the input remap carry the leakage does not hold for those.
+- Loss of the complete cell against the ideal 4-bit CAM: baselines 0.02 to 1.07 right after programming and 1.48 to 2.24 after one year; co-design cells -0.02 to 1.14 and 1.52 to 2.30. With ideal sensing the losses after one year are 1.48 to 2.22: the drift statistics of the PCM decide them, as in the first run.
+- The unconstrained bounds held by the PCM at 40 uS change the loss by -0.01 to 0.06 percentage points over all arms, and by -0.01 to 0.03 with segments of eight cells.
+- On single data sets the differences are larger: the co-design is ahead by up to 2.51 percentage points (synthetic, ff, right after programming) and behind by up to 0.96 (digits, ff, after one year), both in the seven pairs across the nodes. The largest loss of one data set with the complete cell is 6.99 percentage points (synthetic, co-design cell with D = 0.2 V at the input remap, ff, one year; 6.73 for its baseline).

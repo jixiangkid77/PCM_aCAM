@@ -140,6 +140,8 @@ NOTES = [
     "decision stores intervals of the mean over the datasets only; for single datasets it stores means.",
     "Q2g: the protocol says `at most 0.25 percentage points` without naming the interval. I read the mean; the count with "
     "the upper end of the interval is given next to it (q2_with_the_interval).",
+    "Q2g: the labels cover the three conditions, as those of Q1g with `conditions`. Stored bounds with ideal sensing are also "
+    "evaluated at the sign-off pair; the labels with it are in the reported values where they read differently.",
     "M_WORSE and M_BETTER are counted on their own; a pair can be in both. EQUAL needs every condition and time.",
     "R3g: the gate entry passes if the rule R4r of S5r holds for every class of the row records (plain cases within 0.05 "
     "in ln for 90 % and within 0.02 in the median, upper cases inside the bracket). The protocol names R4r and adds that the "
@@ -1197,7 +1199,10 @@ class Decision:
                         self.nearest["Q2g"] = min(self.nearest["Q2g"], abs(d_["mean"] - LIMIT_ADDED))
                     points.setdefault(f"{cond}|{t}", {})[a] = e
             cells[cn] = {"ks": head["ks"], "col": head["col"], "signoff": head["signoff"], "points": points}
-        selections, labels, interval = {}, {}, {}
+        selections, labels, interval, with_signoff = {}, {}, {}, {}
+
+        def inside_three(k):
+            return not k.startswith(SIGNOFF)
         for folder, pairs in self.c["pairs"].items():
             baseline, form = self.c["names"][folder]
             distinct = {}
@@ -1229,16 +1234,21 @@ class Decision:
                         f"EQUAL_{eq}/{len(entries)}; M_WORSE_{worse}; M_BETTER_{better}"
             for s in ("U", "M"):
                 for a in ARMS[1:]:
-                    rows = [[e[a]["added_loss_pp"] for e in cells[cn]["points"].values() if a in e] for cn in members[s]]
+                    every = [[e[a]["added_loss_pp"] for e in cells[cn]["points"].values() if a in e] for cn in members[s]]
+                    rows = [[e[a]["added_loss_pp"] for k, e in cells[cn]["points"].items() if a in e and inside_three(k)]
+                            for cn in members[s]]
                     top = max(e["mean"] for r in rows for e in r)
                     key = f"Q2g|{baseline}|{form}|{a}|{s}"
+                    with_signoff[key] = (f"AT_MOST_{sum(all(e['mean'] <= LIMIT_ADDED for e in r) for r in every)}/{len(every)}; "
+                                         f"largest {max(e['mean'] for r in every for e in r):.2f} pp")
                     labels[key] = f"AT_MOST_{sum(all(e['mean'] <= LIMIT_ADDED for e in r) for r in rows)}/{len(rows)}; " \
                         f"largest {top:.2f} pp"
                     n = sum(all(e["ci95"][1] <= LIMIT_ADDED for e in r) for r in rows)
                     interval[key] = f"AT_MOST_{n}/{len(rows)}; largest {top:.2f} pp"
             selections[folder] = {"baseline": baseline, "form": form, "pairs": len(pairs), "distinct": entries,
                                   "cells": members}
-        return {"selections": selections, "cells": cells, "labels": labels, "interval": interval}
+        return {"selections": selections, "cells": cells, "labels": labels, "interval": interval,
+                "with_signoff": {k: v for k, v in with_signoff.items() if v != labels[k]}}
 
 
 def check_decision(p: Part, dec: dict, mine: dict, gate: dict, rows: dict, smoke: bool) -> dict:
@@ -1358,6 +1368,7 @@ def main() -> int:
                 q2 = guarded(parts["decision"], "comparison",
                              lambda: check_decision(parts["decision"], dec, mine, gate, rows, x["smoke"]))
                 x["report"]["q2_with_the_interval"] = mine["interval"]
+                x["report"]["q2_that_read_differently_with_the_signoff_pair"] = mine["with_signoff"]
     rep = {k: q.report() for k, q in parts.items() if q.compared or k != "spice"}      # nothing built or --spice 0: left out
     total, differ = (sum(e[k] for e in rep.values()) for k in ("values_compared", "values_that_differ"))
     ok = bool(complete and all(e["pass"] for e in rep.values()))
