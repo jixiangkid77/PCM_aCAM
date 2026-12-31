@@ -12,6 +12,10 @@ screen of S6j can hide (chosen co-design cells near it, searches that end withou
 
 Amendment 2 of S6d: a co-design cell may have up to static_energy_ratio (s6d.json; 1.0 where it is missing) times the
 static energy of its baseline. Baseline searches have no such limit.
+
+Amendment 5 of S6d: a selection of the form life can start with the exclusions of a selection of the form each
+('exclusions_from' in s6d.json). The list of the run must then be those of S5p, those of that selection and those of its own
+rounds. Every baseline is compared with that selection, and every search with the bound of amendment 3.
 """
 
 from __future__ import annotations
@@ -1047,6 +1051,18 @@ class SelectionCheck:
         start = [list(x) for x in jload(self.root / self.cfg["s5p_run"] / "state.json")["excluded"]]
         if self.s6d:
             start = [x for x in start if x[1].split("|")[1] == "dac_remap"]
+        src = jload(self.run / "s6d.json").get("exclusions_from") if self.s6d else None
+        if src:
+            ref, mine = self.root / src, jload(self.run / "s6d.json")
+            theirs, done = jload(ref / "s6d.json"), jload(ref / "independent_check.json")
+            T.same("amendment 5: the source of the exclusions is confirmed, checked and of the same kind",
+                   ["confirmed", True] + [mine.get(q) for q in ("baseline", "space", "fine", "static_energy_ratio")],
+                   [jload(ref / "state.json").get("status"), done.get("pass")]
+                   + [theirs.get(q) for q in ("baseline", "space", "fine", "static_energy_ratio")], src)
+            more = [list(x) for x in jload(ref / "state.json")["excluded"] if list(x) not in start]
+            T.same("amendment 5: exclusions taken over", sorted(map(str, more)),
+                   sorted(map(str, mine.get("excluded_from_selection") or [])), src)
+            start = start + more
         follow = [x for r in sorted(exceeding) if r < int(self.state.get("round", last)) for x in exceeding[r]]
         st = [list(x) for x in self.state["excluded"]]
 
@@ -1302,6 +1318,7 @@ class SelectionCheck:
         self.find_counts(dec, res)
         self.info["labels"] = res
         self.against_first()
+        self.against_each()
         if self.s6d and self.which == "uniform":
             old = {(s["scenario"], s["group"]): s for s in jload(self.root / self.cfg["s5p_run"] / "sel" /
                                                                 "selections.json")["selections"]}
@@ -1430,6 +1447,52 @@ class SelectionCheck:
                   v, 1e-9, p)
         if not hit:
             T.note("no stored median of Q1j was recognised; mine are in the output")
+
+    def against_each(self) -> None:
+        """Amendment 5: a selection of the form life against the one of the form each whose exclusions it starts with. The
+        baselines do not depend on the leakage condition. The leakage ratio of a cell in the form life is not above that in
+        the form each, so a cell chosen there passes here too, and the search ends on it or on a smaller one."""
+        src = self.meta.get("exclusions_from")
+        if not src or self.form != "life":
+            return
+        T, ref = self.T, self.root / src
+        base = self.reference(ref, "amendment 5")
+        ek = lambda x: (x[0], x[1], x[2], round(float(x[3]), 9))
+        late = {ek(x) for x in self.state["excluded"]} - {ek(x) for x in jload(ref / "state.json")["excluded"]}
+        n = dict.fromkeys(("same cell", "smaller cell", "cell in life only", "no cell in both", "excluded by the pools of this run",
+                           "other baseline", "at the rejection limit"), 0)
+        it = T.item("amendment 3: in the form life no search ends on a larger footprint", "rule")
+        for s in self.sels:
+            g, col, t = (s["scenario"], s["group"]), col_of(s["group"]), float(s["group"].split("|")[-1])
+            old, moved = base.get(g), {}
+            if old is None:
+                self.missing(f"amendment 5: {'|'.join(g)} is not in {ref.name}")
+                continue
+            for q in NODES:
+                x, y = ((v.get("U") or {}).get(q) or {} for v in (old, s))
+                moved[q] = x.get("ks") != y.get("ks")
+                if moved[q] and (g[0], x.get("ks"), col, round(1.10 * t, 9)) in late:
+                    continue
+                T.same("amendment 5: baseline as in the form each", x.get("ks", x.get("status")), y.get("ks", y.get("status")),
+                       f"{'|'.join(g)}|{q}")
+            for lab in sorted(set(old.get("M") or {}) | set(s.get("M") or {})):
+                a, b = ((v.get("M") or {}).get(lab) or {} for v in (old, s))
+                if moved[lab.split(">")[0]]:
+                    n["other baseline"] += 1
+                elif "ks" not in a:
+                    n["cell in life only" if "ks" in b else "no cell in both"] += 1
+                elif (g[0], a["ks"], col, round(t, 9)) in late:
+                    n["excluded by the pools of this run"] += 1
+                elif "ks" not in b and b.get("status") == "none_within_budget":
+                    n["at the rejection limit"] += 1
+                else:
+                    it["compared"] += 1
+                    if "ks" not in b or float(b["area"]) > float(a["area"]) * (1 + 1e-12):
+                        it["differ"] += 1
+                        T.fail(f"amendment 3: {'|'.join(g)}|{lab}: {a['ks']} in the form each, {b.get('ks', b.get('status'))} in life")
+                    else:
+                        n["same cell" if a["ks"] == b["ks"] else "smaller cell"] += 1
+        self.info["against the form each"] = {"reference": self.rel(ref), "searches": n}
 
     def compare_label(self, lab: dict, q: str, scn: str, t: str, mine: dict) -> None:
         T = self.T

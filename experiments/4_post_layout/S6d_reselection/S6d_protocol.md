@@ -75,6 +75,14 @@ Per scenario and target (12 groups each), as in S5p, on layout areas:
 - The rounds cover the cells that S6h has simulated, not the others.
 - 2026-12-30: S6h now covers every final cell (its amendment 2). Three baselines and one co-design cell were above their limit, both selections got a further round, and every cell of the final selections `S6d_uniform_each_20261230_0305` and `S6d_decoupled_each_20261230_0208` is within its limit after extraction (records in S6j and S6h).
 
+## Amendment 5 (2027-01-01, 02:37 JST; after S6g on every final cell, before the two selections)
+- **The two selections of the form `life` are run after all.** The bound of amendment 3 says that they cannot end on larger co-design cells; it does not say how much area the stricter form costs. The form `each` stays the one behind the counts, and `life` is given next to it.
+- Rule, spaces, energy ratio, criteria and checks are those of the final selections (amendment 2). Each run starts with the records of the final selections of the form `each`.
+- **It also starts with their exclusions** (`--exclusions-from`, same kind of baselines). An exclusion says that a cell exceeds its limit at a condition, in the pools or after extraction (S6h). That does not depend on the form of the leakage condition.
+- New cells go through the pools and then through S6h; cells above their limit there lead to a further round as in amendment 4.
+- **R3j** compares every baseline, uniform and decoupled, with that of the final selection of the form `each`. The searches are compared with it one by one (`against_form_each` in `decision_s6d.json`): with the same baseline no search may end on a larger footprint, unless the pools of the run excluded the cell or the search ended at the limit of 24 rejections.
+- Seen before the two selections: a smoke of the changed code on one group (W15, V0,ref 1.0 V, beta 0, 0.3 LSB, with small pools; folder not kept). It ended on the baselines of the form `each` and on no larger co-design cell. Against the two supply-node baselines it found cells at the input remap, where the form `each` has none.
+
 ## Record
 
 ### Spaces: `results/S6d_space_20261224_1608` (2026-12-24, 16:08 to 2026-12-25, 03:38 JST)

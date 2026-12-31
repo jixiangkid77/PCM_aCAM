@@ -11,6 +11,8 @@ the state (guard 1.0 at both nodes; range values of supply rows only from this r
                                                                                      the last of its runs)
                                              [--static-energy tolerance]            (amendment 2: the static energy of a
                                                                                      co-design cell within 5 % of its baseline)
+                                             [--exclusions-from results/S6d_...]    (amendment 5: start with the exclusions of
+                                                                                     a confirmed selection of the same baselines)
     python experiments/S6d_selection.py advance --run results/S6d_<baseline>_<form>_<stamp> --budget-min 80     (repeat)
     python experiments/S6d_selection.py decide --run results/S6d_<baseline>_<form>_<stamp>
     python experiments/S6d_selection.py screen-check --run results/S6d_<baseline>_<form>_<stamp>
@@ -202,6 +204,8 @@ def phase_init(args) -> int:
     fine = ROOT / args.fine if args.fine else None
     if fine is not None and not json.loads((fine / "check.json").read_text())["pass"]:
         raise SystemExit("the checks of the finer spaces did not pass")
+    old = [e for e in json.loads((REF / "state.json").read_text())["excluded"] if SUPPLY not in e[1]]
+    carried = carried_exclusions(args, old)
     run = make_run_dir(ROOT / "results", f"S6d_{args.baseline}_{args.form}", smoke)
     q_src, qd = ROOT / R.CFG["s4q_run"], run / "s4q"
     (qd / "space").mkdir(parents=True)
@@ -228,7 +232,6 @@ def phase_init(args) -> int:
         bd = json.loads((sd / "budget.json").read_text())
         write_json(sd / "budget.json", {ks: v for ks, v in bd.items() if SUPPLY not in ks})
     R.use_space_run(run)
-    old = [e for e in json.loads((REF / "state.json").read_text())["excluded"] if SUPPLY not in e[1]]
     pools = [] if smoke else list(SEL["pools_from"]) + [s for s in sources if s.startswith("results/S6d_")]
     write_json(run / "s5p.json", {"form": args.form, "pools_from": pools, "records_from": None}, indent=1)
     write_json(run / "s6d.json", {"experiment": "S6d", "baseline": args.baseline, "form": args.form, "smoke": smoke,
@@ -236,6 +239,7 @@ def phase_init(args) -> int:
                                   "records_from": sources, "static_energy": args.static_energy,
                                   "static_energy_ratio": float(SEL["static_energy_ratio"][args.static_energy]),
                                   "excluded_from_s5p": old,
+                                  "exclusions_from": args.exclusions_from, "excluded_from_selection": carried,
                                   "start_jst": now_jst().isoformat(timespec="seconds"),
                                   "sha256": {f: sha256_file(ROOT / f) for f in FILES} | P.hashes(),
                                   "sha256_space": {p.name: sha256_file(p) for p in sorted((space / "space").glob("*.json.gz"))},
@@ -248,6 +252,21 @@ def phase_init(args) -> int:
     I.save_state(run, {"phase": "r1p", "round": 0, "excluded": [], "selected_round": -1, "status": "running", "history": []})
     print(run.relative_to(ROOT))
     return 0
+
+
+def carried_exclusions(args, old: list) -> list:
+    """Amendment 5: the exclusions of a confirmed selection of the same baselines and spaces, beyond those of S5p. They
+    say that a cell exceeds its limit at a condition, in the pools or after extraction, and do not depend on the form of
+    the leakage condition."""
+    if not args.exclusions_from:
+        return []
+    src = ROOT / args.exclusions_from
+    meta, st = meta_of(src), I.state(src)
+    same = [meta["baseline"] == args.baseline, meta["space"] == args.space, meta.get("fine") == args.fine,
+            meta.get("static_energy", "strict") == args.static_energy, meta["excluded_from_s5p"] == old]
+    if st["status"] != "confirmed" or not all(same):
+        raise SystemExit("the exclusions must come from a confirmed selection of the same baselines, spaces and energy rule")
+    return [e for e in st["excluded"] if e not in old]
 
 
 def delay_budget(fine: Optional[str]) -> None:
@@ -270,7 +289,8 @@ def phase_advance(args) -> int:
         r2["taken_from"], r2["pass"] = CFG["s5p_run"], bool(r2["pass"] and same and all(sha256_file(ROOT / f) == h for f, h in same.items()))
         write_json(run / "r2p.json", r2, indent=1)
         write_json(run / "r1i.json", {"pass": True, "note": "not used: the comparison with S5p is R4d"}, indent=1)
-        st["phase"], st["excluded"] = "rounds", meta_of(run)["excluded_from_s5p"]
+        st["phase"] = "rounds"
+        st["excluded"] = meta_of(run)["excluded_from_s5p"] + meta_of(run).get("excluded_from_selection", [])
         if not r2["pass"]:
             st["status"] = "r2p_failed"
         I.save_state(run, st)
@@ -281,14 +301,43 @@ def phase_advance(args) -> int:
 
 
 def same_baselines(run: Path, ref: Path) -> dict:
-    """R3j: every baseline of the selection is that of the reference selection (uniform baselines, form `each`), unless a
+    """R3j: every baseline of the selection is that of the reference selection (same kind of baselines, form `each`), unless a
     condition that exceeded in the pools of one of the two excluded it."""
     pick = lambda r: {(x["scenario"], x["group"], n): ((v or {}).get("ks") if isinstance(v, dict) else v)
                       for x in json.loads((I.sel_dir(r) / "selections.json").read_text())["selections"] for n, v in x["U"].items()}
     a, b = pick(run), pick(ref)
+    if meta_of(run)["smoke"]:
+        b = {k: v for k, v in b.items() if k in a}
     exc = {(e[0], e[1]) for r in (run, ref) for e in I.state(r)["excluded"]}
     bad = [[*k, str(a.get(k)), str(b[k])] for k in b if a.get(k) != b[k] and (k[0], b[k]) not in exc and (k[0], a.get(k)) not in exc]
     return {"reference": str(ref.relative_to(ROOT)), "compared": len(b), "differ": bad, "pass": not bad and len(a) == len(b)}
+
+
+def against_form_each(run: Path, ref: Path) -> dict:
+    """Amendment 5: the searches of a selection of the form `life` against those of the form `each` with the same baseline.
+    By the bound of amendment 3 a chosen cell of the form `each` also passes here, so that the cell of the form `life` has
+    no larger footprint; exceptions: the pools of this run excluded that cell, or the limit of rejections ended the search."""
+    load = lambda r: {(x["scenario"], x["group"]): x for x in json.loads((I.sel_dir(r) / "selections.json").read_text())["selections"]}
+    a, b = load(run), load(ref)
+    new = {(e[0], e[1]) for e in I.state(run)["excluded"]} - {(e[0], e[1]) for e in I.state(ref)["excluded"]}
+    out: Dict[str, list] = {k: [] for k in ("same", "smaller", "only_in_life", "in_neither", "other_baseline", "excluded", "not_as_bounded")}
+    for g, x in a.items():
+        for lab, m in x["M"].items():
+            n, o = lab.split(">")[0], b[g]["M"].get(lab) or {}
+            ks = lambda s: (s["U"].get(n) or {}).get("ks") if isinstance(s["U"].get(n), dict) else None
+            p, q = (m or {}).get("ks"), o.get("ks")
+            row = [*g, lab, q, p]
+            if ks(x) != ks(b[g]):
+                out["other_baseline"].append(row)
+            elif q is None:
+                out["in_neither" if p is None else "only_in_life"].append(row)
+            elif p == q:
+                out["same"].append(row)
+            elif p is not None and m["area"] <= o["area"] + 1e-9:
+                out["smaller"].append(row)
+            else:
+                out["excluded" if (g[0], q) in new else "not_as_bounded"].append(row)
+    return {"reference": str(ref.relative_to(ROOT)), "counts": {k: len(v) for k, v in out.items()}} | out
 
 
 def baseline_check(run: Path) -> dict:
@@ -373,6 +422,8 @@ def phase_decide(args) -> int:
         ref = next((ROOT / r for r in meta["records_from"] if r.startswith("results/S6d_uniform_each_")), None)
         if meta.get("fine") and meta["form"] == "each" and ref is not None:
             gate["R3j"] = same_baselines(run, ref)
+    if meta.get("exclusions_from") and (run / "sel" / "selections.json").exists():
+        gate["R3j"] = same_baselines(run, ROOT / meta["exclusions_from"])
     if (run / "sel" / "selections.json").exists():
         gate["screen"] = screen_report(run)
     tag = f"{meta['baseline']}|{meta['form']}"
@@ -384,10 +435,14 @@ def phase_decide(args) -> int:
         labels[f"Q2d|{tag}|{k}"] = (f"SMALLEST_BASELINE_{n['smallest_all']}/12 (one of two equal ones: {n['smallest']}/12); "
                                     f"SAME_NODE_{n['same_node']}/12")
     ok = bool(all(v["pass"] for v in gate.values() if isinstance(v, dict)) and gate["status"] == "confirmed" and not meta["smoke"])
+    extra = {}
+    if meta["form"] == "life" and meta.get("exclusions_from") and "R3j" in gate:
+        extra["against_form_each"] = against_form_each(run, ROOT / meta["exclusions_from"])
     out = {"experiment": "S6d", "baseline": meta["baseline"], "form": meta["form"], "fine": meta.get("fine"),
            "static_energy": meta.get("static_energy", "strict"), "static_energy_ratio": STATIC["ratio"], "gate": gate | {"pass": ok},
-           "labels": labels if ok else {}, "labels_if_gate_passed": labels, "ratios": rt,
-           "exclusions_of_this_run": [e for e in I.state(run)["excluded"] if e not in meta["excluded_from_s5p"]],
+           "labels": labels if ok else {}, "labels_if_gate_passed": labels, "ratios": rt, **extra,
+           "exclusions_of_this_run": [e for e in I.state(run)["excluded"]
+                                      if e not in meta["excluded_from_s5p"] + meta.get("excluded_from_selection", [])],
            "end_jst": now_jst().isoformat(timespec="seconds")}
     write_json(run / "decision_s6d.json", out, indent=1)
     print(json.dumps({"gate": {k: (v.get("pass") if isinstance(v, dict) else v) for k, v in out["gate"].items()}, "labels": labels},
@@ -455,6 +510,7 @@ def main() -> int:
     a.add_argument("--records-from", action="append")
     a.add_argument("--fine", help="spaces of the co-design dividers in half steps (S6j)")
     a.add_argument("--static-energy", choices=list(SEL["static_energy_ratio"])[:2], default="strict")
+    a.add_argument("--exclusions-from", help="confirmed selection whose exclusions the run starts with (amendment 5)")
     a.add_argument("--smoke", action="store_true")
     b = sub.add_parser("advance")
     b.add_argument("--run", required=True)
