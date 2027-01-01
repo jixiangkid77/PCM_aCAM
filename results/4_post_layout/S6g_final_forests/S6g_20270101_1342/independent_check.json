@@ -1,0 +1,2676 @@
+{
+ "check": "R4g",
+ "experiment": "S6g",
+ "run": "S6g_20270101_1342",
+ "smoke": false,
+ "date_jst": "2027-01-02T07:44:07+09:00",
+ "pass": true,
+ "complete": true,
+ "missing": [],
+ "drift_of_the_stored_lower_bounds": "uniform",
+ "values_compared": 919209,
+ "values_that_differ": 0,
+ "parts": {
+  "plan": {
+   "pass": true,
+   "values_compared": 411469,
+   "values_that_differ": 0,
+   "quantities": {
+    "config_used.json = experiments/S6g_config.json (labels and flags)": {
+     "compared": 25,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "config_used.json = experiments/S6g_config.json": {
+     "compared": 20,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "constants of the protocol against the config (labels and flags)": {
+     "compared": 7,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "constants of the protocol against the config": {
+     "compared": 8,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "bootstrap as in S6a": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "run_info_init.json": {
+     "compared": 2,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "selections": {
+     "compared": 5,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "sources of plan.json": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs of plan.json": {
+     "compared": 69,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs of plan.json (labels and flags)": {
+     "compared": 612,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "sign-off records of every cell": {
+     "compared": 111,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "cells of plan.json": {
+     "compared": 302,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "cells of plan.json (labels and flags)": {
+     "compared": 460,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "units": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "replicas": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "jobs of plan.json": {
+     "compared": 270270,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "jobs of plan.json (labels and flags)": {
+     "compared": 139036,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pools of plan.json": {
+     "compared": 350,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "instruments of plan.json": {
+     "compared": 145,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "totals": {
+     "compared": 16,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row checks": {
+     "compared": 21,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "not imported": {
+     "compared": 6,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "files": {
+   "pass": true,
+   "values_compared": 4752,
+   "values_that_differ": 0,
+   "quantities": {
+    "input files": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "input files: SHA-256 now = at init": {
+     "compared": 7,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "code and configuration files: SHA-256 now = at init": {
+     "compared": 3,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pools: file exists": {
+     "compared": 349,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pools: SHA-256 of the file = its record": {
+     "compared": 349,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pools of the run: record": {
+     "compared": 660,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pools of the run: nominal switching point = model (V)": {
+     "compared": 440,
+     "differ": 0,
+     "largest_deviation": 9.385781041260088e-11
+    },
+    "pools: SHA-256 of the file = plan.json": {
+     "compared": 129,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pools: file in a source folder": {
+     "compared": 129,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "instruments: file exists": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "instruments: SHA-256 of the file = its record": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "instruments of the run: record": {
+     "compared": 210,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "instruments: SHA-256 of the file = plan.json": {
+     "compared": 39,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "instruments: file in a source folder": {
+     "compared": 39,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "files named in the job file": {
+     "compared": 2109,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "job_files": {
+   "pass": true,
+   "values_compared": 37075,
+   "values_that_differ": 0,
+   "quantities": {
+    "job files of the run folder": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "fields of the job file = plan": {
+     "compared": 5328,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "arms of the job file": {
+     "compared": 1332,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "shape and type of the counts": {
+     "compared": 13431,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "relations between the stored counts": {
+     "compared": 15651,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "record R2g of the job file": {
+     "compared": 888,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "record R2g of the job file (labels and flags)": {
+     "compared": 444,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "R1g": {
+   "pass": true,
+   "values_compared": 247165,
+   "values_that_differ": 0,
+   "quantities": {
+    "run of S6a": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "record R1g of the job file": {
+     "compared": 474,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct of the bypass = S6a": {
+     "compared": 72000,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed of the bypass = S6a": {
+     "compared": 72000,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched of the bypass = S6a": {
+     "compared": 72000,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "n_test = S6a": {
+     "compared": 9900,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "c_ref = S6a": {
+     "compared": 9900,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "files of the job = those of S6a": {
+     "compared": 30,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "record R1g of the job file (labels and flags)": {
+     "compared": 60,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct of the bypass = S6a (supply node, t0)": {
+     "compared": 3600,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed of the bypass = S6a (supply node, t0)": {
+     "compared": 3600,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched of the bypass = S6a (supply node, t0)": {
+     "compared": 3600,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "counts": {
+   "pass": true,
+   "values_compared": 36985,
+   "values_that_differ": 0,
+   "quantities": {
+    "pools inside the instrument = pool of the read point": {
+     "compared": 45,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "n_test": {
+     "compared": 600,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "c_ref": {
+     "compared": 600,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, ideal|bypass, other cells": {
+     "compared": 560,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, ideal|bypass, other cells": {
+     "compared": 560,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, ideal|bypass, other cells": {
+     "compared": 560,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, row|bypass, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, row|bypass, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, row|bypass, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m16|bypass, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m16|bypass, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m16|bypass, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m8|bypass, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m8|bypass, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m8|bypass, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, ideal|35, other cells": {
+     "compared": 560,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, ideal|35, other cells": {
+     "compared": 560,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, ideal|35, other cells": {
+     "compared": 560,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, ideal|40, other cells": {
+     "compared": 560,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, ideal|40, other cells": {
+     "compared": 560,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, ideal|40, other cells": {
+     "compared": 560,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, row|35, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, row|35, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, row|35, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m16|35, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m16|35, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m16|35, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m8|35, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m8|35, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m8|35, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, row|40, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, row|40, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, row|40, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m16|40, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m16|40, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m16|40, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m8|40, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m8|40, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m8|40, other cells": {
+     "compared": 400,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "supply voltage of the replica rule against a bisection (V)": {
+     "compared": 640,
+     "differ": 0,
+     "largest_deviation": 2.220446049250313e-16
+    },
+    "correct, ideal|bypass, supply node, nonlinear": {
+     "compared": 640,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, ideal|bypass, supply node, nonlinear": {
+     "compared": 640,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, ideal|bypass, supply node, nonlinear": {
+     "compared": 640,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, ideal|35, supply node, nonlinear": {
+     "compared": 640,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, ideal|35, supply node, nonlinear": {
+     "compared": 640,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, ideal|35, supply node, nonlinear": {
+     "compared": 640,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, ideal|40, supply node, nonlinear": {
+     "compared": 640,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, ideal|40, supply node, nonlinear": {
+     "compared": 640,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, ideal|40, supply node, nonlinear": {
+     "compared": 640,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, row|bypass, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, row|bypass, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, row|bypass, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m16|bypass, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m16|bypass, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m16|bypass, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m8|bypass, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m8|bypass, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m8|bypass, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, row|35, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, row|35, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, row|35, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m16|35, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m16|35, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m16|35, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m8|35, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m8|35, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m8|35, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, row|40, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, row|40, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, row|40, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m16|40, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m16|40, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m16|40, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "correct, m8|40, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "changed, m8|40, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "matched, m8|40, supply node, nonlinear": {
+     "compared": 500,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  },
+  "spice": {
+   "pass": true,
+   "values_compared": 1440,
+   "values_that_differ": 0,
+   "quantities": {
+    "switching point (V)": {
+     "compared": 480,
+     "differ": 0,
+     "largest_deviation": 4.603938599800905e-06
+    },
+    "divider current (ln)": {
+     "compared": 480,
+     "differ": 0,
+     "largest_deviation": 1.5453242045992965e-06
+    },
+    "weight of the pull-down (ln)": {
+     "compared": 240,
+     "differ": 0,
+     "largest_deviation": 1.8970325132983135e-06
+    },
+    "inverter output (V)": {
+     "compared": 120,
+     "differ": 0,
+     "largest_deviation": 6.749066417732763e-06
+    },
+    "nominal divider over the drain voltage (ln)": {
+     "compared": 120,
+     "differ": 0,
+     "largest_deviation": 1.3399011363546265e-05
+    }
+   }
+  },
+  "rows": {
+   "pass": true,
+   "values_compared": 2358,
+   "values_that_differ": 0,
+   "quantities": {
+    "fields of the row record": {
+     "compared": 18,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "files named in the row record": {
+     "compared": 18,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "units and points of the row record": {
+     "compared": 6,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row cases: arithmetic": {
+     "compared": 1308,
+     "differ": 0,
+     "largest_deviation": 1.219024881038422e-13
+    },
+    "row cases: decision of the rule": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row cases: decision of the circuit": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row cases: matched with ideal sensing": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row cases: kinds of the bounds": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "row cases: S from the pools (relative)": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 2.885641379187136e-07
+    },
+    "row cases: S_nu from the pools (relative)": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 3.7141352455029634e-09
+    },
+    "row cases: weights from the pools": {
+     "compared": 144,
+     "differ": 0,
+     "largest_deviation": 1.5822372678719887e-07
+    }
+   }
+  },
+  "decision": {
+   "pass": true,
+   "values_compared": 177965,
+   "values_that_differ": 0,
+   "quantities": {
+    "sections of the decision": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs of the selections (labels and flags)": {
+     "compared": 5446,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "pairs of the selections": {
+     "compared": 40562,
+     "differ": 0,
+     "largest_deviation": 3.552713678800501e-15
+    },
+    "cells (labels and flags)": {
+     "compared": 444,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "cells": {
+     "compared": 131424,
+     "differ": 0,
+     "largest_deviation": 7.105427357601002e-15
+    },
+    "labels": {
+     "compared": 1,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "labels Q1g": {
+     "compared": 15,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "labels Q2g": {
+     "compared": 22,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "gate": {
+     "compared": 10,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "gate (labels and flags)": {
+     "compared": 3,
+     "differ": 0,
+     "largest_deviation": 0.0
+    },
+    "labels written (labels and flags)": {
+     "compared": 37,
+     "differ": 0,
+     "largest_deviation": 0.0
+    }
+   }
+  }
+ },
+ "first_differences": [],
+ "recomputed_from_pools": {
+  "seed": 20261224,
+  "sample": [
+   {
+    "job": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5",
+    "units": [
+     "iris|4|5",
+     "iris|8|1",
+     "wine|0|2",
+     "wine|7|3",
+     "breast_cancer|0|3",
+     "breast_cancer|4|5",
+     "digits|3|0",
+     "digits|7|3",
+     "synthetic|1|0",
+     "synthetic|3|2"
+    ]
+   },
+   {
+    "job": "signoff__M_supply_0.3_4_INV_Sn2_0.6_1__e15_v1_b+0",
+    "units": [
+     "iris|2|4",
+     "iris|5|2",
+     "wine|1|3",
+     "wine|4|2",
+     "breast_cancer|3|3",
+     "breast_cancer|9|4",
+     "digits|3|0",
+     "digits|5|5",
+     "synthetic|0|1",
+     "synthetic|3|1"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.3_20_INV_Sn4_1.8783_0.6708__e14",
+    "units": [
+     "iris|6|0",
+     "iris|8|5",
+     "wine|2|3",
+     "wine|4|2",
+     "breast_cancer|0|2",
+     "breast_cancer|8|4",
+     "digits|0|5",
+     "digits|5|2",
+     "synthetic|4|2",
+     "synthetic|5|2"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__U_supply_0.3_24_INV_Sn4_2.0576_0.7348__e15_v2_b+0.5",
+    "units": [
+     "iris|1|1",
+     "iris|9|5",
+     "wine|2|3",
+     "wine|3|4",
+     "breast_cancer|5|1",
+     "breast_cancer|9|3",
+     "digits|6|1",
+     "digits|6|2",
+     "synthetic|0|0",
+     "synthetic|2|2"
+    ]
+   },
+   {
+    "job": "signoff__U_supply_0.3_10_INV_Sn2_1.3282_0.4743__e14",
+    "units": [
+     "iris|0|3",
+     "iris|6|1",
+     "wine|6|4",
+     "wine|9|1",
+     "breast_cancer|5|0",
+     "breast_cancer|5|2",
+     "digits|2|4",
+     "digits|7|1",
+     "synthetic|4|2",
+     "synthetic|7|5"
+    ]
+   },
+   {
+    "job": "tt27__M_supply_0.3_4_INV_S_0.6_1__e15_v0.6_b+0",
+    "units": [
+     "iris|3|4",
+     "iris|7|4",
+     "wine|1|2",
+     "wine|3|5",
+     "breast_cancer|7|5",
+     "breast_cancer|9|1",
+     "digits|3|4",
+     "digits|6|1",
+     "synthetic|6|4",
+     "synthetic|8|1"
+    ]
+   },
+   {
+    "job": "signoff__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v0.6_b-0.5",
+    "units": [
+     "iris|2|3",
+     "iris|3|4",
+     "wine|0|0",
+     "wine|7|1",
+     "breast_cancer|5|0",
+     "breast_cancer|7|3",
+     "digits|2|5",
+     "digits|5|4",
+     "synthetic|2|4",
+     "synthetic|8|4"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__M_dac_remap_0.3_4_INV_S_1.2_2__e15_v2_b+0",
+    "units": [
+     "iris|1|1",
+     "iris|1|3",
+     "wine|2|1",
+     "wine|3|1",
+     "breast_cancer|1|1",
+     "breast_cancer|4|1",
+     "digits|1|3",
+     "digits|6|1",
+     "synthetic|6|0",
+     "synthetic|6|1"
+    ]
+   },
+   {
+    "job": "signoff__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15_v2_b-0.5",
+    "units": [
+     "iris|7|4",
+     "iris|7|5",
+     "wine|8|3",
+     "wine|8|5",
+     "breast_cancer|3|0",
+     "breast_cancer|9|3",
+     "digits|0|0",
+     "digits|5|3",
+     "synthetic|0|1",
+     "synthetic|8|3"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_dac_remap_0.3_4_INV_S_1.2_2__e15",
+    "units": [
+     "iris|5|0",
+     "iris|8|5",
+     "wine|1|1",
+     "wine|2|5",
+     "breast_cancer|1|2",
+     "breast_cancer|5|1",
+     "digits|1|0",
+     "digits|1|4",
+     "synthetic|4|3",
+     "synthetic|9|4"
+    ]
+   },
+   {
+    "job": "signoff__M_dac_remap_0.3_4_INV_S_1.2_2__e15_v2_b+0",
+    "units": [
+     "iris|0|4",
+     "iris|4|4",
+     "wine|1|4",
+     "wine|5|1",
+     "breast_cancer|6|3",
+     "breast_cancer|8|1",
+     "digits|3|5",
+     "digits|4|3",
+     "synthetic|2|5",
+     "synthetic|9|1"
+    ]
+   },
+   {
+    "job": "signoff__M_dac_remap_0.3_4_INV_S_1.2_2__e15",
+    "units": [
+     "iris|8|5",
+     "iris|9|1",
+     "wine|3|3",
+     "wine|5|0",
+     "breast_cancer|8|2",
+     "breast_cancer|9|1",
+     "digits|3|2",
+     "digits|3|5",
+     "synthetic|3|1",
+     "synthetic|5|2"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v1_b-0.5",
+    "units": [
+     "iris|0|0",
+     "iris|8|4",
+     "wine|3|1",
+     "wine|7|0",
+     "breast_cancer|0|4",
+     "breast_cancer|5|5",
+     "digits|7|1",
+     "digits|8|1",
+     "synthetic|3|1",
+     "synthetic|6|1"
+    ]
+   },
+   {
+    "job": "tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b+0.5",
+    "units": [
+     "iris|5|3",
+     "iris|9|2",
+     "wine|1|2",
+     "wine|4|5",
+     "breast_cancer|3|2",
+     "breast_cancer|9|0",
+     "digits|2|0",
+     "digits|8|3",
+     "synthetic|5|5",
+     "synthetic|9|1"
+    ]
+   },
+   {
+    "job": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v1_b-0.5",
+    "units": [
+     "iris|1|4",
+     "iris|7|5",
+     "wine|2|1",
+     "wine|6|5",
+     "breast_cancer|0|1",
+     "breast_cancer|6|2",
+     "digits|1|1",
+     "digits|7|2",
+     "synthetic|0|4",
+     "synthetic|7|0"
+    ]
+   },
+   {
+    "job": "tt27__U_supply_0.3_24_INV_Sn4_2.0576_0.7348__e15_v1_b+0",
+    "units": [
+     "iris|1|1",
+     "iris|3|3",
+     "wine|0|0",
+     "wine|2|5",
+     "breast_cancer|6|3",
+     "breast_cancer|9|0",
+     "digits|5|1",
+     "digits|5|2",
+     "synthetic|2|4",
+     "synthetic|9|5"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b-0.5",
+    "units": [
+     "iris|0|1",
+     "iris|0|2",
+     "wine|4|4",
+     "wine|9|5",
+     "breast_cancer|5|2",
+     "breast_cancer|6|4",
+     "digits|4|2",
+     "digits|5|2",
+     "synthetic|4|5",
+     "synthetic|6|2"
+    ]
+   },
+   {
+    "job": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1__e15_v1_b-0.5",
+    "units": [
+     "iris|6|2",
+     "iris|6|3",
+     "wine|7|0",
+     "wine|8|5",
+     "breast_cancer|1|4",
+     "breast_cancer|4|1",
+     "digits|7|3",
+     "digits|9|1",
+     "synthetic|5|2",
+     "synthetic|5|3"
+    ]
+   },
+   {
+    "job": "signoff__M_dac_remap_0.3_4_INV_S_0.84_1__e15_v0.6_b+0.5",
+    "units": [
+     "iris|0|5",
+     "iris|5|0",
+     "wine|5|1",
+     "wine|8|1",
+     "breast_cancer|0|3",
+     "breast_cancer|1|1",
+     "digits|0|2",
+     "digits|6|2",
+     "synthetic|3|1",
+     "synthetic|5|3"
+    ]
+   },
+   {
+    "job": "signoff__M_supply_0.3_4_INV_Sn2_0.42_1__e14",
+    "units": [
+     "iris|0|0",
+     "iris|9|2",
+     "wine|0|2",
+     "wine|5|3",
+     "breast_cancer|6|2",
+     "breast_cancer|9|5",
+     "digits|0|2",
+     "digits|5|5",
+     "synthetic|1|3",
+     "synthetic|5|3"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.3_56_INV_Sn8_3.143_1.1225__e15_v0.6_b+0",
+    "units": [
+     "iris|3|5",
+     "iris|9|5",
+     "wine|7|4",
+     "wine|7|5",
+     "breast_cancer|1|0",
+     "breast_cancer|1|1",
+     "digits|6|3",
+     "digits|9|0",
+     "synthetic|3|0",
+     "synthetic|7|4"
+    ]
+   },
+   {
+    "job": "tt27__M_supply_0.3_4_INV_S_0.42_0.7__e14_nl",
+    "units": [
+     "iris|0|0",
+     "iris|7|4",
+     "wine|2|0",
+     "wine|2|2",
+     "breast_cancer|3|0",
+     "breast_cancer|8|2",
+     "digits|5|1",
+     "digits|6|2",
+     "synthetic|4|0",
+     "synthetic|9|3"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_supply_0.2_16_INV_Sn8_1.2_2__e15_v0.6_b+0.5",
+    "units": [
+     "iris|8|4",
+     "iris|8|5",
+     "wine|8|0",
+     "wine|8|3",
+     "breast_cancer|8|0",
+     "breast_cancer|9|2",
+     "digits|3|3",
+     "digits|8|2",
+     "synthetic|3|0",
+     "synthetic|6|1"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_dac_remap_0.3_4_INV_S_0.84_1__e15_v0.6_b-0.5",
+    "units": [
+     "iris|0|3",
+     "iris|3|4",
+     "wine|3|1",
+     "wine|4|5",
+     "breast_cancer|4|4",
+     "breast_cancer|6|2",
+     "digits|5|2",
+     "digits|6|3",
+     "synthetic|4|1",
+     "synthetic|8|5"
+    ]
+   },
+   {
+    "job": "signoff__M_supply_0.3_8_INV_Sn2_0.6_1__e15_v1_b+0",
+    "units": [
+     "iris|5|1",
+     "iris|8|4",
+     "wine|6|2",
+     "wine|7|5",
+     "breast_cancer|6|3",
+     "breast_cancer|7|5",
+     "digits|4|1",
+     "digits|6|2",
+     "synthetic|4|1",
+     "synthetic|8|4"
+    ]
+   },
+   {
+    "job": "tt27__U_dac_remap_0.2_96_INV_Sn4_4.1151_1.4697__e15_v0.6_b+0.5",
+    "units": [
+     "iris|7|4",
+     "iris|8|0",
+     "wine|1|4",
+     "wine|7|1",
+     "breast_cancer|6|5",
+     "breast_cancer|8|1",
+     "digits|6|1",
+     "digits|8|0",
+     "synthetic|7|3",
+     "synthetic|8|5"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__M_supply_0.3_2_INV_Sn2_0.42_1.4__e14_nl",
+    "units": [
+     "iris|3|4",
+     "iris|9|2",
+     "wine|2|0",
+     "wine|6|0",
+     "breast_cancer|3|3",
+     "breast_cancer|4|4",
+     "digits|3|3",
+     "digits|7|3",
+     "synthetic|0|5",
+     "synthetic|8|4"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.15_64_INV_Sn12_3.36_1.2__e15_v0.6_b-0.5",
+    "units": [
+     "iris|1|5",
+     "iris|3|3",
+     "wine|0|2",
+     "wine|8|3",
+     "breast_cancer|2|4",
+     "breast_cancer|8|2",
+     "digits|0|4",
+     "digits|6|1",
+     "synthetic|6|1",
+     "synthetic|8|4"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_dac_remap_0.3_24_INV_Sn4_2.0576_0.7348__e15_v0.6_b+0.5",
+    "units": [
+     "iris|4|4",
+     "iris|6|0",
+     "wine|3|0",
+     "wine|5|5",
+     "breast_cancer|1|3",
+     "breast_cancer|2|5",
+     "digits|0|0",
+     "digits|3|5",
+     "synthetic|4|0",
+     "synthetic|4|2"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15_v1_b+0",
+    "units": [
+     "iris|1|0",
+     "iris|2|5",
+     "wine|4|4",
+     "wine|7|3",
+     "breast_cancer|3|4",
+     "breast_cancer|5|2",
+     "digits|4|0",
+     "digits|6|3",
+     "synthetic|6|2",
+     "synthetic|7|3"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.2_32_INV_Sn12_2.3759_0.8485__e15_v0.6_b+0.5",
+    "units": [
+     "iris|3|5",
+     "iris|4|0",
+     "wine|8|0",
+     "wine|9|2",
+     "breast_cancer|0|4",
+     "breast_cancer|4|3",
+     "digits|2|5",
+     "digits|4|0",
+     "synthetic|0|3",
+     "synthetic|3|3"
+    ]
+   },
+   {
+    "job": "signoff__M_supply_0.15_16_INV_Sn8_0.42_1.4__e15_v0.6_b-0.5",
+    "units": [
+     "iris|0|2",
+     "iris|2|1",
+     "wine|1|5",
+     "wine|9|1",
+     "breast_cancer|2|5",
+     "breast_cancer|8|3",
+     "digits|6|2",
+     "digits|7|0",
+     "synthetic|0|0",
+     "synthetic|3|1"
+    ]
+   },
+   {
+    "job": "tt27__M_supply_0.3_8_INV_Sn4_0.84_1__e15_v1_b-0.5",
+    "units": [
+     "iris|5|2",
+     "iris|8|1",
+     "wine|3|1",
+     "wine|7|0",
+     "breast_cancer|8|0",
+     "breast_cancer|9|2",
+     "digits|0|2",
+     "digits|9|4",
+     "synthetic|0|4",
+     "synthetic|7|5"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_supply_0.3_8_INV_Sn4_0.84_1.4__e15_v0.6_b+0",
+    "units": [
+     "iris|5|5",
+     "iris|8|3",
+     "wine|6|0",
+     "wine|6|1",
+     "breast_cancer|3|0",
+     "breast_cancer|4|0",
+     "digits|0|1",
+     "digits|7|3",
+     "synthetic|2|3",
+     "synthetic|7|3"
+    ]
+   },
+   {
+    "job": "signoff__U_supply_0.3_28_INV_Sn4_2.2224_0.7937__e15_v1_b-0.5",
+    "units": [
+     "iris|2|3",
+     "iris|8|0",
+     "wine|0|0",
+     "wine|3|2",
+     "breast_cancer|0|5",
+     "breast_cancer|1|5",
+     "digits|5|5",
+     "digits|9|3",
+     "synthetic|0|0",
+     "synthetic|7|0"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__M_supply_0.3_8_INV_Sn4_1.2_1.4__e15",
+    "units": [
+     "iris|1|5",
+     "iris|8|5",
+     "wine|1|3",
+     "wine|4|5",
+     "breast_cancer|0|3",
+     "breast_cancer|7|0",
+     "digits|9|1",
+     "digits|9|2",
+     "synthetic|5|4",
+     "synthetic|7|1"
+    ]
+   },
+   {
+    "job": "signoff__M_supply_0.3_8_INV_Sn2_0.6_1__e14",
+    "units": [
+     "iris|1|0",
+     "iris|2|3",
+     "wine|0|4",
+     "wine|1|4",
+     "breast_cancer|1|3",
+     "breast_cancer|3|4",
+     "digits|3|4",
+     "digits|8|3",
+     "synthetic|1|0",
+     "synthetic|8|1"
+    ]
+   },
+   {
+    "job": "signoff__M_supply_0.3_4_INV_Sn2_0.6_1.4__e15_v2_b-0.5",
+    "units": [
+     "iris|1|2",
+     "iris|3|2",
+     "wine|2|4",
+     "wine|5|4",
+     "breast_cancer|3|0",
+     "breast_cancer|7|4",
+     "digits|0|0",
+     "digits|9|4",
+     "synthetic|5|0",
+     "synthetic|5|2"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5",
+    "units": [
+     "iris|6|4",
+     "iris|9|4",
+     "wine|2|2",
+     "wine|9|1",
+     "breast_cancer|2|0",
+     "breast_cancer|8|4",
+     "digits|3|3",
+     "digits|4|4",
+     "synthetic|0|4",
+     "synthetic|2|4"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.3_56_INV_Sn4_3.143_1.1225__e14_nl",
+    "units": [
+     "iris|4|4",
+     "iris|7|2",
+     "wine|7|3",
+     "wine|9|5",
+     "breast_cancer|0|2",
+     "breast_cancer|5|4",
+     "digits|8|4",
+     "digits|9|2",
+     "synthetic|2|4",
+     "synthetic|3|5"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__M_supply_0.3_8_INV_Sn2_0.84_1__e15_v2_b+0.5",
+    "units": [
+     "iris|1|5",
+     "iris|7|2",
+     "wine|1|2",
+     "wine|7|0",
+     "breast_cancer|3|2",
+     "breast_cancer|7|2",
+     "digits|2|4",
+     "digits|9|0",
+     "synthetic|1|0",
+     "synthetic|3|2"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_supply_0.3_8_INV_Sn2_0.6_1.4__e15",
+    "units": [
+     "iris|1|1",
+     "iris|3|4",
+     "wine|5|5",
+     "wine|6|3",
+     "breast_cancer|4|2",
+     "breast_cancer|4|3",
+     "digits|1|0",
+     "digits|7|0",
+     "synthetic|3|5",
+     "synthetic|8|4"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.2_64_INV_Sn8_3.36_1.2__e15_v0.6_b+0.5",
+    "units": [
+     "iris|1|3",
+     "iris|4|1",
+     "wine|3|4",
+     "wine|5|2",
+     "breast_cancer|3|2",
+     "breast_cancer|9|5",
+     "digits|0|1",
+     "digits|1|2",
+     "synthetic|1|0",
+     "synthetic|5|0"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.3_56_INV_Sn8_3.143_1.1225__e15",
+    "units": [
+     "iris|6|4",
+     "iris|9|5",
+     "wine|7|2",
+     "wine|8|2",
+     "breast_cancer|3|1",
+     "breast_cancer|6|2",
+     "digits|1|4",
+     "digits|8|4",
+     "synthetic|3|3",
+     "synthetic|4|3"
+    ]
+   },
+   {
+    "job": "tt27__M_supply_0.3_4_INV_S_0.6_1__e15_v2_b+0",
+    "units": [
+     "iris|1|4",
+     "iris|5|2",
+     "wine|3|1",
+     "wine|4|4",
+     "breast_cancer|2|3",
+     "breast_cancer|7|5",
+     "digits|2|0",
+     "digits|7|5",
+     "synthetic|6|0",
+     "synthetic|8|2"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__U_supply_0.3_24_INV_Sn8_2.0576_0.7348__e15_v2_b+0.5",
+    "units": [
+     "iris|1|2",
+     "iris|7|2",
+     "wine|2|2",
+     "wine|9|0",
+     "breast_cancer|6|4",
+     "breast_cancer|7|5",
+     "digits|5|2",
+     "digits|6|5",
+     "synthetic|5|0",
+     "synthetic|7|2"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__U_supply_0.3_56_INV_Sn8_3.143_1.1225__e15_v1_b+0",
+    "units": [
+     "iris|3|1",
+     "iris|4|0",
+     "wine|4|3",
+     "wine|7|4",
+     "breast_cancer|3|3",
+     "breast_cancer|5|1",
+     "digits|1|2",
+     "digits|1|5",
+     "synthetic|6|1",
+     "synthetic|9|5"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__U_supply_0.3_20_INV_Sn4_1.8783_0.6708__e14_nl",
+    "units": [
+     "iris|2|3",
+     "iris|3|4",
+     "wine|0|1",
+     "wine|7|4",
+     "breast_cancer|7|3",
+     "breast_cancer|8|1",
+     "digits|2|3",
+     "digits|2|4",
+     "synthetic|0|2",
+     "synthetic|6|2"
+    ]
+   },
+   {
+    "job": "tt27__M_dac_remap_0.3_2_INV_S_0.84_1.4__e15_v2_b-0.5",
+    "units": [
+     "iris|3|1",
+     "iris|3|2",
+     "wine|5|4",
+     "wine|8|5",
+     "breast_cancer|2|1",
+     "breast_cancer|3|0",
+     "digits|0|3",
+     "digits|4|0",
+     "synthetic|1|1",
+     "synthetic|8|4"
+    ]
+   },
+   {
+    "job": "signoff__U_supply_0.3_24_INV_Sn4_2.0576_0.7348__e15_v2_b+0",
+    "units": [
+     "iris|6|0",
+     "iris|6|4",
+     "wine|5|1",
+     "wine|9|2",
+     "breast_cancer|1|2",
+     "breast_cancer|8|3",
+     "digits|1|1",
+     "digits|2|1",
+     "synthetic|2|4",
+     "synthetic|9|5"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_dac_remap_0.3_2_INV_S_1.2_2__e15_v1_b+0.5",
+    "units": [
+     "iris|2|4",
+     "iris|3|5",
+     "wine|6|1",
+     "wine|7|4",
+     "breast_cancer|0|1",
+     "breast_cancer|8|3",
+     "digits|1|4",
+     "digits|5|1",
+     "synthetic|0|3",
+     "synthetic|6|1"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_supply_0.2_16_INV_Sn8_1.2_2.8__e15_v1_b+0.5",
+    "units": [
+     "iris|3|5",
+     "iris|4|5",
+     "wine|2|3",
+     "wine|8|4",
+     "breast_cancer|1|1",
+     "breast_cancer|3|4",
+     "digits|4|1",
+     "digits|8|5",
+     "synthetic|1|4",
+     "synthetic|5|2"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_dac_remap_0.3_2_INV_S_0.84_1.4__e15_v2_b+0.5",
+    "units": [
+     "iris|3|5",
+     "iris|8|2",
+     "wine|3|4",
+     "wine|5|4",
+     "breast_cancer|0|1",
+     "breast_cancer|3|4",
+     "digits|3|0",
+     "digits|7|1",
+     "synthetic|9|2",
+     "synthetic|9|3"
+    ]
+   },
+   {
+    "job": "signoff__M_supply_0.3_4_INV_S_0.42_0.7__e14",
+    "units": [
+     "iris|1|0",
+     "iris|4|1",
+     "wine|6|0",
+     "wine|8|4",
+     "breast_cancer|3|4",
+     "breast_cancer|5|5",
+     "digits|4|1",
+     "digits|7|5",
+     "synthetic|2|1",
+     "synthetic|5|0"
+    ]
+   },
+   {
+    "job": "tt27__U_supply_0.3_10_INV_Sn2_1.3282_0.4743__e14_nl",
+    "units": [
+     "iris|5|4",
+     "iris|6|2",
+     "wine|3|1",
+     "wine|4|2",
+     "breast_cancer|5|5",
+     "breast_cancer|8|2",
+     "digits|3|1",
+     "digits|9|1",
+     "synthetic|3|2",
+     "synthetic|9|4"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_dac_remap_0.3_2_INV_S_0.84_1.4__e15_v1_b-0.5",
+    "units": [
+     "iris|2|2",
+     "iris|3|0",
+     "wine|2|1",
+     "wine|6|4",
+     "breast_cancer|5|4",
+     "breast_cancer|6|1",
+     "digits|3|2",
+     "digits|8|5",
+     "synthetic|5|3",
+     "synthetic|8|2"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__U_supply_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b+0.5",
+    "units": [
+     "iris|5|0",
+     "iris|5|5",
+     "wine|4|0",
+     "wine|8|4",
+     "breast_cancer|2|5",
+     "breast_cancer|5|5",
+     "digits|4|2",
+     "digits|6|5",
+     "synthetic|3|3",
+     "synthetic|3|4"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__M_dac_remap_0.2_8_INV_Sn4_0.84_2.8__e15_v0.6_b+0.5",
+    "units": [
+     "iris|5|0",
+     "iris|9|1",
+     "wine|2|4",
+     "wine|5|3",
+     "breast_cancer|3|3",
+     "breast_cancer|3|5",
+     "digits|2|4",
+     "digits|3|0",
+     "synthetic|1|1",
+     "synthetic|1|2"
+    ]
+   },
+   {
+    "job": "ff27_85_v198__M_supply_0.3_4_INV_S_0.6_1__e15",
+    "units": [
+     "iris|1|4",
+     "iris|3|5",
+     "wine|2|4",
+     "wine|3|0",
+     "breast_cancer|1|2",
+     "breast_cancer|1|4",
+     "digits|5|1",
+     "digits|7|1",
+     "synthetic|0|4",
+     "synthetic|7|0"
+    ]
+   },
+   {
+    "job": "ss27_m40_v162__M_supply_0.3_4_INV_S_0.6_1__e15_v2_b+0.5",
+    "units": [
+     "iris|2|0",
+     "iris|9|2",
+     "wine|3|0",
+     "wine|5|0",
+     "breast_cancer|5|4",
+     "breast_cancer|9|3",
+     "digits|2|4",
+     "digits|4|5",
+     "synthetic|8|4",
+     "synthetic|9|2"
+    ]
+   }
+  ],
+  "readings_of_the_stored_lower_bounds": {
+   "uniform": {
+    "counts": 16200,
+    "differ": 30,
+    "correct_or_changed_that_differ": 12,
+    "largest_change_of_accuracy_pp": 0.06666666666666667,
+    "differ_from_the_first_reading": 0,
+    "largest_change_against_the_first_reading_pp": 0.0,
+    "where": [
+     {
+      "at": "ff27_85_v198__M_dac_remap_0.3_4_INV_S_1.2_2__e15_v2_b+0/synthetic|6|0/1y/row|35",
+      "recomputed": [
+       999,
+       396,
+       11642
+      ],
+      "stored": [
+       999,
+       396,
+       11641
+      ]
+     },
+     {
+      "at": "ff27_85_v198__M_dac_remap_0.3_4_INV_S_1.2_2__e15_v2_b+0/synthetic|6|0/1y/row|40",
+      "recomputed": [
+       999,
+       396,
+       11643
+      ],
+      "stored": [
+       999,
+       396,
+       11642
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v1_b-0.5/digits|8|1/t0/row|35",
+      "recomputed": [
+       486,
+       35,
+       6496
+      ],
+      "stored": [
+       486,
+       35,
+       6495
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v1_b-0.5/digits|8|1/t0/row|40",
+      "recomputed": [
+       486,
+       35,
+       6496
+      ],
+      "stored": [
+       486,
+       35,
+       6495
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b-0.5/synthetic|4|5/1y/m16|35",
+      "recomputed": [
+       1012,
+       378,
+       14692
+      ],
+      "stored": [
+       1011,
+       377,
+       14691
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b-0.5/synthetic|4|5/1y/m16|40",
+      "recomputed": [
+       1012,
+       378,
+       14693
+      ],
+      "stored": [
+       1011,
+       377,
+       14692
+      ]
+     },
+     {
+      "at": "ff27_85_v198__M_supply_0.3_2_INV_Sn2_0.42_1.4__e14_nl/synthetic|0|5/t0/m16|35",
+      "recomputed": [
+       1028,
+       297,
+       11104
+      ],
+      "stored": [
+       1028,
+       297,
+       11103
+      ]
+     },
+     {
+      "at": "ff27_85_v198__M_supply_0.3_2_INV_Sn2_0.42_1.4__e14_nl/synthetic|0|5/t0/m16|40",
+      "recomputed": [
+       1028,
+       297,
+       11104
+      ],
+      "stored": [
+       1028,
+       297,
+       11103
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.2_32_INV_Sn12_2.3759_0.8485__e15_v0.6_b+0.5/digits|4|0/1y/row|35",
+      "recomputed": [
+       492,
+       43,
+       7405
+      ],
+      "stored": [
+       492,
+       43,
+       7404
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5/synthetic|2|4/t0/m8|35",
+      "recomputed": [
+       1059,
+       271,
+       14777
+      ],
+      "stored": [
+       1060,
+       270,
+       14776
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5/synthetic|2|4/t0/m8|40",
+      "recomputed": [
+       1059,
+       271,
+       14777
+      ],
+      "stored": [
+       1060,
+       270,
+       14776
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5/synthetic|2|4/1y/row|35",
+      "recomputed": [
+       948,
+       420,
+       17330
+      ],
+      "stored": [
+       948,
+       420,
+       17329
+      ]
+     }
+    ]
+   },
+   "replica": {
+    "counts": 16200,
+    "differ": 87,
+    "correct_or_changed_that_differ": 18,
+    "largest_change_of_accuracy_pp": 0.13333333333333333,
+    "differ_from_the_first_reading": 89,
+    "largest_change_against_the_first_reading_pp": 0.13333333333333333,
+    "where": [
+     {
+      "at": "ff27_85_v198__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v1_b-0.5/digits|8|1/t0/row|35",
+      "recomputed": [
+       486,
+       35,
+       6496
+      ],
+      "stored": [
+       486,
+       35,
+       6495
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v1_b-0.5/digits|8|1/t0/row|40",
+      "recomputed": [
+       486,
+       35,
+       6496
+      ],
+      "stored": [
+       486,
+       35,
+       6495
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v1_b-0.5/synthetic|6|1/1y/m16|35",
+      "recomputed": [
+       986,
+       378,
+       17001
+      ],
+      "stored": [
+       986,
+       378,
+       17002
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v1_b-0.5/synthetic|6|1/1y/m16|40",
+      "recomputed": [
+       986,
+       378,
+       17001
+      ],
+      "stored": [
+       986,
+       378,
+       17002
+      ]
+     },
+     {
+      "at": "tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b+0.5/synthetic|5|5/1y/row|35",
+      "recomputed": [
+       965,
+       410,
+       13110
+      ],
+      "stored": [
+       965,
+       410,
+       13111
+      ]
+     },
+     {
+      "at": "tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b+0.5/synthetic|5|5/1y/m16|35",
+      "recomputed": [
+       1011,
+       383,
+       15768
+      ],
+      "stored": [
+       1011,
+       383,
+       15769
+      ]
+     },
+     {
+      "at": "tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b+0.5/synthetic|5|5/1y/row|40",
+      "recomputed": [
+       965,
+       410,
+       13110
+      ],
+      "stored": [
+       965,
+       410,
+       13111
+      ]
+     },
+     {
+      "at": "tt27__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b+0.5/synthetic|5|5/1y/m16|40",
+      "recomputed": [
+       1011,
+       383,
+       15768
+      ],
+      "stored": [
+       1011,
+       383,
+       15769
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.3_56_INV_Sn8_3.143_1.1225__e15_v0.6_b+0/synthetic|3|0/1y/m16|35",
+      "recomputed": [
+       965,
+       417,
+       21495
+      ],
+      "stored": [
+       965,
+       417,
+       21496
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.3_56_INV_Sn8_3.143_1.1225__e15_v0.6_b+0/synthetic|3|0/1y/m8|35",
+      "recomputed": [
+       972,
+       409,
+       24470
+      ],
+      "stored": [
+       972,
+       409,
+       24471
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.3_56_INV_Sn8_3.143_1.1225__e15_v0.6_b+0/synthetic|3|0/1y/m16|40",
+      "recomputed": [
+       965,
+       417,
+       21495
+      ],
+      "stored": [
+       965,
+       417,
+       21496
+      ]
+     },
+     {
+      "at": "ff27_85_v198__U_supply_0.3_56_INV_Sn8_3.143_1.1225__e15_v0.6_b+0/synthetic|3|0/1y/m8|40",
+      "recomputed": [
+       972,
+       409,
+       24470
+      ],
+      "stored": [
+       972,
+       409,
+       24471
+      ]
+     }
+    ]
+   },
+   "uniform, V0 at 0.1 uS": {
+    "counts": 9360,
+    "differ": 4396,
+    "correct_or_changed_that_differ": 2511,
+    "largest_change_of_accuracy_pp": 98.14814814814815,
+    "differ_from_the_first_reading": 4388,
+    "largest_change_against_the_first_reading_pp": 98.14814814814815,
+    "where": [
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/t0/row|35",
+      "recomputed": [
+       43,
+       2,
+       660
+      ],
+      "stored": [
+       43,
+       2,
+       684
+      ]
+     },
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/t0/m16|35",
+      "recomputed": [
+       43,
+       2,
+       660
+      ],
+      "stored": [
+       43,
+       2,
+       684
+      ]
+     },
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/t0/m8|35",
+      "recomputed": [
+       43,
+       2,
+       660
+      ],
+      "stored": [
+       43,
+       2,
+       684
+      ]
+     },
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/t0/row|40",
+      "recomputed": [
+       43,
+       2,
+       660
+      ],
+      "stored": [
+       43,
+       2,
+       684
+      ]
+     },
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/t0/m16|40",
+      "recomputed": [
+       43,
+       2,
+       660
+      ],
+      "stored": [
+       43,
+       2,
+       684
+      ]
+     },
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/t0/m8|40",
+      "recomputed": [
+       43,
+       2,
+       660
+      ],
+      "stored": [
+       43,
+       2,
+       684
+      ]
+     },
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/1y/row|35",
+      "recomputed": [
+       42,
+       5,
+       652
+      ],
+      "stored": [
+       43,
+       4,
+       667
+      ]
+     },
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/1y/m16|35",
+      "recomputed": [
+       42,
+       5,
+       652
+      ],
+      "stored": [
+       43,
+       4,
+       667
+      ]
+     },
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/1y/m8|35",
+      "recomputed": [
+       42,
+       5,
+       652
+      ],
+      "stored": [
+       43,
+       4,
+       667
+      ]
+     },
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/1y/row|40",
+      "recomputed": [
+       42,
+       5,
+       652
+      ],
+      "stored": [
+       43,
+       4,
+       667
+      ]
+     },
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/1y/m16|40",
+      "recomputed": [
+       42,
+       5,
+       652
+      ],
+      "stored": [
+       43,
+       4,
+       667
+      ]
+     },
+     {
+      "at": "tt27__M_dac_remap_0.3_4_INV_S_0.84_1.4__e15_v0.6_b+0.5/iris|4|5/1y/m8|40",
+      "recomputed": [
+       42,
+       5,
+       652
+      ],
+      "stored": [
+       43,
+       4,
+       667
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "simulated_again": [
+  "pools/k128_INV_Sn12_4.7518x1.6971@ttm40_v198",
+  "pools/k16_INV_Sn8_0.42x1.4@ff27_v198",
+  "pools/k16_INV_Sn8_0.84x1.4@ff85_v198",
+  "pools/k16_INV_Sn8_0.84x1.4@sf27_v198",
+  "pools/k16_INV_Sn8_0.84x1.4@sfm40_v198",
+  "pools/k16_INV_Sn8_0.84x1.4@ssm40_v162",
+  "pools/k16_INV_Sn8_1.2x2.8@ss27_v162",
+  "pools/k2_INV_S_0.84x1.4@ss27_v162",
+  "pools/k2_INV_S_1.2x2@ff85_v162",
+  "pools/k2_INV_S_1.2x2@ssm40_v162",
+  "pools/k40_INV_Sn8_2.6563x0.9487@ff27_v198",
+  "pools/k40_INV_Sn8_2.6563x0.9487@tt27",
+  "pools/k4_INV_S_0.6x1@tt27",
+  "pools/k4_INV_S_1.2x2@ff85_v162",
+  "pools/k56_INV_Sn8_3.143x1.1225@ssm40_v162",
+  "pools/k64_INV_Sn4_3.36x1.2@ff85_v198",
+  "pools/k64_INV_Sn4_3.36x1.2@ssm40_v162",
+  "pools/k80_INV_Sn12_3.7566x1.3416@ss27_v162",
+  "pools/k8_INV_Sn2_0.6x1.4@ss27_v162",
+  "pools/k8_INV_Sn2_0.6x1.4@ssm40_v162",
+  "pools/k8_INV_Sn2_0.6x1@tt27",
+  "pools/k8_INV_Sn4_0.6x1@ff27_v198",
+  "pools/k8_INV_Sn4_0.6x1@ss27_v162",
+  "pools/k8_INV_Sn4_0.84x1@tt27",
+  "pools/k8_INV_Sn4_0.84x2.8@ff27_v198",
+  "pools/k8_INV_Sn4_0.84x2.8@ssm40_v162",
+  "pools/k8_INV_Sn4_1.2x1.4@ff27_v198",
+  "pools/k8_INV_Sn4_1.2x1.4@sf85_v198",
+  "pools/k8_INV_Sn4_1.2x1.4@sfm40_v198",
+  "pools/k8_INV_Sn4_1.68x2@ssm40_v162",
+  "instruments/k16_INV_Sn4_0.84x1@ssm40_v162",
+  "instruments/k16_INV_Sn8_0.42x1.4@ssm40_v162",
+  "instruments/k16_INV_Sn8_0.84x1.4@tt27",
+  "instruments/k2_INV_S_1.2x2@ssm40_v162",
+  "instruments/k2_INV_Sn2_0.42x1.4@ff85_v198",
+  "instruments/k2_INV_Sn2_1.2x2@ff85_v198",
+  "instruments/k32_INV_Sn12_2.3759x0.8485@tt27",
+  "instruments/k40_INV_Sn8_2.6563x0.9487@tt27",
+  "instruments/k4_INV_S_0.42x0.7@ff85_v198",
+  "instruments/k4_INV_S_0.6x1@ff85_v198",
+  "instruments/k4_INV_S_0.6x1@ssm40_v162",
+  "instruments/k4_INV_S_0.84x1.4@ssm40_v162",
+  "instruments/k4_INV_S_1.2x2@ff85_v198",
+  "instruments/k4_INV_Sn2_0.6x1.4@ff85_v198",
+  "instruments/k4_INV_Sn2_0.6x1.4@ssm40_v162",
+  "instruments/k4_INV_Sn2_0.6x1.4@tt27",
+  "instruments/k4_INV_Sn2_0.84x1.4@tt27",
+  "instruments/k56_INV_Sn4_3.143x1.1225@ff85_v198",
+  "instruments/k56_INV_Sn8_3.143x1.1225@ssm40_v162",
+  "instruments/k64_INV_Sn4_3.36x1.2@tt27",
+  "instruments/k80_INV_Sn12_3.7566x1.3416@ssm40_v162",
+  "instruments/k80_INV_Sn12_3.7566x1.3416@tt27",
+  "instruments/k80_INV_Sn4_3.7566x1.3416@ssm40_v162",
+  "instruments/k8_INV_Sn2_0.6x1.4@ssm40_v162",
+  "instruments/k8_INV_Sn2_0.6x1@ff85_v198",
+  "instruments/k8_INV_Sn4_0.6x1@tt27",
+  "instruments/k8_INV_Sn4_0.84x1@ff85_v198",
+  "instruments/k8_INV_Sn4_0.84x2.8@ssm40_v162",
+  "instruments/k8_INV_Sn4_1.2x1.4@ssm40_v162",
+  "instruments/k8_INV_Sn4_1.68x2@ff85_v198"
+ ],
+ "row_records": {
+  "files": 6,
+  "rows": 144,
+  "same_decision": 143,
+  "cells": 6,
+  "classes": {
+   "ff27_85_v198|nonlinear|M": {
+    "cases": 48,
+    "same_decision": 48,
+    "plain": 28,
+    "plain_share_within_0.05": 1.0,
+    "plain_median_ln": 0.0019796703802315505,
+    "plain_largest_ln": 0.007656831597003183,
+    "upper": 20,
+    "upper_share_inside": 1.0,
+    "pass": true
+   },
+   "ss27_m40_v162|linear|U": {
+    "cases": 24,
+    "same_decision": 24,
+    "plain": 16,
+    "plain_share_within_0.05": 1.0,
+    "plain_median_ln": 0.00445799348230435,
+    "plain_largest_ln": 0.012984174420472144,
+    "upper": 8,
+    "upper_share_inside": 1.0,
+    "pass": true
+   },
+   "ss27_m40_v162|nonlinear|M": {
+    "cases": 24,
+    "same_decision": 23,
+    "plain": 13,
+    "plain_share_within_0.05": 1.0,
+    "plain_median_ln": 0.00199930164981796,
+    "plain_largest_ln": 0.008903822737619773,
+    "upper": 11,
+    "upper_share_inside": 1.0,
+    "pass": true
+   },
+   "ss27_m40_v162|nonlinear|U": {
+    "cases": 48,
+    "same_decision": 48,
+    "plain": 31,
+    "plain_share_within_0.05": 1.0,
+    "plain_median_ln": 0.0035718882471076512,
+    "plain_largest_ln": 0.023610604872312205,
+    "upper": 17,
+    "upper_share_inside": 1.0,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "labels_Q2g_that_agree_with": {
+  "of": 22,
+  "mean": 22,
+  "interval": 22
+ },
+ "nearest_value_to_a_limit_pp": {
+  "Q1g": 0.0006291098115658866,
+  "Q2g": 0.00023001949317735804
+ },
+ "reported": {
+  "selections": {
+   "results/S6d_uniform_life_20270101_1235": "uniform|life"
+  },
+  "cells_that_S5r_did_not_hold": {
+   "U": 34,
+   "M": 62
+  },
+  "R1g_supply_node_at_t0": {
+   "jobs": 3,
+   "values": 7200
+  },
+  "counts_that_differ_by_a_row_at_the_threshold": [
+   {
+    "at": "jobs/ff27_85_v198__M_dac_remap_0.3_4_INV_S_1.2_2__e15_v2_b+0/synthetic|6|0/1y/row|35",
+    "count": "matched",
+    "recomputed": 11642,
+    "stored": 11641,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__M_dac_remap_0.3_4_INV_S_1.2_2__e15_v2_b+0/synthetic|6|0/1y/row|40",
+    "count": "matched",
+    "recomputed": 11643,
+    "stored": 11642,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v1_b-0.5/digits|8|1/t0/row|35",
+    "count": "matched",
+    "recomputed": 6496,
+    "stored": 6495,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.15_96_INV_Sn12_4.1151_1.4697__e15_v1_b-0.5/digits|8|1/t0/row|40",
+    "count": "matched",
+    "recomputed": 6496,
+    "stored": 6495,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b-0.5/synthetic|4|5/1y/m16|35",
+    "count": "correct",
+    "recomputed": 1012,
+    "stored": 1011,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b-0.5/synthetic|4|5/1y/m16|35",
+    "count": "changed",
+    "recomputed": 378,
+    "stored": 377,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b-0.5/synthetic|4|5/1y/m16|35",
+    "count": "matched",
+    "recomputed": 14692,
+    "stored": 14691,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b-0.5/synthetic|4|5/1y/m16|40",
+    "count": "correct",
+    "recomputed": 1012,
+    "stored": 1011,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b-0.5/synthetic|4|5/1y/m16|40",
+    "count": "changed",
+    "recomputed": 378,
+    "stored": 377,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_dac_remap_0.3_48_INV_Sn2_2.9098_1.0392__e15_v1_b-0.5/synthetic|4|5/1y/m16|40",
+    "count": "matched",
+    "recomputed": 14693,
+    "stored": 14692,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__M_supply_0.3_2_INV_Sn2_0.42_1.4__e14_nl/synthetic|0|5/t0/m16|35",
+    "count": "matched",
+    "recomputed": 11104,
+    "stored": 11103,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__M_supply_0.3_2_INV_Sn2_0.42_1.4__e14_nl/synthetic|0|5/t0/m16|40",
+    "count": "matched",
+    "recomputed": 11104,
+    "stored": 11103,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.2_32_INV_Sn12_2.3759_0.8485__e15_v0.6_b+0.5/digits|4|0/1y/row|35",
+    "count": "matched",
+    "recomputed": 7405,
+    "stored": 7404,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5/synthetic|2|4/t0/m8|35",
+    "count": "correct",
+    "recomputed": 1059,
+    "stored": 1060,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5/synthetic|2|4/t0/m8|35",
+    "count": "changed",
+    "recomputed": 271,
+    "stored": 270,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5/synthetic|2|4/t0/m8|35",
+    "count": "matched",
+    "recomputed": 14777,
+    "stored": 14776,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5/synthetic|2|4/t0/m8|40",
+    "count": "correct",
+    "recomputed": 1059,
+    "stored": 1060,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5/synthetic|2|4/t0/m8|40",
+    "count": "changed",
+    "recomputed": 271,
+    "stored": 270,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5/synthetic|2|4/t0/m8|40",
+    "count": "matched",
+    "recomputed": 14777,
+    "stored": 14776,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5/synthetic|2|4/1y/row|35",
+    "count": "matched",
+    "recomputed": 17330,
+    "stored": 17329,
+    "rows_at_the_threshold": 2
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.2_80_INV_Sn8_3.7566_1.3416__e15_v1_b+0.5/synthetic|2|4/1y/row|40",
+    "count": "matched",
+    "recomputed": 17330,
+    "stored": 17329,
+    "rows_at_the_threshold": 2
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.3_56_INV_Sn4_3.143_1.1225__e14_nl/synthetic|2|4/1y/m16|35",
+    "count": "correct",
+    "recomputed": 990,
+    "stored": 991,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.3_56_INV_Sn4_3.143_1.1225__e14_nl/synthetic|2|4/1y/m16|35",
+    "count": "changed",
+    "recomputed": 383,
+    "stored": 382,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.3_56_INV_Sn4_3.143_1.1225__e14_nl/synthetic|2|4/1y/m16|35",
+    "count": "matched",
+    "recomputed": 21943,
+    "stored": 21942,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.3_56_INV_Sn4_3.143_1.1225__e14_nl/synthetic|2|4/1y/m16|40",
+    "count": "correct",
+    "recomputed": 990,
+    "stored": 991,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.3_56_INV_Sn4_3.143_1.1225__e14_nl/synthetic|2|4/1y/m16|40",
+    "count": "changed",
+    "recomputed": 383,
+    "stored": 382,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.3_56_INV_Sn4_3.143_1.1225__e14_nl/synthetic|2|4/1y/m16|40",
+    "count": "matched",
+    "recomputed": 21943,
+    "stored": 21942,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__M_supply_0.3_8_INV_Sn2_0.84_1__e15_v2_b+0.5/digits|2|4/1y/row|35",
+    "count": "matched",
+    "recomputed": 8408,
+    "stored": 8407,
+    "rows_at_the_threshold": 1
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.3_56_INV_Sn8_3.143_1.1225__e15_v1_b+0/synthetic|9|5/t0/row|35",
+    "count": "matched",
+    "recomputed": 10175,
+    "stored": 10174,
+    "rows_at_the_threshold": 2
+   },
+   {
+    "at": "jobs/ff27_85_v198__U_supply_0.3_56_INV_Sn8_3.143_1.1225__e15_v1_b+0/synthetic|9|5/t0/row|40",
+    "count": "matched",
+    "recomputed": 10175,
+    "stored": 10174,
+    "rows_at_the_threshold": 2
+   }
+  ],
+  "stored_lower_bounds": {
+   "stored": 13394280,
+   "violated_at_the_input_0": 0,
+   "largest_bound_lsb": -0.2771534049662604
+  },
+  "q2_with_the_interval": {
+   "Q2g|uniform|life|ideal|35|U": "AT_MOST_49/49; largest 0.04 pp",
+   "Q2g|uniform|life|ideal|40|U": "AT_MOST_49/49; largest 0.01 pp",
+   "Q2g|uniform|life|row|bypass|U": "AT_MOST_0/49; largest 4.30 pp",
+   "Q2g|uniform|life|row|35|U": "AT_MOST_0/49; largest 4.34 pp",
+   "Q2g|uniform|life|row|40|U": "AT_MOST_0/49; largest 4.34 pp",
+   "Q2g|uniform|life|m16|bypass|U": "AT_MOST_0/49; largest 2.45 pp",
+   "Q2g|uniform|life|m16|35|U": "AT_MOST_0/49; largest 2.46 pp",
+   "Q2g|uniform|life|m16|40|U": "AT_MOST_0/49; largest 2.46 pp",
+   "Q2g|uniform|life|m8|bypass|U": "AT_MOST_0/49; largest 1.17 pp",
+   "Q2g|uniform|life|m8|35|U": "AT_MOST_0/49; largest 1.17 pp",
+   "Q2g|uniform|life|m8|40|U": "AT_MOST_0/49; largest 1.17 pp",
+   "Q2g|uniform|life|ideal|35|M": "AT_MOST_62/62; largest 0.03 pp",
+   "Q2g|uniform|life|ideal|40|M": "AT_MOST_62/62; largest 0.01 pp",
+   "Q2g|uniform|life|row|bypass|M": "AT_MOST_0/62; largest 4.76 pp",
+   "Q2g|uniform|life|row|35|M": "AT_MOST_0/62; largest 4.82 pp",
+   "Q2g|uniform|life|row|40|M": "AT_MOST_0/62; largest 4.82 pp",
+   "Q2g|uniform|life|m16|bypass|M": "AT_MOST_0/62; largest 2.66 pp",
+   "Q2g|uniform|life|m16|35|M": "AT_MOST_0/62; largest 2.69 pp",
+   "Q2g|uniform|life|m16|40|M": "AT_MOST_0/62; largest 2.69 pp",
+   "Q2g|uniform|life|m8|bypass|M": "AT_MOST_0/62; largest 1.23 pp",
+   "Q2g|uniform|life|m8|35|M": "AT_MOST_0/62; largest 1.24 pp",
+   "Q2g|uniform|life|m8|40|M": "AT_MOST_0/62; largest 1.24 pp"
+  },
+  "q2_that_read_differently_with_the_signoff_pair": {
+   "Q2g|uniform|life|ideal|35|M": "AT_MOST_62/62; largest 0.04 pp"
+  }
+ },
+ "tolerances": {
+  "counts_labels_flags": "exact",
+  "means_intervals": 1e-09,
+  "sums_and_weights_of_the_rows": 1e-06
+ },
+ "notes": [
+  "Supply rule: V_PCM of the nominal branch is D at the input remap, D / a_hat at the supply node with the linear read, and V* = V0 asinh(sinh(D / V0) / a_hat) with the curvature V0 = V0_ref of a replica at 12.5 uS with a nonlinear read. It enters the input-referred bound and the source line of the node solution.",
+  "Stored lower bounds: the stream is seeded with [base seed of the forests, dataset index, split, device seed, 6301]; the unconstrained lower bounds in the order row, then feature; instance numbers 1 to 2000 for all of them, then one normal draw each for the programming noise. The protocol gives the stream only. In the smoke run S6g_20261224_1926_smoke 74 of 1728 counts of the arms with leakage and stored bounds differ with the two draws in the other order, 8 with this order; those 8 follow from the drift factor (next note).",
+  "Stored lower bounds after one year: the protocol says that they drift with the uniform factor. In this repository (S5j, S5r, S6c) that is ((t + t0) / t0)^-0.049 = 0.4969. The job files follow the estimate a_hat of the replica devices (about 0.502 at one year) instead: with it every count of the smoke run agrees. --lower-drift selects the reading that the counts are compared with; the other one is evaluated as well (readings_of_the_stored_lower_bounds). In 60 jobs with ten units each on the cells of S5p, both evaluated here, 44 of 16560 counts differ between the two, the accuracy of a single unit by at most 0.07 percentage points.",
+  "Stored lower bounds: no read noise; the weight at the input 0 stands for every input; V0 of the read law at the lowest level of the window, 2.5 uS (S6c). The protocol of S6g does not say this, and the smoke run cannot show it: it has beta = 0 only. V0 at 0.1 uS instead changes little for beta = -0.5 and much for beta = +0.5, where V0 falls to a few 10 mV (single units by up to 92 percentage points in the same 60 jobs). It is evaluated wherever beta is not 0 and reported next to the other readings.",
+  "Stored upper bounds: draws, conductance and V0 (at G_open) as in S6c; a bound more than 3 LSB inside weighs the pull-down of its own instance at the gate voltage 0, as the protocol says.",
+  "A digital bound (level 15 of the W14 encoding) keeps its place and weighs w0 in every arm.",
+  "Matched pairs of an arm: the rows read as a match under the sensing of the arm.",
+  "Resampling: the splits of every dataset are drawn anew from one stream over the datasets in turn (S5j to S6a). The decision stores intervals of the mean over the datasets only; for single datasets it stores means.",
+  "Q2g: the protocol says `at most 0.25 percentage points` without naming the interval. I read the mean; the count with the upper end of the interval is given next to it (q2_with_the_interval).",
+  "Q2g: the labels cover the three conditions, as those of Q1g with `conditions`. Stored bounds with ideal sensing are also evaluated at the sign-off pair; the labels with it are in the reported values where they read differently.",
+  "M_WORSE and M_BETTER are counted on their own; a pair can be in both. EQUAL needs every condition and time.",
+  "R3g: the gate entry passes if the rule R4r of S5r holds for every class of the row records (plain cases within 0.05 in ln for 90 % and within 0.02 in the median, upper cases inside the bracket). The protocol names R4r and adds that the decisions of circuit and rule are reported.",
+  "The crossing times of SPICE are raw data; they are checked through the ratios, the sides of the threshold and R4r.",
+  "The hashes of the experiment files that I did not open are not checked.",
+  "The seeded choice of the cells for the row checks is checked by number and class only: the protocol does not give its generator. `Three per family` are three jobs, a cell at one of the two conditions, among the transistor sizes that S5r did not hold; a first version of this check counted cells.",
+  "Rows at the threshold: the two evaluations of a weight agree to about 1e-6 (interpolation of the stored curves, stopping rule of the node solution). A count may differ by as many rows as lie within 1e-5 of the threshold in the evaluation here; every such count is listed under counts_that_differ_by_a_row_at_the_threshold."
+ ]
+}
