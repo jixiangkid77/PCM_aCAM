@@ -40,6 +40,11 @@ Inputs, read only: the pairs and sign-off records of the selections of S6d, the 
 - **Every chosen pair of both final selections** (`--pairs all`): `results/S6d_uniform_each_20261228_1929` and `results/S6d_decoupled_each_20261227_0815`, with their later rounds (S6d, amendment 4) where cells exceed their limit. The labels are then over all final cells; those over the typical pairs stay in the Record as a first sample.
 - Results of the earlier runs are used again where cell, read law, conditions, pools and settings are the same.
 
+## Amendment 3 (2027-01-01, 13:42 JST; after the uniform selection of the form `life`, before any forest on it)
+- **The selections of the form `life` go through the same step** (S6d, amendment 5), one run per selection, every chosen pair (`--pairs all`). Arms, conditions, criteria and checks stay. Jobs, pools and instruments of the earlier runs are used again where they are the same.
+- Why: in the form `life` only the larger leakage weight over the life is held within 5 % of the baseline. At one drift end the co-design cell may leak more: in the uniform selection 29 of 68 pairs exceed 1.05 there, by a factor of up to 1.74. The forests show whether that costs accuracy at that end.
+- Read for it: Q1g with the complete cell (`m8|40`), right after programming and after one year, for the pairs above and below 1.05 in the form `each`.
+
 ## Not modelled
 - The search transistors of the row are those of S5r. Line drops and tracking errors are in S6e.
 
