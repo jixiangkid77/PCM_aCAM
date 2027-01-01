@@ -151,3 +151,23 @@ Inputs, read only: the spaces of S5m and S6d, and the records and pools of S5p a
 - 188 conditions, four of them new, four new pools, none exceeds. All gates pass; the check of the screen repeats 6 of 6. R4j: 17,691,719 values, 0 differ. (The check had taken the exclusions after the layout from one round only; it now follows the chain of rounds.)
 - **Labels and counts do not change**: all four classes HOLDS, 47 of 48 groups at or below 0.80 against the smallest baseline, 48 of 48 at the same node, 470 of 480 array cases with a co-design cell. The smallest baseline of the group W15, v1_b+0.5, 0.3 LSB is now the one at the input remap, against which the co-design cell has 0.526 of the area (0.593 before). Median ratios: 0.587 against the smallest baseline (0.593 before), 0.642 against both of two equal baselines, 0.573 over the 89 pairs at the same node (unchanged).
 - S6h on every final cell of this selection (`S6h_20261230_0429`): 47 of 47 cells within their limit after extraction. This selection and `S6d_decoupled_each_20261230_0208` are the final ones; S6e, S6f, S6g and S6i take their pairs from them.
+
+### 2027-01-01: uniform baselines, form `life` (S6d, amendment 5): `results/S6d_uniform_life_20270101_0237` and, after the layout, `results/S6d_uniform_life_20270101_1235` (final; confirmed 2027-01-01, 12:37 JST)
+- The run starts with the records and the 51 exclusions of `S6d_uniform_each_20261230_0305`. Three rounds of 221 conditions: three and one exceed in the pools (M dac_remap 0.3 k4 INV_Sn2 0.84/2 and INV_S 0.84/2, G, 0.2 LSB), then none. Two new layouts, 40 new pools.
+- S6h on every final cell (`S6h_20270101_0809`) finds one cell of 54 above its limit: M dac_remap 0.3 k2 INV_Sn4 0.84/2 at four conditions of G, W15, 0.2 LSB (1.017 to 1.019 of the limit with the extracted error). The form `each` had already left it out at two other conditions for the same reason. Round 3 without it ends on M dac_remap 0.3 k4 INV_S 1.2/2 in these four groups. `S6h_20270101_1252`: 54 of 54 cells within their limit.
+- All gates pass. R3j: all 96 baselines are those of the form `each`. R4j: 17,682,177 and 17,686,661 values, 0 differ.
+- **Against the form `each`, search by search** (same baselines): 76 searches end on the same co-design cell, 19 on a smaller one, 41 find a cell only here, 52 find none in either form. None ends on a larger one, as the bound of amendment 3 says.
+
+| | form `each` | form `life` |
+|---|---|---|
+| Groups at or below 0.80, smallest baseline | 47 of 48 | 48 of 48 |
+| Groups at or below 0.80, same node | 48 | 48 |
+| Array cases with a co-design cell | 470 of 480 | 480 |
+| Median ratio, smallest baseline (both of two equal ones) | 0.587 (0.642) | 0.569 (0.569) |
+| Median ratio, same node, per group | 0.526 | 0.526 |
+| Pairs of the array choice | 58 | 68 |
+
+- **What the stricter form costs.** One group, ten array cases, and 0.02 to 0.07 in the median ratio. The ratio of a group changes in 20 of 48. It changes almost only where a co-design cell at the input remap meets a baseline at the supply node: 40 of the 41 searches that find a cell only here are of this kind. At the same node the two forms give the same median.
+- **What the form `life` lets through.** 29 of its 68 pairs exceed the leakage condition of the form `each`: at one of the two drift ends the co-design cell leaks up to 1.74 times as much as its baseline, while its larger weight over the life stays within 1.05. Whether the forests notice it is a question for S6g.
+- The chosen pairs, at the worst condition of each: settling time 0.12 to 0.90 of the baseline's (median 0.49), search time 0.31 to 0.94 (0.67), search energy 0.52 to 0.94 (0.69), static energy 0.47 to 1.049 (1.021).
+- The 40 pools of `S6d_uniform_life_20270101_0237/pools` are the same files as those of the final folder.

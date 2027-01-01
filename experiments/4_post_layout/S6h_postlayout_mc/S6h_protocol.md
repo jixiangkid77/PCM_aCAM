@@ -95,3 +95,9 @@ Plan: `experiments/S6h_config.json`; code: `experiments/S6h_postlayout_mc.py`, w
 - **Q1h: `EXTRACTED_AGREES_60/60`**, ratios from 0.994 to 1.034. **Q2h: `BUDGET_HELD_47/47_CELLS`**, the largest budget with the extracted error is 0.994 (co-design) and 0.999 (baseline) of the limit. **Q3h: `DECISION_AGREES_15358/15358`** at 0.02 LSB and at 0.05 LSB.
 - The new cells, on the pools and with the extracted error: M dac_remap 0.3 k4 INV_S 1.2/2 0.940 and 0.952 (0.945 to 0.958); U supply 0.15 k128 INV_Sn12 4.7518/1.6971 0.976 and 0.982; U supply 0.3 k48 INV_Sn2 2.9098/1.0392 0.979 and 0.978.
 - With `S6h_20261230_0322` every cell of both final selections (84 cell entries, 110 cases) stays within its limit after extraction.
+
+### 2027-01-01: `results/S6h_20270101_0809` and `results/S6h_20270101_1252` (every chosen pair of the uniform selection of the form `life`, before and after its round of amendment 4 of S6d)
+- 54 cells (24 baselines, 30 co-design cells) in 66 cases: four from S6b, 45 taken over from the runs on the form `each`, 17 simulated here; the second run simulates one case. All checks pass; R4h: 640,334 values in each run, 0 differ.
+- **Q1h: `EXTRACTED_AGREES_66/66`** in both, ratios from 0.980 to 1.034.
+- **Q2h:** `BUDGET_HELD_53/54_CELLS` in the first run. M dac_remap 0.3 k2 INV_Sn4 0.84/2 reaches 1.017 of its limit (95 % interval 1.013 to 1.021; 0.997 on the pools). It had exceeded before, at other read conditions (`S6h_20261229_1349`). After the round **`BUDGET_HELD_54/54_CELLS`**, at most 0.994 (co-design) and 0.999 (baseline) of the limit.
+- **Q3h: `DECISION_AGREES_16894/16894`** at 0.02 LSB and at 0.05 LSB.

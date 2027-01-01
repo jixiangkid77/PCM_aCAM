@@ -1,0 +1,2730 @@
+{
+ "experiment": "S6d",
+ "baseline": "uniform",
+ "form": "life",
+ "fine": "results/S6j_space_20261225_1505",
+ "static_energy": "tolerance",
+ "static_energy_ratio": 1.05,
+ "gate": {
+  "R2p": {
+   "values": 1224,
+   "cells": 204,
+   "min": -0.03254283542228975,
+   "max": 0.0012106678308965169,
+   "spread": 1.0348888865461237,
+   "spread_max": 1.0380952380952382,
+   "pass": true
+  },
+  "R2p_new_records": {
+   "cells": 158,
+   "values": 948,
+   "min": -0.015596582982477902,
+   "median": -0.004639179021568296,
+   "max": 0.0016299627744071898,
+   "spread": 1.0174994778147732,
+   "worst": [
+    {
+     "cell": "M|supply|0.3|8|INV_Sx8|0.84|1.4",
+     "condition": "ss27_m40_v162",
+     "end": "a1y",
+     "model": 0.35242144415086585,
+     "record": 0.3580051004075221,
+     "dev": -0.015596582982477902
+    },
+    {
+     "cell": "M|supply|0.3|8|INV_Sx4|0.84|0.7",
+     "condition": "ss27_m40_v162",
+     "end": "a1y",
+     "model": 0.35906838952331366,
+     "record": 0.3646695527250292,
+     "dev": -0.015359558153019148
+    },
+    {
+     "cell": "M|supply|0.3|8|INV_Sx4|0.6|0.7",
+     "condition": "ss27_m40_v162",
+     "end": "a1y",
+     "model": 0.35881176139986565,
+     "record": 0.36432298106842603,
+     "dev": -0.015127290769300306
+    },
+    {
+     "cell": "M|supply|0.3|16|INV_Sx8|1.2|2",
+     "condition": "ss27_m40_v162",
+     "end": "a1y",
+     "model": 0.3450045663252985,
+     "record": 0.35025230092692977,
+     "dev": -0.01498272698778369
+    },
+    {
+     "cell": "M|supply|0.3|8|INV_Sx4|0.6|1",
+     "condition": "ss27_m40_v162",
+     "end": "a1y",
+     "model": 0.3612778610325403,
+     "record": 0.3666511896772825,
+     "dev": -0.014655151260989152
+    },
+    {
+     "cell": "M|dac_remap|0.2|2|INV_S|0.6|2.8",
+     "condition": "ff27_85_v198",
+     "end": "a1",
+     "model": 0.8899123547367209,
+     "record": 0.9027740891973819,
+     "dev": -0.014246902535822392
+    },
+    {
+     "cell": "M|supply|0.3|16|INV_Sx4|0.6|1",
+     "condition": "ss27_m40_v162",
+     "end": "a1y",
+     "model": 0.3602302943242988,
+     "record": 0.3652001717939676,
+     "dev": -0.013608639462723393
+    },
+    {
+     "cell": "M|supply|0.3|8|INV_Sx4|0.42|1",
+     "condition": "ss27_m40_v162",
+     "end": "a1y",
+     "model": 0.369964129395647,
+     "record": 0.3749941222018249,
+     "dev": -0.01341352439511223
+    },
+    {
+     "cell": "M|dac_remap|0.3|2|INV_S|0.42|1.4",
+     "condition": "ff27_85_v198",
+     "end": "a1",
+     "model": 0.7425252657877149,
+     "record": 0.7516691236003537,
+     "dev": -0.012164737815544946
+    },
+    {
+     "cell": "M|supply|0.3|2|INV_S|0.6|0.7",
+     "condition": "ss27_m40_v162",
+     "end": "a1y",
+     "model": 0.3495965912725679,
+     "record": 0.353575769305231,
+     "dev": -0.01125410273583527
+    }
+   ],
+   "cells_of_this_run": 158,
+   "spread_with_stored": 1.0353222855211508,
+   "spread_max": 1.0380952380952382,
+   "pass": true
+  },
+  "R3p": {
+   "pools": 152,
+   "failed": [],
+   "pass": true
+  },
+  "R4p": {
+   "max_dev_lsb": 2.430688983423579e-10,
+   "pass": true
+  },
+  "R5p": {
+   "R1f": true,
+   "R2f": true,
+   "R3f": true,
+   "R4f": true,
+   "R5f": true,
+   "selection_status": "decided",
+   "pass": true
+  },
+  "R6p": {
+   "reference": "results/S5p_each_20261216_1142/decision_s5p.json",
+   "pass": true
+  },
+  "status": "confirmed",
+  "R4d": {
+   "compared": 48,
+   "differ": [],
+   "pass": true
+  },
+  "R3j": {
+   "reference": "results/S6d_uniform_each_20261230_0305",
+   "compared": 96,
+   "differ": [],
+   "pass": true
+  },
+  "screen": {
+   "limit_um2": {
+    "dac_remap": 45.0,
+    "supply": 90.0
+   },
+   "largest_chosen_um2": {
+    "supply": 56.66802383999999
+   },
+   "searches_without_a_cell": [
+    [
+     "C",
+     "W14|linear|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W14|nonlinear|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|linear|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v2_b-0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v2_b+0|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v2_b+0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v1_b-0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v1_b-0.5|0.2",
+     "M",
+     "supply>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v1_b+0|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v1_b+0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v0.6_b-0.5|0.2",
+     "U",
+     "supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v0.6_b-0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v0.6_b+0|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v0.6_b+0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v0.6_b+0.5|0.2",
+     "M",
+     "supply>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W14|linear|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W14|nonlinear|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|linear|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v2_b-0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v2_b+0|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v2_b+0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v1_b-0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v1_b+0|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v1_b+0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v0.6_b-0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v0.6_b+0|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "C",
+     "W15|v0.6_b+0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W14|linear|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W14|nonlinear|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|linear|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v2_b-0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v2_b+0|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v2_b+0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v1_b-0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v1_b-0.5|0.2",
+     "M",
+     "supply>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v1_b+0|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v1_b+0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v0.6_b-0.5|0.2",
+     "U",
+     "supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v0.6_b-0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v0.6_b+0|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v0.6_b+0.5|0.2",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v0.6_b+0.5|0.2",
+     "M",
+     "supply>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W14|linear|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W14|nonlinear|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|linear|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v2_b-0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v2_b+0|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v2_b+0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v1_b-0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v1_b+0|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v1_b+0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v0.6_b-0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v0.6_b+0|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ],
+    [
+     "G",
+     "W15|v0.6_b+0.5|0.3",
+     "M",
+     "dac_remap>supply",
+     "none"
+    ]
+   ],
+   "fine": {
+    "limit_um2": 45.0,
+    "within_10_percent": []
+   },
+   "pass": true
+  },
+  "pass": true
+ },
+ "labels": {
+  "Q1d|uniform|life|C|0.2": "HOLDS: ADVANTAGE_GROUPS_12/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_120/120, pairs 18, median r_cell 0.602 (distinct cell pairs 0.617)",
+  "Q1d|uniform|life|C|0.3": "HOLDS: ADVANTAGE_GROUPS_12/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_120/120, pairs 16, median r_cell 0.618 (distinct cell pairs 0.631)",
+  "Q1d|uniform|life|G|0.2": "HOLDS: ADVANTAGE_GROUPS_12/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_120/120, pairs 18, median r_cell 0.518 (distinct cell pairs 0.518)",
+  "Q1d|uniform|life|G|0.3": "HOLDS: ADVANTAGE_GROUPS_12/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_120/120, pairs 16, median r_cell 0.533 (distinct cell pairs 0.585)",
+  "Q2d|uniform|life|C|0.2": "SMALLEST_BASELINE_12/12 (one of two equal ones: 12/12); SAME_NODE_12/12",
+  "Q2d|uniform|life|C|0.3": "SMALLEST_BASELINE_12/12 (one of two equal ones: 12/12); SAME_NODE_12/12",
+  "Q2d|uniform|life|G|0.2": "SMALLEST_BASELINE_12/12 (one of two equal ones: 12/12); SAME_NODE_12/12",
+  "Q2d|uniform|life|G|0.3": "SMALLEST_BASELINE_12/12 (one of two equal ones: 12/12); SAME_NODE_12/12"
+ },
+ "labels_if_gate_passed": {
+  "Q1d|uniform|life|C|0.2": "HOLDS: ADVANTAGE_GROUPS_12/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_120/120, pairs 18, median r_cell 0.602 (distinct cell pairs 0.617)",
+  "Q1d|uniform|life|C|0.3": "HOLDS: ADVANTAGE_GROUPS_12/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_120/120, pairs 16, median r_cell 0.618 (distinct cell pairs 0.631)",
+  "Q1d|uniform|life|G|0.2": "HOLDS: ADVANTAGE_GROUPS_12/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_120/120, pairs 18, median r_cell 0.518 (distinct cell pairs 0.518)",
+  "Q1d|uniform|life|G|0.3": "HOLDS: ADVANTAGE_GROUPS_12/12 (undetermined 0), ARRAY_CASES_WITH_CO_DESIGN_120/120, pairs 16, median r_cell 0.533 (distinct cell pairs 0.585)",
+  "Q2d|uniform|life|C|0.2": "SMALLEST_BASELINE_12/12 (one of two equal ones: 12/12); SAME_NODE_12/12",
+  "Q2d|uniform|life|C|0.3": "SMALLEST_BASELINE_12/12 (one of two equal ones: 12/12); SAME_NODE_12/12",
+  "Q2d|uniform|life|G|0.2": "SMALLEST_BASELINE_12/12 (one of two equal ones: 12/12); SAME_NODE_12/12",
+  "Q2d|uniform|life|G|0.3": "SMALLEST_BASELINE_12/12 (one of two equal ones: 12/12); SAME_NODE_12/12"
+ },
+ "ratios": {
+  "C|0.2": {
+   "smallest": {
+    "W14|linear|0.2": 0.6168711203074194,
+    "W14|nonlinear|0.2": 0.6802300708275896,
+    "W15|linear|0.2": 0.6413242684008277,
+    "W15|v2_b-0.5|0.2": 0.58147512864494,
+    "W15|v2_b+0|0.2": 0.6413242684008277,
+    "W15|v2_b+0.5|0.2": 0.6413242684008277,
+    "W15|v1_b-0.5|0.2": 0.5259417199715708,
+    "W15|v1_b+0|0.2": 0.6168711203074194,
+    "W15|v1_b+0.5|0.2": 0.5259417199715708,
+    "W15|v0.6_b-0.5|0.2": 0.5259417199715708,
+    "W15|v0.6_b+0|0.2": 0.5874963050546852,
+    "W15|v0.6_b+0.5|0.2": 0.5259417199715708
+   },
+   "smallest_all": {
+    "W14|linear|0.2": 0.6168711203074194,
+    "W14|nonlinear|0.2": 0.6802300708275896,
+    "W15|linear|0.2": 0.6413242684008277,
+    "W15|v2_b-0.5|0.2": 0.58147512864494,
+    "W15|v2_b+0|0.2": 0.6413242684008277,
+    "W15|v2_b+0.5|0.2": 0.6413242684008277,
+    "W15|v1_b-0.5|0.2": 0.5259417199715708,
+    "W15|v1_b+0|0.2": 0.6168711203074194,
+    "W15|v1_b+0.5|0.2": 0.5259417199715708,
+    "W15|v0.6_b-0.5|0.2": 0.5259417199715708,
+    "W15|v0.6_b+0|0.2": 0.5874963050546852,
+    "W15|v0.6_b+0.5|0.2": 0.5259417199715708
+   },
+   "same_node": {
+    "W14|linear|0.2": 0.6168711203074194,
+    "W14|nonlinear|0.2": 0.6802300708275896,
+    "W15|linear|0.2": 0.5259417199715708,
+    "W15|v2_b-0.5|0.2": 0.5259417199715708,
+    "W15|v2_b+0|0.2": 0.5259417199715708,
+    "W15|v2_b+0.5|0.2": 0.5259417199715708,
+    "W15|v1_b-0.5|0.2": 0.5259417199715708,
+    "W15|v1_b+0|0.2": 0.5259417199715708,
+    "W15|v1_b+0.5|0.2": 0.5259417199715708,
+    "W15|v0.6_b-0.5|0.2": 0.5259417199715708,
+    "W15|v0.6_b+0|0.2": 0.5259417199715708,
+    "W15|v0.6_b+0.5|0.2": 0.5259417199715708
+   },
+   "baseline": {
+    "W14|linear|0.2": {
+     "dac_remap": {
+      "area": 30.1712,
+      "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W14|nonlinear|0.2": {
+     "dac_remap": {
+      "area": 30.1712,
+      "ks": "U|dac_remap|0.2|40|INV_S|2.6563|0.9487"
+     },
+     "supply": {
+      "area": 25.2444,
+      "ks": "U|supply|0.3|20|INV_Sn4|1.8783|0.6708"
+     }
+    },
+    "W15|linear|0.2": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v2_b-0.5|0.2": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 29.8496,
+      "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348"
+     }
+    },
+    "W15|v2_b+0|0.2": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v2_b+0.5|0.2": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v1_b-0.5|0.2": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 44.9536,
+      "ks": "U|supply|0.15|56|INV_Sn12|3.143|1.1225"
+     }
+    },
+    "W15|v1_b+0|0.2": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v1_b+0.5|0.2": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 36.5442,
+      "ks": "U|supply|0.2|40|INV_Sn8|2.6563|0.9487"
+     }
+    },
+    "W15|v0.6_b-0.5|0.2": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     }
+    },
+    "W15|v0.6_b+0|0.2": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v0.6_b+0.5|0.2": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 52.7436,
+      "ks": "U|supply|0.15|80|INV_Sn12|3.7566|1.3416"
+     }
+    }
+   },
+   "smallest_counts": {
+    "0.7": 12,
+    "0.75": 12,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   },
+   "smallest_all_counts": {
+    "0.7": 12,
+    "0.75": 12,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   },
+   "same_node_counts": {
+    "0.7": 12,
+    "0.75": 12,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   }
+  },
+  "C|0.3": {
+   "smallest": {
+    "W14|linear|0.3": 0.7763392857142857,
+    "W14|nonlinear|0.3": 0.7763392857142857,
+    "W15|linear|0.3": 0.5733963937333727,
+    "W15|v2_b-0.5|0.3": 0.5733963937333727,
+    "W15|v2_b+0|0.3": 0.5733963937333727,
+    "W15|v2_b+0.5|0.3": 0.5733963937333727,
+    "W15|v1_b-0.5|0.3": 0.6418563405261603,
+    "W15|v1_b+0|0.3": 0.5733963937333727,
+    "W15|v1_b+0.5|0.3": 0.6418563405261603,
+    "W15|v0.6_b-0.5|0.3": 0.6418563405261603,
+    "W15|v0.6_b+0|0.3": 0.5733963937333727,
+    "W15|v0.6_b+0.5|0.3": 0.6418563405261603
+   },
+   "smallest_all": {
+    "W14|linear|0.3": 0.7763392857142857,
+    "W14|nonlinear|0.3": 0.7763392857142857,
+    "W15|linear|0.3": 0.6418563405261603,
+    "W15|v2_b-0.5|0.3": 0.6418563405261603,
+    "W15|v2_b+0|0.3": 0.6418563405261603,
+    "W15|v2_b+0.5|0.3": 0.6418563405261603,
+    "W15|v1_b-0.5|0.3": 0.6418563405261603,
+    "W15|v1_b+0|0.3": 0.6418563405261603,
+    "W15|v1_b+0.5|0.3": 0.6418563405261603,
+    "W15|v0.6_b-0.5|0.3": 0.6418563405261603,
+    "W15|v0.6_b+0|0.3": 0.6418563405261603,
+    "W15|v0.6_b+0.5|0.3": 0.6418563405261603
+   },
+   "same_node": {
+    "W14|linear|0.3": 0.7763392857142857,
+    "W14|nonlinear|0.3": 0.7763392857142857,
+    "W15|linear|0.3": 0.5733963937333727,
+    "W15|v2_b-0.5|0.3": 0.5733963937333727,
+    "W15|v2_b+0|0.3": 0.5733963937333727,
+    "W15|v2_b+0.5|0.3": 0.5733963937333727,
+    "W15|v1_b-0.5|0.3": 0.6418563405261603,
+    "W15|v1_b+0|0.3": 0.5733963937333727,
+    "W15|v1_b+0.5|0.3": 0.6418563405261603,
+    "W15|v0.6_b-0.5|0.3": 0.583735418362206,
+    "W15|v0.6_b+0|0.3": 0.5733963937333727,
+    "W15|v0.6_b+0.5|0.3": 0.6152190923317683
+   },
+   "baseline": {
+    "W14|linear|0.3": {
+     "dac_remap": {
+      "area": 20.111,
+      "ks": "U|dac_remap|0.3|16|INV_S|1.68|0.6"
+     },
+     "supply": {
+      "area": 17.472,
+      "ks": "U|supply|0.3|10|INV_Sn2|1.3282|0.4743"
+     }
+    },
+    "W14|nonlinear|0.3": {
+     "dac_remap": {
+      "area": 20.111,
+      "ks": "U|dac_remap|0.3|16|INV_S|1.68|0.6"
+     },
+     "supply": {
+      "area": 17.472,
+      "ks": "U|supply|0.3|10|INV_Sn2|1.3282|0.4743"
+     }
+    },
+    "W15|linear|0.3": {
+     "dac_remap": {
+      "area": 27.064,
+      "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v2_b-0.5|0.3": {
+     "dac_remap": {
+      "area": 27.064,
+      "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v2_b+0|0.3": {
+     "dac_remap": {
+      "area": 27.064,
+      "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v2_b+0.5|0.3": {
+     "dac_remap": {
+      "area": 27.064,
+      "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v1_b-0.5|0.3": {
+     "dac_remap": {
+      "area": 27.064,
+      "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348"
+     },
+     "supply": {
+      "area": 28.0192,
+      "ks": "U|supply|0.3|28|INV_Sn4|2.2224|0.7937"
+     }
+    },
+    "W15|v1_b+0|0.3": {
+     "dac_remap": {
+      "area": 27.064,
+      "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v1_b+0.5|0.3": {
+     "dac_remap": {
+      "area": 27.064,
+      "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v0.6_b-0.5|0.3": {
+     "dac_remap": {
+      "area": 27.064,
+      "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348"
+     },
+     "supply": {
+      "area": 41.2848,
+      "ks": "U|supply|0.15|48|INV_Sn12|2.9098|1.0392"
+     }
+    },
+    "W15|v0.6_b+0|0.3": {
+     "dac_remap": {
+      "area": 27.064,
+      "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348"
+     },
+     "supply": {
+      "area": 27.064,
+      "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348"
+     }
+    },
+    "W15|v0.6_b+0.5|0.3": {
+     "dac_remap": {
+      "area": 27.064,
+      "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348"
+     },
+     "supply": {
+      "area": 34.7616,
+      "ks": "U|supply|0.2|32|INV_Sn12|2.3759|0.8485"
+     }
+    }
+   },
+   "smallest_counts": {
+    "0.7": 10,
+    "0.75": 10,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   },
+   "smallest_all_counts": {
+    "0.7": 10,
+    "0.75": 10,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   },
+   "same_node_counts": {
+    "0.7": 10,
+    "0.75": 10,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   }
+  },
+  "G|0.2": {
+   "smallest": {
+    "W14|linear|0.2": 0.5150709219858157,
+    "W14|nonlinear|0.2": 0.5274324605875409,
+    "W15|linear|0.2": 0.5691799998075795,
+    "W15|v2_b-0.5|0.2": 0.47238005050505055,
+    "W15|v2_b+0|0.2": 0.5691799998075795,
+    "W15|v2_b+0.5|0.2": 0.49232499759941833,
+    "W15|v1_b-0.5|0.2": 0.4809043244585299,
+    "W15|v1_b+0|0.2": 0.5179480272082664,
+    "W15|v1_b+0.5|0.2": 0.44604232976325997,
+    "W15|v0.6_b-0.5|0.2": 0.4809043244585299,
+    "W15|v0.6_b+0|0.2": 0.5179480272082664,
+    "W15|v0.6_b+0.5|0.2": 0.4809043244585299
+   },
+   "smallest_all": {
+    "W14|linear|0.2": 0.5150709219858157,
+    "W14|nonlinear|0.2": 0.5274324605875409,
+    "W15|linear|0.2": 0.5691799998075795,
+    "W15|v2_b-0.5|0.2": 0.47238005050505055,
+    "W15|v2_b+0|0.2": 0.5691799998075795,
+    "W15|v2_b+0.5|0.2": 0.49232499759941833,
+    "W15|v1_b-0.5|0.2": 0.4809043244585299,
+    "W15|v1_b+0|0.2": 0.5179480272082664,
+    "W15|v1_b+0.5|0.2": 0.44604232976325997,
+    "W15|v0.6_b-0.5|0.2": 0.4809043244585299,
+    "W15|v0.6_b+0|0.2": 0.5179480272082664,
+    "W15|v0.6_b+0.5|0.2": 0.4809043244585299
+   },
+   "same_node": {
+    "W14|linear|0.2": 0.3808132875143184,
+    "W14|nonlinear|0.2": 0.3808132875143184,
+    "W15|linear|0.2": 0.4809043244585299,
+    "W15|v2_b-0.5|0.2": 0.4809043244585299,
+    "W15|v2_b+0|0.2": 0.4809043244585299,
+    "W15|v2_b+0.5|0.2": 0.4809043244585299,
+    "W15|v1_b-0.5|0.2": 0.4809043244585299,
+    "W15|v1_b+0|0.2": 0.4809043244585299,
+    "W15|v1_b+0.5|0.2": 0.4809043244585299,
+    "W15|v0.6_b-0.5|0.2": 0.4809043244585299,
+    "W15|v0.6_b+0|0.2": 0.4809043244585299,
+    "W15|v0.6_b+0.5|0.2": 0.4809043244585299
+   },
+   "baseline": {
+    "W14|linear|0.2": {
+     "dac_remap": {
+      "area": 52.38,
+      "ks": "U|dac_remap|0.3|96|INV_S|4.1151|1.4697"
+     },
+     "supply": {
+      "area": 41.2848,
+      "ks": "U|supply|0.3|48|INV_Sn12|2.9098|1.0392"
+     }
+    },
+    "W14|nonlinear|0.2": {
+     "dac_remap": {
+      "area": 52.38,
+      "ks": "U|dac_remap|0.3|96|INV_S|4.1151|1.4697"
+     },
+     "supply": {
+      "area": 40.3172,
+      "ks": "U|supply|0.3|56|INV_Sn4|3.143|1.1225"
+     }
+    },
+    "W15|linear|0.2": {
+     "dac_remap": {
+      "area": 54.7768,
+      "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697"
+     },
+     "supply": {
+      "area": 41.5756,
+      "ks": "U|supply|0.3|56|INV_Sn8|3.143|1.1225"
+     }
+    },
+    "W15|v2_b-0.5|0.2": {
+     "dac_remap": {
+      "area": 54.7768,
+      "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697"
+     },
+     "supply": {
+      "area": 49.4208,
+      "ks": "U|supply|0.3|80|INV_Sn4|3.7566|1.3416"
+     }
+    },
+    "W15|v2_b+0|0.2": {
+     "dac_remap": {
+      "area": 54.7768,
+      "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697"
+     },
+     "supply": {
+      "area": 41.5756,
+      "ks": "U|supply|0.3|56|INV_Sn8|3.143|1.1225"
+     }
+    },
+    "W15|v2_b+0.5|0.2": {
+     "dac_remap": {
+      "area": 54.7768,
+      "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697"
+     },
+     "supply": {
+      "area": 43.7394,
+      "ks": "U|supply|0.3|64|INV_Sn4|3.36|1.2"
+     }
+    },
+    "W15|v1_b-0.5|0.2": {
+     "dac_remap": {
+      "area": 54.7768,
+      "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697"
+     },
+     "supply": {
+      "area": 59.1894,
+      "ks": "U|supply|0.15|96|INV_Sn12|4.1151|1.4697"
+     }
+    },
+    "W15|v1_b+0|0.2": {
+     "dac_remap": {
+      "area": 54.7768,
+      "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697"
+     },
+     "supply": {
+      "area": 41.5756,
+      "ks": "U|supply|0.3|56|INV_Sn8|3.143|1.1225"
+     }
+    },
+    "W15|v1_b+0.5|0.2": {
+     "dac_remap": {
+      "area": 54.7768,
+      "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697"
+     },
+     "supply": {
+      "area": 51.6516,
+      "ks": "U|supply|0.2|80|INV_Sn8|3.7566|1.3416"
+     }
+    },
+    "W15|v0.6_b-0.5|0.2": {
+     "dac_remap": {
+      "area": 54.7768,
+      "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697"
+     }
+    },
+    "W15|v0.6_b+0|0.2": {
+     "dac_remap": {
+      "area": 54.7768,
+      "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697"
+     },
+     "supply": {
+      "area": 41.5756,
+      "ks": "U|supply|0.3|56|INV_Sn8|3.143|1.1225"
+     }
+    },
+    "W15|v0.6_b+0.5|0.2": {
+     "dac_remap": {
+      "area": 54.7768,
+      "ks": "U|dac_remap|0.2|96|INV_Sn4|4.1151|1.4697"
+     },
+     "supply": {
+      "area": 71.5122,
+      "ks": "U|supply|0.15|128|INV_Sn12|4.7518|1.6971"
+     }
+    }
+   },
+   "smallest_counts": {
+    "0.7": 12,
+    "0.75": 12,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   },
+   "smallest_all_counts": {
+    "0.7": 12,
+    "0.75": 12,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   },
+   "same_node_counts": {
+    "0.7": 12,
+    "0.75": 12,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   }
+  },
+  "G|0.3": {
+   "smallest": {
+    "W14|linear|0.3": 0.6064236028584558,
+    "W14|nonlinear|0.3": 0.6064236028584558,
+    "W15|linear|0.3": 0.5326704545454546,
+    "W15|v2_b-0.5|0.3": 0.5752840909090909,
+    "W15|v2_b+0|0.3": 0.5326704545454546,
+    "W15|v2_b+0.5|0.3": 0.5326704545454546,
+    "W15|v1_b-0.5|0.3": 0.5259417199715708,
+    "W15|v1_b+0|0.3": 0.5326704545454546,
+    "W15|v1_b+0.5|0.3": 0.5259417199715708,
+    "W15|v0.6_b-0.5|0.3": 0.5259417199715708,
+    "W15|v0.6_b+0|0.3": 0.5326704545454546,
+    "W15|v0.6_b+0.5|0.3": 0.5259417199715708
+   },
+   "smallest_all": {
+    "W14|linear|0.3": 0.6064236028584558,
+    "W14|nonlinear|0.3": 0.6064236028584558,
+    "W15|linear|0.3": 0.5326704545454546,
+    "W15|v2_b-0.5|0.3": 0.5752840909090909,
+    "W15|v2_b+0|0.3": 0.5326704545454546,
+    "W15|v2_b+0.5|0.3": 0.5326704545454546,
+    "W15|v1_b-0.5|0.3": 0.5259417199715708,
+    "W15|v1_b+0|0.3": 0.5326704545454546,
+    "W15|v1_b+0.5|0.3": 0.5259417199715708,
+    "W15|v0.6_b-0.5|0.3": 0.5259417199715708,
+    "W15|v0.6_b+0|0.3": 0.5326704545454546,
+    "W15|v0.6_b+0.5|0.3": 0.5259417199715708
+   },
+   "same_node": {
+    "W14|linear|0.3": 0.5164835164835165,
+    "W14|nonlinear|0.3": 0.5164835164835165,
+    "W15|linear|0.3": 0.5259417199715708,
+    "W15|v2_b-0.5|0.3": 0.5259417199715708,
+    "W15|v2_b+0|0.3": 0.5259417199715708,
+    "W15|v2_b+0.5|0.3": 0.5259417199715708,
+    "W15|v1_b-0.5|0.3": 0.5259417199715708,
+    "W15|v1_b+0|0.3": 0.5259417199715708,
+    "W15|v1_b+0.5|0.3": 0.5259417199715708,
+    "W15|v0.6_b-0.5|0.3": 0.5259417199715708,
+    "W15|v0.6_b+0|0.3": 0.5259417199715708,
+    "W15|v0.6_b+0.5|0.3": 0.5259417199715708
+   },
+   "baseline": {
+    "W14|linear|0.3": {
+     "dac_remap": {
+      "area": 33.6336,
+      "ks": "U|dac_remap|0.3|48|INV_S|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 25.2444,
+      "ks": "U|supply|0.3|20|INV_Sn4|1.8783|0.6708"
+     }
+    },
+    "W14|nonlinear|0.3": {
+     "dac_remap": {
+      "area": 33.6336,
+      "ks": "U|dac_remap|0.3|48|INV_S|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 25.2444,
+      "ks": "U|supply|0.3|20|INV_Sn4|1.8783|0.6708"
+     }
+    },
+    "W15|linear|0.3": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 29.8496,
+      "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348"
+     }
+    },
+    "W15|v2_b-0.5|0.3": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 29.8496,
+      "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348"
+     }
+    },
+    "W15|v2_b+0|0.3": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 29.8496,
+      "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348"
+     }
+    },
+    "W15|v2_b+0.5|0.3": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 29.8496,
+      "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348"
+     }
+    },
+    "W15|v1_b-0.5|0.3": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 36.5442,
+      "ks": "U|supply|0.2|40|INV_Sn8|2.6563|0.9487"
+     }
+    },
+    "W15|v1_b+0|0.3": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 29.8496,
+      "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348"
+     }
+    },
+    "W15|v1_b+0.5|0.3": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 34.0494,
+      "ks": "U|supply|0.3|48|INV_Sn2|2.9098|1.0392"
+     }
+    },
+    "W15|v0.6_b-0.5|0.3": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 47.0592,
+      "ks": "U|supply|0.15|64|INV_Sn12|3.36|1.2"
+     }
+    },
+    "W15|v0.6_b+0|0.3": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 29.8496,
+      "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348"
+     }
+    },
+    "W15|v0.6_b+0.5|0.3": {
+     "dac_remap": {
+      "area": 34.0494,
+      "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392"
+     },
+     "supply": {
+      "area": 45.0846,
+      "ks": "U|supply|0.2|64|INV_Sn8|3.36|1.2"
+     }
+    }
+   },
+   "smallest_counts": {
+    "0.7": 12,
+    "0.75": 12,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   },
+   "smallest_all_counts": {
+    "0.7": 12,
+    "0.75": 12,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   },
+   "same_node_counts": {
+    "0.7": 12,
+    "0.75": 12,
+    "0.8": 12,
+    "0.85": 12,
+    "0.9": 12,
+    "1": 12,
+    "groups": 12,
+    "with_cell": 12
+   }
+  }
+ },
+ "against_form_each": {
+  "reference": "results/S6d_uniform_each_20261230_0305",
+  "counts": {
+   "same": 76,
+   "smaller": 19,
+   "only_in_life": 41,
+   "in_neither": 52,
+   "other_baseline": 0,
+   "excluded": 0,
+   "not_as_bounded": 0
+  },
+  "same": [
+   [
+    "C",
+    "W14|linear|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_S|0.84|2",
+    "M|dac_remap|0.2|8|INV_S|0.84|2"
+   ],
+   [
+    "C",
+    "W14|nonlinear|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_S|0.84|2",
+    "M|dac_remap|0.2|8|INV_S|0.84|2"
+   ],
+   [
+    "C",
+    "W15|linear|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v2_b-0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v2_b+0|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v2_b+0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v2_b+0.5|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn2|0.84|1",
+    "M|supply|0.3|8|INV_Sn2|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v1_b-0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v1_b-0.5|0.2",
+    "supply>dac_remap",
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v1_b+0|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v1_b+0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v1_b+0.5|0.2",
+    "supply>supply",
+    "M|supply|0.2|16|INV_Sn8|0.84|1.4",
+    "M|supply|0.2|16|INV_Sn8|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v0.6_b-0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0|0.2",
+    "supply>supply",
+    "M|supply|0.3|4|INV_Sn2|0.6|1",
+    "M|supply|0.3|4|INV_Sn2|0.6|1"
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W14|linear|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|2|INV_S|0.6|1.4",
+    "M|dac_remap|0.3|2|INV_S|0.6|1.4"
+   ],
+   [
+    "C",
+    "W14|linear|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_S|0.42|0.7",
+    "M|supply|0.3|4|INV_S|0.42|0.7"
+   ],
+   [
+    "C",
+    "W14|nonlinear|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|2|INV_S|0.6|1.4",
+    "M|dac_remap|0.3|2|INV_S|0.6|1.4"
+   ],
+   [
+    "C",
+    "W14|nonlinear|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_S|0.42|0.7",
+    "M|supply|0.3|4|INV_S|0.42|0.7"
+   ],
+   [
+    "C",
+    "W15|linear|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|linear|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_S|0.6|1",
+    "M|supply|0.3|4|INV_S|0.6|1"
+   ],
+   [
+    "C",
+    "W15|v2_b-0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v2_b-0.5|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_S|0.6|1",
+    "M|supply|0.3|4|INV_S|0.6|1"
+   ],
+   [
+    "C",
+    "W15|v2_b+0|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v2_b+0|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_S|0.6|1",
+    "M|supply|0.3|4|INV_S|0.6|1"
+   ],
+   [
+    "C",
+    "W15|v2_b+0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v2_b+0.5|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_S|0.6|1",
+    "M|supply|0.3|4|INV_S|0.6|1"
+   ],
+   [
+    "C",
+    "W15|v1_b-0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v1_b-0.5|0.3",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn4|0.84|1",
+    "M|supply|0.3|8|INV_Sn4|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v1_b+0|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v1_b+0|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_S|0.6|1",
+    "M|supply|0.3|4|INV_S|0.6|1"
+   ],
+   [
+    "C",
+    "W15|v1_b+0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v1_b+0.5|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_S|0.84|1",
+    "M|supply|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v0.6_b-0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v0.6_b-0.5|0.3",
+    "supply>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.42|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.42|1.4"
+   ],
+   [
+    "C",
+    "W15|v0.6_b-0.5|0.3",
+    "supply>supply",
+    "M|supply|0.15|16|INV_Sn8|0.42|1.4",
+    "M|supply|0.15|16|INV_Sn8|0.42|1.4"
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_S|0.6|1",
+    "M|supply|0.3|4|INV_S|0.6|1"
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0.5|0.3",
+    "supply>supply",
+    "M|supply|0.2|16|INV_Sn4|0.84|1",
+    "M|supply|0.2|16|INV_Sn4|0.84|1"
+   ],
+   [
+    "G",
+    "W14|linear|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|2",
+    "M|dac_remap|0.3|4|INV_S|0.84|2"
+   ],
+   [
+    "G",
+    "W14|nonlinear|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|2",
+    "M|dac_remap|0.3|4|INV_S|0.84|2"
+   ],
+   [
+    "G",
+    "W15|linear|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8"
+   ],
+   [
+    "G",
+    "W15|v2_b-0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8"
+   ],
+   [
+    "G",
+    "W15|v2_b+0|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8"
+   ],
+   [
+    "G",
+    "W15|v2_b+0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8"
+   ],
+   [
+    "G",
+    "W15|v1_b-0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8"
+   ],
+   [
+    "G",
+    "W15|v1_b+0|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8"
+   ],
+   [
+    "G",
+    "W15|v1_b+0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8"
+   ],
+   [
+    "G",
+    "W15|v1_b+0.5|0.2",
+    "supply>supply",
+    "M|supply|0.2|16|INV_Sn8|1.2|2.8",
+    "M|supply|0.2|16|INV_Sn8|1.2|2.8"
+   ],
+   [
+    "G",
+    "W15|v0.6_b-0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8"
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8"
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0.5|0.2",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8",
+    "M|dac_remap|0.2|8|INV_Sn4|0.84|2.8"
+   ],
+   [
+    "G",
+    "W14|linear|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "G",
+    "W14|nonlinear|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1",
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "G",
+    "W15|linear|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|linear|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_Sn2|0.6|1",
+    "M|supply|0.3|4|INV_Sn2|0.6|1"
+   ],
+   [
+    "G",
+    "W15|v2_b-0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v2_b+0|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v2_b+0|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_Sn2|0.6|1",
+    "M|supply|0.3|4|INV_Sn2|0.6|1"
+   ],
+   [
+    "G",
+    "W15|v2_b+0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v2_b+0.5|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_Sn2|0.6|1",
+    "M|supply|0.3|4|INV_Sn2|0.6|1"
+   ],
+   [
+    "G",
+    "W15|v1_b-0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v1_b-0.5|0.3",
+    "supply>supply",
+    "M|supply|0.2|8|INV_Sn4|0.84|1.4",
+    "M|supply|0.2|8|INV_Sn4|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v1_b+0|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v1_b+0|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_Sn2|0.6|1",
+    "M|supply|0.3|4|INV_Sn2|0.6|1"
+   ],
+   [
+    "G",
+    "W15|v1_b+0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v1_b+0.5|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_Sn2|0.84|1.4",
+    "M|supply|0.3|4|INV_Sn2|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v0.6_b-0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v0.6_b-0.5|0.3",
+    "supply>dac_remap",
+    "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "M|dac_remap|0.3|4|INV_Sn2|0.84|1"
+   ],
+   [
+    "G",
+    "W15|v0.6_b-0.5|0.3",
+    "supply>supply",
+    "M|supply|0.15|16|INV_Sn8|1.2|2",
+    "M|supply|0.15|16|INV_Sn8|1.2|2"
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_Sn2|0.6|1",
+    "M|supply|0.3|4|INV_Sn2|0.6|1"
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0.5|0.3",
+    "dac_remap>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0.5|0.3",
+    "supply>supply",
+    "M|supply|0.2|16|INV_Sn8|1.2|2",
+    "M|supply|0.2|16|INV_Sn8|1.2|2"
+   ]
+  ],
+  "smaller": [
+   [
+    "C",
+    "W14|linear|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn2|0.84|1",
+    "M|supply|0.3|8|INV_Sn2|0.6|1"
+   ],
+   [
+    "C",
+    "W14|nonlinear|0.2",
+    "supply>supply",
+    "M|supply|0.3|4|INV_Sn2|0.84|1.4",
+    "M|supply|0.3|4|INV_Sn2|0.6|1.4"
+   ],
+   [
+    "C",
+    "W15|linear|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn2|0.84|1",
+    "M|supply|0.3|8|INV_Sn2|0.6|1.4"
+   ],
+   [
+    "C",
+    "W15|v2_b-0.5|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn4|0.84|1",
+    "M|supply|0.3|8|INV_Sn4|0.6|1"
+   ],
+   [
+    "C",
+    "W15|v2_b+0|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn2|0.84|1",
+    "M|supply|0.3|8|INV_Sn2|0.6|1.4"
+   ],
+   [
+    "C",
+    "W15|v1_b+0|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn2|0.84|1",
+    "M|supply|0.3|8|INV_Sn2|0.6|1"
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0.5|0.2",
+    "supply>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4",
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W14|linear|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn4|1.2|1.4",
+    "M|supply|0.3|8|INV_Sn4|0.84|1.4"
+   ],
+   [
+    "G",
+    "W14|nonlinear|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn4|1.68|1.4",
+    "M|supply|0.3|8|INV_Sn4|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|linear|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn4|1.68|2",
+    "M|supply|0.3|8|INV_Sn4|1.2|1.4"
+   ],
+   [
+    "G",
+    "W15|v2_b+0|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn4|1.68|2",
+    "M|supply|0.3|8|INV_Sn4|1.2|1.4"
+   ],
+   [
+    "G",
+    "W15|v2_b+0.5|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn4|1.68|2",
+    "M|supply|0.3|8|INV_Sn4|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v1_b-0.5|0.2",
+    "supply>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|1.2|2",
+    "M|dac_remap|0.3|2|INV_S|1.2|2"
+   ],
+   [
+    "G",
+    "W15|v1_b+0|0.2",
+    "supply>supply",
+    "M|supply|0.3|8|INV_Sn4|1.68|2",
+    "M|supply|0.3|8|INV_Sn4|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0|0.2",
+    "supply>supply",
+    "M|supply|0.3|4|INV_Sn2|1.2|2",
+    "M|supply|0.3|8|INV_Sn4|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0.5|0.2",
+    "supply>dac_remap",
+    "M|dac_remap|0.3|4|INV_S|1.2|2",
+    "M|dac_remap|0.3|2|INV_S|1.2|2"
+   ],
+   [
+    "G",
+    "W14|linear|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_S|0.84|1",
+    "M|supply|0.3|4|INV_Sn2|0.42|1"
+   ],
+   [
+    "G",
+    "W14|nonlinear|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_S|0.84|1",
+    "M|supply|0.3|2|INV_Sn2|0.42|1.4"
+   ],
+   [
+    "G",
+    "W15|v2_b-0.5|0.3",
+    "supply>supply",
+    "M|supply|0.3|4|INV_Sn2|0.84|1",
+    "M|supply|0.3|4|INV_Sn2|0.6|1.4"
+   ]
+  ],
+  "only_in_life": [
+   [
+    "C",
+    "W14|linear|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W14|nonlinear|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|linear|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v2_b-0.5|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v2_b+0|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v2_b+0.5|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v1_b+0|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v1_b+0.5|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|0.84|1.4"
+   ],
+   [
+    "C",
+    "W14|linear|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_Sn2|0.42|1.4"
+   ],
+   [
+    "C",
+    "W14|nonlinear|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_Sn2|0.42|1.4"
+   ],
+   [
+    "C",
+    "W15|linear|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v2_b-0.5|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v2_b+0|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v2_b+0.5|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v1_b-0.5|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v1_b+0|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v1_b+0.5|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|0.84|1"
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0.5|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|0.42|1.4"
+   ],
+   [
+    "G",
+    "W14|linear|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_Sn2|0.84|2"
+   ],
+   [
+    "G",
+    "W14|nonlinear|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_Sn2|0.84|2"
+   ],
+   [
+    "G",
+    "W15|linear|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|1.2|2"
+   ],
+   [
+    "G",
+    "W15|v2_b-0.5|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_Sn2|1.2|2"
+   ],
+   [
+    "G",
+    "W15|v2_b-0.5|0.2",
+    "supply>supply",
+    null,
+    "M|supply|0.3|8|INV_Sn4|1.68|2"
+   ],
+   [
+    "G",
+    "W15|v2_b+0|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|1.2|2"
+   ],
+   [
+    "G",
+    "W15|v2_b+0.5|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|1.2|2"
+   ],
+   [
+    "G",
+    "W15|v1_b+0|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|1.2|2"
+   ],
+   [
+    "G",
+    "W15|v1_b+0.5|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|1.2|2"
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0|0.2",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|1.2|2"
+   ],
+   [
+    "G",
+    "W14|linear|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|0.84|1"
+   ],
+   [
+    "G",
+    "W14|nonlinear|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|2|INV_S|0.84|1"
+   ],
+   [
+    "G",
+    "W15|linear|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_Sn2|0.84|1"
+   ],
+   [
+    "G",
+    "W15|v2_b-0.5|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_Sn2|0.84|1"
+   ],
+   [
+    "G",
+    "W15|v2_b+0|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_Sn2|0.84|1"
+   ],
+   [
+    "G",
+    "W15|v2_b+0.5|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_Sn2|0.84|1"
+   ],
+   [
+    "G",
+    "W15|v1_b-0.5|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_Sn2|0.84|1"
+   ],
+   [
+    "G",
+    "W15|v1_b+0|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_Sn2|0.84|1"
+   ],
+   [
+    "G",
+    "W15|v1_b+0.5|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_S|0.84|1.4"
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_Sn2|0.84|1"
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0.5|0.3",
+    "supply>dac_remap",
+    null,
+    "M|dac_remap|0.3|4|INV_Sn2|0.84|1"
+   ]
+  ],
+  "in_neither": [
+   [
+    "C",
+    "W14|linear|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W14|nonlinear|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|linear|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v2_b-0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v2_b+0|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v2_b+0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v1_b-0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v1_b-0.5|0.2",
+    "supply>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v1_b+0|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v1_b+0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v0.6_b-0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0.5|0.2",
+    "supply>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W14|linear|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W14|nonlinear|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|linear|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v2_b-0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v2_b+0|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v2_b+0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v1_b-0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v1_b+0|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v1_b+0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v0.6_b-0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "C",
+    "W15|v0.6_b+0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W14|linear|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W14|nonlinear|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|linear|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v2_b-0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v2_b+0|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v2_b+0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v1_b-0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v1_b-0.5|0.2",
+    "supply>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v1_b+0|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v1_b+0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v0.6_b-0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0.5|0.2",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0.5|0.2",
+    "supply>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W14|linear|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W14|nonlinear|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|linear|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v2_b-0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v2_b+0|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v2_b+0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v1_b-0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v1_b+0|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v1_b+0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v0.6_b-0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ],
+   [
+    "G",
+    "W15|v0.6_b+0.5|0.3",
+    "dac_remap>supply",
+    null,
+    null
+   ]
+  ],
+  "other_baseline": [],
+  "excluded": [],
+  "not_as_bounded": []
+ },
+ "exclusions_of_this_run": [
+  [
+   "G",
+   "M|dac_remap|0.3|4|INV_Sn2|0.84|2",
+   "e15|v0.6_b+0",
+   0.2
+  ],
+  [
+   "G",
+   "M|dac_remap|0.3|4|INV_Sn2|0.84|2",
+   "e15|v1_b+0",
+   0.2
+  ],
+  [
+   "G",
+   "M|dac_remap|0.3|4|INV_S|0.84|2",
+   "e15|v1_b+0.5",
+   0.2
+  ],
+  [
+   "G",
+   "M|dac_remap|0.3|4|INV_Sn2|0.84|2",
+   "e15|v1_b+0.5",
+   0.2
+  ],
+  [
+   "G",
+   "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+   "e15",
+   0.2
+  ],
+  [
+   "G",
+   "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+   "e15|v0.6_b+0",
+   0.2
+  ],
+  [
+   "G",
+   "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+   "e15|v1_b+0",
+   0.2
+  ],
+  [
+   "G",
+   "M|dac_remap|0.3|2|INV_Sn4|0.84|2",
+   "e15|v2_b+0",
+   0.2
+  ]
+ ],
+ "end_jst": "2027-01-01T12:52:25+09:00"
+}
