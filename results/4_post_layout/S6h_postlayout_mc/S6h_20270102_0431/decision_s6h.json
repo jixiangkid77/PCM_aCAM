@@ -1,0 +1,42 @@
+{
+ "gate": {
+  "R1b": true,
+  "R2b": true,
+  "R3b": true,
+  "R5b": true,
+  "pass": true
+ },
+ "labels": {
+  "results/S6d_decoupled_life_20270101_0723": {
+   "Q1h": "EXTRACTED_AGREES_56/56",
+   "Q2h": "BUDGET_HELD_43/45_CELLS",
+   "Q3h|0.02": "DECISION_AGREES_14326/14334",
+   "Q3h|0.05": "DECISION_AGREES_14334/14334"
+  }
+ },
+ "labels_if_gate_passed": {
+  "results/S6d_decoupled_life_20270101_0723": {
+   "Q1h": "EXTRACTED_AGREES_56/56",
+   "Q2h": "BUDGET_HELD_43/45_CELLS",
+   "Q3h|0.02": "DECISION_AGREES_14326/14334",
+   "Q3h|0.05": "DECISION_AGREES_14334/14334"
+  }
+ },
+ "selections": {
+  "results/S6d_decoupled_life_20270101_0723": {
+   "cells": 45,
+   "cases": 56,
+   "exceeded": [
+    "U|supply|0.2|8|INV_Sn4|3.7566|1.3416",
+    "U|supply|0.3|8|INV_Sn4|3.7566|1.3416"
+   ],
+   "ratio": [
+    0.9598443256704515,
+    1.0230722146927116
+   ],
+   "budget_extracted_over_L_max": 1.0099396096966362,
+   "all_cells_covered": true
+  }
+ },
+ "end_jst": "2027-01-02T07:40:54+09:00"
+}

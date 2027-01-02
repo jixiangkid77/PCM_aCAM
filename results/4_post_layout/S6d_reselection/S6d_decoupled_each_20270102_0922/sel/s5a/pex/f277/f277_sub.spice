@@ -1,0 +1,52 @@
+.subckt cell_f277 DL ML VGND VPWR VPB VNB X Y Z SLLO SLHI
+x0 Y DL VGND VNB sky130_fd_pr__nfet_01v8 w=1.2 l=1 ad=0.318 as=0.281115 pd=2.93 ps=2.43443
+x1 Z Y VPWR VPB sky130_fd_pr__pfet_01v8 w=0.42 l=4 ad=0.1113 as=0.1113 pd=1.37 ps=1.37
+x2 VGND Z ML VNB sky130_fd_pr__nfet_01v8_lvt w=1.68 l=0.6 ad=0.393561 as=0.2352 pd=3.4082 ps=1.96
+x3 Z Y VGND VNB sky130_fd_pr__nfet_01v8 w=2 l=0.3 ad=0.28 as=0.468525 pd=2.28 ps=4.05738
+x4 VGND Y Z VNB sky130_fd_pr__nfet_01v8 w=2 l=0.3 ad=0.468525 as=0.28 pd=4.05738 ps=2.28
+x5 ML X VGND VNB sky130_fd_pr__nfet_01v8_lvt w=1.68 l=0.6 ad=0.2352 as=0.393561 pd=1.96 ps=3.4082
+x6 VGND DL X VNB sky130_fd_pr__nfet_01v8 w=1.2 l=1 ad=0.281115 as=0.318 pd=2.43443 ps=2.93
+c0 DL VPB 0
+c1 DL VPWR 3e-17
+c2 DL Z 8e-17
+c3 Y ML 3.9e-16
+c4 VGND ML 7.6e-16
+c5 SLHI Y 4.2e-16
+c6 SLLO ML 2e-17
+c7 Y X 7.2e-16
+c8 SLHI SLLO 5.2e-16
+c9 VGND X 3.5e-16
+c10 SLLO X 1.3e-16
+c11 Y VPB 0
+c12 Y VPWR 6.2e-16
+c13 Y Z 9.3e-16
+c14 VGND VPWR 1.1e-16
+c15 Y DL 1.9e-16
+c16 VGND Z 6.9e-16
+c17 SLLO Z 8e-17
+c18 VGND DL 2.2e-16
+c19 SLLO DL 1.6e-16
+c20 ML X 3.1e-16
+c21 ML VPWR 1.5e-16
+c22 VGND Y 2.5e-16
+c23 ML Z 4e-16
+c24 SLLO Y 1.2e-16
+c25 SLHI VPB 0
+c26 VPWR X 1.2e-16
+c27 ML DL 1.5e-16
+c28 SLHI Z 1e-17
+c29 SLLO VGND 1.1e-16
+c30 Z X 6.3e-16
+c31 SLHI DL 2e-17
+c32 VPWR VPB 1e-17
+c33 DL X 8e-17
+c34 Z VPB 0
+c35 VPWR Z 5.6e-16
+c36 SLHI VNB 1.5e-16
+c37 VGND VNB 3.1e-16
+c38 X VNB 2e-16
+c39 VPWR VNB 2.2e-16
+c40 Y VNB 5.9e-16
+c41 VPB VNB 1.7e-16
+c42 Z VNB 1.1e-16
+.ends

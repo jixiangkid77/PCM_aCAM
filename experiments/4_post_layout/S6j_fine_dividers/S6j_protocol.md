@@ -171,3 +171,33 @@ Inputs, read only: the spaces of S5m and S6d, and the records and pools of S5p a
 - **What the form `life` lets through.** 29 of its 68 pairs exceed the leakage condition of the form `each`: at one of the two drift ends the co-design cell leaks up to 1.74 times as much as its baseline, while its larger weight over the life stays within 1.05. Whether the forests notice it is a question for S6g.
 - The chosen pairs, at the worst condition of each: settling time 0.12 to 0.90 of the baseline's (median 0.49), search time 0.31 to 0.94 (0.67), search energy 0.52 to 0.94 (0.69), static energy 0.47 to 1.049 (1.021).
 - The 40 pools of `S6d_uniform_life_20270101_0237/pools` are the same files as those of the final folder.
+
+### 2027-01-02: decoupled baselines, form `life` (S6d, amendment 5): `results/S6d_decoupled_life_20270101_0723` and, after the layout, `results/S6d_decoupled_life_20270102_0742` (final; confirmed 2027-01-02, 09:17 JST)
+- The run starts with the records and the 33 exclusions of `S6d_decoupled_each_20261230_0208`. Three rounds of 187 conditions: four and four exceed in the pools (M dac_remap 0.3 k4 INV_S 0.84/2, then INV_Sn2 0.84/2; G, W15, 0.2 LSB), then none. 22 new layouts, four new pools.
+- S6h on every final cell (`S6h_20270102_0431`) finds two baselines above their limit: U supply 0.2 k8 INV_Sn4 3.7566/1.3416 (1.007) and U supply 0.3 k8 INV_Sn4 3.7566/1.3416 (1.010). Round 3 without them ends on U supply 0.15 k16 INV_Sn12 2.9098/1.0392 and U supply 0.3 k16 INV_Sn4 3.7566/1.3416 (188 conditions, three new layouts, four new pools, none exceeds). The pairs of these two groups change (the first now has M supply 0.15 k16 INV_Sn4 0.84/2 at the supply node), their number does not. No label and no count of groups changes. `S6h_20270102_0932`: 46 of 46 cells within their limit.
+- All gates pass. The check of the screen repeats 6 of 6 in both runs. R4j: 27,957,552 and 27,969,593 values, 0 differ. R3j: the baselines are those of the form `each` except for these two; the final selection of that form, `S6d_decoupled_each_20270102_0922` below, has the same 96.
+- **Against the form `each`, search by search** (final selections, same baselines): 64 searches end on the same co-design cell, 10 on a smaller one, 38 find a cell only here, 76 find none in either form. None ends on a larger one. (`decision_s6d.json` of the run compares with `S6d_decoupled_each_20261230_0208`; its four searches with another baseline are those of the two groups above.)
+
+| | form `each` | form `life` |
+|---|---|---|
+| Groups at or below 0.80, smallest baseline | 34 of 48 | 38 of 48 |
+| Groups with a co-design cell, smallest baseline | 41 | 42 |
+| Groups at or below 0.80, same node | 37 | 39 |
+| Array cases with a co-design cell | 413 of 480 | 454 |
+| Median ratio, smallest baseline (both of two equal ones) | 0.683 (0.753) | 0.680 (0.683) |
+| Median ratio, same node, per group | 0.680 | 0.668 |
+| Classes (C 0.2, C 0.3, G 0.2, G 0.3 LSB) | REDUCED in all four | HOLDS, REDUCED, REDUCED, HOLDS |
+| Pairs of the array choice | 51 | 63 |
+
+- **What the stricter form costs.** Four groups, 41 array cases, and a class in two of four cases. The median ratio hardly moves, up to 0.07 where both of two equal baselines count. All 38 searches that find a cell only here have the co-design cell at the input remap and the baseline at the supply node, as with uniform baselines.
+- **What stays in both forms.** Six groups have no co-design cell against their smallest baseline (C, W14, both reads, 0.2 LSB; G, W15, four read conditions, 0.2 LSB). That baseline is at the input remap each time, with a pull-down of its own size, and the 24 candidates that the search tests fail on delay alone. The leakage condition does not decide there. Of the 26 array cases without a co-design cell, 19 come from these baselines and seven from the supply node (C, 0.3 LSB).
+- **What the form `life` lets through.** 22 of its 63 pairs exceed the leakage condition of the form `each`, up to 1.67 times the leakage of the baseline at one of the two drift ends. The forests on these pairs are a run of S6g.
+- The chosen pairs, at the worst condition of each: settling time 0.19 to 0.996 of the baseline's (median 0.89), search time 0.43 to 0.99 (0.88), search energy 0.70 to 0.98 (0.88), static energy 0.46 to 1.009 (0.99).
+
+### 2027-01-02: decoupled baselines, form `each`, the round of amendment 6 of S6d: `results/S6d_decoupled_each_20270102_0922` (follows `S6d_decoupled_each_20261230_0208`; final; confirmed 2027-01-02, 12:57 JST)
+- Round 4 leaves out the two baselines that `S6h_20270102_0431` finds above their limit, and repeats their searches (165 conditions, three new layouts, four new pools, none exceeds). Cells and pools were searched and simulated here again, apart from the run of the form `life`, and the new baselines are the same: U supply 0.15 k16 INV_Sn12 2.9098/1.0392 (G, W15, v0.6_b+0.5, 0.3 LSB) and U supply 0.3 k16 INV_Sn4 3.7566/1.3416 (G, W15, v2_b-0.5, 0.2 LSB).
+- The first group gets co-design cells at both nodes against its supply baseline; the arrays choose M supply 0.15 k16 INV_Sn4 0.84/2 (0.683 of the cell area, settling time at most 0.91 of the baseline's). The pair that the round of 2026-12-30 had lost in this group is back in another form. The second group has no co-design cell against its new supply baseline either.
+- **Counts:** pairs 51 instead of 50, array cases with a co-design cell 413 of 480 instead of 406 (G, 0.3 LSB: 120 of 120 instead of 113), groups of the array choice with an advantage at G, 0.3 LSB 8 of 12 instead of 7. **Unchanged:** all four classes REDUCED, 34 of 48 groups at or below 0.80 against the smallest baseline and 37 of 48 at the same node, 41 of 48 with a co-design cell, median ratios 0.683 (0.753 against both of two equal baselines) and 0.680 at the same node.
+- All gates pass; the check of the screen repeats 6 of 6. R4j: 27,906,204 values, 0 differ.
+- S6h on every chosen pair (`S6h_20270102_1321`): 39 of 39 cells within their limit.
+- Baselines that no co-design cell stands against are in no pair and stay outside S6h (amendment 6).

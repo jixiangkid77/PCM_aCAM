@@ -1,0 +1,1831 @@
+{
+ "note": "post hoc, design model; not part of the frozen S4q decisions",
+ "summary": {
+  "I45": {
+   "groups": 24,
+   "U_error_only_over_selected": [
+    0.49802177001957487,
+    0.9510106098234115
+   ],
+   "U_error_only_at_least_0.97": 0
+  },
+  "C": {
+   "groups": 24,
+   "U_error_only_over_selected": [
+    0.6877803643654656,
+    1.0
+   ],
+   "U_error_only_at_least_0.97": 4
+  },
+  "G": {
+   "groups": 24,
+   "U_error_only_over_selected": [
+    0.9650761664045118,
+    1.0
+   ],
+   "U_error_only_at_least_0.97": 14
+  }
+ },
+ "rows": [
+  {
+   "scenario": "I45",
+   "group": "W14|linear|0.2",
+   "ratio": 0.7531929728820151,
+   "U": {
+    "ks": "U|supply|0.3|10|INV_Sn2|1.3282|0.4743",
+    "area": 12.25847868,
+    "error_only": 11.37722552,
+    "clipping_only": 13.1035378,
+    "error_and_clipping": 13.1035378,
+    "error_only_over_selected": 0.9281107237688649,
+    "clipping_only_over_selected": 1.0689367043056277,
+    "error_and_clipping_over_selected": 1.0689367043056277
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|1|INV_S|0.84|1",
+    "area": 9.233,
+    "error_only": 5.821706799999999,
+    "clipping_only": 8.0217068,
+    "error_and_clipping": 8.0217068,
+    "error_only_over_selected": 0.6305325246398786,
+    "clipping_only_over_selected": 0.8688082746669555,
+    "error_and_clipping_over_selected": 0.8688082746669555
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W14|nonlinear|0.2",
+   "ratio": 0.761187719524473,
+   "U": {
+    "ks": "U|dac_remap|0.2|20|INV_Sn2|1.8783|0.6708",
+    "area": 16.2590642,
+    "error_only": 15.46254256,
+    "clipping_only": 13.1035378,
+    "error_and_clipping": 16.2590642,
+    "error_only_over_selected": 0.9510106098234115,
+    "clipping_only_over_selected": 0.8059220161022551,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.15|4|INV_S|0.84|2",
+    "area": 12.3762,
+    "error_only": 5.821706799999999,
+    "clipping_only": 8.0217068,
+    "error_and_clipping": 8.0217068,
+    "error_only_over_selected": 0.4703953394418318,
+    "clipping_only_over_selected": 0.6481558798338747,
+    "error_and_clipping_over_selected": 0.6481558798338747
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|linear|0.2",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 11.37722552,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.5355131431371537,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v2_b-0.5|0.2",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 14.40601616,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.6780748944779843,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v2_b+0|0.2",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 11.37722552,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.5355131431371537,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v2_b+0.5|0.2",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 11.37722552,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.5355131431371537,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v1_b-0.5|0.2",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 16.952921919999994,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.7979548692938231,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v1_b+0|0.2",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 16.952921919999994,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.7979548692938231,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v1_b+0.5|0.2",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 16.952921919999994,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.7979548692938231,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v0.6_b-0.5|0.2",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 16.952921919999994,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.7979548692938231,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v0.6_b+0|0.2",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 16.952921919999994,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.7979548692938231,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v0.6_b+0.5|0.2",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 16.952921919999994,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.7979548692938231,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W14|linear|0.3",
+   "ratio": 0.7852448131026973,
+   "U": {
+    "ks": "U|dac_remap|0.3|10|INV_Sn2|1.3282|0.4743",
+    "area": 12.25847868,
+    "error_only": 10.58070388,
+    "clipping_only": 13.1035378,
+    "error_and_clipping": 13.1035378,
+    "error_only_over_selected": 0.8631335222096255,
+    "clipping_only_over_selected": 1.0689367043056277,
+    "error_and_clipping_over_selected": 1.0689367043056277
+   },
+   "M": {
+    "ks": "M|dac_remap|0.2|2|INV_S|0.42|2",
+    "area": 9.6259068,
+    "error_only": 5.821706799999999,
+    "clipping_only": 8.0217068,
+    "error_and_clipping": 8.0217068,
+    "error_only_over_selected": 0.604795674938386,
+    "clipping_only_over_selected": 0.833345571141412,
+    "error_and_clipping_over_selected": 0.833345571141412
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W14|nonlinear|0.3",
+   "ratio": 0.7852448131026973,
+   "U": {
+    "ks": "U|dac_remap|0.3|10|INV_Sn2|1.3282|0.4743",
+    "area": 12.25847868,
+    "error_only": 11.46195704,
+    "clipping_only": 13.1035378,
+    "error_and_clipping": 13.1035378,
+    "error_only_over_selected": 0.9350227984407605,
+    "clipping_only_over_selected": 1.0689367043056277,
+    "error_and_clipping_over_selected": 1.0689367043056277
+   },
+   "M": {
+    "ks": "M|dac_remap|0.2|2|INV_S|0.42|2",
+    "area": 9.6259068,
+    "error_only": 5.821706799999999,
+    "clipping_only": 8.0217068,
+    "error_and_clipping": 8.0217068,
+    "error_only_over_selected": 0.604795674938386,
+    "clipping_only_over_selected": 0.833345571141412,
+    "error_and_clipping_over_selected": 0.833345571141412
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|linear|0.3",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 10.58070388,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.49802177001957487,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.947999999999999,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.8303605394517184
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v2_b-0.5|0.3",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 10.58070388,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.49802177001957487,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.947999999999999,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.8303605394517184
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v2_b+0|0.3",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 10.58070388,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.49802177001957487,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.947999999999999,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.8303605394517184
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v2_b+0.5|0.3",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 10.58070388,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.49802177001957487,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.947999999999999,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.8303605394517184
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v1_b-0.5|0.3",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 11.46195704,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.5395013599935591,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v1_b+0|0.3",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 11.46195704,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.5395013599935591,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v1_b+0.5|0.3",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 11.46195704,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.5395013599935591,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v0.6_b-0.5|0.3",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 11.46195704,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.5395013599935591,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v0.6_b+0|0.3",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 11.46195704,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.5395013599935591,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "I45",
+   "group": "W15|v0.6_b+0.5|0.3",
+   "ratio": 0.6205858282904231,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 11.46195704,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.5395013599935591,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.8303605394517184,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W14|linear|0.2",
+   "ratio": 0.46947646895215234,
+   "U": {
+    "ks": "U|supply|0.3|28|INV_Sn4|2.2224|0.7937",
+    "area": 20.50349152,
+    "error_only": 20.50349152,
+    "clipping_only": 12.30701616,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.600240019998311,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_S|0.42|2",
+    "area": 9.6259068,
+    "error_only": 7.6616,
+    "clipping_only": 7.6616,
+    "error_and_clipping": 7.6616,
+    "error_only_over_selected": 0.795935402158683,
+    "clipping_only_over_selected": 0.795935402158683,
+    "error_and_clipping_over_selected": 0.795935402158683
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W14|nonlinear|0.2",
+   "ratio": 0.956201684379971,
+   "U": {
+    "ks": "U|dac_remap|0.15|32|INV_Sn2|2.3759|0.8485",
+    "area": 20.622254240000004,
+    "error_only": 20.622254240000004,
+    "clipping_only": 12.30701616,
+    "error_and_clipping": 20.622254240000004,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.5967832622356419,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.15|4|INV_Sx2|1.68|2",
+    "area": 19.719034240000003,
+    "error_only": 7.6616,
+    "clipping_only": 7.6616,
+    "error_and_clipping": 7.6616,
+    "error_only_over_selected": 0.3885382979080419,
+    "clipping_only_over_selected": 0.3885382979080419,
+    "error_and_clipping_over_selected": 0.3885382979080419
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.2",
+   "ratio": 0.46947646895215234,
+   "U": {
+    "ks": "U|supply|0.3|28|INV_Sn4|2.2224|0.7937",
+    "area": 20.50349152,
+    "error_only": 20.50349152,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 1.0,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_S|0.42|2",
+    "area": 9.6259068,
+    "error_only": 8.0217068,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.833345571141412,
+    "clipping_only_over_selected": 1.0020377134754723,
+    "error_and_clipping_over_selected": 1.2857178297217673
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v2_b-0.5|0.2",
+   "ratio": 0.48424353398293757,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 22.596791239999995,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.8660799967397651,
+    "clipping_only_over_selected": 0.7858489145733865,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "area": 12.634341040000002,
+    "error_only": 8.0217068,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.6349129546688252,
+    "clipping_only_over_selected": 0.7634368590702534,
+    "error_and_clipping_over_selected": 0.9795683020441879
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v2_b+0|0.2",
+   "ratio": 0.48424353398293757,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 22.596791239999995,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.8660799967397651,
+    "clipping_only_over_selected": 0.7858489145733865,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "area": 12.634341040000002,
+    "error_only": 8.0217068,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.6349129546688252,
+    "clipping_only_over_selected": 0.7634368590702534,
+    "error_and_clipping_over_selected": 0.9795683020441879
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v2_b+0.5|0.2",
+   "ratio": 0.48424353398293757,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 22.596791239999995,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.8660799967397651,
+    "clipping_only_over_selected": 0.7858489145733865,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "area": 12.634341040000002,
+    "error_only": 8.0217068,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.6349129546688252,
+    "clipping_only_over_selected": 0.7634368590702534,
+    "error_and_clipping_over_selected": 0.9795683020441879
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v1_b-0.5|0.2",
+   "ratio": 0.48424353398293757,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 22.596791239999995,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.8660799967397651,
+    "clipping_only_over_selected": 0.7858489145733865,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "area": 12.634341040000002,
+    "error_only": 8.0217068,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.6349129546688252,
+    "clipping_only_over_selected": 0.7634368590702534,
+    "error_and_clipping_over_selected": 0.9795683020441879
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v1_b+0|0.2",
+   "ratio": 0.48424353398293757,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 22.596791239999995,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.8660799967397651,
+    "clipping_only_over_selected": 0.7858489145733865,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "area": 12.634341040000002,
+    "error_only": 8.0217068,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.6349129546688252,
+    "clipping_only_over_selected": 0.7634368590702534,
+    "error_and_clipping_over_selected": 0.9795683020441879
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v1_b+0.5|0.2",
+   "ratio": 0.48424353398293757,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 22.596791239999995,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.8660799967397651,
+    "clipping_only_over_selected": 0.7858489145733865,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "area": 12.634341040000002,
+    "error_only": 8.0217068,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.6349129546688252,
+    "clipping_only_over_selected": 0.7634368590702534,
+    "error_and_clipping_over_selected": 0.9795683020441879
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v0.6_b-0.5|0.2",
+   "ratio": 0.48424353398293757,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 22.596791239999995,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.8660799967397651,
+    "clipping_only_over_selected": 0.7858489145733865,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "area": 12.634341040000002,
+    "error_only": 8.0217068,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.6349129546688252,
+    "clipping_only_over_selected": 0.7634368590702534,
+    "error_and_clipping_over_selected": 0.9795683020441879
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v0.6_b+0|0.2",
+   "ratio": 0.48424353398293757,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 22.596791239999995,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.8660799967397651,
+    "clipping_only_over_selected": 0.7858489145733865,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "area": 12.634341040000002,
+    "error_only": 8.0217068,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.6349129546688252,
+    "clipping_only_over_selected": 0.7634368590702534,
+    "error_and_clipping_over_selected": 0.9795683020441879
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v0.6_b+0.5|0.2",
+   "ratio": 0.48424353398293757,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 22.596791239999995,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.8660799967397651,
+    "clipping_only_over_selected": 0.7858489145733865,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sx2|0.42|2",
+    "area": 12.634341040000002,
+    "error_only": 8.0217068,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.6349129546688252,
+    "clipping_only_over_selected": 0.7634368590702534,
+    "error_and_clipping_over_selected": 0.9795683020441879
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W14|linear|0.3",
+   "ratio": 0.7046188701802348,
+   "U": {
+    "ks": "U|supply|0.3|12|INV_Sn2|1.4549|0.5196",
+    "area": 13.1035378,
+    "error_only": 13.1035378,
+    "clipping_only": 12.30701616,
+    "error_and_clipping": 13.1035378,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.9392132375120863,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|1|INV_S|0.84|1",
+    "area": 9.233,
+    "error_only": 5.821706799999999,
+    "clipping_only": 7.6616,
+    "error_and_clipping": 7.6616,
+    "error_only_over_selected": 0.6305325246398786,
+    "clipping_only_over_selected": 0.8298061301852052,
+    "error_and_clipping_over_selected": 0.8298061301852052
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W14|nonlinear|0.3",
+   "ratio": 0.6891104662021409,
+   "U": {
+    "ks": "U|dac_remap|0.3|16|INV_S|1.68|0.6",
+    "area": 13.920999999999998,
+    "error_only": 13.124631199999998,
+    "clipping_only": 12.30701616,
+    "error_and_clipping": 13.920999999999998,
+    "error_only_over_selected": 0.94279370734861,
+    "clipping_only_over_selected": 0.8840612139932478,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.2|2|INV_S|0.84|1",
+    "area": 9.593106800000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 7.6616,
+    "error_and_clipping": 7.6616,
+    "error_only_over_selected": 0.6068635449779417,
+    "clipping_only_over_selected": 0.7986568021946758,
+    "error_and_clipping_over_selected": 0.7986568021946758
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|linear|0.3",
+   "ratio": 0.6920369658957747,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "area": 19.051921919999998,
+    "error_only": 13.1035378,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 0.6877803643654656,
+    "clipping_only_over_selected": 1.0761901925745454,
+    "error_and_clipping_over_selected": 1.0761901925745454
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 9.64552164,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.7315729404716501,
+    "error_and_clipping_over_selected": 0.7315729404716501
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v2_b-0.5|0.3",
+   "ratio": 0.6920369658957747,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "area": 19.051921919999998,
+    "error_only": 13.920999999999998,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 0.7306874371234038,
+    "clipping_only_over_selected": 1.0761901925745454,
+    "error_and_clipping_over_selected": 1.0761901925745454
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.7315729404716501,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v2_b+0|0.3",
+   "ratio": 0.6920369658957747,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "area": 19.051921919999998,
+    "error_only": 13.920999999999998,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 0.7306874371234038,
+    "clipping_only_over_selected": 1.0761901925745454,
+    "error_and_clipping_over_selected": 1.0761901925745454
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 9.64552164,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.7315729404716501,
+    "error_and_clipping_over_selected": 0.7315729404716501
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v2_b+0.5|0.3",
+   "ratio": 0.6920369658957747,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "area": 19.051921919999998,
+    "error_only": 13.920999999999998,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 0.7306874371234038,
+    "clipping_only_over_selected": 1.0761901925745454,
+    "error_and_clipping_over_selected": 1.0761901925745454
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 9.64552164,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.7315729404716501,
+    "error_and_clipping_over_selected": 0.7315729404716501
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v1_b-0.5|0.3",
+   "ratio": 0.6920369658957747,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "area": 19.051921919999998,
+    "error_only": 13.920999999999998,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 0.7306874371234038,
+    "clipping_only_over_selected": 1.0761901925745454,
+    "error_and_clipping_over_selected": 1.0761901925745454
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.7315729404716501,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v1_b+0|0.3",
+   "ratio": 0.6920369658957747,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "area": 19.051921919999998,
+    "error_only": 13.920999999999998,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 0.7306874371234038,
+    "clipping_only_over_selected": 1.0761901925745454,
+    "error_and_clipping_over_selected": 1.0761901925745454
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.7315729404716501,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v1_b+0.5|0.3",
+   "ratio": 0.6920369658957747,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "area": 19.051921919999998,
+    "error_only": 13.920999999999998,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 0.7306874371234038,
+    "clipping_only_over_selected": 1.0761901925745454,
+    "error_and_clipping_over_selected": 1.0761901925745454
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.7315729404716501,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v0.6_b-0.5|0.3",
+   "ratio": 0.6920369658957747,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "area": 19.051921919999998,
+    "error_only": 13.920999999999998,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 0.7306874371234038,
+    "clipping_only_over_selected": 1.0761901925745454,
+    "error_and_clipping_over_selected": 1.0761901925745454
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.7315729404716501,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v0.6_b+0|0.3",
+   "ratio": 0.6920369658957747,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "area": 19.051921919999998,
+    "error_only": 13.920999999999998,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 0.7306874371234038,
+    "clipping_only_over_selected": 1.0761901925745454,
+    "error_and_clipping_over_selected": 1.0761901925745454
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.7315729404716501,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "C",
+   "group": "W15|v0.6_b+0.5|0.3",
+   "ratio": 0.6920369658957747,
+   "U": {
+    "ks": "U|dac_remap|0.3|24|INV_Sn4|2.0576|0.7348",
+    "area": 19.051921919999998,
+    "error_only": 13.920999999999998,
+    "clipping_only": 20.50349152,
+    "error_and_clipping": 20.50349152,
+    "error_only_over_selected": 0.7306874371234038,
+    "clipping_only_over_selected": 1.0761901925745454,
+    "error_and_clipping_over_selected": 1.0761901925745454
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sx2|0.84|1",
+    "area": 13.184634240000001,
+    "error_only": 5.821706799999999,
+    "clipping_only": 9.64552164,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.44155239303779115,
+    "clipping_only_over_selected": 0.7315729404716501,
+    "error_and_clipping_over_selected": 0.832235573643035
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W14|linear|0.2",
+   "ratio": 0.36589133509798555,
+   "U": {
+    "ks": "U|supply|0.3|56|INV_Sn8|3.143|1.1225",
+    "area": 32.23117266999999,
+    "error_only": 32.23117266999999,
+    "clipping_only": 13.1035378,
+    "error_and_clipping": 32.23117266999999,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.4065485899058355,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+    "area": 11.7931068,
+    "error_only": 11.7931068,
+    "clipping_only": 8.0217068,
+    "error_and_clipping": 11.7931068,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.6802030148662777,
+    "error_and_clipping_over_selected": 1.0
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W14|nonlinear|0.2",
+   "ratio": 0.5001855736389509,
+   "U": {
+    "ks": "U|dac_remap|0.15|80|INV_Sn4|3.7566|1.3416",
+    "area": 37.736394239999996,
+    "error_only": 37.736394239999996,
+    "clipping_only": 13.1035378,
+    "error_and_clipping": 37.736394239999996,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.3472387350169893,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.15|4|INV_Sn4|0.84|4",
+    "area": 18.8752,
+    "error_only": 11.7931068,
+    "clipping_only": 8.0217068,
+    "error_and_clipping": 11.7931068,
+    "error_only_over_selected": 0.6247937399338815,
+    "clipping_only_over_selected": 0.4249865855726032,
+    "error_and_clipping_over_selected": 0.6247937399338815
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.2",
+   "ratio": 0.3385793831609603,
+   "U": {
+    "ks": "U|supply|0.3|64|INV_Sn8|3.36|1.2",
+    "area": 34.83114266999999,
+    "error_only": 34.83114266999999,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 34.83114266999999,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.6294577472729237,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_S|0.84|2",
+    "area": 11.7931068,
+    "error_only": 11.7931068,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.9283389174428572,
+    "error_and_clipping_over_selected": 1.0494435613862159
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v2_b-0.5|0.2",
+   "ratio": 0.3038676318821162,
+   "U": {
+    "ks": "U|dac_remap|0.3|96|INV_Sn2|4.1151|1.4697",
+    "area": 41.43129152,
+    "error_only": 41.43129152,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 41.43129152,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.5291829386833462,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+    "area": 12.589628440000002,
+    "error_only": 11.7931068,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.936731918356758,
+    "clipping_only_over_selected": 0.8696046950214836,
+    "error_and_clipping_over_selected": 0.9830472804644581
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v2_b+0|0.2",
+   "ratio": 0.3038676318821162,
+   "U": {
+    "ks": "U|dac_remap|0.3|96|INV_Sn2|4.1151|1.4697",
+    "area": 41.43129152,
+    "error_only": 41.43129152,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 41.43129152,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.5291829386833462,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+    "area": 12.589628440000002,
+    "error_only": 11.7931068,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.936731918356758,
+    "clipping_only_over_selected": 0.8696046950214836,
+    "error_and_clipping_over_selected": 0.9830472804644581
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v2_b+0.5|0.2",
+   "ratio": 0.3038676318821162,
+   "U": {
+    "ks": "U|dac_remap|0.3|96|INV_Sn2|4.1151|1.4697",
+    "area": 41.43129152,
+    "error_only": 41.43129152,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 41.43129152,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.5291829386833462,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+    "area": 12.589628440000002,
+    "error_only": 11.7931068,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.936731918356758,
+    "clipping_only_over_selected": 0.8696046950214836,
+    "error_and_clipping_over_selected": 0.9830472804644581
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v1_b-0.5|0.2",
+   "ratio": 0.3038676318821162,
+   "U": {
+    "ks": "U|dac_remap|0.3|96|INV_Sn2|4.1151|1.4697",
+    "area": 41.43129152,
+    "error_only": 41.43129152,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 41.43129152,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.5291829386833462,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+    "area": 12.589628440000002,
+    "error_only": 11.7931068,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.936731918356758,
+    "clipping_only_over_selected": 0.8696046950214836,
+    "error_and_clipping_over_selected": 0.9830472804644581
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v1_b+0|0.2",
+   "ratio": 0.3038676318821162,
+   "U": {
+    "ks": "U|dac_remap|0.3|96|INV_Sn2|4.1151|1.4697",
+    "area": 41.43129152,
+    "error_only": 41.43129152,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 41.43129152,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.5291829386833462,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+    "area": 12.589628440000002,
+    "error_only": 11.7931068,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.936731918356758,
+    "clipping_only_over_selected": 0.8696046950214836,
+    "error_and_clipping_over_selected": 0.9830472804644581
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v1_b+0.5|0.2",
+   "ratio": 0.3038676318821162,
+   "U": {
+    "ks": "U|dac_remap|0.3|96|INV_Sn2|4.1151|1.4697",
+    "area": 41.43129152,
+    "error_only": 41.43129152,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 41.43129152,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.5291829386833462,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+    "area": 12.589628440000002,
+    "error_only": 11.7931068,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.936731918356758,
+    "clipping_only_over_selected": 0.8696046950214836,
+    "error_and_clipping_over_selected": 0.9830472804644581
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v0.6_b-0.5|0.2",
+   "ratio": 0.3038676318821162,
+   "U": {
+    "ks": "U|dac_remap|0.3|96|INV_Sn2|4.1151|1.4697",
+    "area": 41.43129152,
+    "error_only": 41.43129152,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 41.43129152,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.5291829386833462,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+    "area": 12.589628440000002,
+    "error_only": 11.7931068,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.936731918356758,
+    "clipping_only_over_selected": 0.8696046950214836,
+    "error_and_clipping_over_selected": 0.9830472804644581
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v0.6_b+0|0.2",
+   "ratio": 0.3038676318821162,
+   "U": {
+    "ks": "U|dac_remap|0.3|96|INV_Sn2|4.1151|1.4697",
+    "area": 41.43129152,
+    "error_only": 41.43129152,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 41.43129152,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.5291829386833462,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+    "area": 12.589628440000002,
+    "error_only": 11.7931068,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.936731918356758,
+    "clipping_only_over_selected": 0.8696046950214836,
+    "error_and_clipping_over_selected": 0.9830472804644581
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v0.6_b+0.5|0.2",
+   "ratio": 0.3038676318821162,
+   "U": {
+    "ks": "U|dac_remap|0.3|96|INV_Sn2|4.1151|1.4697",
+    "area": 41.43129152,
+    "error_only": 41.43129152,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 41.43129152,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.5291829386833462,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_Sn2|0.84|2",
+    "area": 12.589628440000002,
+    "error_only": 11.7931068,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 12.3762,
+    "error_only_over_selected": 0.936731918356758,
+    "clipping_only_over_selected": 0.8696046950214836,
+    "error_and_clipping_over_selected": 0.9830472804644581
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W14|linear|0.3",
+   "ratio": 0.5035243604441563,
+   "U": {
+    "ks": "U|supply|0.3|24|INV_Sn4|2.0576|0.7348",
+    "area": 19.051921919999998,
+    "error_only": 19.051921919999998,
+    "clipping_only": 13.1035378,
+    "error_and_clipping": 19.051921919999998,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.6877803643654656,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|2|INV_S|0.84|1",
+    "area": 9.593106800000001,
+    "error_only": 8.0217068,
+    "clipping_only": 8.0217068,
+    "error_and_clipping": 8.0217068,
+    "error_only_over_selected": 0.8361948810994161,
+    "clipping_only_over_selected": 0.8361948810994161,
+    "error_and_clipping_over_selected": 0.8361948810994161
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W14|nonlinear|0.3",
+   "ratio": 0.3805554501653535,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_S|2.9098|1.0392",
+    "area": 25.294360639999997,
+    "error_only": 25.294360639999997,
+    "clipping_only": 13.1035378,
+    "error_and_clipping": 25.294360639999997,
+    "error_only_over_selected": 1.0,
+    "clipping_only_over_selected": 0.518041866584219,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.2|2|INV_S|0.42|2",
+    "area": 9.6259068,
+    "error_only": 8.0217068,
+    "clipping_only": 8.0217068,
+    "error_and_clipping": 8.0217068,
+    "error_only_over_selected": 0.833345571141412,
+    "clipping_only_over_selected": 0.833345571141412,
+    "error_and_clipping_over_selected": 0.833345571141412
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|linear|0.3",
+   "ratio": 0.5164736028020183,
+   "U": {
+    "ks": "U|supply|0.3|24|INV_Sn8|2.0576|0.7348",
+    "area": 21.245464589999997,
+    "error_only": 20.50349152,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 21.924732600000002,
+    "error_only_over_selected": 0.9650761664045118,
+    "clipping_only_over_selected": 1.0319723773101073,
+    "error_and_clipping_over_selected": 1.0319723773101073
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "area": 10.972721640000001,
+    "error_only": 9.593106800000001,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.8742686741481943,
+    "clipping_only_over_selected": 0.9977469910555388,
+    "error_and_clipping_over_selected": 1.0
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v2_b-0.5|0.3",
+   "ratio": 0.4205577075640388,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 25.294360639999997,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.9694712646566737,
+    "clipping_only_over_selected": 0.8403216251834625,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "area": 10.972721640000001,
+    "error_only": 9.593106800000001,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.8742686741481943,
+    "clipping_only_over_selected": 0.9977469910555388,
+    "error_and_clipping_over_selected": 1.0
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v2_b+0|0.3",
+   "ratio": 0.4205577075640388,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 25.294360639999997,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.9694712646566737,
+    "clipping_only_over_selected": 0.8403216251834625,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "area": 10.972721640000001,
+    "error_only": 9.593106800000001,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.8742686741481943,
+    "clipping_only_over_selected": 0.9977469910555388,
+    "error_and_clipping_over_selected": 1.0
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v2_b+0.5|0.3",
+   "ratio": 0.4205577075640388,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 25.294360639999997,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.9694712646566737,
+    "clipping_only_over_selected": 0.8403216251834625,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "area": 10.972721640000001,
+    "error_only": 9.593106800000001,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.8742686741481943,
+    "clipping_only_over_selected": 0.9977469910555388,
+    "error_and_clipping_over_selected": 1.0
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v1_b-0.5|0.3",
+   "ratio": 0.4205577075640388,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 25.294360639999997,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.9694712646566737,
+    "clipping_only_over_selected": 0.8403216251834625,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "area": 10.972721640000001,
+    "error_only": 9.593106800000001,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.8742686741481943,
+    "clipping_only_over_selected": 0.9977469910555388,
+    "error_and_clipping_over_selected": 1.0
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v1_b+0|0.3",
+   "ratio": 0.4205577075640388,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 25.294360639999997,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.9694712646566737,
+    "clipping_only_over_selected": 0.8403216251834625,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "area": 10.972721640000001,
+    "error_only": 9.593106800000001,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.8742686741481943,
+    "clipping_only_over_selected": 0.9977469910555388,
+    "error_and_clipping_over_selected": 1.0
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v1_b+0.5|0.3",
+   "ratio": 0.4205577075640388,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 25.294360639999997,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.9694712646566737,
+    "clipping_only_over_selected": 0.8403216251834625,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "area": 10.972721640000001,
+    "error_only": 9.593106800000001,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.8742686741481943,
+    "clipping_only_over_selected": 0.9977469910555388,
+    "error_and_clipping_over_selected": 1.0
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v0.6_b-0.5|0.3",
+   "ratio": 0.4205577075640388,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 25.294360639999997,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.9694712646566737,
+    "clipping_only_over_selected": 0.8403216251834625,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "area": 10.972721640000001,
+    "error_only": 9.593106800000001,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.8742686741481943,
+    "clipping_only_over_selected": 0.9977469910555388,
+    "error_and_clipping_over_selected": 1.0
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v0.6_b+0|0.3",
+   "ratio": 0.4205577075640388,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 25.294360639999997,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.9694712646566737,
+    "clipping_only_over_selected": 0.8403216251834625,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "area": 10.972721640000001,
+    "error_only": 9.593106800000001,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.8742686741481943,
+    "clipping_only_over_selected": 0.9977469910555388,
+    "error_and_clipping_over_selected": 1.0
+   }
+  },
+  {
+   "scenario": "G",
+   "group": "W15|v0.6_b+0.5|0.3",
+   "ratio": 0.4205577075640388,
+   "U": {
+    "ks": "U|dac_remap|0.3|48|INV_Sn2|2.9098|1.0392",
+    "area": 26.09088228,
+    "error_only": 25.294360639999997,
+    "clipping_only": 21.924732600000002,
+    "error_and_clipping": 26.09088228,
+    "error_only_over_selected": 0.9694712646566737,
+    "clipping_only_over_selected": 0.8403216251834625,
+    "error_and_clipping_over_selected": 1.0
+   },
+   "M": {
+    "ks": "M|dac_remap|0.3|4|INV_Sn2|0.84|1",
+    "area": 10.972721640000001,
+    "error_only": 9.593106800000001,
+    "clipping_only": 10.947999999999999,
+    "error_and_clipping": 10.972721640000001,
+    "error_only_over_selected": 0.8742686741481943,
+    "clipping_only_over_selected": 0.9977469910555388,
+    "error_and_clipping_over_selected": 1.0
+   }
+  }
+ ]
+}

@@ -94,10 +94,21 @@ Plan: `experiments/S6h_config.json`; code: `experiments/S6h_postlayout_mc.py`, w
 - All 47 cells (23 baselines, 24 co-design cells) in 60 cases: four from S6b, 53 taken over from the runs before, and the three new cells of the round. All checks pass; R4h: 577,744 values, 0 differ.
 - **Q1h: `EXTRACTED_AGREES_60/60`**, ratios from 0.994 to 1.034. **Q2h: `BUDGET_HELD_47/47_CELLS`**, the largest budget with the extracted error is 0.994 (co-design) and 0.999 (baseline) of the limit. **Q3h: `DECISION_AGREES_15358/15358`** at 0.02 LSB and at 0.05 LSB.
 - The new cells, on the pools and with the extracted error: M dac_remap 0.3 k4 INV_S 1.2/2 0.940 and 0.952 (0.945 to 0.958); U supply 0.15 k128 INV_Sn12 4.7518/1.6971 0.976 and 0.982; U supply 0.3 k48 INV_Sn2 2.9098/1.0392 0.979 and 0.978.
-- With `S6h_20261230_0322` every cell of both final selections (84 cell entries, 110 cases) stays within its limit after extraction.
+- With `S6h_20261230_0322` every cell in the pairs of both final selections (84 cell entries, 110 cases) stays within its limit after extraction. A baseline without a pair is not among them; on 2027-01-02 two of these were found above their limit (records below).
 
 ### 2027-01-01: `results/S6h_20270101_0809` and `results/S6h_20270101_1252` (every chosen pair of the uniform selection of the form `life`, before and after its round of amendment 4 of S6d)
 - 54 cells (24 baselines, 30 co-design cells) in 66 cases: four from S6b, 45 taken over from the runs on the form `each`, 17 simulated here; the second run simulates one case. All checks pass; R4h: 640,334 values in each run, 0 differ.
 - **Q1h: `EXTRACTED_AGREES_66/66`** in both, ratios from 0.980 to 1.034.
 - **Q2h:** `BUDGET_HELD_53/54_CELLS` in the first run. M dac_remap 0.3 k2 INV_Sn4 0.84/2 reaches 1.017 of its limit (95 % interval 1.013 to 1.021; 0.997 on the pools). It had exceeded before, at other read conditions (`S6h_20261229_1349`). After the round **`BUDGET_HELD_54/54_CELLS`**, at most 0.994 (co-design) and 0.999 (baseline) of the limit.
 - **Q3h: `DECISION_AGREES_16894/16894`** at 0.02 LSB and at 0.05 LSB.
+
+### 2027-01-02: `results/S6h_20270102_0431` and `results/S6h_20270102_0932` (every chosen pair of the decoupled selection of the form `life`, before and after its round of amendment 4 of S6d)
+- First run: 45 cells (28 baselines, 17 co-design cells) in 56 cases: one from S6b, 47 taken over from earlier runs, eight simulated here. Second run: 46 cells (28 and 18) in 57 cases, three of them simulated here. All checks pass; R4h: 569,107 and 579,443 values, 0 differ.
+- **Q1h: `EXTRACTED_AGREES_56/56` and `57/57`**, ratios from 0.960 to 1.023 (second run 1.018).
+- **Q2h:** `BUDGET_HELD_43/45_CELLS` in the first run. Two baselines exceed: U supply 0.2 k8 INV_Sn4 3.7566/1.3416 (G, W15, v0.6_b+0.5, 0.3 LSB) at 1.007 of its limit (95 % interval 1.004 to 1.009; 1.000 on the pools) and U supply 0.3 k8 INV_Sn4 3.7566/1.3416 (G, W15, v2_b-0.5, 0.2 LSB) at 1.010 (1.005 to 1.015; 0.989 on the pools). After the round **`BUDGET_HELD_46/46_CELLS`**, at most 0.990 (co-design) and 0.999 (baseline) of the limit.
+- **Q3h:** 14,590 of 14,590 decisions agree at 0.05 LSB, 14,582 at 0.02 LSB (before the round 14,334 of 14,334 and 14,326; the same baseline as in `S6h_20261228_2019`).
+- The first of the two baselines had come into `S6d_decoupled_each_20261230_0208` by the round of 2026-12-30, in no pair and therefore not simulated (record of `S6h_20261230_0322`). Amendment 6 of S6d takes both out there as well.
+
+### 2027-01-02: `results/S6h_20270102_1321` (every chosen pair of `S6d_decoupled_each_20270102_0922`, the selection after the round of amendment 6 of S6d)
+- All 39 cells (23 baselines, 16 co-design cells) in 52 cases: 51 taken over from `S6h_20270102_0932` and `S6h_20261230_0322`, one simulated here. All checks pass; R4h: 537,102 values, 0 differ.
+- **Q1h: `EXTRACTED_AGREES_52/52`**, ratios from 0.960 to 1.020. **Q2h: `BUDGET_HELD_39/39_CELLS`**, at most 0.999 (baseline) and 0.990 (co-design) of the limit. **Q3h:** 13,310 of 13,310 decisions agree at 0.05 LSB, 13,302 at 0.02 LSB.
