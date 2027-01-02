@@ -31,3 +31,44 @@ Counts without a pass mark, per selection, as in S5s:
 
 ## Not modelled
 Everything listed in S5s and S5k: the binding pair only in the pools, a factor common to all devices only, no temperature dependence of the drift, no read disturb. The error of the extracted cells (S6h) is not in the budget values.
+
+## Record
+Main run `results/S6k_20270102_1552`, all conditions of the four selections (188, 165, 221 and 188). The run was stopped once and went on from the finished selections. Gate passed: R1k within 2.3e-16; R2k 0.1161 and 0.1815 LSB per meV; R3k pool error 0, data-line term within 0.07 %; R5k 112 conditions that S5s also holds, 56,889 values, no difference; R6k all four selections confirmed. Independent check (`independent_check.json`; A, B and the flags of C for every condition, C from the pools for 40 conditions per selection): 153,529 values, 0 differ.
+
+| selection | set | conditions | within at r = 0.0025 / 0.005 / 0.011 / 0.02 | the same, one-sided | tolerated r: min / median / max | tolerated spread (meV): min / median / max | span at 15 meV (K): min / median / max |
+|---|---|---|---|---|---|---|---|
+| uniform, `each` | all | 188 | 188 / 188 / 175 / 125 | 188 / 181 / 98 / 56 | 0.0060 / 0.0242 / 0.0842 | 0.10 / 0.61 / 2.32 | 0.8 / 3.3 / 12.2 |
+| uniform, `each` | U | 94 | 94 / 94 / 85 / 45 | 94 / 90 / 33 / 25 | 0.0060 / 0.0193 / 0.0842 | 0.14 / 0.46 / 2.32 | 0.8 / 2.8 / 12.2 |
+| uniform, `each` | M | 94 | 94 / 94 / 90 / 80 | 94 / 91 / 65 / 31 | 0.0062 / 0.0269 / 0.0662 | 0.10 / 0.71 / 2.04 | 0.9 / 3.7 / 9.7 |
+| decoupled, `each` | all | 165 | 165 / 163 / 149 / 112 | 163 / 152 / 92 / 54 | 0.0045 / 0.0226 / 0.0770 | 0.06 / 0.71 / 2.38 | 0.3 / 3.3 / 11.4 |
+| decoupled, `each` | U | 94 | 94 / 92 / 81 / 49 | 92 / 84 / 41 / 19 | 0.0045 / 0.0203 / 0.0770 | 0.06 / 0.39 / 2.38 | 0.3 / 2.6 / 11.2 |
+| decoupled, `each` | M | 71 | 71 / 71 / 68 / 63 | 71 / 68 / 51 / 35 | 0.0057 / 0.0382 / 0.0765 | 0.09 / 0.77 / 2.05 | 0.9 / 5.1 / 11.4 |
+| uniform, `life` | all | 221 | 221 / 221 / 200 / 144 | 221 / 206 / 104 / 59 | 0.0060 / 0.0220 / 0.0842 | 0.10 / 0.54 / 2.32 | 0.8 / 3.3 / 12.2 |
+| uniform, `life` | U | 94 | 94 / 94 / 85 / 45 | 94 / 90 / 33 / 25 | 0.0060 / 0.0193 / 0.0842 | 0.14 / 0.46 / 2.32 | 0.8 / 2.8 / 12.2 |
+| uniform, `life` | M | 127 | 127 / 127 / 115 / 99 | 127 / 116 / 71 / 34 | 0.0062 / 0.0237 / 0.0662 | 0.10 / 0.55 / 2.04 | 0.9 / 3.3 / 9.7 |
+| decoupled, `life` | all | 188 | 188 / 186 / 173 / 134 | 186 / 176 / 111 / 63 | 0.0045 / 0.0226 / 0.0770 | 0.06 / 0.69 / 2.38 | 0.3 / 3.4 / 11.4 |
+| decoupled, `life` | U | 94 | 94 / 92 / 81 / 49 | 92 / 84 / 41 / 19 | 0.0045 / 0.0203 / 0.0770 | 0.06 / 0.39 / 2.38 | 0.3 / 2.6 / 11.2 |
+| decoupled, `life` | M | 94 | 94 / 94 / 92 / 85 | 94 / 92 / 70 / 44 | 0.0063 / 0.0327 / 0.0765 | 0.10 / 0.74 / 2.05 | 0.9 / 4.3 / 11.4 |
+
+"Within" counts the budget of the cell with the estimate centred in its step. The span is the largest distance between programming and read temperature at which a spread of 15 meV still fits.
+
+| selection | set | -0.3 %/K: own pair | every factor, linear read | nonlinear read | both | 0.2 eV: own pair | every factor | replica minus array (K), -0.3 %/K: min / median |
+|---|---|---|---|---|---|---|---|---|
+| uniform, `each` | all | 123/188 | 9/32 | 41/156 | 50/188 | 10/188 | 0/188 | 0.53 / 2.4 |
+| uniform, `each` | U | 70/94 | 4/16 | 14/78 | 18/94 | 10/94 | 0/94 | 0.53 / 2.0 |
+| uniform, `each` | M | 53/94 | 5/16 | 27/78 | 32/94 | 0/94 | 0/94 | 0.55 / 2.8 |
+| decoupled, `each` | all | 109/165 | 6/28 | 39/137 | 45/165 | 10/165 | 0/165 | 0.36 / 2.4 |
+| decoupled, `each` | U | 60/94 | 2/16 | 18/78 | 20/94 | 10/94 | 0/94 | 0.36 / 2.2 |
+| decoupled, `each` | M | 49/71 | 4/12 | 21/59 | 25/71 | 0/71 | 0/71 | 0.98 / 4.1 |
+| uniform, `life` | all | 142/221 | 8/39 | 41/182 | 49/221 | 10/221 | 0/221 | 0.53 / 2.3 |
+| uniform, `life` | U | 70/94 | 4/16 | 14/78 | 18/94 | 10/94 | 0/94 | 0.53 / 2.0 |
+| uniform, `life` | M | 72/127 | 4/23 | 27/104 | 31/127 | 0/127 | 0/127 | 0.55 / 2.4 |
+| decoupled, `life` | all | 130/188 | 7/33 | 46/155 | 53/188 | 10/188 | 0/188 | 0.36 / 2.4 |
+| decoupled, `life` | U | 60/94 | 2/16 | 18/78 | 20/94 | 10/94 | 0/94 | 0.36 / 2.2 |
+| decoupled, `life` | M | 70/94 | 5/17 | 28/77 | 33/94 | 0/94 | 0/94 | 0.98 / 3.6 |
+
+- **Q1k, update threshold.** At the threshold of the selections (0.0025) every condition is within. At 0.005 every condition of both uniform selections is, and 163 of 165 (`each`) and 186 of 188 (`life`) of the decoupled ones. The two that are not are baselines that end at 1.0004 and 1.0005 of their limit: `U|supply|0.3|8|INV_Sn2|2.3759|0.8485` (C, 0.2 LSB, read at 1 V, update tolerated 0.0045) and `U|supply|0.15|32|INV_Sn12|4.7518|1.6971` (G, 0.2 LSB, read at 0.6 V, 0.0045). No co-design cell is over at 0.005. Every cell of both designs tolerates an update threshold of 0.0044; the co-design cells tolerate 0.0057. At 0.02 the co-design cells hold more often than the baselines: 80 of 94 against 45 of 94 with uniform baselines and 63 of 71 against 49 of 94 with decoupled ones (`each`).
+- **Q2k, activation-energy spread.** No condition tolerates 15 meV; the largest spread held is 2.4 meV, the median 0.5 to 0.7 meV. At 15 meV the budget holds temperature spans of 0.3 to 12 K.
+- **Q3k, temperature factor.** With -0.3 % per K on every device, 9 of 32 linear-read conditions are within at every factor of their scenario (uniform, `each`) and 6 of 28 (decoupled, `each`); over both reads 50 of 188 and 45 of 165. At the own temperature pair 123 of 188 and 109 of 165 are within. With the Arrhenius factor of 0.2 eV no condition is within at every factor; at the own pair 10 conditions are, baselines at the input remap in scenario C with the pair 27 to 85 °C, where the conductance grows by a factor of 3.5. Every condition tolerates a factor of 1.25 upward on the grid.
+- **The three statements of S5s.** For the uniform selections all three carry over with the counts above. For the decoupled selections (ii) and (iii) carry over, and (i) is rewritten: every condition is within its budget at an update threshold of 0.0025, and all but two baselines are at 0.005.
+- **Consequences.** No selection, pair or class changes: the selections use the threshold of 0.0025, at which every budget is met. The requirement that follows for the device is the one of S5s: the conductance of the PCM must be stable against temperature, or the references must follow it; a spread of the activation energy of 15 meV does not fit into the budget of a single cell at the temperature steps of the scenarios (58 K and more).

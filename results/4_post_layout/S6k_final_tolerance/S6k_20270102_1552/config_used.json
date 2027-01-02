@@ -1,0 +1,43 @@
+{
+ "title": "S6k: what the final cells of S6d tolerate - update threshold of the compensation, activation-energy spread in the cell budget, a common temperature factor of the PCM, with the replica rule at the supply node",
+ "selections": [
+  "results/S6d_uniform_each_20261230_0305",
+  "results/S6d_decoupled_each_20270102_0922",
+  "results/S6d_uniform_life_20270101_1235",
+  "results/S6d_decoupled_life_20270102_0742"
+ ],
+ "s5s_run": "results/S5s_each_20261218_0953",
+ "plan": "experiments/S5k_config.json (update_thresholds_r, pcm_temperature), unchanged",
+ "criteria": {
+  "i_update_thresholds_r": [
+   "0.0025",
+   "0.005"
+  ],
+  "ii_spread_meV": 15.0,
+  "iii_none_within_at_every_factor": "arrhenius_0.2eV",
+  "iii_fewer_than_half_within_at_every_factor": "projected_coefficient"
+ },
+ "compared_with_s5s": {
+  "key": [
+   "scenario",
+   "ks",
+   "col",
+   "L",
+   "pair"
+  ],
+  "node": "dac_remap",
+  "tolerance_rel": 1e-09
+ },
+ "workers": 2,
+ "smoke": {
+  "conditions": "the first of every design, node and read law"
+ },
+ "checks": {
+  "R1k": "with the update threshold of the selections the budget values equal the stored ones (model lower bound, pool value) within 1e-9; at the tolerated threshold and spread the budget of the limiting point equals L within 1e-9 L",
+  "R2k": "the activation-energy term per meV equals the S4t values (16 levels) within 1e-3 LSB",
+  "R3k": "with factor 1 the pool error equals the stored one within 1e-12 LSB; the data-line term from the nominal curve of the read pool is within 2 % of the stored one",
+  "R4k": "independent check (experiments/S6k_independent/s6k_independent_check.py)",
+  "R5k": "every condition at the input remap that the S5s run of the form each also holds (scenario, cell, error column, limit, binding pair) has its values, within 1e-9",
+  "R6k": "the selections are confirmed, passed their gate and their independent check; the conditions are those of their last round"
+ }
+}
