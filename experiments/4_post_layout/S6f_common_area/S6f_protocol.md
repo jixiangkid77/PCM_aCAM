@@ -61,3 +61,8 @@ Plan: `experiments/S6f_config.json`; code: `experiments/S6f_common_area.py`, `ex
 - **Decoupled baselines.** The median ratio of the pairs goes from 0.686 to between 0.75 and 0.83 for 100 to 600 uA (0.87 in one case), and the groups at or below 0.80 fall from 34 to between 5 and 29 against the smallest baseline and from 37 to between 5 and 34 at the same node.
 - The dividers deliver the currents of the record above (uniform baselines 296 to 397 uA at tt and 171 to 229 uA at ss, decoupled ones 305 to 397 and 179 to 229 uA, co-design cells 37 to 161 and 17 to 92 uA).
 - **Arrays** with the uniform baselines: robust cases over the periphery box, without write path and with it at 400 uA (tt, one row), of 24: C 0 and 0 (iris), 0 and 0 (wine), 12 and 2 (breast cancer), 21 and 15 (digits), 21 and 4 (synthetic); G 0 and 0, 1 and 0, 18 and 13, 23 and 23, 23 and 18. With the decoupled baselines the counts are those of the record above.
+
+### 2027-01-02: `results/S6f_20270102_1400` (all chosen pairs of `S6d_decoupled_each_20270102_0922`, the selection after the round of amendment 6 of S6d)
+- 51 pairs (27 different). R2f and R4f pass. R3f: 80,875 values, 0 differ.
+- **Q1f, Q2f and the counts of the groups are those of `S6f_20261230_0505` with decoupled baselines, in every entry.** The median ratio of the pairs goes from 0.686 to between 0.74 and 0.83 for 100 to 600 uA (0.87 in one case).
+- **Arrays:** the robust cases over the full periphery box do not change for any data set. With external supplies one case is added (G, breast cancer: 14 of 24 instead of 13 without a write path).

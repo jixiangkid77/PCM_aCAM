@@ -47,3 +47,8 @@ Plan: `experiments/S6i_config.json`; code: `experiments/S6i_new_instances.py` (p
 
 - From sampling alone two of the 76 cells would be expected above their limit (0 to 21). On the 4000 instances of both samples together one is.
 - The median ratio of the error on the new instances to that on the old ones is 0.987 for the baselines (95 % interval of the median 0.956 to 1.018; single ratios 0.968 to 1.031) and 0.990 for the co-design cells (0.967 to 1.020; 0.967 to 1.038). The searches have not fitted themselves to their instances, and the designs do not differ in this.
+
+### 2027-01-02: `results/S6i_20270102_1322` (every chosen pair of `S6d_decoupled_each_20270102_0922`, the selection after the round of amendment 6 of S6d)
+- 39 cells in 100 uses and 100 pools: 96 pools are those of `S6i_20261230_0429` (`pools_taken_over.json`), four were built here for the two new cells. R1i, R1q and R3i pass. Independent check: 8596 values, 0 differ; devices of six pools simulated again.
+- **Q1i: `HELD_36/39_CELLS`.** The three cells above their limit are those of the table above, each within its sampling error. The new pair holds: U supply 0.15 k16 INV_Sn12 2.9098/1.0392 at 0.991 of its limit (95 % interval 0.964 to 1.017) and M supply 0.15 k16 INV_Sn4 0.84/2 at 0.956 (0.933 to 0.979).
+- The median ratio of the error on the new instances to that on the old ones is 1.005 for the baselines and 0.994 for the co-design cells.
